@@ -1,0 +1,17 @@
+twob-erpnext-webhook 11.56MiB / 7.75GiB 0.04%
+twob-erpnext-frontend-1 10.95MiB / 7.75GiB 0.00%
+twob-erpnext-queue-long-1 52.06MiB / 7.75GiB 0.00%
+twob-erpnext-websocket-1 73.62MiB / 7.75GiB 0.00%
+twob-erpnext-scheduler-1 59.12MiB / 7.75GiB 0.00%
+twob-erpnext-queue-short-1 51.96MiB / 7.75GiB 0.00%
+twob-erpnext-backend-1 511.8MiB / 7.75GiB 0.27%
+twob-erpnext-redis-queue-1 12.68MiB / 7.75GiB 0.15%
+twob-erpnext-redis-cache-1 22.02MiB / 7.75GiB 0.17%
+twob-erpnext-db-1 565.1MiB / 7.75GiB 2.63%
+_c11e264c7606466b	48.1	798
+_f51b18c22d61af6d	51.5	798
+_ff3e63ef4af355d7	51.5	798
+Images 49.93GB
+Containers 170.8MB
+Local Volumes 2.066GB
+Build Cache 28.41GB

@@ -1,0 +1,2 @@
+init seconds: 23
+{'sale_management': 'installed', 'account': 'installed', 'stock': 'installed', 'purchase': 'installed', 'mrp': 'installed', 'account_financial_report': 'installed', 'auditlog': 'installed', 'mis_builder': 'installed', 'account_asset_management': 'installed', 'account_reconcile_oca': 'installed', 'account_statement_import_sheet_file': 'installed', 'mrp_account': 'installed'}

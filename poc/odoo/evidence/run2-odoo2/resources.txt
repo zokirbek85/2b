@@ -1,0 +1,22 @@
+Thu Dec 10 09:53:19 +05 2026
+twob-odoo-odoo-1 599.7MiB / 7.75GiB 0.17%
+twob-odoo-db-1 334.8MiB / 7.75GiB 1.85%
+twob-odoo-webhook-1 19.62MiB / 7.75GiB 0.02%
+twob-erpnext-webhook 11.56MiB / 7.75GiB 0.02%
+twob-erpnext-frontend-1 10.94MiB / 7.75GiB 0.00%
+twob-erpnext-queue-long-1 52.16MiB / 7.75GiB 0.00%
+twob-erpnext-websocket-1 73.65MiB / 7.75GiB 0.10%
+twob-erpnext-scheduler-1 60.36MiB / 7.75GiB 0.00%
+twob-erpnext-queue-short-1 52.51MiB / 7.75GiB 0.00%
+twob-erpnext-backend-1 514.6MiB / 7.75GiB 0.19%
+twob-erpnext-redis-queue-1 12.3MiB / 7.75GiB 0.10%
+twob-erpnext-redis-cache-1 21.08MiB / 7.75GiB 0.11%
+twob-erpnext-db-1 565.1MiB / 7.75GiB 0.10%
+frappe/erpnext:v16.62.0 7.36GB
+postgres:16-alpine 426MB
+odoo:19.0-20261203 3.34GB
+mariadb:11.8 494MB
+odoo1|68 MB
+odoo2|68 MB
+odoo2r|64 MB
+185M	oca19

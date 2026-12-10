@@ -1,0 +1,29 @@
+# 2B PoC — Odoo 19.0 Community + OCA 19.0 (local only; isolated network/volumes; loopback port)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo-poc-local
+      POSTGRES_DB: postgres
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U odoo"], interval: 5s, retries: 20}
+    networks: [odoo_net]
+  odoo:
+    image: odoo:19.0-20261203
+    depends_on: {db: {condition: service_healthy}}
+    command: ["odoo", "-c", "/etc/odoo/odoo.conf"]
+    volumes:
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./oca19:/mnt/oca:ro
+      - ./addons:/mnt/twob:ro
+      - odoo-data:/var/lib/odoo
+    ports: ["127.0.0.1:8091:8069"]
+    networks: [odoo_net]
+  webhook:
+    image: odoo:19.0-20261203
+    entrypoint: ["python3", "/app/webhook_receiver.py", "8095", "/out/webhooks.jsonl"]
+    volumes: ["../common:/app:ro", "./evidence:/out"]
+    networks: [odoo_net]
+volumes: {db-data: {}, odoo-data: {}}
+networks: {odoo_net: {}}

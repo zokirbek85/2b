@@ -1,0 +1,17 @@
+account-financial-reporting  cb29a01 modules=5
+account-financial-tools      1c97c2b modules=24
+account-reconcile            20e957c modules=4
+mis-builder                  e8e7e92 modules=3
+server-tools                 644fc31 modules=31
+server-ux                    853b478 modules=20
+reporting-engine             8f62a3d modules=22
+bank-statement-import        3066fcf modules=17
+currency                     ec7e095 modules=1
+web                          67f675f modules=42
+account-analytic             a6414c0 modules=20
+account-invoicing            cb1aa8f modules=40
+manufacture                  d57a9ca modules=34
+stock-logistics-workflow     84c2300 modules=50
+account-closing              bfdc7b0 modules=2
+partner-contact              8e05a6f modules=69
+queue                        6d4d61c modules=8

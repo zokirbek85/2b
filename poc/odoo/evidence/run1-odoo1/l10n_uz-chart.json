@@ -1,0 +1,1962 @@
+[
+{
+"id": 305,
+"code": "0001",
+"name": "Fixed Assets Held Under Operating Leases",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 306,
+"code": "0002",
+"name": "Inventories Held in Custody",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 307,
+"code": "0003",
+"name": "Materials Accepted for Processing",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 308,
+"code": "0004",
+"name": "Goods Accepted on Consignment",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 309,
+"code": "0005",
+"name": "Equipment Accepted for Installation",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 310,
+"code": "0006",
+"name": "Strict Accountability Forms (Controlled Documents)",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 311,
+"code": "0007",
+"name": "Written-Off Receivables from Insolvent Debtors",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 312,
+"code": "0008",
+"name": "Collateral & Security Received",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 313,
+"code": "0009",
+"name": "Collateral & Security Given",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 314,
+"code": "0010",
+"name": "Fixed Assets Leased Out Under Finance Leases",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 315,
+"code": "0011",
+"name": "Assets Received Under Loan (Gratuitous Use) Agreements",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 316,
+"code": "0012",
+"name": "Future Tax-Deductible Expenses",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 317,
+"code": "0013",
+"name": "Temporary Tax & Customs Exemptions — By Type",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 318,
+"code": "0014",
+"name": "Tools & Small Equipment in Use",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 319,
+"code": "0015",
+"name": "Assets Received Under Joint Activity (Simple Partnership) Agreements",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 320,
+"code": "0016",
+"name": "Intangible Assets Received Under Right-of-Use Agreements",
+"account_type": "off_balance",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 52,
+"code": "0110",
+"name": "Land",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 53,
+"code": "0111",
+"name": "Land Improvements",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 54,
+"code": "0112",
+"name": "Improvements to Finance-Leased Fixed Assets",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 55,
+"code": "0120",
+"name": "Buildings, Structures & Transmission Devices",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 56,
+"code": "0130",
+"name": "Machinery & Equipment",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 57,
+"code": "0140",
+"name": "Furniture & Office Equipment",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 58,
+"code": "0150",
+"name": "Computer Equipment & IT Hardware",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 59,
+"code": "0160",
+"name": "Vehicles",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 60,
+"code": "0170",
+"name": "Working & Productive Livestock",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 61,
+"code": "0180",
+"name": "Bearer Plants",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 62,
+"code": "0190",
+"name": "Other Fixed Assets",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 63,
+"code": "0199",
+"name": "Idle Fixed Assets",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 64,
+"code": "0211",
+"name": "Depreciation — Land Improvements",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 65,
+"code": "0212",
+"name": "Depreciation — Improvements to Finance-Leased Fixed Assets",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 66,
+"code": "0220",
+"name": "Depreciation — Buildings, Structures & Transmission Devices",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 67,
+"code": "0230",
+"name": "Depreciation — Machinery & Equipment",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 68,
+"code": "0240",
+"name": "Depreciation — Furniture & Office Equipment",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 69,
+"code": "0250",
+"name": "Depreciation — Computer Equipment & IT Hardware",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 70,
+"code": "0260",
+"name": "Depreciation — Vehicles",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 71,
+"code": "0270",
+"name": "Depreciation — Working Livestock",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 72,
+"code": "0280",
+"name": "Depreciation — Bearer Plants",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 73,
+"code": "0290",
+"name": "Depreciation — Other Fixed Assets",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 74,
+"code": "0299",
+"name": "Depreciation — Finance-Leased Fixed Assets",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 75,
+"code": "0310",
+"name": "Right-of-Use Assets — Finance Leases",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 76,
+"code": "0410",
+"name": "Patents, Licenses & Know-How",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 77,
+"code": "0420",
+"name": "Trademarks, Trade Names & Industrial Designs",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 78,
+"code": "0430",
+"name": "Software",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 79,
+"code": "0440",
+"name": "Land & Natural Resource Rights",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 80,
+"code": "0460",
+"name": "Franchise Rights",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 81,
+"code": "0470",
+"name": "Copyrights",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 82,
+"code": "0480",
+"name": "Goodwill",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 83,
+"code": "0490",
+"name": "Other Intangible Assets",
+"account_type": "asset_fixed",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 84,
+"code": "0510",
+"name": "Amortization — Patents, Licenses & Know-How",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 85,
+"code": "0520",
+"name": "Amortization — Trademarks, Trade Names & Industrial Designs",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 86,
+"code": "0530",
+"name": "Amortization — Software",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 87,
+"code": "0540",
+"name": "Amortization — Land & Natural Resource Rights",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 88,
+"code": "0560",
+"name": "Amortization — Franchise Rights",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 89,
+"code": "0570",
+"name": "Amortization — Copyrights",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 90,
+"code": "0590",
+"name": "Amortization — Other Intangible Assets",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 91,
+"code": "0610",
+"name": "Investment Securities",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 92,
+"code": "0620",
+"name": "Investments in Subsidiaries",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 93,
+"code": "0630",
+"name": "Investments in Associates",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 94,
+"code": "0640",
+"name": "Investments in Joint Ventures / Foreign-Capital Entities",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 95,
+"code": "0690",
+"name": "Other Non-Current Investments",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 96,
+"code": "0710",
+"name": "Equipment Awaiting Installation — Domestic",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 97,
+"code": "0720",
+"name": "Equipment Awaiting Installation — Foreign",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 98,
+"code": "0810",
+"name": "Construction in Progress",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 99,
+"code": "0820",
+"name": "Acquisition of Fixed Assets",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 100,
+"code": "0830",
+"name": "Acquisition of Intangible Assets",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 101,
+"code": "0840",
+"name": "Formation of Breeding Herd",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 102,
+"code": "0850",
+"name": "Capital Expenditure on Land Improvements",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 103,
+"code": "0860",
+"name": "Capital Expenditure on Finance-Leased Fixed Assets",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 104,
+"code": "0870",
+"name": "Capital Expenditure on Operating-Leased Fixed Assets",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 105,
+"code": "0890",
+"name": "Other Capital Expenditure",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 106,
+"code": "0910",
+"name": "Notes Receivable (Long-Term)",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 107,
+"code": "0920",
+"name": "Finance Lease Receivables (Long-Term)",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 108,
+"code": "0930",
+"name": "Long-Term Employee Loans Receivable",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 109,
+"code": "0940",
+"name": "Other Non-Current Receivables",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 110,
+"code": "0950",
+"name": "Deferred Tax Asset — Temporary Differences",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 111,
+"code": "0960",
+"name": "Long-Term Deferred Expenses — Discounts",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 112,
+"code": "0990",
+"name": "Other Non-Current Deferred Expenses",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 113,
+"code": "1010",
+"name": "Raw Materials",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 114,
+"code": "1020",
+"name": "Purchased Semi-Finished Goods & Components",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 115,
+"code": "1030",
+"name": "Fuel & Lubricants",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 116,
+"code": "1040",
+"name": "Spare Parts",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 117,
+"code": "1050",
+"name": "Construction Materials",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 118,
+"code": "1060",
+"name": "Packaging & Containers",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 119,
+"code": "1070",
+"name": "Materials Sent for External Processing",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 120,
+"code": "1080",
+"name": "Tools & Small Equipment",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 121,
+"code": "1090",
+"name": "Other Materials",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 122,
+"code": "1110",
+"name": "Animals in Growth (Young Livestock)",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 123,
+"code": "1120",
+"name": "Animals in Fattening",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 124,
+"code": "1510",
+"name": "Materials Procurement & Purchase",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 125,
+"code": "1610",
+"name": "Materials Cost Variance",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 126,
+"code": "2010",
+"name": "Work in Progress — Main Production",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 127,
+"code": "2110",
+"name": "Self-Produced Semi-Finished Goods",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 128,
+"code": "2310",
+"name": "Work in Progress — Auxiliary Production",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 129,
+"code": "2510",
+"name": "Manufacturing Overhead",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 130,
+"code": "2610",
+"name": "Defective Production (Scrap & Waste)",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 131,
+"code": "2710",
+"name": "Service & Ancillary Operations",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 132,
+"code": "2810",
+"name": "Finished Goods — Warehouse",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 133,
+"code": "2820",
+"name": "Finished Goods — On Display",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 134,
+"code": "2830",
+"name": "Finished Goods — Consignment",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 135,
+"code": "2910",
+"name": "Goods — Warehouse",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 136,
+"code": "2920",
+"name": "Goods — Retail",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 137,
+"code": "2930",
+"name": "Goods — On Display",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 138,
+"code": "2940",
+"name": "Goods for Hire",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 139,
+"code": "2950",
+"name": "Returnable Containers (Full & Empty)",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 140,
+"code": "2960",
+"name": "Goods — Consignment",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 141,
+"code": "2970",
+"name": "Goods in Transit",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 142,
+"code": "2980",
+"name": "Trade Markup Reserve",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 143,
+"code": "2990",
+"name": "Other Goods for Resale",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 144,
+"code": "3110",
+"name": "Prepaid Operating Lease Payments",
+"account_type": "asset_prepayments",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 145,
+"code": "3120",
+"name": "Prepaid Service Fees",
+"account_type": "asset_prepayments",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 146,
+"code": "3190",
+"name": "Other Prepaid Expenses",
+"account_type": "asset_prepayments",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 147,
+"code": "3210",
+"name": "Deferred Tax Asset — Current Portion",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 148,
+"code": "3220",
+"name": "Deferred Expenses — Discounts (Current)",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 149,
+"code": "3290",
+"name": "Other Deferred Expenses (Current)",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 150,
+"code": "4010",
+"name": "Trade Receivables — Customers & Clients",
+"account_type": "asset_receivable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 328,
+"code": "4011",
+"name": "Receivables from customers (USD)",
+"account_type": "asset_receivable",
+"create_date": "2026-12-10 04:38:41"
+},
+{
+"id": 151,
+"code": "4020",
+"name": "Notes Receivable (Current)",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 152,
+"code": "4110",
+"name": "Receivables from Branches",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 153,
+"code": "4120",
+"name": "Receivables from Subsidiaries & Associates",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 154,
+"code": "4210",
+"name": "Salary Advances",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 155,
+"code": "4220",
+"name": "Travel Advances",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 156,
+"code": "4230",
+"name": "General Business Expense Advances",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 157,
+"code": "4290",
+"name": "Other Advances to Employees",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 158,
+"code": "4310",
+"name": "Advances to Suppliers — Inventories",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 159,
+"code": "4320",
+"name": "Advances to Suppliers — Non-Current Assets",
+"account_type": "asset_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 160,
+"code": "4330",
+"name": "Other Advances Paid",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 161,
+"code": "4410",
+"name": "Tax Prepayments — By Tax Type",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 162,
+"code": "4411",
+"name": "VAT Input",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 163,
+"code": "4412",
+"name": "VAT Receivable",
+"account_type": "asset_receivable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 164,
+"code": "4510",
+"name": "Prepaid Insurance Premiums",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 165,
+"code": "4520",
+"name": "Prepaid State Fund Contributions",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 166,
+"code": "4610",
+"name": "Unpaid Capital Contributions from Founders",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 167,
+"code": "4710",
+"name": "Employee Receivables — Goods Sold on Credit",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 168,
+"code": "4720",
+"name": "Employee Loans Receivable",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 169,
+"code": "4730",
+"name": "Employee Receivables — Material Damage Claims",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 170,
+"code": "4790",
+"name": "Other Employee Receivables",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 171,
+"code": "4810",
+"name": "Finance Lease Receivables (Current)",
+"account_type": "asset_receivable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 172,
+"code": "4820",
+"name": "Operating Lease Receivables (Current)",
+"account_type": "asset_receivable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 173,
+"code": "4830",
+"name": "Accrued Interest Receivable",
+"account_type": "asset_receivable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 174,
+"code": "4840",
+"name": "Dividends Receivable",
+"account_type": "asset_receivable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 175,
+"code": "4850",
+"name": "Royalties Receivable",
+"account_type": "asset_receivable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 176,
+"code": "4860",
+"name": "Claims & Disputes Receivable",
+"account_type": "asset_receivable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 177,
+"code": "4890",
+"name": "Other Receivables",
+"account_type": "asset_receivable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 178,
+"code": "4910",
+"name": "Allowance for Doubtful Accounts",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 179,
+"code": "5010",
+"name": "Cash on Hand — Local Currency",
+"account_type": "asset_cash",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 180,
+"code": "5020",
+"name": "Cash on Hand — Foreign Currency",
+"account_type": "asset_cash",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 181,
+"code": "5110",
+"name": "Bank Current Account",
+"account_type": "asset_cash",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 321,
+"code": "5111",
+"name": "Bank",
+"account_type": "asset_cash",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 325,
+"code": "5112",
+"name": "Outstanding Receipts",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 326,
+"code": "5113",
+"name": "Outstanding Payments",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 182,
+"code": "5120",
+"name": "Unidentified payments",
+"account_type": "asset_cash",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 183,
+"code": "5210",
+"name": "Foreign Currency Accounts — Domestic Banks",
+"account_type": "asset_cash",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 184,
+"code": "5220",
+"name": "Foreign Currency Accounts — Overseas Banks",
+"account_type": "asset_cash",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 185,
+"code": "5510",
+"name": "Letters of Credit",
+"account_type": "asset_cash",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 186,
+"code": "5520",
+"name": "Checkbooks",
+"account_type": "asset_cash",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 187,
+"code": "5530",
+"name": "Other Special Purpose Bank Accounts",
+"account_type": "asset_cash",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 188,
+"code": "5610",
+"name": "Cash Equivalents — By Type",
+"account_type": "asset_cash",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 189,
+"code": "5710",
+"name": "Cash in Transit",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 190,
+"code": "5810",
+"name": "Short-Term Securities",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 191,
+"code": "5830",
+"name": "Short-Term Loans Receivable",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 192,
+"code": "5890",
+"name": "Other Current Investments",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 193,
+"code": "5910",
+"name": "Shortages & Losses from Asset Impairment",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 194,
+"code": "5920",
+"name": "Other Current Assets",
+"account_type": "asset_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 195,
+"code": "6010",
+"name": "Accounts Payable — Suppliers & Contractors",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 329,
+"code": "6011",
+"name": "Goods received not invoiced",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:41"
+},
+{
+"id": 196,
+"code": "6020",
+"name": "Notes Payable",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 197,
+"code": "6110",
+"name": "Payables to Branches",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 198,
+"code": "6120",
+"name": "Payables to Subsidiaries & Associates",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 199,
+"code": "6210",
+"name": "Deferred Revenue — Discounts Received",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 200,
+"code": "6220",
+"name": "Deferred Revenue — Premiums Received",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 201,
+"code": "6230",
+"name": "Other Deferred Revenue (Current)",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 202,
+"code": "6240",
+"name": "Deferred Tax & Duty Liabilities (Current)",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 203,
+"code": "6250",
+"name": "Deferred Tax Liability — Temporary Differences (Current)",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 204,
+"code": "6290",
+"name": "Other Deferred Liabilities (Current)",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 205,
+"code": "6310",
+"name": "Advances from Customers & Clients (Current)",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 206,
+"code": "6320",
+"name": "Advances from Share Subscribers",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 207,
+"code": "6390",
+"name": "Other Advances Received",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 208,
+"code": "6410",
+"name": "Taxes & Duties Payable — By Tax Type",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 209,
+"code": "6411",
+"name": "VAT Output",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 210,
+"code": "6412",
+"name": "VAT Payable",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 211,
+"code": "6510",
+"name": "Insurance Premiums Payable",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 212,
+"code": "6520",
+"name": "State Fund Contributions Payable",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 213,
+"code": "6610",
+"name": "Dividends Payable",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 214,
+"code": "6620",
+"name": "Payables to Departing Founders — Share Redemption",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 215,
+"code": "6630",
+"name": "Founders' Contributions for Capital Increase",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 216,
+"code": "6710",
+"name": "Wages & Salaries Payable",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 217,
+"code": "6720",
+"name": "Unclaimed (Deposited) Wages",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 218,
+"code": "6810",
+"name": "Short-Term Bank Loans",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 219,
+"code": "6820",
+"name": "Short-Term Borrowings",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 220,
+"code": "6830",
+"name": "Bonds Payable (Current)",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 221,
+"code": "6840",
+"name": "Notes Payable (Current)",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 222,
+"code": "6910",
+"name": "Operating Lease Payable (Current)",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 223,
+"code": "6920",
+"name": "Accrued Interest Payable",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 224,
+"code": "6930",
+"name": "Royalties Payable",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 225,
+"code": "6940",
+"name": "Warranty Provisions Payable",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 226,
+"code": "6950",
+"name": "Current Portion of Long-Term Liabilities",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 227,
+"code": "6960",
+"name": "Litigation & Claims Payable",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 228,
+"code": "6970",
+"name": "Employee Expense Claims Payable",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 229,
+"code": "6990",
+"name": "Other Current Liabilities",
+"account_type": "liability_payable",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 230,
+"code": "7010",
+"name": "Long-Term Accounts Payable — Suppliers & Contractors",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 231,
+"code": "7020",
+"name": "Long-Term Notes Payable",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 232,
+"code": "7110",
+"name": "Long-Term Payables to Branches",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 233,
+"code": "7120",
+"name": "Long-Term Payables to Subsidiaries & Associates",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 234,
+"code": "7210",
+"name": "Long-Term Deferred Revenue — Discounts",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 235,
+"code": "7220",
+"name": "Long-Term Deferred Revenue — Premiums",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 236,
+"code": "7230",
+"name": "Other Long-Term Deferred Revenue",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 237,
+"code": "7240",
+"name": "Long-Term Deferred Tax & Duty Liabilities",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 238,
+"code": "7250",
+"name": "Deferred Tax Liability — Temporary Differences (Non-Current)",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 239,
+"code": "7290",
+"name": "Other Non-Current Deferred Liabilities",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 240,
+"code": "7310",
+"name": "Advances from Customers (Non-Current)",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 241,
+"code": "7810",
+"name": "Long-Term Bank Loans",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 242,
+"code": "7820",
+"name": "Long-Term Borrowings",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 243,
+"code": "7830",
+"name": "Long-Term Bonds Payable",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 244,
+"code": "7840",
+"name": "Long-Term Notes Payable",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 245,
+"code": "7910",
+"name": "Finance Lease Liability (Non-Current)",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 246,
+"code": "7920",
+"name": "Other Long-Term Payables",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 247,
+"code": "8310",
+"name": "Ordinary Shares",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 248,
+"code": "8320",
+"name": "Preference Shares",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 249,
+"code": "8330",
+"name": "Partnership Interests & Shares",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 250,
+"code": "8410",
+"name": "Share Premium",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 251,
+"code": "8420",
+"name": "Foreign Exchange Differences on Capital Formation",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 252,
+"code": "8510",
+"name": "Revaluation Surplus (Fixed Assets)",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 253,
+"code": "8520",
+"name": "Legal / Statutory Reserve Fund",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 254,
+"code": "8530",
+"name": "Donated Assets (Capital Contribution in Kind)",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 255,
+"code": "8610",
+"name": "Treasury Shares — Ordinary",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 256,
+"code": "8620",
+"name": "Treasury Shares — Preference",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 257,
+"code": "8710",
+"name": "Current Year Profit (Loss)",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 258,
+"code": "8720",
+"name": "Retained Earnings (Accumulated Deficit)",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 259,
+"code": "8810",
+"name": "Government Grants",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 260,
+"code": "8820",
+"name": "Subsidies Received",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 261,
+"code": "8830",
+"name": "Membership Dues",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 262,
+"code": "8840",
+"name": "Targeted Tax Concessions",
+"account_type": "liability_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 263,
+"code": "8890",
+"name": "Other Restricted Funding",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 264,
+"code": "8910",
+"name": "Provisions for Future Expenditure & Payments",
+"account_type": "liability_non_current",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 265,
+"code": "9010",
+"name": "Revenue from Sale of Finished Goods",
+"account_type": "income",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 266,
+"code": "9020",
+"name": "Revenue from Sale of Goods",
+"account_type": "income",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 267,
+"code": "9030",
+"name": "Revenue from Works Performed & Services Rendered",
+"account_type": "income",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 268,
+"code": "9040",
+"name": "Sales Returns",
+"account_type": "income",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 269,
+"code": "9050",
+"name": "Sales Discounts & Allowances",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 270,
+"code": "9110",
+"name": "Cost of Finished Goods Sold",
+"account_type": "expense_direct_cost",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 271,
+"code": "9120",
+"name": "Cost of Goods for Resale",
+"account_type": "expense_direct_cost",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 272,
+"code": "9130",
+"name": "Cost of Works & Services Rendered",
+"account_type": "expense_direct_cost",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 273,
+"code": "9140",
+"name": "Periodic Inventory — Purchases",
+"account_type": "expense_direct_cost",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 274,
+"code": "9150",
+"name": "Periodic Inventory — Adjustments",
+"account_type": "expense_direct_cost",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 275,
+"code": "9210",
+"name": "Disposal of Fixed Assets",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 276,
+"code": "9220",
+"name": "Disposal of Other Assets",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 277,
+"code": "9310",
+"name": "Gain on Disposal of Fixed Assets",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 278,
+"code": "9320",
+"name": "Gain on Disposal of Other Assets",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 279,
+"code": "9330",
+"name": "Penalties, Fines & Surcharges Received",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 280,
+"code": "9340",
+"name": "Prior Period Income",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 281,
+"code": "9350",
+"name": "Operating Lease Income",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 282,
+"code": "9360",
+"name": "Gain on Write-Off of Payables & Deposits",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 283,
+"code": "9370",
+"name": "Income from Service & Ancillary Operations",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 284,
+"code": "9380",
+"name": "Non-Refundable Financial Aid Received",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 285,
+"code": "9390",
+"name": "Other Operating Income",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 286,
+"code": "9410",
+"name": "Selling & Distribution Expenses",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 287,
+"code": "9420",
+"name": "General & Administrative Expenses",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 288,
+"code": "9430",
+"name": "Other Operating Expenses",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 330,
+"code": "9435",
+"name": "Rounding differences",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:42"
+},
+{
+"id": 331,
+"code": "9436",
+"name": "Depreciation expense",
+"account_type": "expense_depreciation",
+"create_date": "2026-12-10 04:38:42"
+},
+{
+"id": 289,
+"code": "9510",
+"name": "Royalty Income",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 290,
+"code": "9520",
+"name": "Dividend Income",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 291,
+"code": "9530",
+"name": "Interest Income",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 292,
+"code": "9540",
+"name": "Foreign Exchange Gains",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 293,
+"code": "9550",
+"name": "Finance Lease Income",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 294,
+"code": "9560",
+"name": "Gain on Revaluation of Securities",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 295,
+"code": "9590",
+"name": "Other Finance Income",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 296,
+"code": "9610",
+"name": "Interest Expense",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 297,
+"code": "9620",
+"name": "Foreign Exchange Losses",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 298,
+"code": "9630",
+"name": "Costs of Issuing & Distributing Securities",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 299,
+"code": "9690",
+"name": "Other Finance Costs",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 300,
+"code": "9710",
+"name": "Other Non-Operating Income",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 301,
+"code": "9720",
+"name": "Other Non-Operating Expenses",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 302,
+"code": "9810",
+"name": "Current Income Tax Expense",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 303,
+"code": "9820",
+"name": "Other Profit-Based Tax Expense",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 304,
+"code": "9910",
+"name": "Net Profit (Loss) for the Period",
+"account_type": "equity",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 323,
+"code": "9991",
+"name": "Cash Difference Gain",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 324,
+"code": "9992",
+"name": "Cash Difference Loss",
+"account_type": "expense",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 322,
+"code": "999997",
+"name": "Cash Discount Gain",
+"account_type": "income_other",
+"create_date": "2026-12-10 04:38:34"
+},
+{
+"id": 327,
+"code": "999999",
+"name": "Profit or Loss Appropriation",
+"account_type": "equity_unaffected",
+"create_date": "2026-12-10 04:38:34"
+}
+]

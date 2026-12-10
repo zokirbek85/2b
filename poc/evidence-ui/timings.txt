@@ -1,0 +1,18 @@
+timing erpnext 02-trial-balance 615 ms
+ok erpnext 02-trial-balance
+timing erpnext 03-purchase-invoice-approved 105 ms
+ok erpnext 03-purchase-invoice-approved
+timing erpnext 04-manufacture-stock-entry 90 ms
+ok erpnext 04-manufacture-stock-entry
+timing erpnext 05-bank-reconciliation 89 ms
+ok erpnext 05-bank-reconciliation
+timing erpnext 06-profit-and-loss 110 ms
+ok erpnext 06-profit-and-loss
+timing erpnext 07-sales-invoice-usd 87 ms
+ok erpnext 07-sales-invoice-usd
+FAIL odoo 02-chart-of-accounts Timeout 30000ms exceeded.
+FAIL odoo 03-vendor-bill-approved Timeout 30000ms exceeded.
+FAIL odoo 04-manufacturing-order Timeout 30000ms exceeded.
+FAIL odoo 05-bank-reconciliation Timeout 30000ms exceeded.
+FAIL odoo 06-trial-balance-wizard Timeout 30000ms exceeded.
+FAIL odoo 07-customer-invoice-usd Timeout 30000ms exceeded.

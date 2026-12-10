@@ -1,0 +1,11 @@
+Usage: bench  restore [OPTIONS] SQL_FILE_PATH
+Try 'bench  restore --help' for help.
+Error: 404 Not Found: poc2r.localhost does not exist.
+restore seconds: 0
+new-site-rc=0
+Encrypted backup file detected. Decrypting using provided key.
+App frappe already installed
+*** Scheduler is disabled ***
+Site poc2r.localhost has been restored with files
+restore-rc=0
+seconds: 25

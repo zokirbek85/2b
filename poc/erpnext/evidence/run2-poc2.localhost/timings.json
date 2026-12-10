@@ -1,0 +1,41 @@
+{
+ "site": "poc2.localhost",
+ "total_seconds": 25.5,
+ "steps": [
+  {
+   "step": "s1_setup.py",
+   "seconds": 11.0,
+   "rc": 0
+  },
+  {
+   "step": "s2_masters_opening.py",
+   "seconds": 2.2,
+   "rc": 0
+  },
+  {
+   "step": "s3_s7_transactions.py s3 s6t s7 s4",
+   "seconds": 1.9,
+   "rc": 0
+  },
+  {
+   "step": "s5_bank.py",
+   "seconds": 4.7,
+   "rc": 0
+  },
+  {
+   "step": "s6_s10_s11.py",
+   "seconds": 4.2,
+   "rc": 0
+  },
+  {
+   "step": "s11b_hardening.py",
+   "seconds": 1.1,
+   "rc": 0
+  },
+  {
+   "step": "s8_s9_reports.py",
+   "seconds": 0.4,
+   "rc": 0
+  }
+ ]
+}

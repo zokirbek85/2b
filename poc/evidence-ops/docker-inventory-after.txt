@@ -1,0 +1,26 @@
+# After ERPNext start 2026-12-10T04:11:04Z
+gold_ai-backend-1|Up 4 minutes (healthy)
+gold_ai-frontend-1|Up 4 minutes
+kip_tarozi-frontend-1|Up 4 minutes
+kip_tarozi-backend-1|Up 4 minutes (healthy)
+kip_tarozi-db-1|Up 4 minutes (healthy)
+asptex_frontend|Up 4 minutes
+asptex_backend|Up 4 minutes (healthy)
+asptex_nginx|Up 4 minutes
+gold_ai-nginx-1|Up 4 minutes
+gold_ai-db-1|Up 4 minutes (healthy)
+gold_ai-redis-1|Up 4 minutes (healthy)
+asptex_postgres|Up 4 minutes (healthy)
+asptex_redis|Up 4 minutes (healthy)
+asptex_postgres pg_isready OK
+gold_ai-db-1 pg_isready OK
+kip_tarozi-db-1 pg_isready OK
+twob-erpnext-frontend-1 9.68MiB / 7.75GiB
+twob-erpnext-queue-long-1 43.97MiB / 7.75GiB
+twob-erpnext-websocket-1 70.25MiB / 7.75GiB
+twob-erpnext-scheduler-1 43.96MiB / 7.75GiB
+twob-erpnext-queue-short-1 42.88MiB / 7.75GiB
+twob-erpnext-backend-1 125.6MiB / 7.75GiB
+twob-erpnext-redis-queue-1 13.68MiB / 7.75GiB
+twob-erpnext-redis-cache-1 14MiB / 7.75GiB
+twob-erpnext-db-1 284MiB / 7.75GiB

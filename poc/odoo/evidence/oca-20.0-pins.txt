@@ -1,0 +1,29 @@
+account-financial-reporting  f8f25b2  modules=1
+account-financial-tools      5e3461b  modules=6
+account-reconcile            d8b8e47  modules=1
+mis-builder                  70560de  modules=3
+server-tools                 de5fe46  modules=6
+server-ux                    b76f968  modules=8
+reporting-engine             945204c  modules=5
+bank-statement-import        082a865  modules=1
+currency                     ed9d89e  modules=1
+account-closing              0b24ae8  modules=1
+manufacture                  6ec34bf  modules=8
+web                          b82554c  modules=18
+account-analytic             9d0ac32  modules=4
+account-invoicing            b92420c  modules=9
+payroll                      9db02ef  modules=0
+stock-logistics-workflow     5814e94  modules=7
+account-financial-reporting: account_tax_balance 
+account-financial-tools: account_check_deposit account_journal_restrict_mode account_lock_date_update account_move_line_tax_editable account_move_post_date_user account_usability 
+account-reconcile: account_statement_base 
+mis-builder: mis_builder mis_builder_budget mis_builder_demo 
+server-tools: auto_backup base_cron_exclusion base_view_inheritance_extension scheduler_error_mailer tracking_manager upgrade_analysis 
+server-ux: base_cancel_confirm base_technical_features date_range developer_menu filter_multi_user list_write_date mail_message_destiny_link_template server_action_mass_edit 
+reporting-engine: report_qweb_element_page_visibility report_qweb_parameter report_xlsx report_xlsx_helper sql_request_abstract 
+bank-statement-import: account_statement_import_base 
+currency: currency_rate_update 
+account-closing: account_invoice_start_end_dates 
+manufacture: mrp_multi_level mrp_multi_level_estimate mrp_production_unique_lot mrp_subcontracting_purchase_link mrp_subcontracting_resupply_status mrp_warehouse_calendar mrp_workorder_last_worker mrp_workorder_sequence 
+account-analytic: account_analytic_distribution_manual account_analytic_line_commercial_partner analytic_amount_security analytic_hr_department_restriction 
+account-invoicing: account_billing account_invoice_crm_tag account_invoice_refund_link account_invoice_subscription_per_contact account_invoice_tax_required account_invoice_tree_currency account_invoice_triple_discount account_move_auto_post_ref portal_account_personal_data_only 

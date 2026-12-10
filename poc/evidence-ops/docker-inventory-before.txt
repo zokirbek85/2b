@@ -1,0 +1,49 @@
+# Docker inventory 2026-12-10T04:06:47Z
+gold_ai-backend-1|gold_ai-backend|Up 24 seconds (healthy)
+gold_ai-frontend-1|gold_ai-frontend|Up 25 seconds
+kip_tarozi-frontend-1|87a40d6e86a6|Up 25 seconds
+kip_tarozi-backend-1|kip_tarozi-backend|Up 24 seconds (healthy)
+kip_tarozi-db-1|postgres:16-alpine|Up 25 seconds (healthy)
+asptex_frontend|asptex-frontend|Up 24 seconds
+asptex_backend|asptex-backend|Up 24 seconds (healthy)
+asptex_nginx|nginx:1.25-alpine|Up 24 seconds
+gold_ai-nginx-1|nginx:1.27-alpine|Up 24 seconds
+gold_ai-db-1|postgres:16-alpine|Up 24 seconds (healthy)
+gold_ai-redis-1|redis:7-alpine|Up 25 seconds (healthy)
+asptex_postgres|postgres:16-alpine|Up 25 seconds (healthy)
+asptex_redis|redis:7-alpine|Up 25 seconds (healthy)
+
+## Mounts
+/gold_ai-backend-1|volume:gold_ai_models_data/var/lib/docker/volumes/gold_ai_models_data/_data->/app/ml_models 
+/gold_ai-frontend-1|
+/kip_tarozi-frontend-1|
+/kip_tarozi-backend-1|volume:kip_tarozi_kip_storage/var/lib/docker/volumes/kip_tarozi_kip_storage/_data->/app/storage 
+/kip_tarozi-db-1|volume:kip_tarozi_pgdata/var/lib/docker/volumes/kip_tarozi_pgdata/_data->/var/lib/postgresql/data 
+/asptex_frontend|bind:/Users/zokir/Documents/Projects/asptex/frontend->/app volume:88478fdaf769bbe41622d58f5caef9c4253239b8afcf64e2cc3855cef30f08c1/var/lib/docker/volumes/88478fdaf769bbe41622d58f5caef9c4253239b8afcf64e2cc3855cef30f08c1/_data->/app/.next volume:1ba804e4f54f8f21df7d859336ef058ee631c645b94579189e3bf1aa0c8c70ff/var/lib/docker/volumes/1ba804e4f54f8f21df7d859336ef058ee631c645b94579189e3bf1aa0c8c70ff/_data->/app/node_modules 
+/asptex_backend|bind:/Users/zokir/Documents/Projects/asptex/backend->/app 
+/asptex_nginx|bind:/Users/zokir/Documents/Projects/asptex/nginx/nginx.conf->/etc/nginx/nginx.conf bind:/Users/zokir/Documents/Projects/asptex/nginx/ssl->/etc/nginx/ssl 
+/gold_ai-nginx-1|bind:/Users/zokir/Documents/Projects/gold_ai/nginx/nginx.conf->/etc/nginx/nginx.conf 
+/gold_ai-db-1|volume:gold_ai_db_data/var/lib/docker/volumes/gold_ai_db_data/_data->/var/lib/postgresql/data 
+/gold_ai-redis-1|volume:91c5fb604d70b6f102ba54defb5d1077e715c03c8cf93bbe918d234776ed7087/var/lib/docker/volumes/91c5fb604d70b6f102ba54defb5d1077e715c03c8cf93bbe918d234776ed7087/_data->/data 
+/asptex_postgres|volume:asptex_postgres_data/var/lib/docker/volumes/asptex_postgres_data/_data->/var/lib/postgresql/data 
+/asptex_redis|volume:asptex_redis_data/var/lib/docker/volumes/asptex_redis_data/_data->/data 
+
+## Volumes
+1ba804e4f54f8f21df7d859336ef058ee631c645b94579189e3bf1aa0c8c70ff
+91c5fb604d70b6f102ba54defb5d1077e715c03c8cf93bbe918d234776ed7087
+88478fdaf769bbe41622d58f5caef9c4253239b8afcf64e2cc3855cef30f08c1
+asptex_postgres_data
+asptex_redis_data
+deploy_minio_data
+deploy_postgres_data
+deploy_redis_data
+gold_ai_db_data
+gold_ai_models_data
+kip_tarozi_kip_storage
+kip_tarozi_pgdata
+textile_media_volume
+textile_postgres_data
+textile_redis_data
+textile_static_volume
+textileerpcore_frontend_node_modules
+textileerpcore_postgres_data

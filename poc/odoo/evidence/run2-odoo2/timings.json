@@ -1,0 +1,36 @@
+{
+ "db": "odoo2",
+ "total_seconds": 30.2,
+ "steps": [
+  {
+   "step": "s1_setup.py",
+   "seconds": 6.6,
+   "rc": 0
+  },
+  {
+   "step": "s2_masters_opening.py",
+   "seconds": 5.4,
+   "rc": 0
+  },
+  {
+   "step": "s3_s7_transactions.py s3 s6t s7 s4",
+   "seconds": 5.4,
+   "rc": 0
+  },
+  {
+   "step": "s5_bank.py",
+   "seconds": 1.3,
+   "rc": 0
+  },
+  {
+   "step": "s6_s10_s11.py s10 s6c",
+   "seconds": 10.7,
+   "rc": 0
+  },
+  {
+   "step": "s8_s9_reports.py",
+   "seconds": 0.9,
+   "rc": 0
+  }
+ ]
+}

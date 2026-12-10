@@ -1,0 +1,45 @@
+== asptex_postgres
+/var/run/postgresql:5432 - accepting connections
+ERROR:  column     does not exist
+LINE 1: select datname||   ||pg_size_pretty(pg_database_size(datname...
+                        ^
+2026-12-09 12:19:05.168 UTC [1] LOG:  database system is ready to accept connections
+2026-12-10 04:06:23.904 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-10 04:06:23.906 UTC [29] LOG:  redo done at 0/5730F38 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-10 04:06:23.927 UTC [1] LOG:  database system is ready to accept connections
+== gold_ai-db-1
+/var/run/postgresql:5432 - accepting connections
+ERROR:  column     does not exist
+LINE 1: select datname||   ||pg_size_pretty(pg_database_size(datname...
+                        ^
+2026-12-09 12:19:05.168 UTC [1] LOG:  database system is ready to accept connections
+2026-12-10 04:06:23.736 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-10 04:06:23.777 UTC [29] LOG:  redo done at 0/236006B8 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.03 s
+2026-12-10 04:06:23.814 UTC [1] LOG:  database system is ready to accept connections
+== kip_tarozi-db-1
+/var/run/postgresql:5432 - accepting connections
+ERROR:  column     does not exist
+LINE 1: select datname||   ||pg_size_pretty(pg_database_size(datname...
+                        ^
+2026-12-09 12:19:05.168 UTC [1] LOG:  database system is ready to accept connections
+2026-12-10 04:06:23.650 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-10 04:06:23.652 UTC [29] LOG:  redo done at 0/1DD20B0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-10 04:06:23.685 UTC [1] LOG:  database system is ready to accept connections
+asptex_redis: PONG
+gold_ai-redis-1: PONG
+== asptex_postgres
+postgres|7519 kB|0|0
+asptex|11 MB|51|0
+asptex_test|9079 kB|0|0
+== gold_ai-db-1
+postgres|7519 kB|0|0
+goldai|80 MB|19|21
+== kip_tarozi-db-1
+postgres|7519 kB|0|0
+kip_tarozi|9191 kB|11|0
+asptex_postgres asptex/ exact: Error response from daemon: No such container: asptex_postgres asptex
+gold_ai-db-1 goldai/ exact: Error response from daemon: No such container: gold_ai-db-1 goldai
+kip_tarozi-db-1 kip_tarozi/ exact: Error response from daemon: No such container: kip_tarozi-db-1 kip_tarozi
+asptex_postgres/asptex exact (tables_with_rows|total_rows): 31|254
+gold_ai-db-1/goldai exact (tables_with_rows|total_rows): 13|210670
+kip_tarozi-db-1/kip_tarozi exact (tables_with_rows|total_rows): 5|13

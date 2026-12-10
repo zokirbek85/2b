@@ -1,0 +1,8 @@
+dump rc=0 , '/usr/lib/python3/dist-packages/addons']) 
+2026-12-10 04:53:00,585 52 INFO ? odoo: database: odoo@db:5432 
+2026-12-10 04:53:00,586 52 INFO ? odoo.service.db: DUMP DB: odoo2 format zip with filestore (0.9 s)
+gpg in odoo image: True; host gpg encrypt rc=0 gpg: directory '/Users/zokir/.gnupg' created
+load rc=0 71 INFO ? odoo.modules.loading: 91 modules loaded in 0.42s, 0 queries (+0 extra) 
+2026-12-10 04:53:07,870 71 INFO ? odoo.modules.loading: Modules loaded. 
+2026-12-10 04:53:07,904 71 INFO ? odoo.registry: Registry loaded in 0.697s 
+2026-12-10 04:53:07,953 71 INFO ? odoo.service.db: RESTORE DB: odoo2r (4.9 s)

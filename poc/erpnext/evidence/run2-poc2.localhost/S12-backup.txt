@@ -1,0 +1,36 @@
+Backup Summary for poc2.localhost at 2026-12-10 09:29:03.527052
+Config  : /home/frappe/frappe-bench/sites/poc2.localhost/private/backups/20261210_092902-poc2_localhost-site_config_backup.json 340.0B
+Database: /home/frappe/frappe-bench/sites/poc2.localhost/private/backups/20261210_092902-poc2_localhost-database.sql.gz 1.1MiB
+Public  : /home/frappe/frappe-bench/sites/poc2.localhost/private/backups/20261210_092902-poc2_localhost-files.tar 10.0KiB
+Private : /home/frappe/frappe-bench/sites/poc2.localhost/private/backups/20261210_092902-poc2_localhost-private-files.tar 10.0KiB
+Backup for Site poc2.localhost has been successfully completed with files
+total 1124
+drwxr-xr-x 2 frappe root    4096 Dec 10 04:29 .
+drwxr-xr-x 5 frappe root    4096 Dec 10 04:27 ..
+-rw-r--r-- 1 frappe root 1110022 Dec 10 04:29 20261210_092902-poc2_localhost-database.sql.gz
+-rw-r--r-- 1 frappe root   10240 Dec 10 04:29 20261210_092902-poc2_localhost-files.tar
+-rw-r--r-- 1 frappe root   10240 Dec 10 04:29 20261210_092902-poc2_localhost-private-files.tar
+-rw-r--r-- 1 frappe root     340 Dec 10 04:29 20261210_092902-poc2_localhost-site_config_backup.json
+0
+20261210_092902-poc2_localhost-database.sql.gz: gzip compressed data, was "20261210_092902-poc2_localhost-database.sql", last modified: Thu Dec 10 04:29:02 2026, max compression, original size modulo 2^32 10521779
+0000000 037 213  \b  \b 216   * 032   k 002 377   2   0   2   6   1   2
+0000020
+35:BACKUP_ENCRYPTION_CONFIG_KEY = "backup_encryption_key"
+223:			if frappe.get_system_settings("encrypt_backup"):
+235:		enc = "-enc" if frappe.get_system_settings("encrypt_backup") else ""
+267:						passphrase=shlex.quote(get_or_generate_backup_encryption_key()),
+286:		if frappe.get_system_settings("encrypt_backup"):
+726:def get_backup_encryption_key():
+728:	return get_or_generate_backup_encryption_key()
+731:def get_or_generate_backup_encryption_key():
+/usr/bin/gpg
+Config  : /home/frappe/frappe-bench/sites/poc2.localhost/private/backups/20261210_092915-poc2_localhost-site_config_backup-enc.json 340.0B
+Database: /home/frappe/frappe-bench/sites/poc2.localhost/private/backups/20261210_092915-poc2_localhost-database-enc.sql.gz 1.1MiB
+Public  : /home/frappe/frappe-bench/sites/poc2.localhost/private/backups/20261210_092915-poc2_localhost-files-enc.tar 226.0B
+Private : /home/frappe/frappe-bench/sites/poc2.localhost/private/backups/20261210_092915-poc2_localhost-private-files-enc.tar 1.4KiB
+20261210_092915-poc2_localhost-private-files-enc.tar
+20261210_092915-poc2_localhost-files-enc.tar
+20261210_092915-poc2_localhost-database-enc.sql.gz
+20261210_092915-poc2_localhost-site_config_backup-enc.json
+0000000 214  \r 004  \t
+1
