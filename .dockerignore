@@ -1,0 +1,4 @@
+*
+!apps/
+apps/**/__pycache__
+apps/**/node_modules

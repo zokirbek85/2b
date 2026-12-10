@@ -1,0 +1,18 @@
+# 2B Uzbekistan — uz translations (currency names used by Frappe's money_in_words and the UI).
+msgid ""
+msgstr ""
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "Currency"
+msgid "UZS"
+msgstr "so'm"
+
+msgctxt "Currency"
+msgid "Tiyin"
+msgstr "tiyin"
+
+msgid "so'm"
+msgstr "so'm"

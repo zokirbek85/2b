@@ -1,0 +1,308 @@
+{
+ "Account": {
+  "Accounts Manager": [
+   "create",
+   "delete",
+   "read",
+   "write"
+  ],
+  "Accounts User": [
+   "create",
+   "delete",
+   "read",
+   "write"
+  ],
+  "Auditor": [
+   "read"
+  ],
+  "Purchase User": [
+   "read"
+  ],
+  "Sales User": [
+   "read"
+  ]
+ },
+ "Asset": {
+  "Accounts User": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ]
+ },
+ "Bank Transaction": {
+  "Accounts Manager": [
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Accounts User": [
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ]
+ },
+ "Company": {
+  "Accounts Manager": [
+   "create",
+   "delete",
+   "read",
+   "write"
+  ],
+  "Accounts User": [
+   "read"
+  ],
+  "Employee": [
+   "read"
+  ],
+  "Purchase User": [
+   "read"
+  ],
+  "Sales User": [
+   "read"
+  ],
+  "Stock User": [
+   "read"
+  ]
+ },
+ "Delivery Note": {
+  "Accounts User": [
+   "read"
+  ],
+  "Sales User": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Stock Manager": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Stock User": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ]
+ },
+ "Exchange Rate Revaluation": {
+  "Accounts Manager": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Accounts User": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ]
+ },
+ "GL Entry": {
+  "Accounts Manager": [
+   "read"
+  ],
+  "Accounts User": [
+   "read"
+  ],
+  "Auditor": [
+   "read"
+  ]
+ },
+ "Journal Entry": {
+  "Accounts Manager": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Accounts User": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Auditor": [
+   "read"
+  ]
+ },
+ "Payment Entry": {
+  "Accounts Manager": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Accounts User": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ]
+ },
+ "Period Closing Voucher": {
+  "Accounts Manager": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ]
+ },
+ "Purchase Invoice": {
+  "Accounts Manager": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Accounts User": [
+   "amend",
+   "cancel",
+   "create",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Auditor": [
+   "read"
+  ],
+  "Purchase User": [
+   "read"
+  ]
+ },
+ "Purchase Receipt": {
+  "Accounts User": [
+   "read"
+  ],
+  "Purchase User": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Stock Manager": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Stock User": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ]
+ },
+ "Sales Invoice": {
+  "Accounts Manager": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Accounts User": [
+   "amend",
+   "create",
+   "read",
+   "submit",
+   "write"
+  ]
+ },
+ "Stock Entry": {
+  "Manufacturing User": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Stock Manager": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ],
+  "Stock User": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ]
+ },
+ "Stock Reconciliation": {
+  "Stock Manager": [
+   "amend",
+   "cancel",
+   "create",
+   "delete",
+   "read",
+   "submit",
+   "write"
+  ]
+ }
+}

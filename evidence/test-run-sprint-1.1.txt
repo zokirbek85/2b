@@ -1,0 +1,21 @@
+# Full local test run — 2026-12-10T10:45+0500 — twob-dev, ERPNext v16.62.0
+== in-bench tests (dev.localhost)
+Starting test run with parameters: site=dev.localhost, app=twob_core, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+Starting test run with parameters: site=dev.localhost, app=twob_uz, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+Running 4 integration tests for twob_uz
+twob_uz.tests.test_uzs.TestUZSCurrency
+    ✔  test_currency_record
+    ✔  test_fmt_money
+twob_uz.tests.test_uzs.TestUzbekWords
+    ✔  test_cardinals
+    ✔  test_money_in_words_three_languages
+----------------------------------------------------------------------
+Ran 4 tests in 0.045s
+OK
+== API tests (dev.localhost)
+..........s..........................                                    [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/c3/test_permission_matrix.py:51: snapshot written to apps/twob_core/twob_core/permission_policy/financial_matrix.snapshot.json: review, approve, then save as financial_matrix.json
+36 passed, 1 skipped in 2.56s

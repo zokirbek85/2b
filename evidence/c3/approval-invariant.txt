@@ -1,0 +1,32 @@
+# C3 approval invariant — 2026-12-10T10:41+0500
+## 2B dev site (ERPNext v16.62.0 + twob_core)
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_pending_via_client_submit PASSED [ 10%]
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_pending_with_forged_state PASSED [ 20%]
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_via_rest_docstatus PASSED [ 30%]
+tests/c3/test_approval_invariant.py::test_integration_user_cannot_submit_pending PASSED [ 40%]
+tests/c3/test_approval_invariant.py::test_accountant_cannot_approve PASSED [ 50%]
+tests/c3/test_approval_invariant.py::test_draft_cannot_skip_approval_even_for_manager PASSED [ 60%]
+tests/c3/test_approval_invariant.py::test_no_self_approval PASSED        [ 70%]
+tests/c3/test_approval_invariant.py::test_manager_approval_posts PASSED  [ 80%]
+tests/c3/test_approval_invariant.py::test_rejected_invoice_has_no_ledger_effect PASSED [ 90%]
+tests/c3/test_approval_invariant.py::test_doctype_without_workflow_unaffected PASSED [100%]
+============================== 10 passed in 1.55s ==============================
+
+## Control: vanilla.localhost (same image, ERPNext only, no 2B apps)
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_pending_via_client_submit FAILED [ 10%]
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_pending_with_forged_state PASSED [ 20%]
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_via_rest_docstatus FAILED [ 30%]
+tests/c3/test_approval_invariant.py::test_integration_user_cannot_submit_pending FAILED [ 40%]
+tests/c3/test_approval_invariant.py::test_accountant_cannot_approve PASSED [ 50%]
+tests/c3/test_approval_invariant.py::test_draft_cannot_skip_approval_even_for_manager FAILED [ 60%]
+tests/c3/test_approval_invariant.py::test_no_self_approval FAILED        [ 70%]
+tests/c3/test_approval_invariant.py::test_manager_approval_posts PASSED  [ 80%]
+tests/c3/test_approval_invariant.py::test_rejected_invoice_has_no_ledger_effect FAILED [ 90%]
+tests/c3/test_approval_invariant.py::test_doctype_without_workflow_unaffected PASSED [100%]
+FAILED tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_pending_via_client_submit
+FAILED tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_via_rest_docstatus
+FAILED tests/c3/test_approval_invariant.py::test_integration_user_cannot_submit_pending
+FAILED tests/c3/test_approval_invariant.py::test_draft_cannot_skip_approval_even_for_manager
+FAILED tests/c3/test_approval_invariant.py::test_no_self_approval - Failed: D...
+FAILED tests/c3/test_approval_invariant.py::test_rejected_invoice_has_no_ledger_effect
+========================= 6 failed, 4 passed in 1.64s ==========================

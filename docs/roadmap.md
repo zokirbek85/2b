@@ -15,7 +15,7 @@ Budget frame: D6 (80–100m UZS, PoCs + MVP foundation + two pilots, **not** a c
 
 | Sprint | Deliverables | Done when |
 |---|---|---|
-| 1.1 (started 2026-12-10) | Repo layout (`apps/`, `deploy/`, `tests/`); `twob-dev` image (ERPNext v16.62 + 2B apps); `twob_core` app with approval-invariant guard and permission harness v1; `twob_uz` app with UZS currency fix (V5); local CI script | Apps install on a fresh site; tests green; evidence saved |
+| 1.1 (started 2026-12-10, **core items done**: see [phase-1/sprint-1.1.md](phase-1/sprint-1.1.md)) | Repo layout (`apps/`, `deploy/`, `tests/`); `twob-dev` image (ERPNext v16.62 + 2B apps); `twob_core` app with approval-invariant guard and permission harness v1; `twob_uz` app with UZS currency fix (V5); local CI script | Apps install on a fresh site; tests green; evidence saved |
 | 1.2 | Accounting Framework registry and rule versions (D3); NAS chart template + VAT 12% in `twob_uz`; role templates; permission matrix complete for financial doctypes | Matrix tests cover all roles × financial doctypes |
 | 1.3 | Tenant provisioning script (site + DB user + defaults), encrypted backup policy, 2B brand theme and translations (uz/ru/en), CI pipeline file (not pushed until D9) | Two tenants provisioned from scratch; V6/V7 smoke tests green |
 
