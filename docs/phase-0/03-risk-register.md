@@ -1,6 +1,6 @@
 # 2B — Risk Register
 
-Updated 2026-12-10 after ADR-0001 acceptance (D10).
+Updated 2026-12-11 after the approval & permission policy (D12). Earlier update: 2026-12-10, ADR-0001 acceptance (D10).
 
 L = likelihood, I = impact (H/M/L). Owner: PO = Product Owner, CTO = Claude Code.
 
@@ -21,9 +21,14 @@ L = likelihood, I = impact (H/M/L). Owner: PO = Product Owner, CTO = Claude Code
 | R13 | Low disk space on the dev machine (34 GB free) | M | L | Run the PoCs one at a time and prune images. Move to a dev VPS later (needs approval). | CTO | Open |
 | R14 | Scope creep from the broad vision (MES, AI CFO, global) before the pilots prove value | H | M | Only approved phase scope is built. The vision lives in architecture docs, not code. | PO | Open |
 | R15 | Pilot production data mishandled during migration trials | L | H | Read-only exports only. Anonymize in development. Written authorization (decision D7). | CTO | Open |
-| R16 | Workflow approval bypassed when role permissions still allow submit (PoC S11 run 1, ERPNext) | M | H | Remove submit/cancel from roles covered by a workflow; automated permission tests in CI for every approval flow. | CTO | Open |
+| R16 | Workflow approval bypassed when role permissions still allow submit (PoC S11 run 1, ERPNext) | L | H | **Mitigated 2026-12-11:** workflow guard (C3) + 2B approval engine enforced in document hooks; 7 submit paths, background worker and Administrator tested blocked (`evidence/sprint-1.1/policy-test-run.txt`). Residual: DB-level access (R23). | CTO | Mitigated |
 | R17 | Costing master data errors pass silently (PoC run 1, Odoo: BOM unit "Units" vs kg absorbed 4m as 4,000) | M | M | Validation rules on BOM units and costing inputs; migration checklist; oracle-style reconciliation tests. | CTO | Open |
 | R18 | UZS currency symbol and Uzbek terminology wrong in base data (both platforms show "лв"; literal translations) | H | L | twob_uz fixes currency data; glossary agreed with the pilots' accountants. | CTO | Open |
 | R19 | Mandatory conditions C1–C3 and validations V1–V8 slip, delaying pilots | M | H | Scheduled in roadmap Phase 1–2; tracked in architecture/validation-plan.md; no "production-ready" claim until all pass | CTO | Open |
 | R20 | Payroll validation (V3) needs Uzbek payroll rules that are outside the funded scope (budget §5 package) | M | M | Validate a sample month with Frappe HR in Phase 2; full payroll go-live needs separate funding | PO | Open |
 | R21 | Dependency licenses not inventoried before distribution | M | H | Generate a license inventory (pip/npm/apps) in CI from Phase 1; reviewed in the D2 legal opinion | CTO | Open |
+| R22 | ERPNext upgrade renames internals that the engine depends on (system-posting origin list, `scrap_asset` endpoint, amount field names such as `net_purchase_amount`) | M | M | Pinned ERPNext version; fail-closed design (postings are blocked, not bypassed); upgrade smoke test must run `tests/policy` and the in-bench suite | CTO | Open |
+| R23 | Controls bypassed by privileged technical access (Administrator, `bench`, direct SQL), including the approval log | M | H | Production: vaulted break-glass account, separate DB users, DB audit/binlog, hash chain over approval log; no app admin has DB access (gaps G4, G5) | CTO | Open |
+| R24 | Approval rules or role assignments weakened by an administrator without a second person | M | H | Admin roles have no posting/approval rights; all changes versioned; four-eyes on rule and role changes planned (gaps G2, G3) | CTO | Open |
+| R25 | ERPNext code paths that check standard role names deny legitimate work to 2B-only users (fail closed) | M | M | Inventory role-name checks in ERPNext v16 and map them to 2B roles (gap G7); pilot walk-through per role | CTO | Open |
+| R26 | Payroll approval not enforceable until Frappe HR is installed; licence review needed for hrms under D2 | H | M | Engine is generic; add hrms, matrix rows and tests in Sprint 1.2 (gap G1, links R20) | CTO | Open |

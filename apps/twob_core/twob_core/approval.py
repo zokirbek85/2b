@@ -20,7 +20,7 @@ from frappe.model.workflow import (
 
 def _skip() -> bool:
 	f = frappe.flags
-	return bool(f.in_install or f.in_patch or f.in_migrate or f.in_fixtures or f.twob_skip_approval_guard)
+	return bool(f.in_install or f.in_patch or f.in_migrate or f.in_fixtures)
 
 
 def _effective_target(doc, workflow):

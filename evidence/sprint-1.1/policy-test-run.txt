@@ -1,0 +1,135 @@
+# Sprint 1.1 approval & permission policy — full test run
+# date: 2026-12-11T04:38:17Z  commit-base: 88e969c (+ uncommitted sprint work)  site: dev.localhost
+# image: twob/erpnext-dev:16.62.0 (a9ad8ff8da4b), ERPNext v16.62.0
+
+== in-bench: twob_core (server-side paths: direct Python submit, ignore_permissions, Administrator, RQ worker jobs)
+Starting test run with parameters: site=dev.localhost, app=twob_core, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+Running 4 integration tests for twob_core
+twob_core.tests.test_bypass.TestServerSideBypass
+   [32m ✔ [0m test_background_job_cannot_post_governed_document
+   [32m ✔ [0m test_background_job_positive_control
+   [32m ✔ [0m test_direct_python_submit_by_privileged_user_is_blocked
+   [32m ✔ [0m test_ignore_permissions_and_administrator_do_not_bypass
+----------------------------------------------------------------------
+Ran 4 tests in 2.452s
+OK
+== in-bench: twob_uz
+Starting test run with parameters: site=dev.localhost, app=twob_uz, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+Running 4 integration tests for twob_uz
+twob_uz.tests.test_uzs.TestUZSCurrency
+   [32m ✔ [0m test_currency_record
+   [32m ✔ [0m test_fmt_money
+twob_uz.tests.test_uzs.TestUzbekWords
+   [32m ✔ [0m test_cardinals
+   [32m ✔ [0m test_money_in_words_three_languages
+----------------------------------------------------------------------
+Ran 4 tests in 0.041s
+OK
+== API tests (REST/RPC as each role)
+============================= test session starts ==============================
+collecting ... collected 94 items
+
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_pending_via_client_submit PASSED
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_pending_with_forged_state PASSED
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_via_rest_docstatus PASSED
+tests/c3/test_approval_invariant.py::test_integration_user_cannot_submit_pending PASSED
+tests/c3/test_approval_invariant.py::test_accountant_cannot_approve PASSED
+tests/c3/test_approval_invariant.py::test_draft_cannot_skip_approval_even_for_manager PASSED
+tests/c3/test_approval_invariant.py::test_no_self_approval PASSED
+tests/c3/test_approval_invariant.py::test_manager_approval_posts PASSED
+tests/c3/test_approval_invariant.py::test_rejected_invoice_has_no_ledger_effect PASSED
+tests/c3/test_approval_invariant.py::test_doctype_without_workflow_unaffected PASSED
+tests/policy/test_approvals.py::test_outgoing_payment_cannot_be_posted_without_approval_by_anyone PASSED
+tests/policy/test_approvals.py::test_outgoing_payment_approved_by_chief_is_posted PASSED
+tests/policy/test_approvals.py::test_incoming_payment_needs_no_approval PASSED
+tests/policy/test_approvals.py::test_large_payment_needs_two_levels_chief_then_cfo PASSED
+tests/policy/test_approvals.py::test_manual_journal_entry_requires_chief_accountant PASSED
+tests/policy/test_approvals.py::test_journal_entry_disguised_as_depreciation_is_still_manual PASSED
+tests/policy/test_approvals.py::test_purchase_invoice_below_threshold_posts_directly PASSED
+tests/policy/test_approvals.py::test_purchase_invoice_threshold_and_multilevel_separation_of_duties PASSED
+tests/policy/test_approvals.py::test_currency_specific_rule PASSED
+tests/policy/test_approvals.py::test_rules_without_a_currency_are_not_silently_restricted PASSED
+tests/policy/test_approvals.py::test_business_unit_rule PASSED
+tests/policy/test_approvals.py::test_policies_differ_per_legal_entity_and_approvers_are_company_scoped PASSED
+tests/policy/test_approvals.py::test_sales_invoice_exceptional_discount PASSED
+tests/policy/test_approvals.py::test_no_self_approval PASSED
+tests/policy/test_approvals.py::test_owner_cannot_approve_even_if_someone_else_requested PASSED
+tests/policy/test_approvals.py::test_wrong_role_and_administrator_cannot_approve PASSED
+tests/policy/test_approvals.py::test_rejected_document_cannot_be_posted_or_rerequested_unchanged PASSED
+tests/policy/test_approvals.py::test_rejected_then_reduced_below_threshold_stays_blocked PASSED
+tests/policy/test_approvals.py::test_pending_document_cannot_be_posted PASSED
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[client.submit] PASSED
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[savedocs] PASSED
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[rest_put_docstatus] PASSED
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[insert_submitted] PASSED
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[insert_many_submitted] PASSED
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[bulk_submit] PASSED
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[client_save_docstatus] PASSED
+tests/policy/test_approvals.py::test_forged_approval_state_is_ignored PASSED
+tests/policy/test_approvals.py::test_engine_records_cannot_be_forged_or_altered PASSED
+tests/policy/test_approvals.py::test_material_change_after_approval_invalidates_and_restarts PASSED
+tests/policy/test_approvals.py::test_change_while_pending_restarts_approval_chain PASSED
+tests/policy/test_approvals.py::test_integration_user_follows_the_same_rules PASSED
+tests/policy/test_approvals.py::test_posted_financial_records_cannot_be_deleted_or_edited PASSED
+tests/policy/test_approvals.py::test_pending_dashboard_shows_only_decidable_requests PASSED
+tests/policy/test_matrix.py::test_2b_roles_exist PASSED
+tests/policy/test_matrix.py::test_matrix_in_force_equals_policy PASSED
+tests/policy/test_matrix.py::test_users_with_2b_roles_cannot_hold_standard_roles PASSED
+tests/policy/test_matrix.py::test_every_test_user_holds_only_2b_roles PASSED
+tests/policy/test_matrix.py::test_auditor_is_read_only PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[accountant-Journal Entry-True] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[chief-Journal Entry-True] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[cfo-Journal Entry-True] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[director-Journal Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[sales-Journal Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[procurement-Journal Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[wm-Journal Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[ws-Journal Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[hrm-Journal Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[auditor-Journal Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[api-Journal Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[sysadmin-Journal Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[coadmin-Journal Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[accountant-Payment Entry-True] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[api-Payment Entry-True] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[sales-Payment Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[procurement-Payment Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[wm-Payment Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[director-Payment Entry-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[procurement-Purchase Invoice-True] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[sales-Purchase Invoice-False] PASSED
+tests/policy/test_matrix.py::test_create_rights_match_matrix[ws-Purchase Invoice-False] PASSED
+tests/policy/test_matrix.py::test_non_finance_roles_cannot_read_ledger[sysadmin] PASSED
+tests/policy/test_matrix.py::test_non_finance_roles_cannot_read_ledger[coadmin] PASSED
+tests/policy/test_matrix.py::test_non_finance_roles_cannot_read_ledger[hrm] PASSED
+tests/policy/test_matrix.py::test_non_finance_roles_cannot_read_ledger[sales] PASSED
+tests/policy/test_matrix.py::test_non_finance_roles_cannot_read_ledger[ws] PASSED
+tests/policy/test_matrix.py::test_rule_configuration_is_admin_only PASSED
+tests/policy/test_stock_assets_accounts.py::test_warehouse_staff_posts_normal_receipt_and_perpetual_gl_is_created PASSED
+tests/policy/test_stock_assets_accounts.py::test_warehouse_staff_transfer_within_assigned_warehouses PASSED
+tests/policy/test_stock_assets_accounts.py::test_warehouse_staff_blocked_outside_assigned_warehouses PASSED
+tests/policy/test_stock_assets_accounts.py::test_warehouse_staff_blocked_from_write_off_operation PASSED
+tests/policy/test_stock_assets_accounts.py::test_warehouse_staff_has_no_gl_rights_and_cannot_cancel PASSED
+tests/policy/test_stock_assets_accounts.py::test_stock_write_off_requires_another_managers_approval PASSED
+tests/policy/test_stock_assets_accounts.py::test_inventory_difference_requires_warehouse_manager_then_chief PASSED
+tests/policy/test_stock_assets_accounts.py::test_asset_acquisition_requires_director_approval PASSED
+tests/policy/test_stock_assets_accounts.py::test_manager_can_initiate_but_not_touch_ledger PASSED
+tests/policy/test_stock_assets_accounts.py::test_asset_disposal_requires_approval_at_every_entry_point PASSED
+tests/policy/test_stock_assets_accounts.py::test_accountant_creates_and_edits_leaf_accounts PASSED
+tests/policy/test_stock_assets_accounts.py::test_structure_changes_need_chief_accountant PASSED
+tests/policy/test_stock_assets_accounts.py::test_used_account_cannot_be_deleted_or_deactivated_with_balance PASSED
+tests/policy/test_stock_assets_accounts.py::test_company_default_account_cannot_be_deactivated PASSED
+tests/v5/test_uzs_api.py::test_in_words_per_language[uz] PASSED
+tests/v5/test_uzs_api.py::test_in_words_per_language[ru] PASSED
+tests/v5/test_uzs_api.py::test_in_words_per_language[en] PASSED
+tests/v5/test_uzs_api.py::test_currency_symbol_not_lev PASSED
+
+============================== 94 passed in 9.38s ==============================
+== control: C3 on vanilla.localhost (ERPNext without 2B) — failures expected
+FAILED tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_pending_via_client_submit
+FAILED tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_via_rest_docstatus
+FAILED tests/c3/test_approval_invariant.py::test_integration_user_cannot_submit_pending
+FAILED tests/c3/test_approval_invariant.py::test_draft_cannot_skip_approval_even_for_manager
+FAILED tests/c3/test_approval_invariant.py::test_no_self_approval - Failed: D...
+FAILED tests/c3/test_approval_invariant.py::test_rejected_invoice_has_no_ledger_effect
+6 failed, 4 passed in 1.78s

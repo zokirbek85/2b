@@ -46,6 +46,7 @@ def company(admin):
 			"fy_start_date": "2026-01-01", "fy_end_date": "2026-12-31"})
 	ensure(admin, "Supplier Group", [["name", "=", "Local"]], {"supplier_group_name": "Local"})
 	ensure(admin, "Supplier", [["name", "=", "C3 Supplier"]], {"supplier_name": "C3 Supplier", "supplier_group": "Local"})
+	ensure(admin, "Customer", [["name", "=", "P Customer"]], {"customer_name": "P Customer", "customer_type": "Company"})
 	ensure(admin, "Item", [["name", "=", "C3-SERVICE"]], {"item_code": "C3-SERVICE", "item_name": "C3 service",
 	       "item_group": "Services", "stock_uom": "Nos", "is_stock_item": 0})
 	return COMPANY
@@ -63,7 +64,7 @@ def users(admin, company):
 	return out
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def workflow(admin, users):
 	for st, style in [("Draft", ""), ("Pending Approval", "Warning"), ("Approved", "Success"), ("Rejected", "Danger")]:
 		ensure(admin, "Workflow State", [["name", "=", st]], {"workflow_state_name": st, "style": style})
@@ -82,7 +83,10 @@ def workflow(admin, users):
 		                 "allowed": "Accounts Manager", "allow_self_approval": 0},
 		                {"state": "Pending Approval", "action": "Reject", "next_state": "Rejected",
 		                 "allowed": "Accounts Manager", "allow_self_approval": 0}]})
-	return WORKFLOW
+	admin.update("Workflow", WORKFLOW, {"is_active": 1})
+	yield WORKFLOW
+	# policy tests (tests/policy) use the 2B approval engine on Purchase Invoice without this workflow
+	admin.update("Workflow", WORKFLOW, {"is_active": 0})
 
 
 @pytest.fixture(scope="session")

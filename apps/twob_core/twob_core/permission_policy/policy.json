@@ -1,0 +1,368 @@
+{
+ "version": "1.0",
+ "status": "Approved by PO 2026-12-11 (Approval & Permission Policy: Final Decisions); matrix v1.0 drafted by CTO",
+ "legend": {
+  "c": "create",
+  "r": "read (+report, print)",
+  "w": "write (draft edit)",
+  "s": "submit (post)",
+  "x": "cancel (reversal)",
+  "d": "delete (drafts only; posted records never)",
+  "e": "export"
+ },
+ "notes": [
+  "Approve/Reject are not DocPerms: they come from TwoB Approval Rule levels (see approval_authority).",
+  "Submit permission never bypasses an approval rule: a governed document posts only with an Approved request.",
+  "System Administrator is the 2B role '2B System Administrator'. Frappe's 'System Manager'/'Administrator' is break-glass only and cannot approve.",
+  "Every 2B role gets read on support_read master data; nothing else is granted."
+ ],
+ "roles": {
+  "2B System Administrator": "Platform administration: users, roles, settings. No business posting, no approvals.",
+  "2B Company Administrator": "Company (legal entity) administrator: approval rules and security settings. No posting.",
+  "2B Director": "Director: reads finance, initiates asset decisions, approves per rules. No ledger editing.",
+  "2B Chief Financial Officer": "Chief Financial Officer: full finance posting rights, high-level approvals.",
+  "2B Chief Accountant": "Chief Accountant: posting, chart-of-accounts authority, manual JE approval.",
+  "2B Accountant": "Accountant: prepares invoices, payments, JEs, assets; sends them for approval.",
+  "2B Procurement Manager": "Procurement Manager: purchase orders and supplier invoices (drafts).",
+  "2B Sales Manager": "Sales Manager: sales orders and sales invoice drafts; commercial-exception approvals.",
+  "2B Warehouse Manager": "Warehouse Manager: stock documents in assigned warehouses; approves stock adjustments.",
+  "2B Warehouse Staff": "Warehouse Staff: normal receipts, deliveries and transfers in assigned warehouses.",
+  "2B HR Manager": "HR Manager: employee master. Payroll approval once Frappe HR is installed (gap).",
+  "2B HR Staff": "HR Staff: employee master data entry.",
+  "2B Auditor": "Auditor: read-only access to finance, stock, audit trail; export.",
+  "2B Integration User": "Integration/API user: creates documents through the API under the same rules as people."
+ },
+ "support_read": [
+  "Currency",
+  "UOM",
+  "Price List",
+  "Item Group",
+  "Brand",
+  "Fiscal Year",
+  "Mode of Payment",
+  "Territory",
+  "Customer Group",
+  "Supplier Group",
+  "Stock Entry Type",
+  "Purchase Taxes and Charges Template",
+  "Sales Taxes and Charges Template",
+  "Payment Terms Template",
+  "Address",
+  "Contact",
+  "Batch",
+  "Serial No",
+  "Bin",
+  "Project",
+  "Finance Book",
+  "Location",
+  "Accounting Period",
+  "Item Price",
+  "Item Tax Template",
+  "Tax Category",
+  "Bank Account",
+  "Bank",
+  "Designation"
+ ],
+ "matrix": {
+  "Account": {
+   "2B Chief Financial Officer": "crwd",
+   "2B Chief Accountant": "crwd",
+   "2B Accountant": "crw",
+   "2B Director": "r",
+   "2B Company Administrator": "r",
+   "2B Auditor": "re",
+   "2B Procurement Manager": "r",
+   "2B Sales Manager": "r",
+   "2B Warehouse Manager": "r",
+   "2B Integration User": "r"
+  },
+  "Journal Entry": {
+   "2B Chief Financial Officer": "crwsx",
+   "2B Chief Accountant": "crwsx",
+   "2B Accountant": "crw",
+   "2B Director": "r",
+   "2B Company Administrator": "r",
+   "2B Auditor": "re"
+  },
+  "Payment Entry": {
+   "2B Chief Financial Officer": "crwsx",
+   "2B Chief Accountant": "crwsx",
+   "2B Accountant": "crw",
+   "2B Director": "r",
+   "2B Company Administrator": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "crw"
+  },
+  "Purchase Invoice": {
+   "2B Chief Financial Officer": "rwsx",
+   "2B Chief Accountant": "crwsx",
+   "2B Accountant": "crws",
+   "2B Procurement Manager": "crw",
+   "2B Director": "r",
+   "2B Company Administrator": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "crws"
+  },
+  "Sales Invoice": {
+   "2B Chief Financial Officer": "rwsx",
+   "2B Chief Accountant": "crwsx",
+   "2B Accountant": "crws",
+   "2B Sales Manager": "crw",
+   "2B Director": "r",
+   "2B Company Administrator": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "crws"
+  },
+  "Purchase Order": {
+   "2B Procurement Manager": "crwsx",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "r",
+   "2B Accountant": "r",
+   "2B Director": "r",
+   "2B Warehouse Manager": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "crw"
+  },
+  "Sales Order": {
+   "2B Sales Manager": "crwsx",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "r",
+   "2B Accountant": "r",
+   "2B Director": "r",
+   "2B Warehouse Manager": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "crw"
+  },
+  "Purchase Receipt": {
+   "2B Warehouse Manager": "crwsx",
+   "2B Warehouse Staff": "crws",
+   "2B Accountant": "r",
+   "2B Chief Accountant": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Procurement Manager": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "crws"
+  },
+  "Delivery Note": {
+   "2B Warehouse Manager": "crwsx",
+   "2B Warehouse Staff": "crws",
+   "2B Accountant": "r",
+   "2B Chief Accountant": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Sales Manager": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "crws"
+  },
+  "Stock Entry": {
+   "2B Warehouse Manager": "crwsx",
+   "2B Warehouse Staff": "crws",
+   "2B Accountant": "r",
+   "2B Chief Accountant": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Auditor": "re"
+  },
+  "Stock Reconciliation": {
+   "2B Warehouse Manager": "crws",
+   "2B Warehouse Staff": "crw",
+   "2B Chief Accountant": "rsx",
+   "2B Accountant": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Auditor": "re"
+  },
+  "Asset": {
+   "2B Accountant": "crws",
+   "2B Chief Accountant": "crwsx",
+   "2B Chief Financial Officer": "r",
+   "2B Director": "cr",
+   "2B Company Administrator": "r",
+   "2B Auditor": "re"
+  },
+  "Asset Value Adjustment": {
+   "2B Accountant": "crws",
+   "2B Chief Accountant": "crwsx",
+   "2B Chief Financial Officer": "r",
+   "2B Director": "r",
+   "2B Auditor": "re"
+  },
+  "Asset Category": {
+   "2B Chief Accountant": "crw",
+   "2B Accountant": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Director": "r",
+   "2B Auditor": "r"
+  },
+  "Asset Movement": {
+   "2B Accountant": "crws",
+   "2B Chief Accountant": "crwsx",
+   "2B Warehouse Manager": "r",
+   "2B Auditor": "re"
+  },
+  "GL Entry": {
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "r",
+   "2B Accountant": "r",
+   "2B Director": "r",
+   "2B Auditor": "re"
+  },
+  "Payment Ledger Entry": {
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "r",
+   "2B Accountant": "r",
+   "2B Director": "r",
+   "2B Auditor": "re"
+  },
+  "Stock Ledger Entry": {
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "r",
+   "2B Accountant": "r",
+   "2B Warehouse Manager": "r",
+   "2B Auditor": "re"
+  },
+  "Cost Center": {
+   "2B Chief Accountant": "crw",
+   "2B Chief Financial Officer": "r",
+   "2B Accountant": "r",
+   "2B Director": "r",
+   "2B Procurement Manager": "r",
+   "2B Sales Manager": "r",
+   "2B Warehouse Manager": "r",
+   "2B Warehouse Staff": "r",
+   "2B Auditor": "r",
+   "2B Integration User": "r"
+  },
+  "Company": {
+   "2B System Administrator": "rw",
+   "2B Company Administrator": "rw",
+   "2B Director": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "r",
+   "2B Accountant": "r",
+   "2B Procurement Manager": "r",
+   "2B Sales Manager": "r",
+   "2B Warehouse Manager": "r",
+   "2B Warehouse Staff": "r",
+   "2B HR Manager": "r",
+   "2B HR Staff": "r",
+   "2B Auditor": "r",
+   "2B Integration User": "r"
+  },
+  "Supplier": {
+   "2B Procurement Manager": "crw",
+   "2B Accountant": "crw",
+   "2B Chief Accountant": "rw",
+   "2B Chief Financial Officer": "r",
+   "2B Director": "r",
+   "2B Warehouse Manager": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "crw",
+   "2B Warehouse Staff": "r"
+  },
+  "Customer": {
+   "2B Sales Manager": "crw",
+   "2B Accountant": "crw",
+   "2B Chief Accountant": "rw",
+   "2B Chief Financial Officer": "r",
+   "2B Director": "r",
+   "2B Warehouse Manager": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "crw",
+   "2B Warehouse Staff": "r"
+  },
+  "Item": {
+   "2B Warehouse Manager": "crw",
+   "2B Procurement Manager": "crw",
+   "2B Sales Manager": "r",
+   "2B Accountant": "r",
+   "2B Chief Accountant": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Warehouse Staff": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "r",
+   "2B Director": "r"
+  },
+  "Warehouse": {
+   "2B Warehouse Manager": "crw",
+   "2B Warehouse Staff": "r",
+   "2B Accountant": "r",
+   "2B Chief Accountant": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Procurement Manager": "r",
+   "2B Sales Manager": "r",
+   "2B Auditor": "r",
+   "2B Integration User": "r"
+  },
+  "Employee": {
+   "2B HR Manager": "crw",
+   "2B HR Staff": "crw",
+   "2B Auditor": "r",
+   "2B Director": "r"
+  },
+  "Department": {
+   "2B HR Manager": "crw",
+   "2B HR Staff": "r",
+   "2B Auditor": "r"
+  },
+  "TwoB Approval Rule": {
+   "2B System Administrator": "crwd",
+   "2B Company Administrator": "crw",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "r",
+   "2B Director": "r",
+   "2B Auditor": "re"
+  },
+  "TwoB Approval Request": {
+   "2B Company Administrator": "r",
+   "2B Director": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "r",
+   "2B Accountant": "r",
+   "2B Procurement Manager": "r",
+   "2B Sales Manager": "r",
+   "2B Warehouse Manager": "r",
+   "2B Warehouse Staff": "r",
+   "2B HR Manager": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "r"
+  },
+  "TwoB Approval Log": {
+   "2B Company Administrator": "r",
+   "2B Director": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "r",
+   "2B Accountant": "r",
+   "2B Procurement Manager": "r",
+   "2B Sales Manager": "r",
+   "2B Warehouse Manager": "r",
+   "2B Warehouse Staff": "r",
+   "2B HR Manager": "r",
+   "2B Auditor": "re",
+   "2B Integration User": "r"
+  },
+  "TwoB Security Settings": {
+   "2B System Administrator": "rw",
+   "2B Company Administrator": "rw",
+   "2B Chief Accountant": "r",
+   "2B Auditor": "r"
+  },
+  "User": {
+   "2B System Administrator": "crw",
+   "2B Company Administrator": "r"
+  },
+  "User Permission": {
+   "2B System Administrator": "crwd",
+   "2B Company Administrator": "crwd",
+   "2B Auditor": "r"
+  },
+  "Role": {
+   "2B System Administrator": "r",
+   "2B Company Administrator": "r",
+   "2B Auditor": "r"
+  },
+  "Version": {
+   "2B Auditor": "re",
+   "2B Chief Accountant": "r",
+   "2B Chief Financial Officer": "r",
+   "2B System Administrator": "r"
+  }
+ }
+}

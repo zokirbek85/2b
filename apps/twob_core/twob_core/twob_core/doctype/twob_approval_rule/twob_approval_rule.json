@@ -1,0 +1,187 @@
+{
+ "doctype": "DocType",
+ "name": "TwoB Approval Rule",
+ "module": "TwoB Core",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-12-11 09:00:00.000000",
+ "modified": "2026-12-11 09:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "fields": [
+  {
+   "fieldname": "rule_name",
+   "fieldtype": "Data",
+   "label": "Rule Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company / Legal Entity",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "label": "Document Type",
+   "options": "DocType",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Select",
+   "label": "Action Requiring Approval",
+   "options": "Submit\nDispose",
+   "default": "Submit"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "label": "Priority",
+   "default": "0",
+   "description": "When several rules match, the highest priority wins; ties go to the higher minimum amount."
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency_mode",
+   "fieldtype": "Select",
+   "label": "Currency Scope",
+   "options": "Any currency (company-currency amount)\nOnly documents in a specific currency",
+   "default": "Any currency (company-currency amount)",
+   "reqd": 1,
+   "description": "Any: every document, amount converted to the company currency. Specific: only documents in the chosen currency, amount in that currency."
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "depends_on": "eval:doc.currency_mode=='Only documents in a specific currency'",
+   "mandatory_depends_on": "eval:doc.currency_mode=='Only documents in a specific currency'"
+  },
+  {
+   "fieldname": "min_amount",
+   "fieldtype": "Float",
+   "label": "Minimum Amount (inclusive)",
+   "default": "0",
+   "precision": "2"
+  },
+  {
+   "fieldname": "max_amount",
+   "fieldtype": "Float",
+   "label": "Maximum Amount (exclusive)",
+   "default": "0",
+   "precision": "2",
+   "description": "0 = no upper limit"
+  },
+  {
+   "fieldname": "amount_field",
+   "fieldtype": "Data",
+   "label": "Amount Field (override)",
+   "description": "Optional fieldname; default per document type is built in."
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Business Unit (Cost Center)",
+   "options": "Cost Center",
+   "description": "Optional: rule applies only when the document or one of its rows uses this cost center."
+  },
+  {
+   "fieldname": "sb_cond",
+   "fieldtype": "Section Break",
+   "label": "Conditions"
+  },
+  {
+   "fieldname": "condition",
+   "fieldtype": "Code",
+   "label": "Extra Condition (Python expression)",
+   "options": "Python",
+   "description": "Optional. Variables: doc, amount, system_generated. Example: doc.payment_type == 'Pay'"
+  },
+  {
+   "fieldname": "submit_on_final_approval",
+   "fieldtype": "Check",
+   "label": "Post automatically on final approval",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_levels",
+   "fieldtype": "Section Break",
+   "label": "Approval Levels"
+  },
+  {
+   "fieldname": "levels",
+   "fieldtype": "Table",
+   "label": "Levels",
+   "options": "TwoB Approval Level",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "field_order": [
+  "rule_name",
+  "enabled",
+  "company",
+  "document_type",
+  "purpose",
+  "priority",
+  "cb1",
+  "currency_mode",
+  "currency",
+  "min_amount",
+  "max_amount",
+  "amount_field",
+  "cost_center",
+  "sb_cond",
+  "condition",
+  "submit_on_final_approval",
+  "sb_levels",
+  "levels",
+  "description"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "actions": [],
+ "links": [],
+ "index_web_pages_for_search": 0,
+ "autoname": "field:rule_name",
+ "naming_rule": "By fieldname",
+ "track_changes": 1,
+ "title_field": "rule_name"
+}

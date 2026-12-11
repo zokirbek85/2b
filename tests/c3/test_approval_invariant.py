@@ -92,12 +92,11 @@ def test_rejected_invoice_has_no_ledger_effect(admin, sessions, new_invoice):
 
 
 def test_doctype_without_workflow_unaffected(admin, sessions, company):
-	"""Control: the guard only acts where a workflow exists (Journal Entry has none here)."""
+	"""Control: the workflow guard only acts where a workflow exists. A customer receipt has no
+	workflow and matches no 2B approval rule (the reference rules govern outgoing payments)."""
 	accs = admin.get_list("Account", [["company", "=", company], ["is_group", "=", 0], ["account_type", "=", "Cash"]], ["name"])
-	exp = admin.get_list("Account", [["company", "=", company], ["is_group", "=", 0], ["root_type", "=", "Expense"]], ["name"], limit=1)
-	cc = admin.get_list("Cost Center", [["company", "=", company], ["is_group", "=", 0]], ["name"], limit=1)
-	je = sessions["accountant"].insert({"doctype": "Journal Entry", "company": company, "posting_date": "2026-12-10",
-		"accounts": [{"account": exp[0]["name"], "debit_in_account_currency": 1000, "cost_center": cc[0]["name"]},
-		             {"account": accs[0]["name"], "credit_in_account_currency": 1000, "cost_center": cc[0]["name"]}]})["name"]
-	sessions["accountant"].submit("Journal Entry", je)
-	assert admin.get("Journal Entry", je)["docstatus"] == 1
+	pe = sessions["accountant"].insert({"doctype": "Payment Entry", "payment_type": "Receive", "company": company,
+		"posting_date": "2026-12-10", "party_type": "Customer", "party": "P Customer", "paid_to": accs[0]["name"],
+		"paid_amount": 1000, "received_amount": 1000})["name"]
+	sessions["accountant"].submit("Payment Entry", pe)
+	assert admin.get("Payment Entry", pe)["docstatus"] == 1

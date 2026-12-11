@@ -1,0 +1,59 @@
+{
+ "doctype": "DocType",
+ "name": "TwoB Security Settings",
+ "module": "TwoB Core",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-12-11 09:00:00.000000",
+ "modified": "2026-12-11 09:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "fields": [
+  {
+   "fieldname": "sb_stock",
+   "fieldtype": "Section Break",
+   "label": "Stock operations by role",
+   "description": "A user holding any role listed here may only use the Stock Entry Types listed for their roles. Roles not listed are not restricted by this table."
+  },
+  {
+   "fieldname": "stock_operations",
+   "fieldtype": "Table",
+   "label": "Allowed Stock Operations",
+   "options": "TwoB Stock Operation"
+  },
+  {
+   "fieldname": "sb_accounts",
+   "fieldtype": "Section Break",
+   "label": "Chart of accounts"
+  },
+  {
+   "fieldname": "chart_authority_roles",
+   "fieldtype": "Small Text",
+   "label": "Roles allowed to change critical accounts and chart structure",
+   "default": "2B Chief Accountant\n2B Chief Financial Officer\nSystem Manager",
+   "description": "One role per line."
+  }
+ ],
+ "field_order": [
+  "sb_stock",
+  "stock_operations",
+  "sb_accounts",
+  "chart_authority_roles"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "actions": [],
+ "links": [],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "track_changes": 1
+}

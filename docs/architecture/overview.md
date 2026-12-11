@@ -36,6 +36,7 @@ Status: approved foundation (D10, 2026-12-10). This document describes how 2B is
 - The posting engine is ERPNext's standard engine, which is deterministic. 2B code posts only through standard documents (Journal Entry, Stock Entry and similar). It never writes GL rows directly.
 - Posted documents are never edited. Corrections use cancel (reversal rows) or adjustment, with links to the original.
 - **Approval invariant (C3):** if a workflow covers a document type, no role may submit it outside that workflow. `twob_core` checks this at runtime (a `before_submit` guard) and in CI (the permission test matrix).
+- **Approval engine and permission policy (D12):** configurable approval rules (company × document type × amount band × currency × business unit × condition, multi-level, separation of duties) enforced in document hooks for every entry point. 14 2B roles with an explicit least-privilege matrix, an immutable approval log, and chart-of-accounts, stock-scope and asset-disposal controls. See [approval-engine.md](approval-engine.md) and [../security/permission-matrix.md](../security/permission-matrix.md).
 - AI and integrations create drafts only.
 
 ## 5. Tenancy and deployment
