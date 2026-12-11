@@ -1,0 +1,32 @@
+# audit chain verification 2026-12-11T05:54:22Z
+{
+ "ok": true,
+ "entries": 1861,
+ "problems": []
+}
+
+# MariaDB server_audit settings
+Variable_name	Value
+server_audit_events	CONNECT,QUERY_DDL,QUERY_DML,QUERY_DCL
+server_audit_excl_users	_d7a347acb5210d48,_65adf7b311889508
+server_audit_file_path	/var/lib/mysql/server_audit.log
+server_audit_file_rotate_now	OFF
+server_audit_file_rotate_size	100000000
+server_audit_file_rotations	9
+server_audit_incl_users	
+server_audit_logging	ON
+server_audit_mode	0
+server_audit_output_type	file
+server_audit_query_log_limit	1024
+server_audit_syslog_facility	LOG_USER
+server_audit_syslog_ident	mysql-server_auditing
+server_audit_syslog_info	
+server_audit_syslog_priority	LOG_INFO
+
+# last root entries in server_audit.log (probe queries from tests/policy/test_security_controls.py)
+20261211 05:40:57,8d5017fafa35,root,localhost,4969,256739,QUERY,,'select \'twob_db_audit_probe_67707\' from dual',0
+20261211 05:40:57,8d5017fafa35,root,localhost,4970,256741,QUERY,mysql,'create table if not exists mysql.twob_db_audit_probe_67707 (id int)',0
+20261211 05:40:57,8d5017fafa35,root,localhost,4970,256742,QUERY,mysql,'drop table mysql.twob_db_audit_probe_67707',0
+20261211 05:53:35,8d5017fafa35,root,localhost,8092,364671,QUERY,,'select \'twob_db_audit_probe_68465\' from dual',0
+20261211 05:53:35,8d5017fafa35,root,localhost,8093,364673,QUERY,mysql,'create table if not exists mysql.twob_db_audit_probe_68465 (id int)',0
+20261211 05:53:35,8d5017fafa35,root,localhost,8093,364674,QUERY,mysql,'drop table mysql.twob_db_audit_probe_68465',0

@@ -6,8 +6,9 @@ Reference approval rules come from twob_core.setup.demo (configuration data, edi
 """
 import pytest
 
-from frappe_client import Frappe
-from policy_lib import ABBR, ABBR2, COMPANY, COMPANY2, PWD, USERS, DOMAIN, ensure, one  # noqa: F401
+from frappe_client import SITE, Frappe
+from policy_lib import (ABBR, ABBR2, BOOTSTRAP_ADMINS, COMPANY, COMPANY2, DOMAIN, PWD, USERS,  # noqa: F401
+                        access_change, bench_execute, ensure, ensure_rule, one)
 
 
 @pytest.fixture(scope="session")
@@ -56,27 +57,48 @@ def setup(admin):
 	assert admin.exists("TwoB Approval Rule", [["name", "=", f"{ABBR} PE pay"]]), (
 		"install reference rules first: bench --site dev.localhost execute twob_core.setup.demo.install_reference_rules "
 		"--kwargs \"{'company': '2B Test Co'}\"")
-	ensure(admin, "TwoB Approval Rule", [["name", "=", "TB2 PI"]], {"rule_name": "TB2 PI", "company": COMPANY2,
-	       "document_type": "Purchase Invoice", "min_amount": 1_000_000, "levels": [{"approver_role": "2B Director"}]})
-	ensure(admin, "TwoB Approval Rule", [["name", "=", "TBT PI unit B"]], {"rule_name": "TBT PI unit B", "company": COMPANY,
-	       "document_type": "Purchase Invoice", "cost_center": names["cc_b"], "min_amount": 1_000_000,
-	       "levels": [{"approver_role": "2B Director"}]})
 	return names
+
+
+@pytest.fixture(scope="session", autouse=True)
+def rules(setup, s):
+	"""Test-specific rules, created by the company administrator and activated by a second person."""
+	for spec in (
+		{"rule_name": "TB2 PI", "company": COMPANY2, "document_type": "Purchase Invoice", "min_amount": 1_000_000,
+		 "levels": [{"approver_role": "2B Director"}]},
+		{"rule_name": "TBT PI unit B", "company": COMPANY, "document_type": "Purchase Invoice", "cost_center": setup["cc_b"],
+		 "min_amount": 1_000_000, "levels": [{"approver_role": "2B Director"}]},
+		{"rule_name": "TBT PI manual post", "company": COMPANY, "document_type": "Purchase Invoice", "priority": 50,
+		 "min_amount": 0, "condition": "doc.bill_no and doc.bill_no.startswith('MANUAL')", "submit_on_final_approval": 0,
+		 "levels": [{"approver_role": "2B Chief Accountant"}]},
+	):
+		creator = s["coadmin"] if spec["company"] == COMPANY else s["sysadmin2"]
+		ensure_rule(creator, s["sysadmin"], spec)
+	return True
 
 
 @pytest.fixture(scope="session")
 def users(admin, setup):
+	"""Bootstrap two administrators from the console; grant everything else by dual authorization."""
+	for key in BOOTSTRAP_ADMINS:
+		bench_execute(SITE, "twob_core.access.bootstrap_admin", email=f"{key}@{DOMAIN}", first_name=key, password=PWD)
+	sa1, sa2 = Frappe(user=f"sysadmin@{DOMAIN}", pwd=PWD), Frappe(user=f"sysadmin2@{DOMAIN}", pwd=PWD)
 	out = {}
 	for key, (roles, perms) in USERS.items():
 		email = f"{key}@{DOMAIN}"
-		if not admin.exists("User", [["name", "=", email]]):
-			admin.insert({"doctype": "User", "email": email, "first_name": key, "send_welcome_email": 0,
-			              "new_password": PWD, "user_type": "System User", "roles": [{"role": r} for r in roles]})
-		for allow, values in perms.items():
-			for v in values:
-				ensure(admin, "User Permission", [["user", "=", email], ["allow", "=", allow], ["for_value", "=", v]],
-				       {"user": email, "allow": allow, "for_value": v, "apply_to_all_doctypes": 1})
 		out[key] = email
+		if key in BOOTSTRAP_ADMINS:
+			continue
+		if not sa1.exists("User", [["name", "=", email]]):
+			sa1.insert({"doctype": "User", "email": email, "first_name": key, "send_welcome_email": 0,
+			            "new_password": PWD, "user_type": "System User"})
+		have = {r["role"] for r in admin.get("User", email)["roles"]}
+		have_perms = {(p["allow"], p["for_value"]) for p in admin.get_list("User Permission", [["user", "=", email]],
+		                                                                    ["allow", "for_value"], limit=0)}
+		add_roles = [r for r in roles if r not in have]
+		add_perms = [{"allow": a, "for_value": v} for a, vs in perms.items() for v in vs if (a, v) not in have_perms]
+		if add_roles or add_perms:
+			access_change(sa1, sa2, email, reason="test user setup", add_roles=add_roles, add_permissions=add_perms)
 	return out
 
 

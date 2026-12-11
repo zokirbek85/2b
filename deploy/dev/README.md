@@ -4,7 +4,7 @@ Local only. Loopback port 8092, own Docker network and volumes. Never used for p
 
 ```bash
 cp deploy/dev/.env.example deploy/dev/.env      # then set local-only passwords
-docker build -f deploy/dev/Dockerfile -t twob/erpnext-dev:16.62.0 .   # from repo root
+docker build -f deploy/dev/Dockerfile -t twob/erpnext-dev:16.62.0-hr .   # from repo root (includes Frappe HR, D15)
 cd deploy/dev && docker compose -p twob-dev up -d                  # creates dev.localhost with erpnext + 2B apps
 ```
 
@@ -17,3 +17,10 @@ cd deploy/dev && docker compose -p twob-dev up -d                  # creates dev
   `docker exec twob-dev-backend-1 bench --site dev.localhost execute twob_core.setup.demo.install_reference_rules --kwargs "{'company': '2B Test Co'}"`.
   The policy tests (`tests/policy/`) expect these rules on "2B Test Co".
 - App assets (`/assets/twob_core/...`) are served through symlinks created in the image (Dockerfile). Rebuild the image after changing the Dockerfile.
+- **Frappe HR (hrms)** is in the dev image for local development and testing only (D15): installed on `dev.localhost`, not on `vanilla.localhost`. Never copy this image to a server. Licence inventory: `docs/legal/frappe-hr-licence-review.md`. Payroll test masters: `bench --site dev.localhost execute twob_core.tests.payroll_setup.ensure_payroll_masters`.
+- **First administrators** (no second person exists yet on a new site), console only, logged as `Bootstrap`:
+  `docker exec twob-dev-backend-1 bench --site dev.localhost execute twob_core.access.bootstrap_admin --kwargs "{'email': 'admin1@example.test', 'first_name': 'Admin1'}"` (repeat for a second administrator). All later role and User Permission changes are TwoB Access Change requests approved by a different administrator; rule and settings changes need activation by a second person.
+- **Administrator web access**: `bench --site <site> set-config twob_admin_web_access deny`, then restart `backend` (web workers cache site config). Set `allow` and restart to undo. Every Administrator web session is logged in TwoB Approval Log.
+- **DB audit**: the `db` service loads MariaDB `server_audit` (CONNECT, DDL, DML, DCL) into `/var/lib/mysql/server_audit.log`. `DB_AUDIT_EXCLUDE_USERS` in `.env` lists the sites' application DB users (from `site_config.json` → `db_name`), which are excluded for volume.
+- **Audit chain**: `bench --site dev.localhost execute twob_core.audit.verify_chain` (also runs daily from the scheduler).
+- **Browser tests**: `.venv/bin/pip install -r tests/requirements.txt && .venv/bin/python -m playwright install chromium`; screenshots go to `evidence/sprint-1.2/ui/`.

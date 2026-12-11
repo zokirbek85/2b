@@ -23,23 +23,52 @@
 
 	function render(frm, s) {
 		const latest = s.latest;
-		const purposeRule = s.rules || {};
-		if (!latest && !purposeRule.Submit && !purposeRule.Dispose) return;
+		const rules = s.rules || {};
+		const has_rule = Object.values(rules).some(Boolean);
+		if (!latest && !has_rule && !s.cancel_governed) return;
+		const grp = __("Approval");
 		if (latest) {
 			const lvl = latest.status === "Pending" ? ` (${__("level")} ${latest.current_level}/${latest.total_levels})` : "";
-			frm.dashboard.add_indicator(`${__("Approval")}: ${__(latest.status)}${lvl}`, COLORS[latest.status] || "blue");
+			const what = latest.purpose === "Submit" ? "" : ` · ${__(latest.purpose)}`;
+			frm.dashboard.add_indicator(`${__("Approval")}${what}: ${__(latest.status)}${lvl}`, COLORS[latest.status] || "blue");
 		}
-		const grp = __("Approval");
+		if (frm.doc.twob_supersedes) {
+			frm.dashboard.add_comment(__("Corrected copy of rejected {0}", [frm.doc.twob_supersedes]), "blue", true);
+		}
 		frm.add_custom_button(__("History"), () => {
 			frappe.msgprint({ title: __("Approval history"), message: history_html(s.history), wide: true });
 		}, grp);
-		const can_request = (purpose) =>
-			purposeRule[purpose] && (!latest || latest.purpose !== purpose || !["Pending", "Approved"].includes(latest.status));
+		const last = (purpose) => (s.requests || []).find((r) => r.purpose === purpose);
+		const can_request = (purpose) => {
+			const r = last(purpose);
+			return rules[purpose] && (!r || !["Pending", "Approved", "Rejected"].includes(r.status));
+		};
+		const req = (purpose, comment) =>
+			call("request_approval", { doctype: frm.doctype, name: frm.docname, purpose, comment }, frm);
+
 		if (frm.doc.docstatus === 0 && can_request("Submit")) {
-			frm.add_custom_button(__("Send for approval"), () => call("request_approval", { doctype: frm.doctype, name: frm.docname, purpose: "Submit" }, frm), grp);
+			frm.add_custom_button(__("Send for approval"), () => req("Submit"), grp);
+		}
+		const sub = last("Submit");
+		if (frm.doc.docstatus === 0 && sub && sub.status === "Rejected") {
+			frm.dashboard.set_headline(__("This document was rejected and is permanently blocked. Create a corrected copy."), "red");
+			frm.add_custom_button(__("Create corrected copy"), () => {
+				frappe.call({ method: API + "create_corrected_copy", args: { doctype: frm.doctype, name: frm.docname }, freeze: true })
+					.then((r) => r.message && frappe.set_route("Form", frm.doctype, r.message.name));
+			}, grp);
 		}
 		if (frm.doctype === "Asset" && frm.doc.docstatus === 1 && can_request("Dispose")) {
-			frm.add_custom_button(__("Request disposal approval"), () => call("request_approval", { doctype: frm.doctype, name: frm.docname, purpose: "Dispose" }, frm), grp);
+			frm.add_custom_button(__("Request disposal approval"), () => req("Dispose"), grp);
+		}
+		if (frm.doctype === "Payroll Entry" && frm.doc.docstatus === 1 && frm.doc.salary_slips_created &&
+			!frm.doc.salary_slips_submitted && can_request("Post Payroll")) {
+			frm.add_custom_button(__("Request payroll posting approval"), () => req("Post Payroll"), grp);
+		}
+		if (frm.doc.docstatus === 1 && s.cancel_governed && (can_request("Cancel") || !rules.Cancel)) {
+			frm.add_custom_button(__("Request cancellation"), () => {
+				frappe.prompt({ fieldname: "reason", fieldtype: "Small Text", label: __("Reason for cancellation"), reqd: 1 },
+					(v) => req("Cancel", v.reason), __("Request cancellation of {0}", [frm.docname]));
+			}, grp);
 		}
 		if (s.can_decide && latest) {
 			frm.add_custom_button(__("Approve"), () => {

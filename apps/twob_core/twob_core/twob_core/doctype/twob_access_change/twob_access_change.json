@@ -1,0 +1,144 @@
+{
+ "doctype": "DocType",
+ "name": "TwoB Access Change",
+ "module": "TwoB Core",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-12-11 09:00:00.000000",
+ "modified": "2026-12-11 09:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nApplied\nRejected",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "requested_on",
+   "fieldtype": "Datetime",
+   "label": "Requested On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decided_by",
+   "fieldtype": "Link",
+   "label": "Decided By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decided_on",
+   "fieldtype": "Datetime",
+   "label": "Decided On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decision_comment",
+   "fieldtype": "Small Text",
+   "label": "Decision Comment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb2",
+   "fieldtype": "Section Break",
+   "label": "Requested changes"
+  },
+  {
+   "fieldname": "add_roles",
+   "fieldtype": "Small Text",
+   "label": "Roles to add",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remove_roles",
+   "fieldtype": "Small Text",
+   "label": "Roles to remove",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "add_permissions",
+   "fieldtype": "Code",
+   "label": "User Permissions to add",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remove_permissions",
+   "fieldtype": "Code",
+   "label": "User Permissions to remove",
+   "options": "JSON",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "user",
+  "status",
+  "reason",
+  "cb1",
+  "requested_by",
+  "requested_on",
+  "decided_by",
+  "decided_on",
+  "decision_comment",
+  "sb2",
+  "add_roles",
+  "remove_roles",
+  "cb2",
+  "add_permissions",
+  "remove_permissions"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "actions": [],
+ "links": [],
+ "index_web_pages_for_search": 0,
+ "autoname": "format:ACC-CHG-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "in_create": 1,
+ "track_changes": 1
+}

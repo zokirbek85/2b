@@ -39,7 +39,7 @@
    "fieldname": "action",
    "fieldtype": "Select",
    "label": "Action",
-   "options": "Requested\nApproved\nFinal Approval\nRejected\nInvalidated\nPosted\nSystem Posting\nCancelled",
+   "options": "Requested\nApproved\nFinal Approval\nRejected\nInvalidated\nPosted\nSystem Posting\nCancelled\nSystem Cancellation\nCorrected Copy\nConfig Changed\nConfig Activated\nAccess Change Requested\nAccess Change Approved\nAccess Change Rejected\nAccess Change Applied\nBootstrap\nAdministrator Session\nAdministrator Session Refused",
    "read_only": 1,
    "in_list_view": 1
   },
@@ -79,6 +79,24 @@
    "fieldtype": "Small Text",
    "label": "Comment",
    "read_only": 1
+  },
+  {
+   "fieldname": "sb_chain",
+   "fieldtype": "Section Break",
+   "label": "Integrity"
+  },
+  {
+   "fieldname": "prev_hash",
+   "fieldtype": "Data",
+   "label": "Previous Entry Hash",
+   "read_only": 1
+  },
+  {
+   "fieldname": "entry_hash",
+   "fieldtype": "Data",
+   "label": "Entry Hash",
+   "read_only": 1,
+   "description": "SHA-256 over this entry and the previous hash; twob_core.audit.verify_chain detects edits and deletions made outside the application."
   }
  ],
  "field_order": [
@@ -91,7 +109,10 @@
   "user",
   "timestamp",
   "doc_hash",
-  "comment"
+  "comment",
+  "sb_chain",
+  "prev_hash",
+  "entry_hash"
  ],
  "permissions": [
   {

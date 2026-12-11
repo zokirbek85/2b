@@ -2,7 +2,7 @@
 # From deploy/dev:  docker compose -p twob-dev up -d
 services:
   backend:
-    image: twob/erpnext-dev:16.62.0
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
     networks:
       - frappe_network
     deploy:
@@ -23,7 +23,7 @@ services:
         condition: service_completed_successfully
 
   configurator:
-    image: twob/erpnext-dev:16.62.0
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
     networks:
       - frappe_network
     deploy:
@@ -54,7 +54,7 @@ services:
       - ../../apps/twob_uz:/home/frappe/frappe-bench/apps/twob_uz
 
   create-site:
-    image: twob/erpnext-dev:16.62.0
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
     environment:
       DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set in .env}
@@ -114,6 +114,14 @@ services:
       - --collation-server=utf8mb4_unicode_ci
       - --skip-character-set-client-handshake
       - --innodb-snapshot-isolation=OFF
+      # Audit of direct database access (security gap G5): every connection and statement by any
+      # DB user other than the sites' own application users is written to server_audit.log.
+      - --plugin-load-add=server_audit
+      - --server-audit-logging=ON
+      - --server-audit-events=CONNECT,QUERY_DDL,QUERY_DML,QUERY_DCL
+      - --server-audit-excl-users=${DB_AUDIT_EXCLUDE_USERS:-}
+      - --server-audit-file-path=/var/lib/mysql/server_audit.log
+      - --server-audit-file-rotate-size=100000000
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
@@ -121,7 +129,7 @@ services:
       - db-data:/var/lib/mysql
 
   frontend:
-    image: twob/erpnext-dev:16.62.0
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
     networks:
       - frappe_network
     depends_on:
@@ -152,7 +160,7 @@ services:
       - "127.0.0.1:${TWOB_DEV_PORT:-8092}:8080"
 
   queue-long:
-    image: twob/erpnext-dev:16.62.0
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
     networks:
       - frappe_network
     deploy:
@@ -176,7 +184,7 @@ services:
         condition: service_completed_successfully
 
   queue-short:
-    image: twob/erpnext-dev:16.62.0
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
     networks:
       - frappe_network
     deploy:
@@ -218,7 +226,7 @@ services:
         condition: on-failure
 
   scheduler:
-    image: twob/erpnext-dev:16.62.0
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
     networks:
       - frappe_network
     deploy:
@@ -237,7 +245,7 @@ services:
         condition: service_completed_successfully
 
   websocket:
-    image: twob/erpnext-dev:16.62.0
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
     networks:
       - frappe_network
     deploy:

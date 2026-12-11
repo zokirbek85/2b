@@ -1,14 +1,16 @@
-"""2B universal approval engine (Sprint 1.1, PO policy "Approval & Permission Policy: Final Decisions").
+"""2B universal approval engine.
+
+Policy: "Approval & Permission Policy: Final Decisions" (D12), with D13 clarifications and the
+cancellation policy (D14).
 
 Enforcement lives in document hooks (``hooks.doc_events["*"]``), so it applies to every entry
-point that ends in ``Document.submit()``: Desk UI, REST (/api/resource, frappe.client.submit),
-RPC, Data Import, background jobs, scheduler and integrations. No user, including
-Administrator, can post a governed document without an Approved request whose fingerprint
-matches the document being posted.
+point that ends in ``Document.submit()`` or ``Document.cancel()``: Desk UI, REST, RPC, Data Import,
+background jobs, scheduler and integrations. Nobody, including Administrator, can post or cancel
+a governed document without an approved request whose fingerprint matches the document.
 
-Rules are data (``TwoB Approval Rule``): per company, document type, amount band, currency,
-business unit (cost center) and an optional condition, each with one or more approval
-levels. Nothing about thresholds or approvers is hardcoded here.
+Rules are data (``TwoB Approval Rule``). The engine evaluates only a rule's *active
+configuration*, which a second authorized person has activated (dual control, see
+``twob_core.dual_control``). Draft edits to a rule have no effect until then.
 """
 
 from __future__ import annotations
@@ -19,7 +21,7 @@ import sys
 
 import frappe
 from frappe import _
-from frappe.utils import cint, flt, now_datetime
+from frappe.utils import cint, flt, getdate, now_datetime
 from frappe.utils.safe_exec import safe_eval
 
 RULE = "TwoB Approval Rule"
@@ -27,6 +29,19 @@ REQ = "TwoB Approval Request"
 LOG = "TwoB Approval Log"
 
 OPEN = ("Pending", "Approved")
+PURPOSES = ("Submit", "Cancel", "Dispose", "Post Payroll")
+# purpose -> permission the requester must hold, at request time and again at execution
+PURPOSE_PTYPE = {"Submit": "submit", "Cancel": "cancel", "Dispose": "write", "Post Payroll": "write"}
+
+# Posted financial and stock documents: cancellation always needs an approved request. With no
+# matching Cancel rule the cancellation is refused (fail closed).
+CANCEL_GOVERNED = {
+	"Journal Entry", "Payment Entry", "Purchase Invoice", "Sales Invoice", "POS Invoice",
+	"Purchase Receipt", "Delivery Note", "Stock Entry", "Stock Reconciliation", "Landed Cost Voucher",
+	"Asset", "Asset Value Adjustment", "Asset Capitalization", "Asset Repair", "Period Closing Voucher",
+	"Exchange Rate Revaluation", "Invoice Discounting", "Payroll Entry", "Salary Slip",
+	"Expense Claim", "Subcontracting Receipt", "Salary Structure Assignment", "Additional Salary",
+}
 
 
 class ApprovalRequiredError(frappe.PermissionError):
@@ -51,6 +66,10 @@ DEFAULT_AMOUNT = {
 	"Asset": ("net_purchase_amount", "net_purchase_amount", None),  # ERPNext v16 field
 	"Asset Value Adjustment": ("difference_amount", "difference_amount", None),
 	"Stock Reconciliation": ("difference_amount", "difference_amount", None),
+	"Payroll Entry": (None, None, "currency"),  # computed from salary slips, see doc_amounts
+	"Salary Slip": ("gross_pay", "base_gross_pay", "currency"),
+	"Salary Structure Assignment": ("base", "base", "currency"),
+	"Additional Salary": ("amount", "amount", "currency"),
 }
 
 
@@ -71,6 +90,13 @@ def doc_amounts(doc, override_field: str | None = None) -> tuple[float, float, s
 	if doc.doctype == "Stock Entry":
 		v = max(abs(flt(doc.total_outgoing_value)), abs(flt(doc.total_incoming_value)))
 		return v, v, ccy
+	if doc.doctype == "Payroll Entry":
+		if doc.is_new():
+			return 0.0, 0.0, doc.get("currency") or ccy
+		v = flt(frappe.db.sql("select coalesce(sum(gross_pay),0) from `tabSalary Slip` where payroll_entry=%s and docstatus<2",
+		                      doc.name)[0][0])
+		rate = flt(doc.get("exchange_rate")) or 1
+		return v, v * rate, doc.get("currency") or ccy
 	spec = DEFAULT_AMOUNT.get(doc.doctype)
 	if not spec:
 		return 0.0, 0.0, ccy
@@ -104,20 +130,66 @@ def doc_cost_centers(doc) -> set[str]:
 	return out
 
 
-# --------------------------------------------------------------------------- rules
+# --------------------------------------------------------------------------- closed periods
+
+def closed_period_reason(doc) -> str | None:
+	"""Why the document's posting date lies in a closed accounting period, or None."""
+	date = doc.get("posting_date") or doc.get("transaction_date") or doc.get("purchase_date")
+	company = doc.get("company")
+	if not date or not company:
+		return None
+	date = getdate(date)
+	frozen = frappe.db.get_value("Company", company, "accounts_frozen_till_date")
+	if frozen and date <= getdate(frozen):
+		return _("accounts frozen up to {0}").format(frozen)
+	ap = frappe.db.sql(
+		"""select ap.name from `tabAccounting Period` ap join `tabClosed Document` cd on cd.parent = ap.name
+		where ap.company=%s and %s between ap.start_date and ap.end_date and cd.document_type=%s and cd.closed=1
+		limit 1""",
+		(company, date, doc.doctype),
+	)
+	if ap:
+		return _("accounting period {0} is closed").format(ap[0][0])
+	pcv = frappe.db.sql(
+		"""select name from `tabPeriod Closing Voucher` where company=%s and docstatus=1
+		and %s <= period_end_date limit 1""",
+		(company, date),
+	)
+	if pcv:
+		return _("period closed by {0}").format(pcv[0][0])
+	return None
+
+
+# --------------------------------------------------------------------------- rules (active configuration only)
+
+def _active_rules() -> list[frappe._dict]:
+	def load():
+		out = []
+		for r in frappe.get_all(RULE, filters={"active_config": ["is", "set"]}, fields=["name", "active_config"]):
+			cfg = json.loads(r.active_config)
+			cfg["name"] = r.name
+			out.append(cfg)
+		return out
+
+	rows = frappe.cache.get_value("twob_active_rules", load) or []
+	rules = []
+	for cfg in rows:
+		rule = frappe._dict(cfg)
+		rule.levels = [frappe._dict(lv) for lv in cfg.get("levels") or []]
+		rules.append(rule)
+	return rules
+
+
+def get_active_rule(name):
+	return next((r for r in _active_rules() if r.name == name), None)
+
 
 def governed_doctypes() -> set[str]:
-	return set(
-		frappe.cache.get_value(
-			"twob_governed_doctypes",
-			lambda: frappe.get_all(RULE, filters={"enabled": 1}, pluck="document_type", distinct=True),
-		)
-		or []
-	)
+	return {r.document_type for r in _active_rules() if cint(r.enabled)}
 
 
 def clear_rule_cache():
-	frappe.cache.delete_value("twob_governed_doctypes")
+	frappe.cache.delete_value("twob_active_rules")
 
 
 def _readonly_view(value):
@@ -152,19 +224,16 @@ def _condition_ok(rule, doc, amount) -> bool:
 
 
 def find_rule(doc, purpose: str = "Submit"):
-	"""The strictest matching enabled rule: highest priority, then most approval levels, then the
+	"""The strictest matching active rule: highest priority, then most approval levels, then the
 	more specific one (currency-specific, then business-unit-specific), then the higher minimum.
 	Amount bands of rules in different currencies are never compared with each other directly."""
-	if not doc.get("company") or doc.doctype not in governed_doctypes():
+	if not doc.get("company"):
 		return None
-	names = frappe.get_all(
-		RULE,
-		filters={"enabled": 1, "document_type": doc.doctype, "purpose": purpose, "company": doc.company},
-		pluck="name",
-	)
 	best, best_key = None, None
-	for name in names:
-		rule = frappe.get_doc(RULE, name)
+	for rule in _active_rules():
+		if not (cint(rule.enabled) and rule.document_type == doc.doctype and rule.purpose == purpose
+		        and rule.company == doc.company):
+			continue
 		amount = rule_amount(doc, rule)
 		if amount is None or amount < flt(rule.min_amount):
 			continue
@@ -179,6 +248,12 @@ def find_rule(doc, purpose: str = "Submit"):
 		if best_key is None or key > best_key:
 			best, best_key = rule, key
 	return best
+
+
+def is_governed(doc, purpose) -> bool:
+	if purpose == "Cancel" and doc.doctype in CANCEL_GOVERNED:
+		return True
+	return doc.doctype in governed_doctypes()
 
 
 # --------------------------------------------------------------------------- fingerprint
@@ -216,15 +291,24 @@ def _material(d, meta, header: bool) -> dict:
 	return out
 
 
-def fingerprint(doc) -> str:
-	"""SHA-256 over the user-editable, material content of a document and its rows."""
+def fingerprint(doc, purpose=None) -> str:
+	"""SHA-256 over the user-editable, material content of a document and its rows.
+
+	For a "Post Payroll" approval it also covers the computed salary slips of the Payroll Entry
+	(the Submit approval of the entry is given before the slips exist)."""
 	data = _material(doc, doc.meta, True)
 	for tdf in doc.meta.get_table_fields():
 		if tdf.fieldname in EXCLUDE_TABLES:
 			continue
 		cmeta = frappe.get_meta(tdf.options)
 		data[tdf.fieldname] = [_material(r, cmeta, False) for r in doc.get(tdf.fieldname) or []]
-	_a, base, ccy = doc_amounts(doc)
+	if purpose == "Post Payroll" and doc.doctype == "Payroll Entry" and not doc.is_new():
+		# the computed salary slips are what gets posted: any recalculation changes the fingerprint
+		data["__slips"] = [list(r) for r in frappe.db.sql(
+			"""select name, employee, round(gross_pay, 2), round(total_deduction, 2), round(net_pay, 2), payment_days
+			from `tabSalary Slip` where payroll_entry=%s and docstatus < 2 order by name""", doc.name)]
+	# a Payroll Entry's amount is the sum of its slips: material only for the posting approval
+	_a, base, ccy = doc_amounts(doc) if (doc.doctype != "Payroll Entry" or purpose == "Post Payroll") else (0, 0, None)
 	data["__amount"] = round(base, 2)
 	data["__currency"] = ccy or ""
 	data["__name"] = doc.name
@@ -245,14 +329,14 @@ def latest_request(doctype: str, name: str, purpose: str = "Submit"):
 	return frappe.get_doc(REQ, n[0]) if n else None
 
 
-def _log(action, doc_or_req, user=None, level=0, comment=None, request=None, doc_hash=None, ref=None):
-	ref_doctype, ref_name = ref or (doc_or_req.reference_doctype, doc_or_req.reference_name)
+def log_event(action, ref, user=None, level=0, comment=None, request=None, doc_hash=None):
+	"""Append to the hash-chained audit trail (TwoB Approval Log)."""
 	log = frappe.get_doc(
 		{
 			"doctype": LOG,
 			"request": request,
-			"reference_doctype": ref_doctype,
-			"reference_name": ref_name,
+			"reference_doctype": ref[0],
+			"reference_name": ref[1],
 			"action": action,
 			"level": level,
 			"user": user or frappe.session.user,
@@ -264,6 +348,11 @@ def _log(action, doc_or_req, user=None, level=0, comment=None, request=None, doc
 	log.flags.twob_engine = True
 	log.insert(ignore_permissions=True)
 	return log
+
+
+def _log(action, req, user=None, level=0, comment=None):
+	return log_event(action, (req.reference_doctype, req.reference_name), user=user, level=level, comment=comment,
+	                 request=req.name, doc_hash=req.doc_hash)
 
 
 def _save_request(req):
@@ -287,10 +376,18 @@ def _mirror_status(doctype, name, status, request):
 		)
 
 
+def _levels_for(rule, doc, purpose):
+	levels = [frappe._dict(lv) for lv in sorted(rule.levels, key=lambda r: cint(r.level))]
+	reason = closed_period_reason(doc) if purpose in ("Cancel", "Submit") else None
+	if reason:
+		extra = rule.closed_period_role or "2B Chief Financial Officer"
+		levels.append(frappe._dict(approver_role=extra, approver_user=None,
+		                           label=_("Closed period ({0})").format(reason)))
+	return levels, reason
+
+
 def _new_request(doc, rule, purpose, user, comment=None):
-	_amount, base, ccy = doc_amounts(doc, rule.amount_field or None)
-	shown_amount = rule_amount(doc, rule)
-	levels = sorted(rule.levels, key=lambda r: cint(r.level))
+	levels, closed = _levels_for(rule, doc, purpose)
 	req = frappe.get_doc(
 		{
 			"doctype": REQ,
@@ -302,11 +399,13 @@ def _new_request(doc, rule, purpose, user, comment=None):
 			"rule": rule.name,
 			"current_level": 1,
 			"total_levels": len(levels),
-			"amount": shown_amount,
+			"amount": rule_amount(doc, rule),
 			"currency": rule_currency(rule) or company_currency(doc),
 			"requested_by": user,
 			"requested_on": now_datetime(),
-			"doc_hash": fingerprint(doc),
+			"reason": comment,
+			"closed_period": closed,
+			"doc_hash": fingerprint(doc, purpose),
 			"levels": [
 				{"level": i + 1, "approver_role": lv.approver_role, "approver_user": lv.approver_user, "label": lv.label}
 				for i, lv in enumerate(levels)
@@ -314,7 +413,7 @@ def _new_request(doc, rule, purpose, user, comment=None):
 		}
 	)
 	_save_request(req)
-	_log("Requested", req, user=user, level=0, comment=comment, request=req.name, doc_hash=req.doc_hash)
+	_log("Requested", req, user=user, level=0, comment=comment)
 	return req
 
 
@@ -322,39 +421,80 @@ def _invalidate(req, reason, user=None):
 	req.status = "Invalidated"
 	req.completed_on = now_datetime()
 	_save_request(req)
-	_log("Invalidated", req, user=user, level=req.current_level, comment=reason, request=req.name, doc_hash=req.doc_hash)
+	_log("Invalidated", req, user=user, level=req.current_level, comment=reason)
 
 
 # --------------------------------------------------------------------------- system postings
 
-# ERPNext functions that create and submit Journal Entries as a deterministic consequence of an
-# already-controlled action (configured depreciation schedule; scrapping, which 2B gates behind
-# an approved Dispose request). Detected from the call stack, which a client cannot forge.
+# ERPNext/HRMS functions that submit or cancel Journal Entries as a deterministic consequence of an
+# already-controlled action. Detected from the call stack, which a client cannot forge.
 SYSTEM_ORIGINS = {
+	# configured depreciation schedule; scrap of an approved disposal; depreciation reversal
 	("erpnext.assets.doctype.asset.depreciation", "_make_journal_entry_for_depreciation"),
 	("erpnext.assets.doctype.asset.depreciation", "create_journal_entry_for_scrap"),
 	("erpnext.assets.doctype.asset.depreciation", "create_reverse_depreciation_entry"),
 	# revaluation JE created by an (approval-governed) Asset Value Adjustment on its submit
 	("erpnext.assets.doctype.asset_value_adjustment.asset_value_adjustment", "make_asset_revaluation_entry"),
-	# exchange gain/loss booked while reconciling already-posted documents
+	# exchange gain/loss booked while reconciling already-posted documents, and its reversal
 	("erpnext.accounts.utils", "create_gain_loss_journal"),
+	("erpnext.accounts.utils", "cancel_exchange_gain_loss_journal"),
 	# scheduled deferred revenue/expense recognition from posted invoices
 	("erpnext.accounts.deferred_revenue", "book_revenue_via_journal_entry"),
-	# common-party advance netting created on submit of a posted invoice
+	# common-party advance netting created / reversed with a posted invoice
 	("erpnext.controllers.accounts_controller", "create_advance_and_reconcile"),
+	("erpnext.accounts.utils", "cancel_common_party_journal"),
+	# payroll accrual posted by an approved Payroll Entry (hrms)
+	("hrms.payroll.doctype.payroll_entry.payroll_entry", "make_accrual_jv_entry"),
+}
+# Salary slips submitted in bulk by an approved Payroll Entry
+SYSTEM_SLIP_ORIGINS = {
+	("hrms.payroll.doctype.payroll_entry.payroll_entry", "submit_salary_slips_for_employees"),
 }
 
 
-def system_origin(doc) -> str | None:
-	if doc.doctype != "Journal Entry":
+def system_origin(doc):
+	"""(function name, frame) of the ERPNext/HRMS routine that is posting this document, or None."""
+	if doc.doctype == "Journal Entry":
+		origins = SYSTEM_ORIGINS
+	elif doc.doctype == "Salary Slip":
+		origins = SYSTEM_SLIP_ORIGINS
+	else:
 		return None
 	f = sys._getframe(1)
 	while f is not None:
 		key = (f.f_globals.get("__name__"), f.f_code.co_name)
-		if key in SYSTEM_ORIGINS:
-			return key[1]
+		if key in origins:
+			return key[1], f
 		f = f.f_back
 	return None
+
+
+def payroll_posting_request(payroll_entry_name):
+	"""The approved, unused, still-matching Post Payroll request for a Payroll Entry, else throw."""
+	pe = frappe.get_doc("Payroll Entry", payroll_entry_name)
+	req = latest_request("Payroll Entry", pe.name, "Post Payroll")
+	if not req or req.status != "Approved" or req.posted_on:
+		frappe.throw(
+			_("Posting payroll {0} requires an approved payroll posting request (status: {1}).").format(
+				pe.name, _(req.status) if req else _("Not requested")),
+			ApprovalRequiredError, title=_("Approval required"),
+		)
+	if fingerprint(pe, "Post Payroll") != req.doc_hash:
+		frappe.throw(_("Salary slips of {0} changed after approval {1} (recalculation or salary change). Request approval again.").format(
+			pe.name, req.name), ApprovalRequiredError, title=_("Approval required"))
+	return req
+
+
+def _origin_ok(doc, origin) -> bool:
+	"""A system routine may post only on the back of the approval that governs its source."""
+	name, frame = origin
+	if name == "submit_salary_slips_for_employees":
+		payroll_posting_request(doc.payroll_entry)
+		return True
+	if name == "make_accrual_jv_entry":
+		payroll_posting_request(frame.f_locals["self"].name)
+		return True
+	return True
 
 
 # --------------------------------------------------------------------------- hooks
@@ -365,8 +505,13 @@ def _skip() -> bool:
 
 
 def on_validate(doc, method=None):
-	"""Draft save: keep display fields truthful and invalidate approvals after a material change."""
-	if _skip() or doc.docstatus != 0 or doc.doctype not in governed_doctypes():
+	"""Draft save: keep display fields truthful; rejected drafts are frozen; a material change
+	invalidates pending/approved requests and restarts the approval."""
+	if _skip() or doc.docstatus != 0:
+		return
+	if doc.meta.has_field("twob_supersedes") and doc.get("twob_supersedes"):
+		_validate_supersedes(doc)
+	if doc.doctype not in governed_doctypes():
 		return
 	if doc.meta.has_field("twob_approval_status"):
 		# never trust client-supplied values
@@ -377,6 +522,12 @@ def on_validate(doc, method=None):
 	req = latest_request(doc.doctype, doc.name, "Submit")
 	if not req:
 		return
+	if req.status == "Rejected":
+		frappe.throw(
+			_("{0} {1} was rejected ({2}) and is permanently blocked. Create a corrected document instead.").format(
+				_(doc.doctype), doc.name, req.name),
+			ApprovalRequiredError, title=_("Rejected"),
+		)
 	if req.status in OPEN and fingerprint(doc) != req.doc_hash:
 		_invalidate(req, _("Material change after the request; approval restarts from level 1"))
 		rule = find_rule(doc, "Submit")
@@ -387,76 +538,114 @@ def on_validate(doc, method=None):
 		doc.twob_approval_request = req.name
 
 
-def check_submit(doc, method=None):
-	"""before_submit and on_submit: a governed document is posted only with a valid approval."""
-	if _skip():
-		return
-	origin = system_origin(doc)
-	if origin:
-		if method == "on_submit":
-			_log("System Posting", None, comment=origin, ref=(doc.doctype, doc.name))
-		return
-	if doc.doctype not in governed_doctypes():
-		return
-	req = latest_request(doc.doctype, doc.name, "Submit")
+def _validate_supersedes(doc):
+	old = doc.twob_supersedes
+	if old == doc.name or not frappe.db.exists(doc.doctype, old):
+		frappe.throw(_("Replaced document {0} not found.").format(old))
+	req = latest_request(doc.doctype, old, "Submit")
+	if not req or req.status != "Rejected":
+		frappe.throw(_("{0} can only replace a rejected document.").format(doc.doctype))
+	if frappe.db.get_value(doc.doctype, old, "company") != doc.get("company"):
+		frappe.throw(_("The corrected document must belong to the same company."))
+
+
+def _require_approved(doc, purpose):
+	"""Common check for posting and cancelling. Returns the request, or None if not governed."""
+	req = latest_request(doc.doctype, doc.name, purpose)
 	if req and req.status == "Rejected":
-		# a rejected document stays blocked even if an edit moved it below every threshold
 		frappe.throw(
-			_("{0} {1} was rejected ({2}) and cannot be posted.").format(_(doc.doctype), doc.name, req.name),
-			ApprovalRequiredError,
-			title=_("Rejected"),
+			_("{0} {1}: {2} was rejected ({3}) and is permanently blocked.").format(
+				_(doc.doctype), doc.name, _(purpose), req.name),
+			ApprovalRequiredError, title=_("Rejected"),
 		)
-	rule = find_rule(doc, "Submit")
+	rule = find_rule(doc, purpose)
 	if not rule:
-		return
+		if purpose == "Cancel" and doc.doctype in CANCEL_GOVERNED:
+			frappe.throw(
+				_("Cancelling {0} {1} requires an approved cancellation request, and no cancellation rule is configured for it.").format(
+					_(doc.doctype), doc.name),
+				ApprovalRequiredError, title=_("Approval required"),
+			)
+		return None
 	status = req.status if req else _("Not requested")
 	if not req or req.status != "Approved":
 		frappe.throw(
-			_("{0} {1} requires approval under rule {2} before posting (approval status: {3}).").format(
-				_(doc.doctype), doc.name, frappe.bold(rule.name), frappe.bold(_(status))
-			),
-			ApprovalRequiredError,
-			title=_("Approval required"),
+			_("{0} {1} requires approval under rule {2} before {3} (approval status: {4}).").format(
+				_(doc.doctype), doc.name, frappe.bold(rule.name), _("cancellation") if purpose == "Cancel" else _("posting"),
+				frappe.bold(_(status))),
+			ApprovalRequiredError, title=_("Approval required"),
 		)
 	if req.posted_on:
 		frappe.throw(_("Approval {0} has already been used.").format(req.name), ApprovalRequiredError)
 	if req.rule != rule.name:
 		frappe.throw(
 			_("Approval {0} was granted under rule {1}, but rule {2} now applies. Request approval again.").format(
-				req.name, req.rule, rule.name
-			),
-			ApprovalRequiredError,
-			title=_("Approval required"),
+				req.name, req.rule, rule.name),
+			ApprovalRequiredError, title=_("Approval required"),
 		)
-	if fingerprint(doc) != req.doc_hash:
+	if fingerprint(doc, purpose) != req.doc_hash:
 		frappe.throw(
 			_("{0} {1} changed after approval {2}. Request approval again.").format(_(doc.doctype), doc.name, req.name),
-			ApprovalRequiredError,
-			title=_("Approval required"),
+			ApprovalRequiredError, title=_("Approval required"),
 		)
-	if method == "on_submit":
+	return req
+
+
+def check_submit(doc, method=None):
+	"""before_submit and on_submit: a governed document is posted only with a valid approval."""
+	if _skip():
+		return
+	origin = system_origin(doc)
+	if origin and _origin_ok(doc, origin):
+		if method == "on_submit":
+			log_event("System Posting", (doc.doctype, doc.name), comment=origin[0])
+			if origin[0] == "make_accrual_jv_entry":
+				req = payroll_posting_request(origin[1].f_locals["self"].name)
+				req.posted_on = now_datetime()
+				_save_request(req)
+				_log("Posted", req, comment=_("Payroll accrual {0}").format(doc.name))
+		return
+	if doc.doctype not in governed_doctypes():
+		return
+	req = _require_approved(doc, "Submit")
+	if req and method == "on_submit":
 		req.posted_on = now_datetime()
 		_save_request(req)
-		_log("Posted", req, request=req.name, doc_hash=req.doc_hash)
+		_log("Posted", req)
 		if doc.meta.has_field("twob_approval_status"):
 			doc.db_set({"twob_approval_status": "Approved", "twob_approval_request": req.name}, update_modified=False)
 
 
-def on_cancel(doc, method=None):
-	if _skip() or doc.doctype not in governed_doctypes():
+def check_cancel(doc, method=None):
+	"""before_cancel and on_cancel: posted financial/stock documents are cancelled (reversed) only
+	with an approved cancellation request."""
+	if _skip():
 		return
-	req = latest_request(doc.doctype, doc.name, "Submit")
-	if req:
-		_log("Cancelled", req, request=req.name, doc_hash=req.doc_hash)
+	origin = system_origin(doc)
+	if origin:
+		if method == "on_cancel":
+			log_event("System Cancellation", (doc.doctype, doc.name), comment=origin[0])
+		return
+	if not is_governed(doc, "Cancel"):
+		return
+	req = _require_approved(doc, "Cancel")
+	if req and method == "on_cancel":
+		req.posted_on = now_datetime()
+		_save_request(req)
+		gl = frappe.get_all("GL Entry", filters={"voucher_type": doc.doctype, "voucher_no": doc.name},
+		                    fields=["name", "posting_date", "is_cancelled"], order_by="creation")
+		_log("Cancelled", req, comment=_("Reason: {0}. Ledger rows for the voucher after reversal: {1}").format(
+			req.reason, len(gl)))
 
 
 def on_update_after_submit(doc, method=None):
-	"""A submitted asset changed: invalidate a pending/unused disposal approval."""
-	if _skip() or doc.doctype not in governed_doctypes() or frappe.flags.twob_executing_dispose == doc.name:
+	"""A submitted document changed: invalidate an open disposal or cancellation approval."""
+	if _skip() or frappe.flags.twob_executing_dispose == doc.name:
 		return
-	req = latest_request(doc.doctype, doc.name, "Dispose")
-	if req and req.status in OPEN and not req.posted_on and fingerprint(doc) != req.doc_hash:
-		_invalidate(req, _("Asset changed after the disposal request"))
+	for purpose in ("Dispose", "Cancel"):
+		req = latest_request(doc.doctype, doc.name, purpose)
+		if req and req.status in OPEN and not req.posted_on and fingerprint(doc, purpose) != req.doc_hash:
+			_invalidate(req, _("Document changed after the {0} request").format(_(purpose)))
 
 
 # --------------------------------------------------------------------------- authority
@@ -506,28 +695,59 @@ def can_act(req, user) -> bool:
 		return False
 
 
+def assert_requester_can_execute(user, doc, purpose):
+	"""The requester's own rights, checked at request time and re-checked at execution time."""
+	if not cint(frappe.db.get_value("User", user, "enabled")):
+		frappe.throw(_("Requester {0} is disabled; the approved action cannot be executed.").format(user), frappe.PermissionError)
+	ptype = PURPOSE_PTYPE[purpose]
+	ok = frappe.has_permission(doc.doctype, ptype, doc, user=user)
+	if purpose == "Dispose":
+		ok = ok and frappe.has_permission("Journal Entry", "submit", user=user)
+	if purpose == "Post Payroll":
+		ok = ok and frappe.has_permission("Salary Slip", "submit", user=user)
+	if not ok:
+		frappe.throw(
+			_("{0} does not have the {1} right on {2} {3}; the action must be requested by someone who does.").format(
+				user, _(ptype), _(doc.doctype), doc.name),
+			frappe.PermissionError, title=_("Not authorized"),
+		)
+
+
 # --------------------------------------------------------------------------- execution
 
 def _execute(req, doc):
-	"""Perform the approved action in the approver's transaction (if posting fails, the final
-	approval is rolled back with it).
+	"""Perform the approved action in the approver's transaction (if it fails, the final approval
+	is rolled back with it).
 
-	The posting runs under the requester's identity: the approval authorizes the action on the
-	governed document itself (hence ignore_permissions on that document only), while documents
-	ERPNext creates as a consequence (e.g. Asset Movement) are created with the requester's own
-	rights. The approval grants nobody rights they did not already have. The approver is
-	recorded in the log entry for the final approval."""
+	D13: the action runs as the original requester with the requester's own permissions, which are
+	re-validated now. No permission check is skipped and the approver's rights are never used."""
 	approver = frappe.session.user
+	assert_requester_can_execute(req.requested_by, doc, req.purpose)
 	frappe.set_user(req.requested_by)
 	try:
+		doc = frappe.get_doc(doc.doctype, doc.name)
 		if req.purpose == "Submit":
-			doc = frappe.get_doc(doc.doctype, doc.name)
-			doc.flags.ignore_permissions = True
-			doc.submit()
+			try:
+				doc.submit()
+			except Exception:
+				# hrms rolls back and records the real cause on the Payroll Entry (slip creation)
+				if doc.doctype == "Payroll Entry":
+					cause = frappe.db.get_value("Payroll Entry", doc.name, "error_message")
+					if cause:
+						frappe.throw(_("Payroll {0} could not be submitted: {1}").format(doc.name, cause),
+						             title=_("Payroll error"))
+				raise
+		elif req.purpose == "Cancel":
+			doc.cancel()
 		elif req.purpose == "Dispose":
-			from twob_core.overrides.assets import execute_scrap
+			from twob_core.overrides.assets import scrap_asset
 
-			execute_scrap(doc.name, req)
+			scrap_asset(doc.name)
+		elif req.purpose == "Post Payroll":
+			doc.submit_salary_slips()
+			if not cint(frappe.db.get_value("Payroll Entry", doc.name, "salary_slips_submitted")):
+				frappe.throw(_("Payroll {0} could not be posted: {1}").format(
+					doc.name, frappe.db.get_value("Payroll Entry", doc.name, "error_message") or _("see Error Log")))
 	finally:
 		frappe.set_user(approver)
 
@@ -537,33 +757,45 @@ def _execute(req, doc):
 @frappe.whitelist(methods=["POST"])
 def request_approval(doctype: str, name: str, purpose: str = "Submit", comment: str | None = None):
 	user = frappe.session.user
+	if user == "Administrator":
+		frappe.throw(_("Administrator cannot request approvals; use a named user."), frappe.PermissionError)
+	if purpose not in PURPOSES:
+		frappe.throw(_("Unknown approval purpose {0}").format(purpose))
 	doc = frappe.get_doc(doctype, name)
-	doc.check_permission("write")
+	doc.check_permission("read")
 	if purpose == "Submit" and doc.docstatus != 0:
 		frappe.throw(_("Only draft documents can be sent for approval."))
-	if purpose == "Dispose":
-		if doctype != "Asset" or doc.docstatus != 1 or doc.status in ("Scrapped", "Sold", "Cancelled", "Capitalized"):
-			frappe.throw(_("Only an active submitted Asset can be sent for disposal approval."))
-	elif purpose != "Submit":
-		frappe.throw(_("Unknown approval purpose {0}").format(purpose))
+	if purpose == "Cancel":
+		if doc.docstatus != 1:
+			frappe.throw(_("Only posted documents can be cancelled."))
+		if not (comment or "").strip():
+			frappe.throw(_("A cancellation reason is mandatory."))
+	if purpose == "Post Payroll" and (doctype != "Payroll Entry" or doc.docstatus != 1 or not cint(doc.salary_slips_created)
+	                                  or cint(doc.salary_slips_submitted)):
+		frappe.throw(_("Payroll posting approval needs a submitted Payroll Entry with created, not yet posted salary slips."))
+	if purpose == "Dispose" and (doctype != "Asset" or doc.docstatus != 1
+	                             or doc.status in ("Scrapped", "Sold", "Cancelled", "Capitalized")):
+		frappe.throw(_("Only an active submitted Asset can be sent for disposal approval."))
+	assert_requester_can_execute(user, doc, purpose)
+	prev = latest_request(doctype, name, purpose)
+	if prev and prev.status == "Rejected":
+		frappe.throw(
+			_("{0} {1} was rejected ({2}) and is permanently blocked.").format(_(doctype), name, prev.name)
+			+ (" " + _("Create a corrected document (Approval → Create corrected copy).") if purpose == "Submit" else ""),
+			ApprovalRequiredError, title=_("Rejected"),
+		)
 	rule = find_rule(doc, purpose)
 	if not rule:
 		frappe.throw(_("No approval rule applies to {0} {1} ({2}).").format(_(doctype), name, purpose))
-	h = fingerprint(doc)
-	prev = latest_request(doctype, name, purpose)
+	h = fingerprint(doc, purpose)
 	if prev and prev.status in OPEN and not prev.posted_on:
 		if prev.doc_hash == h:
 			frappe.throw(_("Approval {0} is already {1}.").format(prev.name, _(prev.status)))
 		_invalidate(prev, _("Superseded by a new request after change"), user)
-	if prev and prev.status == "Rejected" and prev.doc_hash == h:
-		frappe.throw(
-			_("{0} {1} was rejected ({2}). Change the document before requesting approval again.").format(_(doctype), name, prev.name),
-			title=_("Rejected"),
-		)
 	req = _new_request(doc, rule, purpose, user, comment)
 	if purpose == "Submit":
 		_mirror_status(doctype, name, "Pending", req.name)
-	return {"request": req.name, "rule": rule.name, "levels": req.total_levels}
+	return {"request": req.name, "rule": rule.name, "levels": req.total_levels, "closed_period": req.closed_period}
 
 
 @frappe.whitelist(methods=["POST"])
@@ -575,12 +807,12 @@ def approve(request: str, comment: str | None = None):
 	doc = frappe.get_doc(req.reference_doctype, req.reference_name)
 	assert_can_act(req, user, doc)
 	expected_docstatus = 0 if req.purpose == "Submit" else 1
-	if doc.docstatus != expected_docstatus or fingerprint(doc) != req.doc_hash:
+	if doc.docstatus != expected_docstatus or fingerprint(doc, req.purpose) != req.doc_hash:
 		_invalidate(req, _("Document changed or posted outside the approval"), user)
 		frappe.db.commit()  # keep the invalidation even though this call fails
 		frappe.throw(_("{0} {1} changed since the request; it was invalidated.").format(_(doc.doctype), doc.name), ApprovalRequiredError)
 	final = cint(req.current_level) >= cint(req.total_levels)
-	_log("Final Approval" if final else "Approved", req, level=req.current_level, comment=comment, request=req.name, doc_hash=req.doc_hash)
+	_log("Final Approval" if final else "Approved", req, level=req.current_level, comment=comment)
 	if final:
 		req.status = "Approved"
 		req.completed_on = now_datetime()
@@ -590,7 +822,8 @@ def approve(request: str, comment: str | None = None):
 	if req.purpose == "Submit":
 		_mirror_status(doc.doctype, doc.name, req.status, req.name)
 	posted = False
-	if final and cint(frappe.db.get_value(RULE, req.rule, "submit_on_final_approval")):
+	rule = get_active_rule(req.rule)
+	if final and rule and cint(rule.submit_on_final_approval):
 		_execute(req, doc)
 		posted = True
 	return {"request": req.name, "status": req.status, "current_level": req.current_level, "posted": posted}
@@ -608,22 +841,41 @@ def reject(request: str, reason: str):
 	req.status = "Rejected"
 	req.completed_on = now_datetime()
 	_save_request(req)
-	_log("Rejected", req, level=req.current_level, comment=reason, request=req.name, doc_hash=req.doc_hash)
+	_log("Rejected", req, level=req.current_level, comment=reason)
 	if req.purpose == "Submit":
 		_mirror_status(req.reference_doctype, req.reference_name, "Rejected", req.name)
 	return {"request": req.name, "status": req.status}
 
 
+@frappe.whitelist(methods=["POST"])
+def create_corrected_copy(doctype: str, name: str):
+	"""D13: a rejected document stays blocked; the correction is a new draft that references it."""
+	req = latest_request(doctype, name, "Submit")
+	if not req or req.status != "Rejected":
+		frappe.throw(_("Only a rejected document can be replaced by a corrected copy."))
+	src = frappe.get_doc(doctype, name)
+	src.check_permission("read")
+	frappe.has_permission(doctype, "create", throw=True)
+	new = frappe.copy_doc(src)
+	if new.meta.has_field("twob_supersedes"):
+		new.twob_supersedes = name
+	new.insert()
+	log_event("Corrected Copy", (doctype, name), comment=_("Replaced by {0}").format(new.name), request=req.name)
+	log_event("Corrected Copy", (doctype, new.name), comment=_("Replaces rejected {0}").format(name))
+	return {"name": new.name}
+
+
 @frappe.whitelist()
 def get_status(doctype: str, name: str):
-	"""Current approval state and full history for one document (form sidebar / API)."""
+	"""Current approval state and full history for one document (form panel / API)."""
 	doc = frappe.get_doc(doctype, name)
 	doc.check_permission("read")
 	user = frappe.session.user
 	reqs = frappe.get_all(
 		REQ,
 		filters={"reference_doctype": doctype, "reference_name": name},
-		fields=["name", "purpose", "status", "rule", "current_level", "total_levels", "requested_by", "requested_on", "posted_on"],
+		fields=["name", "purpose", "status", "rule", "current_level", "total_levels", "requested_by", "requested_on",
+		        "posted_on", "reason", "closed_period"],
 		order_by="creation desc",
 	)
 	history = frappe.get_all(
@@ -633,11 +885,13 @@ def get_status(doctype: str, name: str):
 		order_by="timestamp asc, name asc",
 	)
 	latest = reqs[0] if reqs else None
-	can = False
-	if latest and latest.status == "Pending":
-		can = can_act(frappe.get_doc(REQ, latest.name), user)
-	rules = {p: (r.name if (r := find_rule(doc, p)) else None) for p in (["Submit", "Dispose"] if doctype == "Asset" else ["Submit"])}
-	return {"rules": rules, "latest": latest, "requests": reqs, "history": history, "can_decide": can}
+	can = bool(latest and latest.status == "Pending" and can_act(frappe.get_doc(REQ, latest.name), user))
+	purposes = ["Submit"] if doc.docstatus == 0 else (["Cancel", "Dispose"] if doctype == "Asset" else ["Cancel"])
+	if doctype == "Payroll Entry" and doc.docstatus == 1:
+		purposes.append("Post Payroll")
+	rules = {p: (r.name if (r := find_rule(doc, p)) else None) for p in purposes}
+	return {"rules": rules, "latest": latest, "requests": reqs, "history": history, "can_decide": can,
+	        "cancel_governed": doc.docstatus == 1 and is_governed(doc, "Cancel")}
 
 
 @frappe.whitelist()
@@ -668,6 +922,7 @@ def get_my_pending_approvals():
 				"requested_by": req.requested_by,
 				"requested_on": req.requested_on,
 				"rule": req.rule,
+				"reason": req.reason,
 			}
 		)
 	return out

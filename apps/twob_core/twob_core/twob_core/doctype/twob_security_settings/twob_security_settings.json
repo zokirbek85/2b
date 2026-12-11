@@ -32,13 +32,58 @@
    "label": "Roles allowed to change critical accounts and chart structure",
    "default": "2B Chief Accountant\n2B Chief Financial Officer\nSystem Manager",
    "description": "One role per line."
+  },
+  {
+   "fieldname": "sb_control",
+   "fieldtype": "Section Break",
+   "label": "Dual control"
+  },
+  {
+   "fieldname": "activation_status",
+   "fieldtype": "Select",
+   "label": "Activation Status",
+   "options": "Pending activation\nActive",
+   "default": "Pending activation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pending_changed_by",
+   "fieldtype": "Small Text",
+   "label": "Changed since last activation by",
+   "read_only": 1
+  },
+  {
+   "fieldname": "activated_by",
+   "fieldtype": "Link",
+   "label": "Activated By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "activated_on",
+   "fieldtype": "Datetime",
+   "label": "Activated On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "active_config",
+   "fieldtype": "Code",
+   "label": "Active configuration (in force)",
+   "options": "JSON",
+   "read_only": 1
   }
  ],
  "field_order": [
   "sb_stock",
   "stock_operations",
   "sb_accounts",
-  "chart_authority_roles"
+  "chart_authority_roles",
+  "sb_control",
+  "activation_status",
+  "pending_changed_by",
+  "activated_by",
+  "activated_on",
+  "active_config"
  ],
  "permissions": [
   {

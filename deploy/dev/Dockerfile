@@ -5,6 +5,13 @@ ARG ERPNEXT_IMAGE=frappe/erpnext:v16.62.0
 FROM ${ERPNEXT_IMAGE}
 USER frappe
 WORKDIR /home/frappe/frappe-bench
+# Frappe HR (hrms, GPL-3.0): LOCAL DEVELOPMENT AND TESTING ONLY (D15). Not for production or
+# distribution before the D2 licence review is complete (docs/legal/frappe-hr-licence-review.md).
+ARG HRMS_REF=v16.60.3
+RUN git clone --depth 1 --branch ${HRMS_REF} https://github.com/frappe/hrms.git apps/hrms \
+ && env/bin/pip install --no-cache-dir -e apps/hrms \
+ && (grep -qx hrms sites/apps.txt || { printf '\nhrms\n' >> sites/apps.txt; sed -i '/^$/d' sites/apps.txt; }) \
+ && bench build --app hrms
 COPY --chown=frappe:frappe apps/twob_core apps/twob_core
 COPY --chown=frappe:frappe apps/twob_uz apps/twob_uz
 RUN env/bin/pip install --no-cache-dir -e apps/twob_core -e apps/twob_uz

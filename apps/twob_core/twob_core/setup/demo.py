@@ -3,10 +3,15 @@ edits in Desk (TwoB Approval Rule). They are not hardcoded limits and are instal
 
     bench --site <site> execute twob_core.setup.demo.install_reference_rules --kwargs "{'company': '...'}"
 
+Rules installed here are activated as a logged console bootstrap; every later change needs a
+second person (dual control).
+
 Amounts are in the company currency unless a rule names a currency.
 """
 
 import frappe
+
+from twob_core.dual_control import bootstrap_activate
 
 CHIEF, CFO, DIR, ACC = "2B Chief Accountant", "2B Chief Financial Officer", "2B Director", "2B Accountant"
 WM, SALES, HRM = "2B Warehouse Manager", "2B Sales Manager", "2B HR Manager"
@@ -46,8 +51,23 @@ def reference_rules(abbr: str):
 	rule("Stock surplus", "Stock Entry", [WM], condition="doc.stock_entry_type == 'Material Receipt'")
 	rule("Stock variance", "Stock Entry", [WM, CHIEF],
 	     condition="doc.stock_entry_type in ('Repack', 'Manufacture') and abs(flt(doc.value_difference)) > 0")
-	# Payroll: requires Frappe HR (hrms); rule is created only if Payroll Entry exists
-	rule("Payroll", "Payroll Entry", [HRM, CFO])
+	# Payroll (Frappe HR; local dev only, D15). Payroll Entry submit only creates draft slips;
+	# the final posting (slips + accrual journal) is the "Post Payroll" approval on the computed slips.
+	rule("Payroll run", "Payroll Entry", [HRM])
+	rule("Payroll posting", "Payroll Entry", [HRM, CFO], purpose="Post Payroll")
+	rule("Salary slip outside payroll", "Salary Slip", [HRM, CFO])
+	rule("Salary change", "Salary Structure Assignment", [HRM, CFO])
+	rule("Additional salary", "Additional Salary", [HRM])
+	# D14: cancellation (reversal) of posted documents. Closed periods add the CFO automatically.
+	for dt in ("Journal Entry", "Payment Entry", "Purchase Invoice", "Sales Invoice"):
+		rule(f"{dt} cancel", dt, [CHIEF], purpose="Cancel")
+		rule(f"{dt} cancel large", dt, [CHIEF, CFO], purpose="Cancel", min_amount=100_000_000)
+	for dt in ("Purchase Receipt", "Delivery Note", "Stock Entry", "Stock Reconciliation"):
+		rule(f"{dt} cancel", dt, [WM, CHIEF], purpose="Cancel")
+	for dt in ("Asset", "Asset Value Adjustment"):
+		rule(f"{dt} cancel", dt, [CHIEF, DIR], purpose="Cancel")
+	for dt in ("Payroll Entry", "Salary Slip", "Salary Structure Assignment", "Additional Salary"):
+		rule(f"{dt} cancel", dt, [HRM, CFO], purpose="Cancel")
 	return R
 
 
@@ -61,8 +81,9 @@ def install_reference_rules(company: str, enabled: int = 1):
 		if frappe.db.exists("TwoB Approval Rule", spec["rule_name"]):
 			continue
 		doc = frappe.get_doc({"doctype": "TwoB Approval Rule", "company": company, "enabled": enabled,
-		                      "submit_on_final_approval": 1, **spec})
+		                      "submit_on_final_approval": 1, "closed_period_role": CFO, **spec})
 		doc.insert(ignore_permissions=True)
+		bootstrap_activate("TwoB Approval Rule", doc.name, "reference rule installed from the server console")
 		made.append(doc.name)
 	frappe.db.commit()
 	return {"created": made, "skipped_not_installed": skipped}

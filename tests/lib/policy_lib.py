@@ -1,5 +1,9 @@
 """Shared constants and helpers for tests/policy (imported by its conftest and test modules)."""
+import ast
 import itertools
+import json
+import os
+import subprocess
 import time
 
 from frappe_client import FrappeError
@@ -9,8 +13,15 @@ COMPANY2, ABBR2 = "2B Second Co", "TB2"
 PWD = "Test-Only-Pass1!"  # local dev test users only
 DOMAIN = "policy.test"
 
+# sysadmin and sysadmin2 are created by the console bootstrap (bench execute); everyone else is
+# granted roles and permissions through dual-authorized access changes (sysadmin requests,
+# sysadmin2 approves).
+BOOTSTRAP_ADMINS = ("sysadmin", "sysadmin2")
 USERS = {
 	"sysadmin": (["2B System Administrator"], {}),
+	"sysadmin2": (["2B System Administrator"], {}),
+	"hrm2": (["2B HR Manager"], {"Company": [COMPANY]}),
+	"hrs": (["2B HR Staff"], {"Company": [COMPANY]}),
 	"coadmin": (["2B Company Administrator"], {"Company": [COMPANY]}),
 	"director": (["2B Director"], {"Company": [COMPANY]}),
 	"cfo": (["2B Chief Financial Officer"], {"Company": [COMPANY]}),
@@ -55,8 +66,8 @@ def one(f, doctype, filters):
 ENGINE = "twob_core.approvals.engine."
 
 
-def request(sess, doctype, name, purpose="Submit"):
-	return sess.call(ENGINE + "request_approval", doctype=doctype, name=name, purpose=purpose)
+def request(sess, doctype, name, purpose="Submit", comment=None):
+	return sess.call(ENGINE + "request_approval", doctype=doctype, name=name, purpose=purpose, comment=comment)
 
 
 def approve(sess, req, comment=None):
@@ -122,3 +133,63 @@ def journal(sess, setup, amount=1_000_000, **extra):
 	return sess.insert({"doctype": "Journal Entry", "company": COMPANY, "posting_date": "2026-12-10", **extra,
 	                    "accounts": [{"account": setup["expense"], "debit_in_account_currency": amount, "cost_center": setup["cc"]},
 	                                 {"account": setup["cash"], "credit_in_account_currency": amount, "cost_center": setup["cc"]}]})["name"]
+
+
+# --------------------------------------------------------------------------- console / access / config helpers
+
+BACKEND = os.environ.get("TWOB_BACKEND_CONTAINER", "twob-dev-backend-1")
+DB_CONTAINER = os.environ.get("TWOB_DB_CONTAINER", "twob-dev-db-1")
+
+
+def bench_execute(site, method, **kwargs):
+	"""Run a server-side function from the console (local dev stack only)."""
+	out = subprocess.run(["docker", "exec", BACKEND, "bench", "--site", site, "execute", method, "--kwargs", repr(kwargs)],
+	                     capture_output=True, text=True, timeout=300)
+	assert out.returncode == 0, out.stderr[-2000:]
+	return out.stdout.strip()
+
+
+def bench_set_config(site, key, value):
+	cmd = ["docker", "exec", BACKEND, "bench", "--site", site, "set-config", key, value]
+	out = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+	assert out.returncode == 0, out.stderr[-2000:]
+
+
+def restart_backend(timeout=90):
+	"""Web workers cache site_config: a changed key takes effect after the backend restarts."""
+	import urllib.request
+
+	from frappe_client import BASE, SITE
+
+	subprocess.run(["docker", "restart", BACKEND], capture_output=True, check=True, timeout=120)
+	end = time.time() + timeout
+	while time.time() < end:
+		try:
+			req = urllib.request.Request(f"{BASE}/api/method/ping", headers={"Host": SITE})
+			if urllib.request.urlopen(req, timeout=3).status == 200:
+				return
+		except Exception:
+			pass
+		time.sleep(1)
+	raise AssertionError("backend did not come back")
+
+
+def access_change(requester, approver, user, reason="test setup", add_roles=(), remove_roles=(), add_permissions=(),
+                  remove_permissions=()):
+	r = requester.call("twob_core.access.request_access_change", user=user, reason=reason, add_roles=list(add_roles),
+	                   remove_roles=list(remove_roles), add_permissions=list(add_permissions),
+	                   remove_permissions=list(remove_permissions))
+	return approver.call("twob_core.access.approve_access_change", name=r["name"], comment="ok")
+
+
+def activate(sess, doctype, name):
+	return sess.call("twob_core.dual_control.activate", doctype=doctype, name=name)
+
+
+def ensure_rule(creator, activator, spec):
+	"""Create (or update) a rule as `creator` and have `activator` activate it (dual control)."""
+	name = spec["rule_name"]
+	if not creator.exists("TwoB Approval Rule", [["name", "=", name]]):
+		creator.insert({"doctype": "TwoB Approval Rule", **spec})
+	if creator.get("TwoB Approval Rule", name)["activation_status"] != "Active":
+		activate(activator, "TwoB Approval Rule", name)

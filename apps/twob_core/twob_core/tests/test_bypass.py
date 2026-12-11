@@ -19,11 +19,15 @@ CHIEF = "bench.chief@policy.test"
 
 def _user():
 	if not frappe.db.exists("User", CHIEF):
+		# test fixture only: the access-change guard is bypassed the same way the engine applies an
+		# approved access change (a fresh test site has no two administrators yet)
+		frappe.flags.twob_access_apply = True
 		u = frappe.get_doc({"doctype": "User", "email": CHIEF, "first_name": "bench chief", "send_welcome_email": 0,
 		                    "user_type": "System User", "roles": [{"role": "2B Chief Accountant"}]})
 		u.insert(ignore_permissions=True)
 		frappe.get_doc({"doctype": "User Permission", "user": CHIEF, "allow": "Company", "for_value": COMPANY,
 		                "apply_to_all_doctypes": 1}).insert(ignore_permissions=True)
+		frappe.flags.twob_access_apply = False
 	return CHIEF
 
 

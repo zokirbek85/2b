@@ -45,25 +45,6 @@ def block_posted_delete(doc, method=None):
 		)
 
 
-# --------------------------------------------------------------------------- users / roles
-
-def enforce_role_separation(doc, method=None):
-	"""Least privilege: a user holding any 2B role may not also hold ERPNext/Frappe standard
-	roles, so no permission is inherited from ERPNext defaults."""
-	if _skip() or doc.name in ("Administrator", "Guest"):
-		return
-	roles = {r.role for r in doc.get("roles") or []}
-	if not any(r.startswith(ROLE_PREFIX) for r in roles):
-		return
-	extra = sorted(r for r in roles if not r.startswith(ROLE_PREFIX) and r not in AUTOMATIC_ROLES)
-	if extra:
-		frappe.throw(
-			_("User {0} has 2B roles and may not also hold standard roles: {1}").format(doc.name, ", ".join(extra)),
-			frappe.PermissionError,
-			title=_("Least privilege"),
-		)
-
-
 # --------------------------------------------------------------------------- chart of accounts
 
 STRUCTURAL_FIELDS = (
@@ -73,8 +54,9 @@ STRUCTURAL_FIELDS = (
 
 
 def chart_authority_roles() -> set[str]:
-	raw = frappe.db.get_single_value("TwoB Security Settings", "chart_authority_roles") or ""
-	roles = {r.strip() for r in raw.splitlines() if r.strip()}
+	from twob_core.twob_core.doctype.twob_security_settings.twob_security_settings import active_settings
+
+	roles = set(active_settings().get("chart_authority_roles") or [])
 	return roles or {"2B Chief Accountant", "2B Chief Financial Officer", "System Manager"}
 
 
@@ -213,11 +195,13 @@ def validate_stock_scope(doc, method=None):
 			frappe.throw(_("You are not permitted to use warehouse(s): {0}").format(", ".join(bad)), frappe.PermissionError, title=_("Not authorized"))
 
 	if doc.doctype == "Stock Entry":
-		table = frappe.get_all("TwoB Stock Operation", filters={"parenttype": "TwoB Security Settings"}, fields=["role", "stock_entry_type"])
-		restricted = {r.role for r in table}
+		from twob_core.twob_core.doctype.twob_security_settings.twob_security_settings import active_settings
+
+		table = active_settings().get("stock_operations") or []
+		restricted = {r for r, _t in table}
 		mine = roles & restricted
 		if mine:
-			allowed = {r.stock_entry_type for r in table if r.role in mine}
+			allowed = {t for r, t in table if r in mine}
 			if doc.stock_entry_type not in allowed:
 				frappe.throw(
 					_("Stock operation {0} is not permitted for your role.").format(frappe.bold(doc.stock_entry_type)),

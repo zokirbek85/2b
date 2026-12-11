@@ -63,7 +63,7 @@ class Frappe:
 			raise FrappeError(r.status_code, exc_type, msg)
 		return r.json() if r.content else {}
 
-	def call(self, method, **kw):
+	def call(self, method, /, **kw):
 		data = {k: (json.dumps(v) if isinstance(v, (dict, list)) else v) for k, v in kw.items()}
 		return self._check(self.s.post(f"{self.base}/api/method/{method}", json=data)).get("message")
 

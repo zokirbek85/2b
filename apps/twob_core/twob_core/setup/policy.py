@@ -40,6 +40,14 @@ def role_rights(policy) -> dict[str, dict[str, str]]:
 
 
 def apply_permission_policy():
+	frappe.flags.twob_policy_apply = True
+	try:
+		return _apply_permission_policy()
+	finally:
+		frappe.flags.twob_policy_apply = False
+
+
+def _apply_permission_policy():
 	policy = load_policy()
 	ensure_roles(policy)
 	roles = list(policy["roles"])
@@ -75,7 +83,7 @@ def apply_permission_policy():
 def ensure_approval_fields(doctype: str):
 	"""Read-only status fields on a governed document (display only, the engine keeps them in sync)."""
 	meta = frappe.get_meta(doctype)
-	if meta.has_field("twob_approval_status"):
+	if meta.has_field("twob_supersedes"):
 		return
 	last = meta.fields[-1].fieldname if meta.fields else None
 	create_custom_fields(
@@ -89,6 +97,9 @@ def ensure_approval_fields(doctype: str):
 				{"fieldname": "twob_approval_request", "fieldtype": "Link", "options": "TwoB Approval Request",
 				 "label": "Approval Request", "read_only": 1, "allow_on_submit": 1, "no_copy": 1,
 				 "insert_after": "twob_approval_status"},
+				{"fieldname": "twob_supersedes", "fieldtype": "Link", "options": doctype,
+				 "label": "Replaces rejected document", "read_only": 1, "no_copy": 1,
+				 "insert_after": "twob_approval_request"},
 			]
 		},
 		ignore_validate=True,
@@ -134,16 +145,30 @@ def ensure_security_settings():
 	if changed:
 		s.flags.ignore_permissions = True
 		s.save()
+	if not frappe.db.get_single_value("TwoB Security Settings", "active_config"):
+		from twob_core.dual_control import bootstrap_activate
+
+		bootstrap_activate("TwoB Security Settings", "TwoB Security Settings", "initial security settings at install")
 	# ERPNext role-name settings point at 2B roles instead of standard roles
 	acc = frappe.get_single("Accounts Settings")
-	for field, role in (("credit_controller", "2B Chief Financial Officer"), ("frozen_accounts_modifier", "2B Chief Accountant")):
+	for field, role in (("credit_controller", "2B Chief Financial Officer"),):
 		if acc.meta.has_field(field) and acc.get(field) != role:
 			frappe.db.set_single_value("Accounts Settings", field, role)
+	# D14: cancellations post reversing entries dated on the cancellation date; history is never removed
+	if acc.meta.has_field("enable_immutable_ledger"):
+		frappe.db.set_single_value("Accounts Settings", "enable_immutable_ledger", 1)
+	# entries in frozen periods: Chief Accountant (ERPNext v16 keeps this per company)
+	if frappe.get_meta("Company").has_field("role_allowed_for_frozen_entries"):
+		for c in frappe.get_all("Company", filters={"role_allowed_for_frozen_entries": ["is", "not set"]}, pluck="name"):
+			frappe.db.set_value("Company", c, "role_allowed_for_frozen_entries", "2B Chief Accountant")
 
 
 def ensure_governed_fields():
-	for dt in frappe.get_all("TwoB Approval Rule", pluck="document_type", distinct=True):
-		ensure_approval_fields(dt)
+	from twob_core.approvals.engine import CANCEL_GOVERNED
+
+	for dt in set(frappe.get_all("TwoB Approval Rule", pluck="document_type", distinct=True)) | CANCEL_GOVERNED:
+		if frappe.db.exists("DocType", dt):
+			ensure_approval_fields(dt)
 
 
 def before_install():

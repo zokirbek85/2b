@@ -1,7 +1,7 @@
 # 2B Approval Engine and Permission Enforcement
 
-Status: implemented in Sprint 1.1 (2026-12-11), app `twob_core`. This implements the PO's "Approval & Permission Policy: Final Decisions" (D12).
-Related documents: [permission matrix](../security/permission-matrix.md), [security gaps](../security/security-gaps.md), [test report](../phase-1/sprint-1.1-test-report.md).
+Status: implemented in Sprint 1.1 (2026-12-11, D12) and extended in Sprint 1.2 (2026-12-11, D13–D15: requester execution, cancellation approval, payroll, dual control, access changes, audit chain, Administrator hardening; sections 9–14). App `twob_core`.
+Related documents: [permission matrix](../security/permission-matrix.md), [security gaps](../security/security-gaps.md), test reports [1.1](../phase-1/sprint-1.1-test-report.md) and [1.2](../phase-1/sprint-1.2-test-report.md).
 
 ## 1. Principles
 
@@ -9,14 +9,14 @@ Related documents: [permission matrix](../security/permission-matrix.md), [secur
 2. **No exemptions.** `Administrator`, `ignore_permissions` and users with *Submit* rights still cannot post a governed document without an approved, unchanged request. Holding the Submit permission is necessary but not sufficient.
 3. **Configuration, not code.** Thresholds, levels, currencies, business units and conditions are data in **TwoB Approval Rule**, kept per legal entity. No limit is hardcoded.
 4. **Least privilege.** Fourteen 2B roles receive exactly the rights in `permission_policy/policy.json`. A user with a 2B role cannot also hold a standard ERPNext/Frappe role, so no right is inherited from ERPNext defaults.
-5. **Immutable trail.** Every request, approval, rejection, invalidation, posting and cancellation is written to **TwoB Approval Log**. Its controller refuses updates and deletes for every user, Administrator included.
+5. **Immutable, tamper-evident trail.** Every request, approval, rejection, invalidation, posting, cancellation, configuration change, access change and Administrator session is written to **TwoB Approval Log**. Its controller refuses updates and deletes for every user, Administrator included, and every entry is hash-chained to the previous one (section 13).
 6. **No framework changes.** ERPNext and Frappe are unmodified. The only interception of ERPNext behaviour is one `override_whitelisted_methods` entry (asset scrapping, section 6).
 
 ## 2. Components
 
 | Component | Where | Purpose |
 |---|---|---|
-| TwoB Approval Rule (+ TwoB Approval Level) | `twob_core/twob_core/doctype/` | Configurable rule: company, document type, purpose (Submit / Dispose), currency scope, amount band, business unit (cost center), optional condition, priority, auto-post flag, ordered levels (role, optional named user). Versioned (track changes). |
+| TwoB Approval Rule (+ TwoB Approval Level) | `twob_core/twob_core/doctype/` | Configurable rule: company, document type, purpose (Submit / Cancel / Dispose / Post Payroll), closed-period role, currency scope, amount band, business unit (cost center), optional condition, priority, auto-post flag, ordered levels (role, optional named user). Versioned (track changes). |
 | TwoB Approval Request | same | One approval cycle for one document: status Pending → Approved / Rejected / Invalidated; current level; snapshot of the levels; SHA-256 fingerprint of the document; `posted_on` (single use). Written only by the engine. |
 | TwoB Approval Log | same | Append-only audit trail. Insert only by the engine; update and delete always refused. |
 | TwoB Security Settings | same (single) | Stock operations allowed per role; roles with chart-of-accounts authority. |
@@ -106,16 +106,16 @@ Each rule's levels apply in full. Rules are not merged.
   - **Warehouse:** warehouse roles must have at least one Warehouse permission, and every warehouse in the header and rows must be permitted.
   - **Operation type:** the Stock Entry Type must be allowed for the user's roles.
 - **Posted records**: submitted and cancelled financial documents, and all GL, payment-ledger and stock-ledger rows, cannot be deleted by anyone, Administrator included. Corrections are made by cancellation (reversal) or adjustment.
-- **Role separation**: saving a User that holds a 2B role together with any non-2B role (other than the automatic All, Guest and Desk User) is refused.
+- **Role separation** (D13): a User that holds a 2B role may additionally hold only the technical roles in `policy.json → technical_roles` (today `Desk User`) and the automatic All/Guest. Any standard ERPNext/Frappe business role is refused, both when an access change is requested and when the User is saved (section 12).
 
 ## 7. Configuration without code (deliverable 3)
 
 | What | Where in Desk | Who can change it |
 |---|---|---|
-| Approval rules: thresholds, levels, currency, business unit, conditions, auto-post | **TwoB Approval Rule** list and form (one rule per company × document type × band) | 2B System Administrator, 2B Company Administrator. Readable by CFO, Chief Accountant, Director, Auditor. |
-| Stock operations per role; chart-of-accounts authority roles | **TwoB Security Settings** | 2B System Administrator, 2B Company Administrator |
-| Company and warehouse scope of each user | **User Permission** | 2B System Administrator, 2B Company Administrator |
-| Who holds which 2B role | **User** → Roles | 2B System Administrator |
+| Approval rules: thresholds, levels, currency, business unit, conditions, auto-post | **TwoB Approval Rule** list and form (one rule per company × document type × purpose × band) | Edited by 2B System / Company Administrator; **effective only after activation by a second person** (System/Company Administrator or CFO), section 11. Readable by CFO, Chief Accountant, Director, Auditor. |
+| Stock operations per role; chart-of-accounts authority roles | **TwoB Security Settings** | Same dual control as rules |
+| Company and warehouse scope of each user | **TwoB Access Change** (request + approval by a different administrator) | 2B System Administrator, 2B Company Administrator (not for administrator roles) |
+| Who holds which 2B role | **TwoB Access Change** | Same; administrator roles only by 2B System Administrators |
 | Pending approvals | Report **TwoB Pending Approvals** (filter by company) | Approver roles |
 | Status and history of a document | Form → *Approval* menu: History / Send for approval / Approve / Reject; fields *Approval Status* and *Approval Request* | Anyone who can read the document |
 
@@ -124,6 +124,49 @@ The permission matrix itself is code-reviewed configuration (`policy.json`). It 
 ## 8. Extensibility
 
 - **New governed document types:** create a rule. Custom approval fields are added automatically, and the generic hooks cover any submittable doctype, including future 2B doctypes such as payroll once Frappe HR is installed.
-- **New actions** beyond Submit and Dispose (for example Cancel or Amend approval): add a purpose and a gate at that action's entry point, following the Dispose pattern.
+- **New actions** beyond Submit, Cancel, Dispose and Post Payroll (for example Restore asset or Amend): add a purpose and a gate at that action's entry point, following the Dispose pattern.
 - **New system posting routines:** add the routine to `SYSTEM_ORIGINS`, with a test.
 - **Notifications** (email, Telegram) can hook into the request log without changing the engine.
+
+## 9. Execution as the requester (D13)
+
+On final approval with auto-post, `_execute` re-validates the **requester's** rights at that moment (user enabled; the purpose's permission on the document: submit / cancel / write; plus Journal Entry submit for a disposal and Salary Slip submit for payroll posting), then switches the session to the requester, performs the action **without** `ignore_permissions`, and switches back. The approver's rights are never used, and nothing is posted with elevated rights. If the requester lost the right after requesting (for example a role removed by an access change), the final approval fails, the request stays Pending, and nothing is posted (tested). `request_approval` refuses a requester who does not hold the right in the first place.
+
+Rejected documents (Submit purpose) stay permanently blocked, also after edits. **Create corrected copy** (`create_corrected_copy`) makes a new draft whose `twob_supersedes` field references the rejected document; both documents get a `Corrected Copy` log entry. Rejected Cancel and Dispose requests also block the same action permanently.
+
+## 10. Cancellation approval (D14)
+
+- `before_cancel` / `on_cancel` hooks on every doctype. The posted financial, stock, asset and payroll document types in `CANCEL_GOVERNED` (JE, PE, PI, SI, POS Invoice, PR, DN, Stock Entry, Stock Reconciliation, LCV, Asset, Asset Value Adjustment, Asset Capitalization, Asset Repair, Period Closing Voucher, Exchange Rate Revaluation, Invoice Discounting, Subcontracting Receipt, Payroll Entry, Salary Slip, Expense Claim, Salary Structure Assignment, Additional Salary) can be cancelled only with an approved, unused, unchanged **Cancel** request. If no Cancel rule matches, cancellation is refused (fail closed).
+- **Mandatory reason**, stored on the request and in the log. **Separation of duties** as for posting: the requester (and the owner) cannot approve. **Levels** are configured per doctype, amount, company and cost center like any rule (reference: JE/PE/PI/SI Chief Accountant, ≥ 100m + CFO; stock Warehouse Manager + Chief Accountant; assets Chief Accountant + Director; payroll HR Manager + CFO).
+- **Reversal, not deletion:** `Accounts Settings → enable_immutable_ledger` is set by the policy applier, so ERPNext posts reversing GL rows dated on the cancellation date and keeps the original rows. Deletion of posted or cancelled records stays refused for everyone.
+- **Closed periods:** when the posting date is in a closed period (company `accounts_frozen_till_date`, a closed Accounting Period for the doctype, or a submitted Period Closing Voucher), the request gets one extra level: the rule's *closed period role* (default CFO). The requester must additionally pass ERPNext's own frozen-period check (`role_allowed_for_frozen_entries`, set to 2B Chief Accountant).
+- **Audit links:** request (`reason`, `closed_period`) → `Requested` / `Approved` / `Final Approval` log entries → `Cancelled` entry with the reason and the number of ledger rows after reversal, all on the original document; ERPNext links the reversal rows to the same voucher.
+- A change to an allowed-on-submit field invalidates an open Cancel request (`on_update_after_submit`).
+
+## 11. Dual control of configuration (gap 1)
+
+`twob_core/dual_control.py`. TwoB Approval Rule and TwoB Security Settings keep an **active configuration** (JSON snapshot) next to the editable draft. The engine (`_active_rules`, cached) and the guards (`active_settings()`) read only the active configuration. Saving an edit sets *Pending activation* and records the editor in `pending_changed_by`; engine-owned fields cannot be set by the client. `activate(doctype, name)` requires a 2B System Administrator, Company Administrator or CFO who is not among the pending editors; Administrator is refused. Every change and activation is logged (`Config Changed`, `Config Activated`). An active rule cannot be deleted. The first configuration of a new site is activated by a logged console bootstrap (`bootstrap_activate`, `Bootstrap` log entry).
+
+## 12. Access changes (gap 2) and role clarification (D13)
+
+`twob_core/access.py`. Role assignments on User and every User Permission change go through **TwoB Access Change**: `request_access_change` (reason mandatory; not for oneself; not by Administrator; least-privilege check on the resulting role set) → `approve_access_change` / `reject_access_change` by a different administrator who is neither the requester nor the affected user. Administrator roles can be requested and approved only by 2B System Administrators. Direct edits are refused by guards on User, User Permission, and Custom DocPerm/Role for 2B roles (the Role Permission Manager cannot change 2B rights; they come from `policy.json` on migrate). The first two administrators of a site are created by `bootstrap_admin` from the server console (logged). Technical roles (`Desk User`) give UI access only, no document rights; business authorization comes only from 2B roles and rules.
+
+## 13. Tamper-evident audit trail and DB access (gap 4)
+
+`twob_core/audit.py`. Each TwoB Approval Log entry stores `prev_hash` and `entry_hash = SHA-256(prev_hash + canonical entry)`; the last entry is read `FOR UPDATE`, so concurrent writers are serialized. `verify_chain()` (whitelisted, needs read on the log) recomputes the chain and reports changed and missing entries; a daily scheduler job logs an Error Log entry on failure. Tests prove that a direct SQL `UPDATE` or `DELETE` is detected. A database superuser could rewrite the whole chain consistently; anchoring the chain head outside the database is a production item (gap G24). At the DB layer the dev stack loads MariaDB `server_audit` (CONNECT, DDL, DML, DCL) for every DB user except the application users; root access is logged (tested).
+
+## 14. Administrator hardening (gap 3)
+
+Administrator cannot request or decide approvals, activate configuration or decide access changes, in a web request, in-process or in a background job (tested in the RQ worker). Every Administrator web session is logged (`Administrator Session`). With site config `twob_admin_web_access = "deny"` (production setting) login and every web/API request as Administrator are refused (`Administrator Session Refused` is logged). Site config is cached by the web workers: the setting takes effect after a backend restart. Console (`bench`) access remains the break-glass path and is outside the application (gap G4).
+
+## 15. Payroll (Frappe HR, local development only, D15)
+
+| Step | Control |
+|---|---|
+| Salary change (Salary Structure Assignment), Additional Salary | Submit rules: HR Manager + CFO / HR Manager |
+| Payroll Entry submit (creates **draft** slips only) | Submit rule: HR Manager (another than the requester) |
+| Posting the slips and the accrual Journal Entry (`submit_salary_slips`) | **Post Payroll** request on the submitted Payroll Entry: HR Manager + CFO. Its fingerprint covers every computed slip (employee, gross, deductions, net, payment days), so any recalculation invalidates it. Slip submission inside HRMS (`submit_salary_slips_for_employees`) and the accrual JE (`make_accrual_jv_entry`) are recognised system postings **only** under that approved, unused, matching request; the accrual JE marks it used. |
+| Salary Slip outside a payroll run | Submit rule: HR Manager + CFO |
+| Cancellation of payroll documents | Cancel rules: HR Manager + CFO |
+
+Without the Post Payroll approval, `submit_salary_slips` leaves every slip in draft and writes no ledger rows (HRMS catches the refusal per slip). HR roles have no ledger access; accountants, warehouse and sales roles cannot read salaries; CFO and Chief Accountant read only. HRMS rolls back its own transaction when slip creation fails; the engine then reports the payroll error recorded on the Payroll Entry instead of a misleading approval message.

@@ -1,6 +1,6 @@
 {
- "version": "1.0",
- "status": "Approved by PO 2026-12-11 (Approval & Permission Policy: Final Decisions); matrix v1.0 drafted by CTO",
+ "version": "1.1",
+ "status": "v1.0 approved by PO 2026-12-11 (D12); v1.1 per D13/D14/D15 2026-12-11",
  "legend": {
   "c": "create",
   "r": "read (+report, print)",
@@ -14,7 +14,9 @@
   "Approve/Reject are not DocPerms: they come from TwoB Approval Rule levels (see approval_authority).",
   "Submit permission never bypasses an approval rule: a governed document posts only with an Approved request.",
   "System Administrator is the 2B role '2B System Administrator'. Frappe's 'System Manager'/'Administrator' is break-glass only and cannot approve.",
-  "Every 2B role gets read on support_read master data; nothing else is granted."
+  "Every 2B role gets read on support_read master data; nothing else is granted.",
+  "A user with 2B roles may additionally hold only the technical roles listed in technical_roles (and the automatic All/Guest). Every other ERPNext/Frappe role is refused.",
+  "D13: an approved action executes as the requester with the requester's own rights; roles that initiate governed actions therefore hold Submit/Cancel, which never bypasses an approval rule."
  ],
  "roles": {
   "2B System Administrator": "Platform administration: users, roles, settings. No business posting, no approvals.",
@@ -27,8 +29,8 @@
   "2B Sales Manager": "Sales Manager: sales orders and sales invoice drafts; commercial-exception approvals.",
   "2B Warehouse Manager": "Warehouse Manager: stock documents in assigned warehouses; approves stock adjustments.",
   "2B Warehouse Staff": "Warehouse Staff: normal receipts, deliveries and transfers in assigned warehouses.",
-  "2B HR Manager": "HR Manager: employee master. Payroll approval once Frappe HR is installed (gap).",
-  "2B HR Staff": "HR Staff: employee master data entry.",
+  "2B HR Manager": "HR Manager: employee master, salary structures and assignments, payroll runs; approves payroll (another HR Manager than the requester), with the CFO for posting and salary changes.",
+  "2B HR Staff": "HR Staff: employee master data entry, draft payroll documents; no posting or approval.",
   "2B Auditor": "Auditor: read-only access to finance, stock, audit trail; export.",
   "2B Integration User": "Integration/API user: creates documents through the API under the same rules as people."
  },
@@ -61,7 +63,12 @@
   "Tax Category",
   "Bank Account",
   "Bank",
-  "Designation"
+  "Designation",
+  "Holiday List",
+  "Payroll Period",
+  "Income Tax Slab",
+  "Employee Grade",
+  "Branch"
  ],
  "matrix": {
   "Account": {
@@ -79,7 +86,7 @@
   "Journal Entry": {
    "2B Chief Financial Officer": "crwsx",
    "2B Chief Accountant": "crwsx",
-   "2B Accountant": "crw",
+   "2B Accountant": "crwsx",
    "2B Director": "r",
    "2B Company Administrator": "r",
    "2B Auditor": "re"
@@ -87,7 +94,7 @@
   "Payment Entry": {
    "2B Chief Financial Officer": "crwsx",
    "2B Chief Accountant": "crwsx",
-   "2B Accountant": "crw",
+   "2B Accountant": "crwsx",
    "2B Director": "r",
    "2B Company Administrator": "r",
    "2B Auditor": "re",
@@ -96,7 +103,7 @@
   "Purchase Invoice": {
    "2B Chief Financial Officer": "rwsx",
    "2B Chief Accountant": "crwsx",
-   "2B Accountant": "crws",
+   "2B Accountant": "crwsx",
    "2B Procurement Manager": "crw",
    "2B Director": "r",
    "2B Company Administrator": "r",
@@ -106,7 +113,7 @@
   "Sales Invoice": {
    "2B Chief Financial Officer": "rwsx",
    "2B Chief Accountant": "crwsx",
-   "2B Accountant": "crws",
+   "2B Accountant": "crwsx",
    "2B Sales Manager": "crw",
    "2B Director": "r",
    "2B Company Administrator": "r",
@@ -170,15 +177,15 @@
    "2B Auditor": "re"
   },
   "Asset": {
-   "2B Accountant": "crws",
+   "2B Accountant": "crwsx",
    "2B Chief Accountant": "crwsx",
    "2B Chief Financial Officer": "r",
-   "2B Director": "cr",
+   "2B Director": "crs",
    "2B Company Administrator": "r",
    "2B Auditor": "re"
   },
   "Asset Value Adjustment": {
-   "2B Accountant": "crws",
+   "2B Accountant": "crwsx",
    "2B Chief Accountant": "crwsx",
    "2B Chief Financial Officer": "r",
    "2B Director": "r",
@@ -295,7 +302,8 @@
    "2B HR Manager": "crw",
    "2B HR Staff": "crw",
    "2B Auditor": "r",
-   "2B Director": "r"
+   "2B Director": "r",
+   "2B Chief Financial Officer": "r"
   },
   "Department": {
    "2B HR Manager": "crw",
@@ -363,6 +371,56 @@
    "2B Chief Accountant": "r",
    "2B Chief Financial Officer": "r",
    "2B System Administrator": "r"
+  },
+  "Payroll Entry": {
+   "2B HR Manager": "crwsx",
+   "2B HR Staff": "crw",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "r",
+   "2B Auditor": "re"
+  },
+  "Salary Slip": {
+   "2B HR Manager": "crwsx",
+   "2B HR Staff": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "r",
+   "2B Auditor": "re"
+  },
+  "Salary Structure": {
+   "2B HR Manager": "crwsx",
+   "2B HR Staff": "r",
+   "2B Chief Financial Officer": "r",
+   "2B Auditor": "re"
+  },
+  "Salary Structure Assignment": {
+   "2B HR Manager": "crwsx",
+   "2B HR Staff": "crw",
+   "2B Chief Financial Officer": "r",
+   "2B Auditor": "re"
+  },
+  "Salary Component": {
+   "2B HR Manager": "crw",
+   "2B HR Staff": "r",
+   "2B Chief Accountant": "r",
+   "2B Auditor": "r"
+  },
+  "Additional Salary": {
+   "2B HR Manager": "crwsx",
+   "2B HR Staff": "crw",
+   "2B Chief Financial Officer": "r",
+   "2B Auditor": "re"
+  },
+  "Payroll Settings": {
+   "2B HR Manager": "rw",
+   "2B Auditor": "r"
+  },
+  "TwoB Access Change": {
+   "2B System Administrator": "r",
+   "2B Company Administrator": "r",
+   "2B Auditor": "re"
   }
- }
+ },
+ "technical_roles": [
+  "Desk User"
+ ]
 }

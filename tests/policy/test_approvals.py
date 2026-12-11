@@ -166,7 +166,7 @@ def test_wrong_role_and_administrator_cannot_approve(admin, s, setup):
 	assert docstatus(admin, "Payment Entry", pe) == 0
 
 
-def test_rejected_document_cannot_be_posted_or_rerequested_unchanged(admin, s, setup):
+def test_rejected_document_cannot_be_posted_or_rerequested(admin, s, setup):
 	pe = payment(s["accountant"], setup)
 	r = request(s["accountant"], "Payment Entry", pe)
 	denied(reject, s["accountant2"], r["request"])  # no authority to reject either
@@ -179,14 +179,25 @@ def test_rejected_document_cannot_be_posted_or_rerequested_unchanged(admin, s, s
 	assert logs(admin, "Payment Entry", pe) == ["Requested", "Rejected"]
 
 
-def test_rejected_then_reduced_below_threshold_stays_blocked(admin, s, setup):
+def test_rejected_document_is_permanently_blocked_and_corrected_as_new_document(admin, s, setup):
+	"""D13: a rejected document can be neither edited, re-requested nor posted; the correction is a
+	new draft that references it."""
 	pi = purchase_invoice(s["accountant"], 20_000_000)
 	r = request(s["accountant"], "Purchase Invoice", pi)
 	reject(s["chief"], r["request"])
 	doc = s["accountant"].get("Purchase Invoice", pi)
-	doc["items"][0]["rate"] = 5_000_000  # below every threshold now
-	s["accountant"].update("Purchase Invoice", pi, {"items": doc["items"]})
+	doc["items"][0]["rate"] = 5_000_000  # an edit below every threshold is refused
+	denied(s["accountant"].update, "Purchase Invoice", pi, {"items": doc["items"]}, exc=APPROVAL)
+	denied(request, s["accountant"], "Purchase Invoice", pi, exc=APPROVAL)
 	denied(s["accountant"].submit, "Purchase Invoice", pi, exc=APPROVAL)
+	new = s["accountant"].call("twob_core.approvals.engine.create_corrected_copy", doctype="Purchase Invoice", name=pi)["name"]
+	assert admin.get("Purchase Invoice", new)["twob_supersedes"] == pi
+	assert "Corrected Copy" in logs(admin, "Purchase Invoice", pi)
+	r2 = request(s["accountant"], "Purchase Invoice", new)  # the new document goes through approval normally
+	approve(s["chief"], r2["request"])
+	assert docstatus(admin, "Purchase Invoice", new) == 1
+	assert docstatus(admin, "Purchase Invoice", pi) == 0
+
 
 
 def test_pending_document_cannot_be_posted(admin, s, setup):
@@ -266,13 +277,7 @@ def test_engine_records_cannot_be_forged_or_altered(admin, s, setup):
 
 
 def test_material_change_after_approval_invalidates_and_restarts(admin, s, setup):
-	# a rule that does not post automatically leaves a window between approval and posting
-	rule = "TBT PI manual post"
-	if not admin.exists("TwoB Approval Rule", [["name", "=", rule]]):
-		admin.insert({"doctype": "TwoB Approval Rule", "rule_name": rule, "company": COMPANY,
-		              "document_type": "Purchase Invoice", "priority": 50, "min_amount": 0,
-		              "condition": "doc.bill_no and doc.bill_no.startswith('MANUAL')", "submit_on_final_approval": 0,
-		              "levels": [{"approver_role": "2B Chief Accountant"}]})
+	# rule "TBT PI manual post" (conftest) does not post automatically: a window between approval and posting
 	pi = s["accountant"].insert({"doctype": "Purchase Invoice", "company": COMPANY, "supplier": "C3 Supplier",
 	                             "posting_date": "2026-12-10", "set_posting_time": 1, "bill_no": uniq("MANUAL"),
 	                             "items": [{"item_code": "C3-SERVICE", "qty": 1, "rate": 3_000_000}]})["name"]
@@ -308,7 +313,10 @@ def test_change_while_pending_restarts_approval_chain(admin, s, setup):
 def test_integration_user_follows_the_same_rules(admin, s, setup):
 	pe = payment(s["api"], setup)
 	denied(s["api"].submit, "Payment Entry", pe)
-	r = request(s["api"], "Payment Entry", pe)
+	# the integration user has no Submit right, so it cannot be the requester either (D13);
+	# an accountant reviews the draft and requests approval
+	denied(request, s["api"], "Payment Entry", pe)
+	r = request(s["accountant"], "Payment Entry", pe)
 	denied(approve, s["api"], r["request"])
 	approve(s["chief"], r["request"])
 	assert docstatus(admin, "Payment Entry", pe) == 1
@@ -317,7 +325,6 @@ def test_integration_user_follows_the_same_rules(admin, s, setup):
 def test_posted_financial_records_cannot_be_deleted_or_edited(admin, s, setup):
 	pe = payment(s["accountant"], setup, ptype="Receive")
 	s["chief"].submit("Payment Entry", pe)
-	s["chief"].call("frappe.client.cancel", doctype="Payment Entry", name=pe)
 	for who in (admin, s["chief"], s["cfo"]):
 		denied(who.call, "frappe.client.delete", doctype="Payment Entry", name=pe)
 	g = admin.get_list("GL Entry", [["voucher_no", "=", pe]], ["name"], limit=1)[0]["name"]
@@ -336,3 +343,39 @@ def test_pending_dashboard_shows_only_decidable_requests(admin, s, setup):
 	assert r["request"] in json.dumps(rep["result"])
 	approve(s["chief"], r["request"])
 	assert r["request"] not in mine("chief2")
+
+
+def test_requester_without_posting_right_cannot_request(admin, s, setup):
+	"""D13: the action executes with the requester's rights, so a requester must hold them."""
+	pi = purchase_invoice(s["procurement"], 20_000_000)  # Procurement drafts invoices but cannot post
+	e = denied(request, s["procurement"], "Purchase Invoice", pi)
+	assert "submit" in e.message.lower()
+
+
+def test_requester_rights_are_revalidated_at_posting_time(admin, s, setup, users):
+	"""D13: if the requester lost the right between request and final approval, nothing is posted and
+	the approval is not recorded; the approver's rights are never used instead."""
+	from policy_lib import access_change, DOMAIN, PWD
+	from frappe_client import Frappe
+
+	email = f"tmp.requester@{DOMAIN}"
+	if not s["sysadmin"].exists("User", [["name", "=", email]]):
+		s["sysadmin"].insert({"doctype": "User", "email": email, "first_name": "tmp", "send_welcome_email": 0,
+		                      "new_password": PWD, "user_type": "System User"})
+	roles = {r["role"] for r in admin.get("User", email)["roles"]}
+	if "2B Accountant" not in roles:
+		access_change(s["sysadmin"], s["sysadmin2"], email, add_roles=["2B Accountant"],
+		              add_permissions=[] if admin.exists("User Permission", [["user", "=", email]])
+		              else [{"allow": "Company", "for_value": COMPANY}])
+	tmp = Frappe(user=email, pwd=PWD)
+	pe = payment(tmp, setup)
+	r = request(tmp, "Payment Entry", pe)
+	access_change(s["sysadmin"], s["sysadmin2"], email, reason="role withdrawn", remove_roles=["2B Accountant"])
+	e = denied(approve, s["chief"], r["request"])
+	assert "right" in e.message.lower()
+	assert docstatus(admin, "Payment Entry", pe) == 0 and not gl(admin, pe)
+	assert status(s["auditor"], "Payment Entry", pe)["latest"]["status"] == "Pending"
+	access_change(s["sysadmin"], s["sysadmin2"], email, reason="role restored", add_roles=["2B Accountant"])
+	approve(s["chief"], r["request"])
+	pe_doc = admin.get("Payment Entry", pe)
+	assert pe_doc["docstatus"] == 1 and pe_doc["modified_by"] == email  # posted as the requester

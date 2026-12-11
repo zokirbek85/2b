@@ -58,10 +58,28 @@ def users(admin, company):
 	for u, roles in USERS.items():
 		email = f"{u}@c3.test"
 		if not admin.exists("User", [["name", "=", email]]):
-			admin.insert({"doctype": "User", "email": email, "first_name": u.title(), "send_welcome_email": 0,
-			              "new_password": PWD, "user_type": "System User", "roles": [{"role": r} for r in roles]})
+			base = {"doctype": "User", "email": email, "first_name": u.title(), "send_welcome_email": 0,
+			        "new_password": PWD, "user_type": "System User"}
+			try:  # ERPNext without 2B (vanilla control site): roles are assigned directly
+				admin.insert({**base, "roles": [{"role": r} for r in roles]})
+			except FrappeError as e:
+				# 2B site: role assignments need a dual-authorized access change (Sprint 1.2)
+				if "access change" not in e.message:
+					raise
+				_grant_by_access_change(admin, base, roles)
 		out[u] = email
 	return out
+
+
+def _grant_by_access_change(admin, base, roles):
+	from frappe_client import SITE
+	from policy_lib import BOOTSTRAP_ADMINS, DOMAIN, access_change, bench_execute
+
+	for key in BOOTSTRAP_ADMINS:
+		bench_execute(SITE, "twob_core.access.bootstrap_admin", email=f"{key}@{DOMAIN}", first_name=key, password=PWD)
+	sa1, sa2 = (Frappe(user=f"{k}@{DOMAIN}", pwd=PWD) for k in BOOTSTRAP_ADMINS)
+	sa1.insert(base)
+	access_change(sa1, sa2, base["email"], reason="C3 test user (standard ERPNext roles, non-2B user)", add_roles=roles)
 
 
 @pytest.fixture(scope="module")

@@ -14,6 +14,13 @@ after_migrate = "twob_core.setup.policy.after_migrate"
 
 app_include_js = ["/assets/twob_core/js/twob_approval.js"]
 
+# Administrator hardening: every Administrator web session is audited; refused when
+# site config twob_admin_web_access = "deny"
+on_session_creation = "twob_core.access.on_session_creation"
+auth_hooks = ["twob_core.access.deny_admin_requests"]
+
+scheduler_events = {"daily": ["twob_core.audit.daily_verify"]}
+
 doc_events = {
 	"*": {
 		"validate": "twob_core.approvals.engine.on_validate",
@@ -27,7 +34,9 @@ doc_events = {
 			"twob_core.approval.check_submit_allowed",
 			"twob_core.approvals.engine.check_submit",
 		],
-		"on_cancel": "twob_core.approvals.engine.on_cancel",
+		# D14: cancellation (reversal) of posted documents needs an approved Cancel request
+		"before_cancel": "twob_core.approvals.engine.check_cancel",
+		"on_cancel": "twob_core.approvals.engine.check_cancel",
 		"on_update_after_submit": "twob_core.approvals.engine.on_update_after_submit",
 		"on_trash": "twob_core.guards.block_posted_delete",
 	},
@@ -35,7 +44,16 @@ doc_events = {
 		"validate": "twob_core.guards.validate_account",
 		"on_trash": "twob_core.guards.protect_account_delete",
 	},
-	"User": {"validate": "twob_core.guards.enforce_role_separation"},
+	"User": {"validate": "twob_core.access.guard_user_roles"},
+	"User Permission": {
+		"validate": "twob_core.access.guard_user_permission",
+		"on_trash": "twob_core.access.guard_user_permission",
+	},
+	"Custom DocPerm": {
+		"validate": "twob_core.access.guard_policy_perms",
+		"on_trash": "twob_core.access.guard_policy_perms",
+	},
+	"Role": {"validate": "twob_core.access.guard_policy_perms", "on_trash": "twob_core.access.guard_policy_perms"},
 	"Stock Entry": {"validate": "twob_core.guards.validate_stock_scope"},
 	"Stock Reconciliation": {"validate": "twob_core.guards.validate_stock_scope"},
 	"Purchase Receipt": {"validate": "twob_core.guards.validate_stock_scope"},
