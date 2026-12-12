@@ -26,19 +26,24 @@ doc_events = {
 		"validate": "twob_core.approvals.engine.on_validate",
 		# ADR-0001 C3 + approval policy: checked early (before_submit) and again in on_submit, in the
 		# same transaction, so a failure rolls back any ledger rows already written.
+		# D18: Administrator never submits / posts / cancels business documents (checked first)
 		"before_submit": [
+			"twob_core.admin_policy.block_admin_business_action",
 			"twob_core.approval.check_submit_allowed",
 			"twob_core.approvals.engine.check_submit",
 		],
 		"on_submit": [
 			"twob_core.approval.check_submit_allowed",
 			"twob_core.approvals.engine.check_submit",
+			"twob_core.emergency.audit_admin_write",
 		],
 		# D14: cancellation (reversal) of posted documents needs an approved Cancel request
-		"before_cancel": "twob_core.approvals.engine.check_cancel",
-		"on_cancel": "twob_core.approvals.engine.check_cancel",
-		"on_update_after_submit": "twob_core.approvals.engine.on_update_after_submit",
-		"on_trash": "twob_core.guards.block_posted_delete",
+		"before_cancel": ["twob_core.admin_policy.block_admin_business_action", "twob_core.approvals.engine.check_cancel"],
+		"on_cancel": ["twob_core.approvals.engine.check_cancel", "twob_core.emergency.audit_admin_write"],
+		"before_update_after_submit": "twob_core.admin_policy.block_admin_business_action",
+		"on_update_after_submit": ["twob_core.approvals.engine.on_update_after_submit", "twob_core.emergency.audit_admin_write"],
+		"on_update": "twob_core.emergency.audit_admin_write",  # D18: Administrator writes are recorded
+		"on_trash": ["twob_core.guards.block_posted_delete", "twob_core.emergency.audit_admin_write"],
 	},
 	"Account": {
 		"validate": "twob_core.guards.validate_account",

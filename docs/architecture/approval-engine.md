@@ -165,6 +165,24 @@ Rejected documents (Submit purpose) stay permanently blocked, also after edits. 
 
 Administrator cannot request or decide approvals, activate configuration or decide access changes, in a web request, in-process or in a background job (tested in the RQ worker). Every Administrator web session is logged (`Administrator Session`). With site config `twob_admin_web_access = "deny"` (production setting) login and every web/API request as Administrator are refused (`Administrator Session Refused` is logged). Site config is cached by the web workers: the setting takes effect after a backend restart. Console (`bench`) access remains the break-glass path and is outside the application (gap G4).
 
+## 14a. Administrator never performs business actions; emergency access (D18, 2026-12-12)
+
+- **Ban** (`twob_core/admin_policy.py`, `doc_events["*"]` `before_submit` (first hook), `before_cancel`, `before_update_after_submit`): Administrator and Guest cannot submit, post, cancel or change after submission any **business document**. A business document is any submittable type of the modules Accounts, Assets, Buying, Selling, Stock, Manufacturing, Subcontracting, Projects, CRM, Maintenance, Quality Management, Regional, HR and Payroll, plus every governed or cancel-governed type and Transaction Deletion Record (about 130 types on the dev site). The ban applies on every path: REST, the Desk form, the console, background jobs and the scheduler.
+- **Exceptions:**
+  - install, migrate and patch;
+  - system postings recognised by the engine (`SYSTEM_ORIGINS` / payroll origins), whose approval the engine checks;
+  - technical documents that the scheduler submits as Administrator (`TECHNICAL_DOCTYPES`: reposting, deferred-accounting runs, payment-reconciliation runs, BOM update log, leave ledger).
+- **Audit:** each refused attempt is written as "Administrator Action Refused" once the caller's transaction ends (rollback or commit). The entry names the context: web, console or background job.
+- **Approvals:** Administrator cannot request, approve or execute an approved action (§9, §14).
+- **Chart of accounts:** Administrator has no chart authority. Only roles starting with "2B " in the chart-authority setting count; `System Manager` is ignored.
+- **Recording of Administrator writes:** every document Administrator writes (insert, update, delete, submit, cancel) from the console or the web goes into the hash chain as "Administrator Action". Scheduler jobs, install and migrate are not recorded.
+- **Emergency window** (`twob_core/emergency.py`):
+  - Opened with `start(operator, reason, ticket)` and closed with `finish(summary)`, only from the server console as Administrator. It is refused over the web and in jobs. One window per console process.
+  - Operator, ticket and a reason of at least 20 characters are mandatory.
+  - "Emergency Access Started", one "Emergency Action" per document written, and "Emergency Access Finished" (with the action count) are written to the hash chain.
+  - The daily integrity check reports any window that was never finished.
+  - **The window grants nothing:** every business control, approval, dual control and access guard stays in force inside it. This is tested.
+
 ## 15. Payroll (Frappe HR, local development only, D15)
 
 | Step | Control |

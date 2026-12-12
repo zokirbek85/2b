@@ -15,6 +15,7 @@ from frappe_client import SITE, FrappeError
 from policy_lib import COMPANY, approve, bench_execute, denied, docstatus, request, uniq
 
 APPROVAL = "ApprovalRequiredError"
+ADMIN = "AdminBusinessActionError"  # D18: refused before any approval check
 SELF = "SelfApprovalError"
 PERIOD = {"start_date": "2026-12-01", "end_date": "2026-12-31", "posting_date": "2026-12-10"}
 
@@ -87,7 +88,7 @@ def journal_of(admin, pe):
 def test_payroll_entry_needs_approval_and_creates_draft_slips_only(admin, s, masters):
 	pe, emps = payroll(s, admin, masters)
 	denied(s["hrm"].submit, "Payroll Entry", pe, exc=APPROVAL)
-	denied(admin.submit, "Payroll Entry", pe, exc=APPROVAL)
+	denied(admin.submit, "Payroll Entry", pe, exc=ADMIN)
 	r = request(s["hrm"], "Payroll Entry", pe)
 	denied(approve, s["hrm"], r["request"], exc=SELF)
 	denied(approve, s["hrs"], r["request"])  # HR staff is not an approver
@@ -136,8 +137,8 @@ def test_full_payroll_to_ledger_after_post_payroll_approval(admin, s, masters):
 def test_salary_slip_cannot_be_posted_directly(admin, s, masters):
 	pe, _e = run_payroll(s, admin, masters, bases=(9_000_000,))
 	slip = slips(admin, pe)[0]["name"]
-	for sess in (s["hrm"], admin):
-		denied(sess.submit, "Salary Slip", slip, exc=APPROVAL)
+	for sess, exc in ((s["hrm"], APPROVAL), (admin, ADMIN)):
+		denied(sess.submit, "Salary Slip", slip, exc=exc)
 	assert docstatus(admin, "Salary Slip", slip) == 0
 	denied(admin.call, "run_doc_method", dt="Payroll Entry", dn=pe, method="make_accrual_jv_entry")
 
@@ -189,8 +190,8 @@ def test_payroll_cancellation_needs_approval(admin, s, masters):
 	approve(s["cfo"], r["request"])
 	slip = slips(admin, pe)[0]["name"]
 	je = journal_of(admin, pe)
-	for sess in (s["hrm"], admin):
-		denied(sess.call, "frappe.client.cancel", doctype="Salary Slip", name=slip, exc=APPROVAL)
+	for sess, exc in ((s["hrm"], APPROVAL), (admin, ADMIN)):
+		denied(sess.call, "frappe.client.cancel", doctype="Salary Slip", name=slip, exc=exc)
 		denied(sess.call, "frappe.client.cancel", doctype="Payroll Entry", name=pe, exc=APPROVAL)
 	denied(s["chief"].call, "frappe.client.cancel", doctype="Journal Entry", name=je, exc=APPROVAL)
 	e = denied(request, s["hrm"], "Payroll Entry", pe, "Cancel", None, exc="ValidationError")

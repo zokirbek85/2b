@@ -53,6 +53,10 @@ def verify_chain():
 
 def daily_verify():
 	res = verify_chain()
+	from twob_core.emergency import open_windows
+
+	if open_windows():
+		frappe.log_error(title="2B emergency access window not finished", message=json.dumps(open_windows()))
 	if not res["ok"]:
 		frappe.log_error(title="2B audit trail integrity failure", message=json.dumps(res, indent=1))
 

@@ -27,7 +27,7 @@ Policy status: v1.0 approved by PO 2026-12-11 (D12); v1.1 per D13/D14/D15 2026-1
 | Aud | 2B Auditor | Auditor: read-only access to finance, stock, audit trail; export. |
 | API | 2B Integration User | Integration/API user: creates documents through the API under the same rules as people. |
 
-Frappe's built-in `Administrator` / `System Manager` is break-glass only. It is not one of the 14 policy roles, it cannot approve, and it cannot post a governed document without approval.
+Frappe's built-in `Administrator` / `System Manager` is break-glass only. It is not one of the 14 policy roles, it cannot approve, and (D18, 2026-12-12) it cannot submit, post, cancel or change after submission **any** business document, approved or not. It also has no chart-of-accounts authority. Emergency technical work runs in a console-only emergency window that is recorded in the audit trail and bypasses no business control ([approval-engine.md §14a](../architecture/approval-engine.md)).
 
 ## 2. Role × document type × action
 
