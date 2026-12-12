@@ -14,7 +14,7 @@ stays in Phase 4.
 | B3: end-to-end approved payroll cancellation (atomic; slips kept; immutable-ledger reversal; failure injection at 3 points; manual-cancel path) | Implemented and tested (twice in a row) | `482ff96` | `evidence/sprint-1.3/b3-test-run.txt` |
 | PO posting rules of 2026-12-12: company and role checked; Administrator never executes an approval; requester, approvers and executor logged separately; a change requires re-approval; duplicate posting blocked | Implemented and tested | `482ff96` | tests listed below |
 | Large-payroll measurement | Measured (50 to 1000 slips) | `482ff96` | `evidence/sprint-1.3/payroll-scale.jsonl`, [proposal](../architecture/payroll-background-posting.md) |
-| D18: Administrator never performs business actions; emergency access window | Implemented and tested (twice in a row) | see `git log` (D18 commit) | `evidence/sprint-1.3/d18-test-run.txt` |
+| D18: Administrator never performs business actions; emergency access window | Implemented and tested (twice in a row) | `b23d31b` | `evidence/sprint-1.3/d18-test-run.txt` |
 | Atomic background-job posting | **Deferred** (D19, 2026-12-12): re-evaluate after B4 at 1000 / 2000 / 5000 slips | – | [payroll-background-posting.md](../architecture/payroll-background-posting.md) |
 | B4: Uzbek payroll components (verified legislation, effective-dated) | Not implemented | – | Needs accountant-confirmed rates (G22) |
 | B5: payroll confidentiality and role restrictions (full review) | Partially implemented (Sprint 1.2 permission tests) | – | `test_payroll_permissions_are_separated` |
