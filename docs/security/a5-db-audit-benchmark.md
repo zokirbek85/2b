@@ -1,6 +1,9 @@
 # A5: database audit of all DB users (MariaDB 11.8): inventory, coverage, benchmark
 
 Status: **measurement and analysis only** (PO decisions D20 and D21, 2026-12-12).
+
+> **Update 2026-12-12 (D22):** the recommended A5 configuration and REVOKE EVENT were rolled out to the
+> **dev** stack and tested: see [a5-dev-rollout.md](a5-dev-rollout.md). The temporary bench was removed afterwards.
 - The permanent A5 configuration is **not** applied. It needs a separate PO decision.
 - The dev stack, the PoC stacks, production and other projects were not changed.
 - All measurements ran in the temporary environment `twob-a5-bench`, which used a copy of the dev

@@ -19,7 +19,11 @@ app_include_js = ["/assets/twob_core/js/twob_approval.js"]
 on_session_creation = "twob_core.access.on_session_creation"
 auth_hooks = ["twob_core.access.deny_admin_requests"]
 
-scheduler_events = {"daily": ["twob_core.audit.daily_verify"]}
+scheduler_events = {
+	"daily": ["twob_core.audit.daily_verify"],
+	# A5: MariaDB audit configuration drift (EVENT privilege, plugin variables)
+	"hourly": ["twob_core.db_audit.scheduled_check"],
+}
 
 doc_events = {
 	"*": {

@@ -1,0 +1,23 @@
+A5 monitor (twob_core.db_audit.check) on dev BEFORE the rollout, 2026-12-12:
+ok = False
+ - server_audit load option is 'ON', expected FORCE_PLUS_PERMANENT
+ - server_audit_events is ['CONNECT', 'QUERY_DCL', 'QUERY_DDL', 'QUERY_DML'], expected ['CONNECT', 'QUERY_DCL', 'QUERY_DDL', 'QUERY_DML_NO_SELECT']
+ - server_audit_excl_users is '_d7a347acb5210d48,_65adf7b311889508', expected ''
+ - server_audit_query_log_limit is '1024', expected '65535'
+ - the application DB user has the EVENT privilege again (EVENT DDL is not audited)
+
+A5 monitor on dev AFTER the rollout (db container recreated), 2026-12-12:
+ok = True problems = []
+{
+ "variables": {
+  "event_scheduler": "OFF",
+  "server_audit_events": "CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT",
+  "server_audit_excl_users": "",
+  "server_audit_logging": "ON",
+  "server_audit_query_log_limit": "65535"
+ },
+ "plugin_status": "ACTIVE",
+ "plugin_load_option": "FORCE_PLUS_PERMANENT",
+ "app_user_has_event_privilege": false,
+ "events_in_schema": []
+}
