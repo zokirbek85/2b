@@ -8,6 +8,9 @@ Injection points:
   salary_slip.before_submit   a salary slip fails while it is being submitted (name = slip)
   payroll.accrual_on_submit   the payroll accrual entry fails after its ledger rows were written (name = payroll entry)
   payroll.before_mark_used    everything was posted, then a failure before the approval is consumed (name = payroll entry)
+  payroll_cancel.after_slip   a payroll cancellation fails after this slip was cancelled (name = slip)
+  payroll_cancel.journal_on_cancel  a payroll journal entry fails after its reversal rows were written (name = payroll entry)
+  payroll_cancel.before_log   everything was cancelled and verified, then a failure (name = payroll entry)
 """
 
 import frappe

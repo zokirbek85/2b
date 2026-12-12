@@ -25,6 +25,22 @@ def posting_in_progress(payroll_entry: str | None) -> bool:
 	return bool(payroll_entry) and frappe.flags.twob_posting_payroll == payroll_entry
 
 
+def cancellation_in_progress(payroll_entry: str | None) -> bool:
+	"""True while cancel_payroll() is cancelling this Payroll Entry (server-side flag)."""
+	return bool(payroll_entry) and frappe.flags.twob_cancelling_payroll == payroll_entry
+
+
+def _who(req, executed_by: str | None) -> str:
+	from twob_core.approvals import engine
+
+	p = engine.parties(req)
+	runner = frappe.session.user
+	executed_by = executed_by or runner
+	via = "" if executed_by == runner else _(" with the rights of {0}").format(runner)
+	return _("Requested by {0}; approved by {1}; executed by {2}{3}.").format(
+		p["requested_by"], ", ".join(p["approved_by"]) or "-", executed_by, via)
+
+
 def payroll_journal_entries(payroll_entry: str) -> list[str]:
 	return sorted(set(frappe.get_all(
 		"Journal Entry Account",
@@ -33,7 +49,7 @@ def payroll_journal_entries(payroll_entry: str) -> list[str]:
 	)))
 
 
-def post_payroll(payroll_entry: str, request: str) -> dict:
+def post_payroll(payroll_entry: str, request: str, executed_by: str | None = None) -> dict:
 	"""Post all salary slips and the accrual entry of an approved payroll, all or nothing.
 
 	Runs with the permissions of the current session user (the engine switches to the requester).
@@ -95,8 +111,8 @@ def post_payroll(payroll_entry: str, request: str) -> dict:
 	pe.db_set({"salary_slips_submitted": 1, "status": "Submitted", "error_message": ""})
 	req.posted_on = now_datetime()
 	engine._save_request(req)
-	engine._log("Posted", req, comment=_("Payroll posted atomically: {0} salary slips, journal entries {1}").format(
-		len(slips), ", ".join(jes)))
+	engine._log("Posted", req, user=executed_by, comment=_("Payroll posted atomically: {0} salary slips, journal entries {1}. {2}").format(
+		len(slips), ", ".join(jes), _who(req, executed_by)))
 	pe.email_salary_slip(submitted)
 	return {"payroll_entry": pe.name, "salary_slips": [s.name for s in slips], "journal_entries": jes}
 
@@ -107,7 +123,7 @@ def run_posting(payroll_entry: str, request: str, decided_by: str | None = None)
 	from twob_core.approvals import engine
 
 	try:
-		return post_payroll(payroll_entry, request)
+		return post_payroll(payroll_entry, request, executed_by=decided_by)
 	except Exception as e:
 		frappe.db.rollback()
 		reason = frappe.utils.strip_html(str(e))[:500] or type(e).__name__
@@ -132,3 +148,80 @@ def post_approved_payroll(payroll_entry: str):
 	req = engine.payroll_posting_request(pe.name)
 	engine.assert_requester_can_execute(user, pe, "Post Payroll")
 	return run_posting(pe.name, req.name, decided_by=user)
+
+
+# --------------------------------------------------------------------------- cancellation (B3)
+
+def cancel_payroll(pe) -> dict:
+	"""Cancel a posted payroll under its approved cancellation request, all or nothing.
+
+	Frappe HR's Payroll Entry cancellation cancels every slip and the payroll journal entries; on
+	2B it runs synchronously in one transaction (never as a background job), posted slips are kept
+	as cancelled records (overrides/payroll.py), and ERPNext's immutable ledger adds reversal rows
+	dated on the cancellation date while the original rows stay. Afterwards the result is verified;
+	any error raises and rolls everything back."""
+	from twob_core.approvals import engine
+	from twob_core.testing import maybe_fail
+
+	req = engine._require_approved(pe, "Cancel")
+	if not req:
+		frappe.throw(_("Cancelling payroll {0} requires an approved cancellation request.").format(pe.name),
+		             engine.ApprovalRequiredError)
+	posted = frappe.get_all("Salary Slip", filters={"payroll_entry": pe.name, "docstatus": 1}, pluck="name")
+	jes = frappe.get_all("Journal Entry Account", filters={"reference_type": "Payroll Entry", "reference_name": pe.name,
+	                     "docstatus": 1}, pluck="parent", distinct=True)
+	gl_before = {j: frappe.db.count("GL Entry", {"voucher_type": "Journal Entry", "voucher_no": j}) for j in jes}
+
+	prev = frappe.flags.twob_cancelling_payroll
+	frappe.flags.twob_cancelling_payroll = pe.name
+	try:
+		pe._cancel()  # Frappe HR's synchronous path; its >50-slip background variant is never used on 2B
+	finally:
+		frappe.flags.twob_cancelling_payroll = prev
+
+	problems = []
+	for name in posted:
+		if frappe.db.get_value("Salary Slip", name, "docstatus") != 2:
+			problems.append(_("slip {0} not cancelled or missing").format(name))
+	for j in jes:
+		if frappe.db.get_value("Journal Entry", j, "docstatus") != 2:
+			problems.append(_("journal entry {0} not cancelled").format(j))
+		rows = frappe.get_all("GL Entry", filters={"voucher_type": "Journal Entry", "voucher_no": j},
+		                      fields=["account", "debit", "credit"])
+		if len(rows) != 2 * gl_before[j]:
+			problems.append(_("journal entry {0}: {1} ledger rows, expected originals plus reversals ({2})").format(
+				j, len(rows), 2 * gl_before[j]))
+		if abs(sum(flt(r.debit) - flt(r.credit) for r in rows)) > 0.005:
+			problems.append(_("journal entry {0}: reversal does not net to zero").format(j))
+	if frappe.db.get_value("Payroll Entry", pe.name, "docstatus") != 2:
+		problems.append(_("payroll entry not cancelled"))
+	if problems:
+		frappe.throw(_("Payroll {0} was not cancelled completely ({1}). Nothing was cancelled.").format(
+			pe.name, "; ".join(problems)), title=_("Payroll not cancelled"))
+	maybe_fail("payroll_cancel.before_log", pe.name)
+	req = frappe.get_doc(engine.REQ, req.name)
+	reversal_rows = sum(gl_before.values())
+	engine._log("Cancelled", req, user=frappe.flags.twob_approver or frappe.session.user, comment=_(
+		"Reason: {0}. Payroll cancelled atomically: {1} salary slips kept as cancelled, journal entries {2} reversed "
+		"({3} reversal ledger rows; original rows kept). {4}").format(
+		req.reason, len(posted), ", ".join(jes) or "-", reversal_rows,
+		_who(req, frappe.flags.twob_approver)))
+	return {"payroll_entry": pe.name, "salary_slips": posted, "journal_entries": jes}
+
+
+def run_cancellation(pe) -> dict:
+	"""cancel_payroll, and on any failure: roll back, record "Cancellation Failed" (committed on its
+	own) and re-raise. The cancellation approval is not consumed."""
+	from twob_core.approvals import engine
+
+	user = frappe.flags.twob_approver or frappe.session.user
+	try:
+		return cancel_payroll(pe)
+	except Exception as e:
+		frappe.db.rollback()
+		reason = frappe.utils.strip_html(str(e))[:500] or type(e).__name__
+		req = engine.latest_request("Payroll Entry", pe.name, "Cancel")
+		engine.log_event("Cancellation Failed", ("Payroll Entry", pe.name), user=user, request=req.name if req else None,
+		                 comment=_("Nothing was cancelled and the approval was not used: {0}").format(reason))
+		frappe.db.commit()
+		raise

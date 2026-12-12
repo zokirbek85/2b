@@ -41,6 +41,7 @@ USERS = {
 	"api": (["2B Integration User"], {"Company": [COMPANY]}),
 	"accountant_tb2": (["2B Accountant"], {"Company": [COMPANY2]}),
 	"director_tb2": (["2B Director"], {"Company": [COMPANY2]}),
+	"hrm_tb2": (["2B HR Manager"], {"Company": [COMPANY2]}),
 }
 
 # unique per run and per process: consecutive runs started seconds apart must not reuse names

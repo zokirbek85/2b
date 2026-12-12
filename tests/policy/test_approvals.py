@@ -295,6 +295,7 @@ def test_material_change_after_approval_invalidates_and_restarts(admin, s, setup
 	assert [q["status"] for q in st["requests"]][:2] == ["Pending", "Invalidated"]
 	denied(s["accountant"].submit, "Purchase Invoice", pi, exc=APPROVAL)
 	approve(s["chief"], st["latest"]["name"])
+	denied(admin.submit, "Purchase Invoice", pi, exc=APPROVAL)  # Administrator never executes an approval (PO 2026-12-12)
 	s["accountant"].submit("Purchase Invoice", pi)  # approved and unchanged: requester may post
 	assert docstatus(admin, "Purchase Invoice", pi) == 1
 	assert logs(admin, "Purchase Invoice", pi) == ["Requested", "Final Approval", "Invalidated", "Requested",

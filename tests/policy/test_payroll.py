@@ -193,9 +193,14 @@ def test_payroll_cancellation_needs_approval(admin, s, masters):
 		denied(sess.call, "frappe.client.cancel", doctype="Salary Slip", name=slip, exc=APPROVAL)
 		denied(sess.call, "frappe.client.cancel", doctype="Payroll Entry", name=pe, exc=APPROVAL)
 	denied(s["chief"].call, "frappe.client.cancel", doctype="Journal Entry", name=je, exc=APPROVAL)
-	e = denied(request, s["hrm"], "Salary Slip", slip, "Cancel", None, exc="ValidationError")
+	e = denied(request, s["hrm"], "Payroll Entry", pe, "Cancel", None, exc="ValidationError")
 	assert "reason" in e.message.lower()
-	rc = request(s["hrm"], "Salary Slip", slip, "Cancel", "wrong payment days")
+	# B3: a slip or the accrual entry of a posted payroll is never cancelled on its own
+	e = denied(request, s["hrm"], "Salary Slip", slip, "Cancel", "wrong payment days", exc="ValidationError")
+	assert "cancellation of the Payroll Entry" in e.message
+	e = denied(request, s["chief"], "Journal Entry", je, "Cancel", "wrong", exc="ValidationError")
+	assert "cancellation of the Payroll Entry" in e.message
+	rc = request(s["hrm"], "Payroll Entry", pe, "Cancel", "wrong payment days")
 	assert rc["levels"] == 2  # HR Manager (another) + CFO
 	assert docstatus(admin, "Salary Slip", slip) == 1 and docstatus(admin, "Journal Entry", je) == 1
 
@@ -237,6 +242,9 @@ def test_atomic_posting_posts_every_slip_and_the_accrual_together(admin, s, mast
 	posted = admin.get_list("TwoB Approval Log", [["request", "=", r["request"]], ["action", "=", "Posted"]],
 	                        ["comment"], limit=0)
 	assert len(posted) == 1 and "atomically: 3 salary slips" in posted[0]["comment"]
+	# requester, approvers and executor are recorded separately (PO, 2026-12-12)
+	assert f"Requested by {s['hrm'].user}; approved by {s['hrm2'].user}, {s['cfo'].user}; executed by {s['cfo'].user} " \
+	       f"with the rights of {s['hrm'].user}." in posted[0]["comment"], posted[0]["comment"]
 	# the approval is used once: no second posting, no new request
 	denied(request, s["hrm"], "Payroll Entry", pe, "Post Payroll")
 	denied(s["hrm"].call, "twob_core.approvals.payroll.post_approved_payroll", payroll_entry=pe)
