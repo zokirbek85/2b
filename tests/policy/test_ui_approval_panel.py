@@ -2,8 +2,9 @@
 
 Drives the real Desk UI in headless Chromium as different users: send for approval, approve,
 request cancellation with a mandatory reason, reject, and create a corrected copy. Screenshots are
-saved to evidence/sprint-1.2/ui/. The panel is convenience only; enforcement is tested at API level.
+saved to $TWOB_UI_EVIDENCE (default tests/.artifacts/ui/, git-ignored). The panel is convenience only; enforcement is tested at API level.
 """
+import os
 import pathlib
 import re
 
@@ -15,7 +16,9 @@ sync_api = pytest.importorskip("playwright.sync_api")
 expect = sync_api.expect
 
 BASE = f"http://{SITE}:8092"  # *.localhost resolves to 127.0.0.1 in Chromium
-SHOTS = pathlib.Path(__file__).resolve().parents[2] / "evidence" / "sprint-1.2" / "ui"
+# Screenshots go to a git-ignored folder unless an evidence folder is named explicitly, so a test run
+# never overwrites committed evidence of an earlier sprint.
+SHOTS = pathlib.Path(os.environ.get("TWOB_UI_EVIDENCE") or pathlib.Path(__file__).resolve().parents[1] / ".artifacts" / "ui")
 
 
 @pytest.fixture(scope="module")
