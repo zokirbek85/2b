@@ -19,7 +19,7 @@ from test_payroll import hire, masters, slips  # noqa: F401
 
 SIZES = [int(x) for x in os.environ.get("TWOB_PERF_SLIPS", "").split(",") if x.strip()]
 OUT = os.environ.get("TWOB_PERF_OUT", "tests/.artifacts/perf/payroll-scale.jsonl")
-CONTAINERS = ["twob-dev-backend-1", "twob-dev-db-1", "twob-dev-queue-long-1"]
+CONTAINERS = os.environ.get("TWOB_PERF_CONTAINERS", "twob-dev-backend-1,twob-dev-db-1,twob-dev-queue-long-1").split(",")
 pytestmark = pytest.mark.skipif(not SIZES, reason="set TWOB_PERF_SLIPS to run the payroll measurement")
 
 

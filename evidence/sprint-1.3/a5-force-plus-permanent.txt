@@ -1,0 +1,50 @@
+== plugin state at start
+ACTIVE	FORCE_PLUS_PERMANENT
+root: UNINSTALL PLUGIN server_audit                  | DENIED: --------------                                                                               | lines with marker: /var/lib/mysql/server_audit.log:0
+root: UNINSTALL SONAME 'server_audit'                | DENIED: --------------                                                                               | lines with marker: /var/lib/mysql/server_audit.log:0
+root:   DML after uninstall attempts                 | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:1
+root: SET GLOBAL server_audit_logging=OFF            | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:10
+root:   DML while logging OFF                        | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:0
+root: SET GLOBAL server_audit_logging=ON             | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:9
+root: redirect file_path                             | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:1 /tmp/a5_force_elsewhere.log:0
+root:   DML while redirected                         | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:0 /tmp/a5_force_elsewhere.log:1
+root: restore file_path                              | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:0 /tmp/a5_force_elsewhere.log:0
+root: exclude root                                   | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:0 /tmp/a5_force_elsewhere.log:0
+root:   DML while root excluded                      | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:0 /tmp/a5_force_elsewhere.log:0
+root: restore excluded users                         | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:0 /tmp/a5_force_elsewhere.log:0
+root: change events to CONNECT only                  | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:0 /tmp/a5_force_elsewhere.log:0
+root:   DML while events=CONNECT                     | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:0 /tmp/a5_force_elsewhere.log:0
+root: restore events                                 | SUCCEEDED                                                                                            | lines with marker: /var/lib/mysql/server_audit.log:0 /tmp/a5_force_elsewhere.log:0
+== plugin state at end
+ACTIVE	FORCE_PLUS_PERMANENT
+0
+server_audit_events	CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT
+server_audit_excl_users	
+server_audit_file_path	/var/lib/mysql/server_audit.log
+server_audit_logging	ON
+
+== NOTE: the 'lines with marker' column above is NOT reliable (quotes are stored as \' and the file also holds earlier runs).
+== Verified by reading the audit lines of this run (main log, root QUERY lines from 06:54:14):
+20261212 06:54:14,root,QUERY,'CREATE TABLE IF NOT EXISTS _d7a347acb5210d48.a5_force (v int)',0
+20261212 06:54:14,root,QUERY,'INSERT INTO _d7a347acb5210d48.a5_force VALUES (41001)',0
+20261212 06:54:14,root,QUERY,'SET GLOBAL server_audit_logging=OFF',0
+20261212 06:54:14,root,QUERY,'SET GLOBAL server_audit_logging=ON',0
+20261212 06:54:15,root,QUERY,'SET GLOBAL server_audit_file_path=\'/tmp/a5_force_elsewhere.log\'',0
+20261212 06:54:15,root,QUERY,'SET GLOBAL server_audit_excl_users=\'root\'',0
+20261212 06:54:15,root,QUERY,'SET GLOBAL server_audit_excl_users=\'\'',0
+20261212 06:54:16,root,QUERY,'DROP TABLE IF EXISTS _d7a347acb5210d48.a5_force',0
+== /tmp/a5_force_elsewhere.log (redirect target):
+20261212 06:54:15,root,QUERY,'INSERT INTO _d7a347acb5210d48.a5_force VALUES (41003)',0
+20261212 06:54:15,root,QUERY,'SET GLOBAL server_audit_file_path=\'/var/lib/mysql/server_audit.log\'',0
+== exact refusal texts:
+ERROR 1702 (HY000) at line 1: Plugin 'server_audit' is force_plus_permanent and can not be unloaded
+ERROR 1702 (HY000) at line 1: Plugin 'SERVER_AUDIT' is force_plus_permanent and can not be unloaded
+== Verified summary (FORCE_PLUS_PERMANENT)
+UNINSTALL PLUGIN / SONAME          refused (1702); the refused attempt itself is NOT logged
+DML 41001 after the attempts       logged
+SET logging=OFF                    allowed; the SET is logged; DML 41002 while OFF NOT logged
+SET logging=ON                     allowed; logged
+redirect file_path                 allowed; SET logged in the main file; DML 41003 written only to the redirect target
+exclude root (excl_users='root')   allowed; SET logged; DML 41004 NOT logged; restoring SET logged
+events='CONNECT'                   allowed; the SET is NOT logged; DML 41005 NOT logged; the restoring SET NOT logged (SILENT)
+End state                          ACTIVE / FORCE_PLUS_PERMANENT, mysql.plugin rows 0, D21 variables restored

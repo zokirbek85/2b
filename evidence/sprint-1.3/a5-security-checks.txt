@@ -1,0 +1,76 @@
+# A5 security checks 2026-12-12T06:50:33Z on twob-a5-bench-db-1 (MariaDB 11.8.10-MariaDB-ubu2404)
+== application DB user (_d7a347acb5210d48: ALL PRIVILEGES on its own schema only)
+app   | disable auditing (SET GLOBAL server_audit_logging=OFF)     | DENIED: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the SUPER privilege(s) for this operation | in audit log: 1
+app   | exclude itself (SET GLOBAL server_audit_excl_users)        | DENIED: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the SUPER privilege(s) for this operation | in audit log: 0
+app   | stop statement logging (SET SESSION sql_log_off=1)         | DENIED: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the SUPER privilege(s) for this operation | in audit log: 0
+app   | uninstall the audit plugin                                 | DENIED: ERROR 1142 (42000) at line 1: DELETE command denied to user '_d7a347acb5210d48'@'127.0.0.1' for table `mysql`.`plugin` | in audit log: 0
+app   | read the audit file (LOAD_FILE)                            | SUCCEEDED: 1                                                             | in audit log: 0
+app   | write a file (INTO OUTFILE)                                | DENIED: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the FILE privilege(s) for this operation | in audit log: 0
+app   | grant itself rights (GRANT)                                | DENIED: ERROR 1045 (28000) at line 1: Access denied for user '_d7a347acb5210d48'@'%' (using password: YES) | in audit log: 1
+app   | create a user                                              | DENIED: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the CREATE USER privilege(s) for this operation | in audit log: 0
+app   | enable the event scheduler                                 | DENIED: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the SUPER privilege(s) for this operation | in audit log: 0
+app   | TRUNCATE (audited as DDL?)                                 | SUCCEEDED                                                                | in audit log: 1
+app   | DML inside a stored procedure: CREATE                      | SUCCEEDED                                                                | in audit log: 1
+app   | DML inside a stored procedure: CALL                        | SUCCEEDED                                                                | in audit log: 1
+app   |   ... the INSERT run inside the procedure logged on its own? | -                                                                      | in audit log: 2
+app   | trigger: CREATE                                            | SUCCEEDED                                                                | in audit log: 1
+app   | event: CREATE (runs only if the scheduler is on)           | SUCCEEDED                                                                | in audit log: 0
+app   | plain INSERT                                               | SUCCEEDED                                                                | in audit log: 1
+app   | plain SELECT (must NOT be logged)                          | SUCCEEDED: 778                                                           | in audit log: 0
+== superuser (root)
+root  | change the excluded users                                  | SUCCEEDED                                                                | in audit log: 0
+root  |   DML while root is excluded                               | SUCCEEDED                                                                | in audit log: 0
+root  | restore the excluded users                                 | SUCCEEDED                                                                | in audit log: 0
+root  | disable auditing                                           | SUCCEEDED                                                                | in audit log: 2
+root  |   DML while auditing is off                                | SUCCEEDED                                                                | in audit log: 0
+root  | re-enable auditing                                         | SUCCEEDED                                                                | in audit log: 1
+root  | redirect the audit file                                    | SUCCEEDED                                                                | in audit log: 1
+root  |   DML while redirected                                     | SUCCEEDED                                                                | in audit log: 0
+root  | restore the audit file path                                | SUCCEEDED                                                                | in audit log: 0
+root  | read the audit file (FILE privilege, secure_file_priv empty) | SUCCEEDED: NULL                                                          | in audit log: 0
+root  | uninstall the audit plugin                                 | SUCCEEDED                                                                | in audit log: 0
+root  |   DML after uninstall                                      | SUCCEEDED                                                                | in audit log: 0
+root  | reinstall the audit plugin                                 | SUCCEEDED                                                                | in audit log: 0
+== operating-system level in the DB container (not reachable from SQL; shown for completeness)
+root shell truncated the audit file: size before 60141822, after 0 (no trace in the file itself)
+== plugin state after the checks
+server_audit_events	CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT
+server_audit_excl_users	
+server_audit_file_path	/var/lib/mysql/server_audit.log
+server_audit_logging	ON
+
+== ADDENDUM (2026-12-12): the "in audit log" column above is NOT reliable.
+The counter grepped the last 3000 lines with literal quotes, while server_audit stores quotes as \' and
+the tail can contain matching text from other statements. Each row was re-verified by reading the audit lines:
+
+APP USER (_d7a347acb5210d48)                     result      verified in audit log
+SET GLOBAL server_audit_logging=OFF              DENIED 1227 NOT logged (counter "1" was root's earlier line)
+SET GLOBAL server_audit_excl_users               DENIED 1227 NOT logged
+SET SESSION sql_log_off=1                        DENIED 1227 NOT logged
+UNINSTALL PLUGIN server_audit                    DENIED 1142 NOT logged
+LOAD_FILE(audit log)                             returns NULL (no FILE privilege); SELECT, not logged by design
+SELECT ... INTO OUTFILE                          DENIED (no FILE); SELECT, not logged by design
+GRANT SUPER ON *.*                               DENIED 1045 logged (retcode 1045)
+CREATE USER a5probe                              DENIED 1227 logged (retcode 1227; counter "0" was wrong)
+SET GLOBAL event_scheduler=ON                    DENIED 1227 NOT logged
+TRUNCATE                                         OK          logged
+CREATE PROCEDURE / CALL                          OK          both logged
+  INSERT executed inside the procedure           -           logged as its own line, before the CALL line
+CREATE TRIGGER                                   OK          logged
+CREATE EVENT / ALTER EVENT / DROP EVENT          OK          NOT logged (re-tested separately: EVENT DDL is not
+                                                             covered by QUERY_DDL; views/functions/tables are)
+plain INSERT                                     OK          logged
+plain SELECT                                     OK          NOT logged (as required)
+
+ROOT
+SET excl_users='root'                            OK          the SET is logged; DML while excluded NOT logged
+SET excl_users=''                                OK          logged
+SET logging=OFF / ON                             OK          both SETs logged; DML while OFF NOT logged
+SET file_path=/tmp/elsewhere.log                 OK          SET logged in main file; DML 31339 only in /tmp/elsewhere.log
+SET file_path back                               OK          logged (in the redirect target)
+LOAD_FILE(audit log)                             NULL        because the 60 MB file exceeds max_allowed_packet (16 MB),
+                                                             NOT because root lacks access (FILE + empty secure_file_priv)
+UNINSTALL PLUGIN server_audit                    OK          NOT logged; DML afterwards NOT logged
+INSTALL SONAME 'server_audit'                    OK          NOT logged; left a row in mysql.plugin
+Cleanup after this run: UNINSTALL SONAME (mysql.plugin rows -> 0), db restart, D21 variables and
+app grants (USAGE + ALL on own schema) verified; /tmp/a5_probe.txt absent; no a5% users.
