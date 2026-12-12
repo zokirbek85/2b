@@ -14,3 +14,4 @@ Business Technology Platform: a modular ERP and AI business operating system.
 - [Decision register](docs/decision-register.md)
 - [Budget & resources (D6)](docs/phase-0/04-budget-and-resources.md)
 - [UZ accounting framework — verified status](docs/regulatory/uz-accounting-framework.md)
+# 2b
