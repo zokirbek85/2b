@@ -1,0 +1,78 @@
+# Sprint 1.3B / B1 atomic payroll posting — full test run 2026-12-12T04:27:19Z, base e08ef90 + B1
+== in-bench tests (dev.localhost)
+Starting test run with parameters: site=dev.localhost, app=twob_core, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 12 integration tests for twob_core
+
+twob_core.tests.test_security.TestAdministratorCannotApprove
+   [32m ✔ [0m test_administrator_cannot_activate_configuration
+   [32m ✔ [0m test_administrator_cannot_approve_from_background_job
+   [32m ✔ [0m test_administrator_cannot_approve_in_process
+   [32m ✔ [0m test_administrator_cannot_decide_access_changes
+
+twob_core.tests.test_security.TestAuditTrailTamperEvidence
+   [32m ✔ [0m test_chain_is_intact
+   [32m ✔ [0m test_direct_sql_delete_is_detected
+   [32m ✔ [0m test_direct_sql_update_is_detected
+   [32m ✔ [0m test_log_cannot_be_edited_or_deleted_through_the_application
+
+twob_core.tests.test_bypass.TestServerSideBypass
+   [32m ✔ [0m test_background_job_cannot_post_governed_document
+   [32m ✔ [0m test_background_job_positive_control
+   [32m ✔ [0m test_direct_python_submit_by_privileged_user_is_blocked
+   [32m ✔ [0m test_ignore_permissions_and_administrator_do_not_bypass
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.557s
+
+OK
+Starting test run with parameters: site=dev.localhost, app=twob_uz, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 4 integration tests for twob_uz
+
+twob_uz.tests.test_uzs.TestUZSCurrency
+   [32m ✔ [0m test_currency_record
+   [32m ✔ [0m test_fmt_money
+
+twob_uz.tests.test_uzs.TestUzbekWords
+   [32m ✔ [0m test_cardinals
+   [32m ✔ [0m test_money_in_words_three_languages
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.040s
+
+OK
+== API tests (dev.localhost)
+........................................................................ [ 54%]
+............................................................             [100%]
+132 passed in 64.36s (0:01:04)
+
+# payroll suite, verbose, consecutive run 1
+tests/policy/test_payroll.py::test_payroll_entry_needs_approval_and_creates_draft_slips_only PASSED [ 10%]
+tests/policy/test_payroll.py::test_full_payroll_to_ledger_after_post_payroll_approval PASSED [ 20%]
+tests/policy/test_payroll.py::test_salary_slip_cannot_be_posted_directly PASSED [ 30%]
+tests/policy/test_payroll.py::test_administrator_cannot_post_payroll PASSED [ 40%]
+tests/policy/test_payroll.py::test_recalculation_after_approval_request_invalidates_it PASSED [ 50%]
+tests/policy/test_payroll.py::test_payroll_permissions_are_separated PASSED [ 60%]
+tests/policy/test_payroll.py::test_payroll_cancellation_needs_approval PASSED [ 70%]
+tests/policy/test_payroll.py::test_frappe_hr_bulk_submission_is_refused_on_every_path PASSED [ 80%]
+tests/policy/test_payroll.py::test_atomic_posting_posts_every_slip_and_the_accrual_together PASSED [ 90%]
+tests/policy/test_payroll.py::test_accrual_failure_rolls_back_every_slip PASSED [100%]
+============================= 10 passed in 11.05s ==============================
+
+# payroll suite, verbose, consecutive run 2
+tests/policy/test_payroll.py::test_payroll_entry_needs_approval_and_creates_draft_slips_only PASSED [ 10%]
+tests/policy/test_payroll.py::test_full_payroll_to_ledger_after_post_payroll_approval PASSED [ 20%]
+tests/policy/test_payroll.py::test_salary_slip_cannot_be_posted_directly PASSED [ 30%]
+tests/policy/test_payroll.py::test_administrator_cannot_post_payroll PASSED [ 40%]
+tests/policy/test_payroll.py::test_recalculation_after_approval_request_invalidates_it PASSED [ 50%]
+tests/policy/test_payroll.py::test_payroll_permissions_are_separated PASSED [ 60%]
+tests/policy/test_payroll.py::test_payroll_cancellation_needs_approval PASSED [ 70%]
+tests/policy/test_payroll.py::test_frappe_hr_bulk_submission_is_refused_on_every_path PASSED [ 80%]
+tests/policy/test_payroll.py::test_atomic_posting_posts_every_slip_and_the_accrual_together PASSED [ 90%]
+tests/policy/test_payroll.py::test_accrual_failure_rolls_back_every_slip PASSED [100%]
+============================= 10 passed in 11.11s ==============================

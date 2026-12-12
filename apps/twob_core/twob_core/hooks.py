@@ -60,6 +60,9 @@ doc_events = {
 	"Delivery Note": {"validate": "twob_core.guards.validate_stock_scope"},
 }
 
+# B1: Frappe HR's partial bulk slip submission is replaced by the atomic, approval-gated 2B routine
+override_doctype_class = {"Payroll Entry": "twob_core.overrides.payroll.TwoBPayrollEntry"}
+
 override_whitelisted_methods = {
 	"erpnext.assets.doctype.asset.depreciation.scrap_asset": "twob_core.overrides.assets.scrap_asset",
 }

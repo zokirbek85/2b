@@ -443,11 +443,13 @@ SYSTEM_ORIGINS = {
 	# common-party advance netting created / reversed with a posted invoice
 	("erpnext.controllers.accounts_controller", "create_advance_and_reconcile"),
 	("erpnext.accounts.utils", "cancel_common_party_journal"),
-	# payroll accrual posted by an approved Payroll Entry (hrms)
+	# payroll accrual / employer contribution entries; allowed only inside the atomic 2B posting (B1)
 	("hrms.payroll.doctype.payroll_entry.payroll_entry", "make_accrual_jv_entry"),
 }
-# Salary slips submitted in bulk by an approved Payroll Entry
+# Salary slips posted by a payroll run: the atomic 2B routine (allowed under its approval) and
+# Frappe HR's own bulk routine (detected so that it is refused with a clear reason)
 SYSTEM_SLIP_ORIGINS = {
+	("twob_core.approvals.payroll", "post_payroll"),
 	("hrms.payroll.doctype.payroll_entry.payroll_entry", "submit_salary_slips_for_employees"),
 }
 
@@ -486,13 +488,25 @@ def payroll_posting_request(payroll_entry_name):
 
 
 def _origin_ok(doc, origin) -> bool:
-	"""A system routine may post only on the back of the approval that governs its source."""
+	"""A system routine may post only on the back of the approval that governs its source.
+
+	Payroll (B1): slips and accrual entries are system postings only while the atomic 2B routine
+	posts that Payroll Entry; it has already verified the approval and the slip fingerprint after
+	locking the slips. Anything else, including Frappe HR's own bulk submission, is refused."""
+	from twob_core.approvals.payroll import posting_in_progress
+
 	name, frame = origin
-	if name == "submit_salary_slips_for_employees":
-		payroll_posting_request(doc.payroll_entry)
-		return True
+	if name in ("post_payroll", "submit_salary_slips_for_employees"):
+		if name == "post_payroll" and posting_in_progress(doc.payroll_entry):
+			return True
+		frappe.throw(_("Salary slips are posted only together with the payroll accrual through an approved payroll "
+		               "posting request ({0}).").format(doc.payroll_entry or _("no payroll")), ApprovalRequiredError,
+		             title=_("Approval required"))
 	if name == "make_accrual_jv_entry":
-		payroll_posting_request(frame.f_locals["self"].name)
+		pe = frame.f_locals["self"].name
+		if not posting_in_progress(pe):
+			frappe.throw(_("Payroll accounting entries for {0} are created only by the approved atomic payroll posting.").format(pe),
+			             ApprovalRequiredError, title=_("Approval required"))
 		return True
 	return True
 
@@ -599,11 +613,6 @@ def check_submit(doc, method=None):
 	if origin and _origin_ok(doc, origin):
 		if method == "on_submit":
 			log_event("System Posting", (doc.doctype, doc.name), comment=origin[0])
-			if origin[0] == "make_accrual_jv_entry":
-				req = payroll_posting_request(origin[1].f_locals["self"].name)
-				req.posted_on = now_datetime()
-				_save_request(req)
-				_log("Posted", req, comment=_("Payroll accrual {0}").format(doc.name))
 		return
 	if doc.doctype not in governed_doctypes():
 		return
@@ -744,10 +753,9 @@ def _execute(req, doc):
 
 			scrap_asset(doc.name)
 		elif req.purpose == "Post Payroll":
-			doc.submit_salary_slips()
-			if not cint(frappe.db.get_value("Payroll Entry", doc.name, "salary_slips_submitted")):
-				frappe.throw(_("Payroll {0} could not be posted: {1}").format(
-					doc.name, frappe.db.get_value("Payroll Entry", doc.name, "error_message") or _("see Error Log")))
+			from twob_core.approvals.payroll import post_payroll
+
+			post_payroll(doc.name, req.name)  # all slips + accrual entry, or nothing (B1)
 	finally:
 		frappe.set_user(approver)
 

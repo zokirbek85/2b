@@ -43,11 +43,13 @@ USERS = {
 	"director_tb2": (["2B Director"], {"Company": [COMPANY2]}),
 }
 
-_seq = itertools.count(int(time.time()) % 100000)
+# unique per run and per process: consecutive runs started seconds apart must not reuse names
+_run = f"{int(time.time() * 1000) % 10**8:08d}{os.getpid() % 100:02d}"
+_seq = itertools.count(1)
 
 
 def uniq(prefix):
-	return f"{prefix}-{next(_seq)}"
+	return f"{prefix}-{_run}{next(_seq):03d}"
 
 
 def ensure(f, doctype, filters, doc):
