@@ -1,0 +1,96 @@
+# Sprint 1.3B / B2 failure injection — full test run 2026-12-12T04:38:55Z, base 4b0c059 + B2 (uncommitted at run time)
+== in-bench tests (dev.localhost)
+Starting test run with parameters: site=dev.localhost, app=twob_core, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 15 integration tests for twob_core
+
+twob_core.tests.test_security.TestAdministratorCannotApprove
+   [32m ✔ [0m test_administrator_cannot_activate_configuration
+   [32m ✔ [0m test_administrator_cannot_approve_from_background_job
+   [32m ✔ [0m test_administrator_cannot_approve_in_process
+   [32m ✔ [0m test_administrator_cannot_decide_access_changes
+
+twob_core.tests.test_security.TestAuditTrailTamperEvidence
+   [32m ✔ [0m test_chain_is_intact
+   [32m ✔ [0m test_direct_sql_delete_is_detected
+   [32m ✔ [0m test_direct_sql_update_is_detected
+   [32m ✔ [0m test_log_cannot_be_edited_or_deleted_through_the_application
+
+twob_core.tests.test_fault_injection.TestFaultInjectionIsInertWithoutAllowTests
+   [32m ✔ [0m test_armed_fault_fires_on_a_test_site
+   [32m ✔ [0m test_armed_fault_is_ignored_without_allow_tests
+   [32m ✔ [0m test_faults_cannot_be_armed_without_allow_tests
+
+twob_core.tests.test_bypass.TestServerSideBypass
+   [32m ✔ [0m test_background_job_cannot_post_governed_document
+   [32m ✔ [0m test_background_job_positive_control
+   [32m ✔ [0m test_direct_python_submit_by_privileged_user_is_blocked
+   [32m ✔ [0m test_ignore_permissions_and_administrator_do_not_bypass
+----------------------------------------------------------------------
+Ran 15 tests in 2.601s
+
+
+
+OK
+Starting test run with parameters: site=dev.localhost, app=twob_uz, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 4 integration tests for twob_uz
+
+twob_uz.tests.test_uzs.TestUZSCurrency
+   [32m ✔ [0m test_currency_record
+   [32m ✔ [0m test_fmt_money
+
+twob_uz.tests.test_uzs.TestUzbekWords
+   [32m ✔ [0m test_cardinals
+   [32m ✔ [0m test_money_in_words_three_languages
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.044s
+
+OK
+== API tests (dev.localhost)
+........................................................................ [ 51%]
+...................................................................      [100%]
+139 passed in 77.04s (0:01:17)
+
+== payroll suites, consecutive run 1 (04:40:17Z)
+tests/policy/test_payroll.py::test_payroll_entry_needs_approval_and_creates_draft_slips_only PASSED [  5%]
+tests/policy/test_payroll.py::test_full_payroll_to_ledger_after_post_payroll_approval PASSED [ 11%]
+tests/policy/test_payroll.py::test_salary_slip_cannot_be_posted_directly PASSED [ 17%]
+tests/policy/test_payroll.py::test_administrator_cannot_post_payroll PASSED [ 23%]
+tests/policy/test_payroll.py::test_recalculation_after_approval_request_invalidates_it PASSED [ 29%]
+tests/policy/test_payroll.py::test_payroll_permissions_are_separated PASSED [ 35%]
+tests/policy/test_payroll.py::test_payroll_cancellation_needs_approval PASSED [ 41%]
+tests/policy/test_payroll.py::test_frappe_hr_bulk_submission_is_refused_on_every_path PASSED [ 47%]
+tests/policy/test_payroll.py::test_atomic_posting_posts_every_slip_and_the_accrual_together PASSED [ 52%]
+tests/policy/test_payroll.py::test_accrual_failure_rolls_back_every_slip PASSED [ 58%]
+tests/policy/test_payroll_failures.py::test_fault_injection_is_refused_from_web_requests PASSED [ 64%]
+tests/policy/test_payroll_failures.py::test_negative_net_pay_on_one_slip_posts_nothing PASSED [ 70%]
+tests/policy/test_payroll_failures.py::test_slip_failure_mid_posting_rolls_back_the_slips_already_submitted PASSED [ 76%]
+tests/policy/test_payroll_failures.py::test_accrual_failure_after_ledger_rows_were_written_leaves_no_ledger_rows PASSED [ 82%]
+tests/policy/test_payroll_failures.py::test_failure_after_everything_was_posted_does_not_consume_the_approval PASSED [ 88%]
+tests/policy/test_payroll_failures.py::test_fault_on_another_payroll_does_not_affect_this_one PASSED [ 94%]
+tests/policy/test_payroll_failures.py::test_manual_posting_failure_keeps_the_approval_and_retry_posts_once PASSED [100%]
+============================= 17 passed in 23.85s ==============================
+== payroll suites, consecutive run 2 (04:40:41Z)
+tests/policy/test_payroll.py::test_payroll_entry_needs_approval_and_creates_draft_slips_only PASSED [  5%]
+tests/policy/test_payroll.py::test_full_payroll_to_ledger_after_post_payroll_approval PASSED [ 11%]
+tests/policy/test_payroll.py::test_salary_slip_cannot_be_posted_directly PASSED [ 17%]
+tests/policy/test_payroll.py::test_administrator_cannot_post_payroll PASSED [ 23%]
+tests/policy/test_payroll.py::test_recalculation_after_approval_request_invalidates_it PASSED [ 29%]
+tests/policy/test_payroll.py::test_payroll_permissions_are_separated PASSED [ 35%]
+tests/policy/test_payroll.py::test_payroll_cancellation_needs_approval PASSED [ 41%]
+tests/policy/test_payroll.py::test_frappe_hr_bulk_submission_is_refused_on_every_path PASSED [ 47%]
+tests/policy/test_payroll.py::test_atomic_posting_posts_every_slip_and_the_accrual_together PASSED [ 52%]
+tests/policy/test_payroll.py::test_accrual_failure_rolls_back_every_slip PASSED [ 58%]
+tests/policy/test_payroll_failures.py::test_fault_injection_is_refused_from_web_requests PASSED [ 64%]
+tests/policy/test_payroll_failures.py::test_negative_net_pay_on_one_slip_posts_nothing PASSED [ 70%]
+tests/policy/test_payroll_failures.py::test_slip_failure_mid_posting_rolls_back_the_slips_already_submitted PASSED [ 76%]
+tests/policy/test_payroll_failures.py::test_accrual_failure_after_ledger_rows_were_written_leaves_no_ledger_rows PASSED [ 82%]
+tests/policy/test_payroll_failures.py::test_failure_after_everything_was_posted_does_not_consume_the_approval PASSED [ 88%]
+tests/policy/test_payroll_failures.py::test_fault_on_another_payroll_does_not_affect_this_one PASSED [ 94%]
+tests/policy/test_payroll_failures.py::test_manual_posting_failure_keeps_the_approval_and_retry_posts_once PASSED [100%]
+============================= 17 passed in 24.13s ==============================

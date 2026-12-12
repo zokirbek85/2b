@@ -13,6 +13,8 @@ COMPONENTS = (
 	# name, abbr, type, formula, account
 	("TB Basic Salary", "TBB", "Earning", "base", "Salary"),
 	("TB Income Tax", "TBIT", "Deduction", "TBB * 0.12", "TB Income Tax Withheld"),
+	# fixed deduction entered on a slip (not in the structure); lets tests produce a negative net pay
+	("TB Salary Advance", "TBSA", "Deduction", None, "TB Employee Advances"),
 )
 STRUCTURE = "TB Standard Monthly"
 
@@ -44,6 +46,7 @@ def ensure_payroll_masters(company="2B Test Co"):
 	frappe.db.set_value("Account", payable, "account_type", "Payable")
 	frappe.db.set_value("Company", company, {"default_holiday_list": hl, "default_payroll_payable_account": payable})
 	_account(company, abbr, "TB Income Tax Withheld", "Duties and Taxes", "Liability", "Tax")
+	_account(company, abbr, "TB Employee Advances", "Loans and Advances (Assets)", "Asset")
 	for name, sabbr, ctype, formula, acc in COMPONENTS:
 		if not frappe.db.exists("Salary Component", name):
 			frappe.get_doc({"doctype": "Salary Component", "salary_component": name, "salary_component_abbr": sabbr,

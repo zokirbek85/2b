@@ -39,7 +39,7 @@
    "fieldname": "action",
    "fieldtype": "Select",
    "label": "Action",
-   "options": "Requested\nApproved\nFinal Approval\nRejected\nInvalidated\nPosted\nSystem Posting\nCancelled\nSystem Cancellation\nCorrected Copy\nConfig Changed\nConfig Activated\nAccess Change Requested\nAccess Change Approved\nAccess Change Rejected\nAccess Change Applied\nBootstrap\nAdministrator Session\nAdministrator Session Refused",
+   "options": "Requested\nApproved\nFinal Approval\nRejected\nInvalidated\nPosted\nSystem Posting\nCancelled\nSystem Cancellation\nCorrected Copy\nConfig Changed\nConfig Activated\nAccess Change Requested\nAccess Change Approved\nAccess Change Rejected\nAccess Change Applied\nBootstrap\nAdministrator Session\nAdministrator Session Refused\nPosting Failed\nCancellation Failed",
    "read_only": 1,
    "in_list_view": 1
   },

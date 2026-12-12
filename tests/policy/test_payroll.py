@@ -57,8 +57,8 @@ def hire(s, admin, masters, branch, base):
 	return emp
 
 
-def payroll(s, admin, masters, bases=(10_000_000, 12_000_000)):
-	branch = uniq("TB Branch")
+def payroll(s, admin, masters, bases=(10_000_000, 12_000_000), branch_prefix="TB Branch"):
+	branch = uniq(branch_prefix)
 	admin.insert({"doctype": "Branch", "branch": branch})
 	emps = [hire(s, admin, masters, branch, b) for b in bases]
 	pe = s["hrm"].insert({"doctype": "Payroll Entry", "company": COMPANY, **PERIOD, "payroll_frequency": "Monthly",

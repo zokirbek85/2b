@@ -613,6 +613,10 @@ def check_submit(doc, method=None):
 	if origin and _origin_ok(doc, origin):
 		if method == "on_submit":
 			log_event("System Posting", (doc.doctype, doc.name), comment=origin[0])
+			if origin[0] == "make_accrual_jv_entry":
+				from twob_core.testing import maybe_fail
+
+				maybe_fail("payroll.accrual_on_submit", origin[1].f_locals["self"].name)
 		return
 	if doc.doctype not in governed_doctypes():
 		return
@@ -753,9 +757,9 @@ def _execute(req, doc):
 
 			scrap_asset(doc.name)
 		elif req.purpose == "Post Payroll":
-			from twob_core.approvals.payroll import post_payroll
+			from twob_core.approvals.payroll import run_posting
 
-			post_payroll(doc.name, req.name)  # all slips + accrual entry, or nothing (B1)
+			run_posting(doc.name, req.name, decided_by=approver)  # all slips + accrual entry, or nothing (B1/B2)
 	finally:
 		frappe.set_user(approver)
 

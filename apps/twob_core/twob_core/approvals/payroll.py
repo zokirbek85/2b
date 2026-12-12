@@ -46,7 +46,8 @@ def post_payroll(payroll_entry: str, request: str) -> dict:
 		frappe.throw(_("Payroll Entry {0} is not submitted.").format(pe.name))
 
 	# lock the slips first, then check the approval against exactly what will be posted
-	drafts = pe.get_sal_slip_list(ss_status=0, as_dict=True, for_update=True)
+	# sorted: a deterministic posting order (and lock order)
+	drafts = sorted(pe.get_sal_slip_list(ss_status=0, as_dict=True, for_update=True), key=lambda r: r.name)
 	already = pe.get_sal_slip_list(ss_status=1, as_dict=True, for_update=True)  # approved individually, not yet accrued
 	req = engine.payroll_posting_request(pe.name)
 	if req.name != request:
@@ -84,6 +85,13 @@ def post_payroll(payroll_entry: str, request: str) -> dict:
 			pe.name, ", ".join(not_posted) or "-", ", ".join(unposted_jes) or ("-" if jes else _("none"))),
 			title=_("Payroll not posted"))
 
+	# what was posted must be exactly what was approved (a recalculation during submit would differ)
+	if engine.fingerprint(frappe.get_doc("Payroll Entry", pe.name), "Post Payroll") != req.doc_hash:
+		frappe.throw(_("Posted salary slips of {0} differ from the approved figures. Nothing was posted.").format(pe.name),
+		             engine.ApprovalRequiredError, title=_("Payroll not posted"))
+	from twob_core.testing import maybe_fail
+
+	maybe_fail("payroll.before_mark_used", pe.name)
 	pe.db_set({"salary_slips_submitted": 1, "status": "Submitted", "error_message": ""})
 	req.posted_on = now_datetime()
 	engine._save_request(req)
@@ -93,9 +101,28 @@ def post_payroll(payroll_entry: str, request: str) -> dict:
 	return {"payroll_entry": pe.name, "salary_slips": [s.name for s in slips], "journal_entries": jes}
 
 
+def run_posting(payroll_entry: str, request: str, decided_by: str | None = None) -> dict:
+	"""post_payroll, and on any failure: roll back everything, then record the failed attempt in
+	the audit trail (committed on its own) and re-raise. The approval is not consumed."""
+	from twob_core.approvals import engine
+
+	try:
+		return post_payroll(payroll_entry, request)
+	except Exception as e:
+		frappe.db.rollback()
+		reason = frappe.utils.strip_html(str(e))[:500] or type(e).__name__
+		engine.log_event("Posting Failed", ("Payroll Entry", payroll_entry), user=decided_by or frappe.session.user,
+		                 comment=_("Nothing was posted and the approval was not used: {0}").format(reason), request=request)
+		frappe.db.commit()
+		raise
+
+
 @frappe.whitelist(methods=["POST"])
 def post_approved_payroll(payroll_entry: str):
-	"""For Post Payroll rules without auto-post: the requester posts an approved payroll later."""
+	"""For Post Payroll rules without auto-post: post an approved payroll later.
+
+	Same rule as any approved document without auto-post: the caller needs the execution rights
+	(Payroll Entry write + Salary Slip submit); Administrator and Guest are refused."""
 	from twob_core.approvals import engine
 
 	user = frappe.session.user
@@ -104,4 +131,4 @@ def post_approved_payroll(payroll_entry: str):
 	pe = frappe.get_doc("Payroll Entry", payroll_entry)
 	req = engine.payroll_posting_request(pe.name)
 	engine.assert_requester_can_execute(user, pe, "Post Payroll")
-	return post_payroll(pe.name, req.name)
+	return run_posting(pe.name, req.name, decided_by=user)

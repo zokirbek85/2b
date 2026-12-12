@@ -54,6 +54,7 @@ doc_events = {
 		"on_trash": "twob_core.access.guard_policy_perms",
 	},
 	"Role": {"validate": "twob_core.access.guard_policy_perms", "on_trash": "twob_core.access.guard_policy_perms"},
+	"Salary Slip": {"before_submit": "twob_core.testing.on_slip_before_submit"},  # inert outside test sites
 	"Stock Entry": {"validate": "twob_core.guards.validate_stock_scope"},
 	"Stock Reconciliation": {"validate": "twob_core.guards.validate_stock_scope"},
 	"Purchase Receipt": {"validate": "twob_core.guards.validate_stock_scope"},
