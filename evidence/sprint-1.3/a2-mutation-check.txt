@@ -1,0 +1,22 @@
+duplicate codes allowed | CAUGHT | ['test_invalid_charts_are_refused']
+root type may differ from summary account | CAUGHT | ['test_invalid_charts_are_refused']
+chart activated without verified rule version | CAUGHT | ['test_a_chart_needs_its_verified_rule_version']
+two active charts per rule version | CAUGHT | ['test_one_active_chart_per_rule_version_and_history_is_locked']
+active chart editable | CAUGHT | ['test_one_active_chart_per_rule_version_and_history_is_locked']
+official number and name changeable | CAUGHT | ['test_chart_accounts_do_not_change']
+official account deletable | CAUGHT | ['test_chart_accounts_do_not_change']
+merge allowed | CAUGHT | ['test_renaming_paths_that_skip_validation']
+rename of official account allowed | CAUGHT | ['test_renaming_paths_that_skip_validation']
+UZS under a foreign currency account | CAUGHT | ['test_working_accounts']
+chart copied to another company | CAUGHT | ['test_the_chart_is_not_copied_to_another_company']
+D4 gate removed: no framework needed | CAUGHT | ['test_no_chart_without_a_framework_assignment', 'test_refused_when_another_version_is_in_force_on_the_start_date']
+company with entries accepted | CAUGHT | ['test_refused_for_a_company_with_entries']
+no chart authority needed | CAUGHT | ['test_chart_authority_is_needed']
+structural change accepted | CAUGHT | ['test_code_with_another_meaning_is_refused']
+changed meaning accepted | CAUGHT | ['test_code_with_another_meaning_is_refused']
+company currency ignored | CAUGHT | ['test_refused_for_another_company_currency']
+working accounts orphaned by a new version | CAUGHT | ['test_dropped_account_with_working_accounts_is_refused']
+restored code: ------------------------------
+Ran 34 tests in 121.276s
+
+OK

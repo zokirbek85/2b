@@ -1,0 +1,22 @@
+A2 fresh install on temporary site a2-install.localhost, 2026-12-14 15:11:55
+Installing erpnext...
+Installing frappe...
+Installing twob_core...
+Installing twob_uz...
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env
+rule versions: [{'standard_code': 'NSBU 21', 'activation_status': 'Pending activation', 'source_status': 'Not verified'}, {'standard_code': 'Tax Code Art. 258', 'activation_status': 'Pending activation', 'source_status': 'Not verified'}, {'standard_code': 'NSFO 2', 'activation_status': 'Pending activation', 'source_status': 'Not verified'}, {'standard_code': 'NSFO 1', 'activation_status': 'Pending activation', 'source_status': 'Not verified'}, {'standard_code': 'NSBU 1', 'activation_status': 'Pending activation', 'source_status': 'Not verified'}]
+chart: {'name': 'CHART-0001', 'activation_status': 'Pending activation', 'active_config': None} rows 338
+company charts: 0 framework assignments: 0
+Chief Accountant on TwoB Chart Template [{'read': 1, 'write': 1, 'create': 1, 'delete': 0}]
+Chief Accountant on TwoB Company Chart [{'read': 1, 'write': 1, 'create': 1, 'delete': 0}]
+Dropping site database and user
+Moving site to archive under /home/frappe/frappe-bench/archived/sites
+sites after:
+apps.json
+apps.txt
+assets
+common_site_config.json
+dev.localhost
+flow-server
+vanilla.localhost
