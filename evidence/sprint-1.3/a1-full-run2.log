@@ -1,0 +1,156 @@
+run 2 start 2026-12-14 11:37:40
+== in-bench tests (dev.localhost)
+Starting test run with parameters: site=dev.localhost, app=twob_core, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 33 integration tests for twob_core
+
+twob_core.tests.test_security.TestAdministratorCannotApprove
+   [32m ✔ [0m test_administrator_cannot_activate_configuration
+   [32m ✔ [0m test_administrator_cannot_approve_from_background_job
+   [32m ✔ [0m test_administrator_cannot_approve_in_process
+   [32m ✔ [0m test_administrator_cannot_decide_access_changes
+
+twob_core.tests.test_security.TestAuditTrailTamperEvidence
+   [32m ✔ [0m test_chain_is_intact
+   [32m ✔ [0m test_direct_sql_delete_is_detected
+   [32m ✔ [0m test_direct_sql_update_is_detected
+   [32m ✔ [0m test_log_cannot_be_edited_or_deleted_through_the_application
+
+twob_core.tests.test_db_audit.TestDbAuditMonitor
+   [32m ✔ [0m test_each_drift_is_reported
+   [32m ✔ [0m test_events_with_select_are_drift
+   [32m ✔ [0m test_hourly_job_is_registered
+   [32m ✔ [0m test_hourly_job_logs_drift
+   [32m ✔ [0m test_live_configuration_passes
+
+twob_core.tests.test_admin_policy.TestAdministratorBusinessBan
+   [32m ✔ [0m test_administrator_has_no_chart_of_accounts_authority
+   [32m ✔ [0m test_background_job_as_administrator_is_refused
+   [32m ✔ [0m test_every_business_document_type_is_refused
+   [32m ✔ [0m test_hooks_are_registered_for_every_doctype
+   [32m ✔ [0m test_named_user_job_still_posts
+   [32m ✔ [0m test_real_submit_cancel_and_change_are_refused_in_process
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/utils/redis_wrapper.py:53: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2026-11-20) deprecated for removal (from v17 onwards); note:
+       ▸   `frappe.cache()` is deprecated, use `frappe.cache` instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_refusal_is_recorded_after_rollback
+   [32m ✔ [0m test_system_posting_routines_are_exempt
+   [32m ✔ [0m test_technical_scheduler_documents_are_not_business
+
+twob_core.tests.test_admin_policy.TestEmergencyAccess
+   [32m ✔ [0m test_outside_a_window_administrator_writes_are_recorded
+   [32m ✔ [0m test_window_is_console_only
+   [32m ✔ [0m test_window_needs_operator_reason_and_ticket
+   [32m ✔ [0m test_window_records_everything_and_bypasses_nothing
+       ▹  EMG-20261214113743-da3d62
+       ▹  EMG-20261214113743-da3d62 closed
+
+twob_core.tests.test_fault_injection.TestFaultInjectionIsInertWithoutAllowTests
+   [32m ✔ [0m test_armed_fault_fires_on_a_test_site
+   [32m ✔ [0m test_armed_fault_is_ignored_without_allow_tests
+   [32m ✔ [0m test_faults_cannot_be_armed_without_allow_tests
+
+twob_core.tests.test_bypass.TestServerSideBypass
+   [32m ✔ [0m test_background_job_cannot_post_governed_document
+   [32m ✔ [0m test_background_job_positive_control
+   [32m ✔ [0m test_direct_python_submit_by_privileged_user_is_blocked
+   [32m ✔ [0m test_ignore_permissions_and_administrator_do_not_bypass
+
+
+----------------------------------------------------------------------
+Ran 33 tests in 4.973s
+
+OK
+Starting test run with parameters: site=dev.localhost, app=twob_uz, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 34 integration tests for twob_uz
+
+twob_uz.tests.test_frameworks.TestAssignmentRules
+   [32m ✔ [0m test_default_finance_book_cannot_be_a_parallel_book
+   [32m ✔ [0m test_finance_book_requirements
+   [32m ✔ [0m test_one_finance_book_never_serves_two_frameworks
+   [32m ✔ [0m test_same_framework_cannot_be_primary_and_parallel
+
+twob_uz.tests.test_frameworks.TestDualControlIntegration
+   [32m ✔ [0m test_administrator_cannot_activate
+   [32m ✔ [0m test_failure_while_logging_the_activation_leaves_the_draft_pending
+   [32m ✔ [0m test_only_registered_document_types_are_dual_controlled
+
+twob_uz.tests.test_frameworks.TestLockAndSource
+   [32m ✔ [0m test_activated_record_is_locked_except_end_date_and_enabled
+   [32m ✔ [0m test_circular_continuation_is_refused
+   [32m ✔ [0m test_draft_changes_are_not_in_force_until_activated
+   [32m ✔ [0m test_framework_in_use_cannot_be_disabled_or_deleted
+   [32m ✔ [0m test_nothing_is_activated_on_a_pending_framework
+   [32m ✔ [0m test_records_cannot_be_deleted
+   [32m ✔ [0m test_rule_parameters_must_be_a_json_object
+   [32m ✔ [0m test_unverified_source_cannot_be_activated
+
+twob_uz.tests.test_frameworks.TestPeriods
+   [32m ✔ [0m test_disabled_record_frees_the_period_and_cannot_return_over_a_new_one
+   [32m ✔ [0m test_end_date_before_start_is_refused
+   [32m ✔ [0m test_extending_the_end_date_into_the_next_period_is_refused
+   [32m ✔ [0m test_overlap_is_inclusive_on_both_ends
+   [32m ✔ [0m test_rule_versions_overlap_by_subject_or_standard
+   [32m ✔ [0m test_second_primary_framework_in_the_same_period_is_refused
+   [32m ✔ [0m test_two_overlapping_drafts_cannot_both_be_activated
+
+twob_uz.tests.test_frameworks.TestResolver
+   [32m ✔ [0m test_it_never_guesses
+   [32m ✔ [0m test_later_nfrs_version_takes_over_one_subject_only
+   [32m ✔ [0m test_parallel_framework_has_its_own_book_and_no_nas_fallback
+   [32m ✔ [0m test_subject_not_yet_replaced_continues_under_nas
+   [32m ✔ [0m test_transition_from_nas_to_nfrs_on_the_exact_day
+   [32m ✔ [0m test_two_records_in_force_through_direct_sql_are_refused_not_chosen
+
+twob_uz.tests.test_frameworks.TestSeedAndTranslations
+   [32m ✔ [0m test_every_label_and_message_is_translated
+   [32m ✔ [0m test_seed_is_idempotent_and_rule_versions_wait_for_a_person
+
+twob_uz.tests.test_uzs.TestUZSCurrency
+   [32m ✔ [0m test_currency_record
+   [32m ✔ [0m test_fmt_money
+
+twob_uz.tests.test_uzs.TestUzbekWords
+   [32m ✔ [0m test_cardinals
+   [32m ✔ [0m test_money_in_words_three_languages
+
+
+----------------------------------------------------------------------
+Ran 34 tests in 1.626s
+
+OK
+== API tests (dev.localhost)
+ssssssssssssssssssssss.................................................. [ 35%]
+........................................................................ [ 70%]
+.....................s......................................             [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:16: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:45: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:49: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:53: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:57: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:61: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:73: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:23: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:50: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:64: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:74: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:88: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:101: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:114: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:19: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:29: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:48: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:59: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:110: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:121: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:146: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:170: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/policy/test_payroll_scale.py:57: set TWOB_PERF_SLIPS to run the payroll measurement
+181 passed, 23 skipped in 116.89s (0:01:56)
+exit=0
+run 2 end 2026-12-14 11:39:45

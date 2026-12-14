@@ -1,0 +1,5 @@
+2026-12-14 A1 mutation check: each protection removed temporarily in registry.py, both A1 test sets rerun, file restored.
+no row locks on activation          in-bench 34 OK        API 2 failed (concurrent activation: assignment, version), 24 passed
+exclusive end date in overlap       in-bench 2 failed     API 26 passed
+activated fields not locked         in-bench 1 failed     API 1 failed (rewrite of an activated record), 25 passed
+Every removed protection was caught by at least one test.
