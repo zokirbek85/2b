@@ -114,19 +114,27 @@ services:
       - --collation-server=utf8mb4_unicode_ci
       - --skip-character-set-client-handshake
       - --innodb-snapshot-isolation=OFF
-      # Audit of direct database access (security gap G5): every connection and statement by any
-      # DB user other than the sites' own application users is written to server_audit.log.
+      # A5 (PO decisions D21 + A5 dev rollout, 2026-12-12): every data, schema and privilege change by
+      # EVERY DB user, application users included, is written to server_audit.log. SELECT is not logged.
+      # FORCE_PLUS_PERMANENT: the plugin cannot be uninstalled at runtime (it does not stop a superuser
+      # from changing the variables: twob_core.db_audit monitors them hourly; A6 adds off-server copies).
+      # See docs/security/a5-db-audit-benchmark.md and docs/security/a5-dev-rollout.md.
       - --plugin-load-add=server_audit
+      - --server-audit=FORCE_PLUS_PERMANENT
       - --server-audit-logging=ON
-      - --server-audit-events=CONNECT,QUERY_DDL,QUERY_DML,QUERY_DCL
-      - --server-audit-excl-users=${DB_AUDIT_EXCLUDE_USERS:-}
-      - --server-audit-file-path=/var/lib/mysql/server_audit.log
+      - --server-audit-events=CONNECT,QUERY_DDL,QUERY_DML_NO_SELECT,QUERY_DCL
+      - --server-audit-excl-users=
+      - --server-audit-query-log-limit=65535
+      # A6: the audit file lives on its own volume, so the shipper reads it without access to the data files
+      - --server-audit-file-path=/var/log/mysql/server_audit.log
       - --server-audit-file-rotate-size=100000000
+      - --server-audit-file-rotations=9
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
     volumes:
       - db-data:/var/lib/mysql
+      - db-audit:/var/log/mysql
 
   frontend:
     image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
@@ -268,6 +276,7 @@ services:
 
 volumes:
   db-data:
+  db-audit:
   redis-queue-data:
   sites:
   logs:

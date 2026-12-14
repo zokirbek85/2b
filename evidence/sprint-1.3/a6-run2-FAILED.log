@@ -1,0 +1,25 @@
+twob-audit-checker-1 Up 15 minutes
+twob-audit-shipper-dev-1 Up 15 minutes
+twob-audit-shipper-lab-1 Up 15 minutes
+twob-audit-signer-1 Up 15 minutes
+twob-audit-vault-1 Up 16 seconds
+....................F.                                                   [100%]
+=================================== FAILURES ===================================
+_________________ test_rewritten_application_chain_is_detected _________________
+
+    def test_rewritten_application_chain_is_detected():
+    	src, table = "probe", "twob_audit.chain_probe"
+    	root_sql("DELETE FROM twob_audit.chain_probe; INSERT INTO twob_audit.chain_probe VALUES "
+    	         "('P-1', SHA2('a',256), REPEAT('0',64), NOW(6) - INTERVAL 2 SECOND), "
+    	         "('P-2', SHA2('b',256), SHA2('a',256), NOW(6) - INTERVAL 1 SECOND)")
+    	run = lambda: json.loads(sh("docker", "exec", CHECKER, "python", "checker.py", "chainhead", src, table).stdout)
+    	aid = max_alert_id()
+    	run()
+    	root_sql("INSERT INTO twob_audit.chain_probe VALUES ('P-3', SHA2('c',256), SHA2('b',256), NOW(6))")
+    	r = run()
+    	assert all(c["found"] == c["expected"] for c in r["checks"])
+>   	assert not [a for a in vsql("select kind from alerts where id>?", aid) if a[0].startswith("app_chain")]
+E    AssertionError: assert not [['app_chain_rewrite'], ['app_chain_shrink']]
+
+tests/a6/test_a6_vault.py:157: AssertionError
+1 failed, 21 passed in 613.80s (0:10:13)

@@ -1,0 +1,78 @@
+2026-12-14 10:59:12 final state after runs 5 and 6
+## vaultctl verify
+{
+ "ok": true,
+ "problems": [],
+ "stats": {
+  "lines": 287436,
+  "lines_with_content": 287436,
+  "purged_lines": 0,
+  "segments": 1862,
+  "checkpoints": 212
+ }
+}
+## vaultctl summary
+{
+ "streams": {
+  "dev": {
+   "files": 2,
+   "lines": 286827,
+   "bytes": 59842424,
+   "segments": 1826,
+   "unsealed_lines": 33,
+   "seal_pointer": {
+    "file_id": "6b884c2ea27b2536db78936b31a5eb42",
+    "offset": 14024706
+   },
+   "categories": {
+    "accounting": 67208,
+    "security": 40040,
+    "technical": 179579
+   }
+  },
+  "lab": {
+   "files": 38,
+   "lines": 609,
+   "bytes": 67738,
+   "segments": 36,
+   "unsealed_lines": 5,
+   "seal_pointer": {
+    "file_id": "fef3f92112e707ec62caaee22c81117b",
+    "offset": 0
+   },
+   "categories": {
+    "security": 609
+   }
+  }
+ },
+ "checkpoints": [
+  213,
+  213
+ ],
+ "heartbeats": {
+  "db_error": 4,
+  "late": 15,
+  "missing": 69,
+  "ok": 223,
+  "vault_unreachable": 12
+ },
+ "heartbeats_received": 243,
+ "open_alerts": []
+}
+## twob_core.db_audit.check
+{"ok": true, "problems": [], "state": {"variables": {"event_scheduler": "OFF", "general_log": "OFF", "server_audit_events": "CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT", "server_audit_excl_users": "", "server_audit_file_path": "/var/log/mysql/server_audit.log", "server_audit_logging": "ON", "server_audit_query_log_limit": "65535"}, "plugin_status": "ACTIVE", "plugin_load_option": "FORCE_PLUS_PERMANENT", "app_user_has_event_privilege": false, "events_in_schema": []}}
+## legacy audit file: copy in the new volume, original in the data volume
+baa6542a71d4a9e4dcd43bb391cc95e2acc5cbc46630babaa8b1d4d7768c0696  /var/log/mysql/legacy/server_audit-pre-a6-20261212.log
+-rw-rw---- 1 mysql mysql 45814998 Dec 12 10:01 /var/lib/mysql/server_audit.log
+## after the 42 h shutdown, before run 1
+{
+ "ok": true,
+ "problems": [],
+ "stats": {
+  "lines": 266319,
+  "lines_with_content": 266319,
+  "purged_lines": 0,
+  "segments": 1609,
+  "checkpoints": 69
+ }
+}

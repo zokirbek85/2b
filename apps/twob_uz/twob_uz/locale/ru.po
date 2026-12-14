@@ -16,3 +16,583 @@ msgstr "тийин"
 
 msgid "so'm"
 msgstr "сум"
+
+# A1: accounting framework registry
+
+msgid "TwoB Accounting Framework"
+msgstr "2B Система бухгалтерского учёта"
+
+msgid "Framework Code"
+msgstr "Код системы учёта"
+
+msgid "Short permanent code, e.g. NAS, NFRS, IFRS."
+msgstr "Короткий постоянный код, например NAS, NFRS, IFRS."
+
+msgid "Title"
+msgstr "Наименование"
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "Continues From"
+msgstr "Продолжает систему"
+
+msgid "Phased transition: a subject that this framework does not regulate yet is taken from here (e.g. NFRS continues from NAS)."
+msgstr "Поэтапный переход: предмет, который эта система ещё не регулирует, берётся отсюда (например, NFRS продолжает NAS)."
+
+msgid "Requires a Finance Book"
+msgstr "Требуется финансовая книга"
+
+msgid "Entries of this framework are kept in a separate Finance Book (e.g. IFRS)."
+msgstr "Записи этой системы ведутся в отдельной финансовой книге (например, IFRS)."
+
+msgid "Notes"
+msgstr "Примечания"
+
+msgid "Dual control"
+msgstr "Двойной контроль"
+
+msgid "Activation Status"
+msgstr "Статус активации"
+
+msgid "Edits take effect only after a second authorized person activates them."
+msgstr "Изменения вступают в силу только после активации вторым уполномоченным лицом."
+
+msgid "Pending activation"
+msgstr "Ожидает активации"
+
+msgid "Active"
+msgstr "Активно"
+
+msgid "Changed since last activation by"
+msgstr "Кто изменил после последней активации"
+
+msgid "Activated By"
+msgstr "Кем активировано"
+
+msgid "Activated On"
+msgstr "Время активации"
+
+msgid "Active configuration (in force)"
+msgstr "Действующая конфигурация"
+
+msgid "TwoB Framework Assignment"
+msgstr "2B Назначение системы учёта"
+
+msgid "Company / Legal Entity"
+msgstr "Компания / юридическое лицо"
+
+msgid "Accounting Framework"
+msgstr "Система бухгалтерского учёта"
+
+msgid "Basis"
+msgstr "Основа"
+
+msgid "Primary = the statutory framework (exactly one per date). Parallel = an additional framework kept in its own Finance Book."
+msgstr "Основная = система, требуемая законодательством (ровно одна на каждую дату). Параллельная = дополнительная система в собственной финансовой книге."
+
+msgid "Primary"
+msgstr "Основная"
+
+msgid "Parallel"
+msgstr "Параллельная"
+
+msgid "Finance Book"
+msgstr "Финансовая книга"
+
+msgid "Required for a parallel framework and for a framework that requires a Finance Book."
+msgstr "Обязательно для параллельной системы и для системы, требующей финансовую книгу."
+
+msgid "Valid From"
+msgstr "Действует с"
+
+msgid "Valid To (inclusive)"
+msgstr "Действует по (включительно)"
+
+msgid "Last day in force. Empty = no end date."
+msgstr "Последний день действия. Пусто = без даты окончания."
+
+msgid "Reason / legal basis"
+msgstr "Причина / правовое основание"
+
+msgid "TwoB Rule Set Version"
+msgstr "2B Версия набора правил"
+
+msgid "Standard"
+msgstr "Стандарт"
+
+msgid "e.g. NSBU 1, NSFO 1"
+msgstr "например, НСБУ 1, НСФО 1"
+
+msgid "Subjects Regulated"
+msgstr "Регулируемые предметы"
+
+msgid "One code per line, e.g. financial-statements. On any date, one framework has at most one version in force per subject."
+msgstr "Один код в строке, например financial-statements. На любую дату в одной системе действует не более одной версии по каждому предмету."
+
+msgid "Legal source"
+msgstr "Правовой источник"
+
+msgid "Legal Act"
+msgstr "Правовой акт"
+
+msgid "Issuing body, number and date of the act."
+msgstr "Орган, номер и дата акта."
+
+msgid "Registration Number"
+msgstr "Регистрационный номер"
+
+msgid "Registration Date"
+msgstr "Дата регистрации"
+
+msgid "Official Text (URL)"
+msgstr "Официальный текст (URL)"
+
+msgid "Source Verification"
+msgstr "Проверка источника"
+
+msgid "Only a version verified against the official text can be activated."
+msgstr "Активировать можно только версию, сверенную с официальным текстом."
+
+msgid "Not verified"
+msgstr "Не проверено"
+
+msgid "Official text verified"
+msgstr "Сверено с официальным текстом"
+
+msgid "Rules"
+msgstr "Правила"
+
+msgid "Rule Parameters (JSON)"
+msgstr "Параметры правил (JSON)"
+
+msgid "Machine-readable parameters of this version (a JSON object)."
+msgstr "Машиночитаемые параметры этой версии (объект JSON)."
+
+msgid "Valid To cannot be before Valid From."
+msgstr "Дата окончания не может быть раньше даты начала."
+
+msgid "{0} has been in force; these fields can no longer change: {1}. Set an end date or disable it and create a new record."
+msgstr "{0} уже действовал; эти поля больше нельзя менять: {1}. Укажите дату окончания или отключите запись и создайте новую."
+
+msgid "Version is locked"
+msgstr "Версия заблокирована"
+
+msgid "Accounting framework {0} is not active."
+msgstr "Система учёта {0} не активна."
+
+msgid "Frameworks cannot continue from each other in a circle: {0}."
+msgstr "Системы учёта не могут продолжать друг друга по кругу: {0}."
+
+msgid "Framework {0} is in use and cannot be disabled: {1}"
+msgstr "Система {0} используется и не может быть отключена: {1}"
+
+msgid "Rule parameters are not valid JSON: {0}"
+msgstr "Параметры правил не являются корректным JSON: {0}"
+
+msgid "Rule parameters must be a JSON object."
+msgstr "Параметры правил должны быть объектом JSON."
+
+msgid "Subjects must be lower-case codes such as financial-statements, one per line. Not valid: {0}"
+msgstr "Предметы должны быть кодами в нижнем регистре, например financial-statements, по одному в строке. Недопустимо: {0}"
+
+msgid "The official text must be an https:// address."
+msgstr "Адрес официального текста должен начинаться с https://."
+
+msgid "The legal source must be verified against the official text before activation."
+msgstr "Перед активацией правовой источник нужно сверить с официальным текстом."
+
+msgid "Overlaps {0} ({1}, {2}) for: {3}"
+msgstr "Пересекается с {0} ({1}, {2}) по: {3}"
+
+msgid "Overlapping periods"
+msgstr "Пересечение периодов"
+
+msgid "Finance Book {0} already belongs to framework {1} ({2})."
+msgstr "Финансовая книга {0} уже относится к системе {1} ({2})."
+
+msgid "Overlaps {0} ({1}, {2}): a company has exactly one primary framework on any date."
+msgstr "Пересекается с {0} ({1}, {2}): на любую дату у компании ровно одна основная система учёта."
+
+msgid "Overlaps {0}: framework {1} is already assigned to this company for {2}."
+msgstr "Пересекается с {0}: система {1} уже назначена этой компании на период {2}."
+
+msgid "A Finance Book is required for this assignment."
+msgstr "Для этого назначения требуется финансовая книга."
+
+msgid "The statutory primary framework uses the entries without a Finance Book; leave it empty."
+msgstr "Основная система по законодательству использует записи без финансовой книги; оставьте поле пустым."
+
+msgid "Finance Book {0} is the company's default book; a parallel framework needs a separate one."
+msgstr "{0} является основной финансовой книгой компании; параллельной системе нужна отдельная книга."
+
+msgid "Finance Book {0} holds the parallel framework {1} ({2}) and cannot be the default book."
+msgstr "В финансовой книге {0} ведётся параллельная система {1} ({2}); она не может быть книгой по умолчанию."
+
+msgid "{0} has been in force; disable it (with dual control) instead of deleting."
+msgstr "{0} уже действовал; вместо удаления отключите запись (с двойным контролем)."
+
+msgid "A date is required to resolve accounting rules."
+msgstr "Для определения правил учёта требуется дата."
+
+msgid "Configuration error: more than one record in force for {0}: {1}"
+msgstr "Ошибка конфигурации: для {0} одновременно действует более одной записи: {1}"
+
+msgid "Company {0} has no primary accounting framework on {1}."
+msgstr "У компании {0} на {1} нет основной системы учёта."
+
+msgid "No rule version is in force for {0} / {1} on {2}."
+msgstr "На {2} нет действующей версии правил для {0} / {1}."
+
+msgid "Framework {0} is not assigned to {1} on {2}."
+msgstr "На {2} система {0} не назначена компании {1}."
+
+msgid "VAT rates are kept in a separate rule version of framework {0} with the single subject {1}."
+msgstr "Ставки НДС хранятся в отдельной версии правил системы {0} с единственной темой {1}."
+
+msgid "VAT rule parameters must be exactly {0}, with a percentage above 0 and below 100."
+msgstr "Параметры правила НДС должны иметь вид {0}; процент больше 0 и меньше 100."
+
+msgid "VAT setup is for companies in Uzbekistan."
+msgstr "Настройка НДС предназначена для компаний в Узбекистане."
+
+msgid "{0}: account {1} does not belong to {2}."
+msgstr "{0}: счёт {1} не принадлежит компании {2}."
+
+msgid "{0}: {1} must be an active, non-group account of type Tax under {2}."
+msgstr "{0}: {1} должен быть активным счётом типа «Налог», не группой, в разделе {2}."
+
+msgid "{0}: account {1} has its own tax rate; the rate comes only from the rule version."
+msgstr "{0}: у счёта {1} указана собственная ставка; ставка берётся только из версии правил."
+
+msgid "{0}: account {1} must be in the company currency."
+msgstr "{0}: счёт {1} должен быть в валюте компании."
+
+msgid "{0} has been in force; its VAT accounts can no longer change."
+msgstr "{0} уже действовала; её счета НДС больше нельзя изменить."
+
+msgid "Account {0} is a VAT account of {1} and cannot be merged."
+msgstr "Счёт {0} — счёт НДС компании {1}, его нельзя объединить."
+
+msgid "VAT setup of {0} is not active."
+msgstr "Настройка НДС компании {0} не активна."
+
+msgid "No VAT rate is in force. Activate the VAT rule version first."
+msgstr "Нет действующей ставки НДС. Сначала активируйте версию правил НДС."
+
+msgid "{0} {1} differs from the VAT rules; rename or correct it first."
+msgstr "{0} {1} не соответствует правилам НДС; сначала исправьте или переименуйте."
+
+msgid "The group for account {0} is not clear in this chart. Create the account by hand and select it."
+msgstr "В этом плане счетов группа для счёта {0} неоднозначна. Создайте счёт вручную и выберите его."
+
+msgid "VAT account {0} is used in more than one tax row."
+msgstr "Счёт НДС {0} указан более чем в одной налоговой строке."
+
+msgid "{0} is the VAT account of the other side: sales use the output account, purchases the input account."
+msgstr "{0} — счёт НДС другой стороны: для продаж используется исходящий НДС, для закупок — входящий."
+
+msgid "{0} is ERPNext's outdated 20% VAT account. Use {1}."
+msgstr "{0} — устаревший счёт НДС 20% из ERPNext. Используйте {1}."
+
+msgid "tax row {0}"
+msgstr "налоговая строка {0}"
+
+msgid "item row {0}"
+msgstr "строка товара {0}"
+
+msgid "VAT {0}% ({1}) is not in force on {2}. Allowed: {3}%, 0% or exempt."
+msgstr "НДС {0}% ({1}) не действует на {2}. Допустимо: {3}%, 0% или освобождение."
+
+msgid "Wrong VAT rate"
+msgstr "Неверная ставка НДС"
+
+msgid "VAT is calculated from the price; a fixed VAT amount is not allowed (tax row {0})."
+msgstr "НДС рассчитывается от цены; фиксированная сумма не допускается (налоговая строка {0})."
+
+msgid "The VAT amount cannot be entered by hand (tax row {0})."
+msgstr "Сумму НДС нельзя ввести вручную (налоговая строка {0})."
+
+msgid "Input VAT is added to the total and is not part of the item cost (tax row {0})."
+msgstr "Входящий НДС прибавляется к итогу и не входит в стоимость товара (налоговая строка {0})."
+
+msgid "Item row {0} has the tax template {1}, but the document has no VAT row. Select a VAT template."
+msgstr "В строке товара {0} указан налоговый шаблон {1}, но в документе нет строки НДС. Выберите шаблон НДС."
+
+msgid "Item row {0}: VAT differs from the corrected invoice {1}."
+msgstr "Строка товара {0}: НДС отличается от исправляемого счёта {1}."
+
+msgid "TwoB VAT Setup"
+msgstr "2B Настройка НДС"
+
+msgid "Only for a company registered as a VAT payer."
+msgstr "Только для компании, зарегистрированной плательщиком НДС."
+
+msgid "Output VAT account (sales)"
+msgstr "Счёт исходящего НДС (продажи)"
+
+msgid "Input VAT account (purchases)"
+msgstr "Счёт входящего НДС (закупки)"
+
+msgid "Liability account of type Tax."
+msgstr "Счёт обязательств типа «Налог»."
+
+msgid "Asset account of type Tax."
+msgstr "Счёт активов типа «Налог»."
+
+msgid "Create VAT accounts"
+msgstr "Создать счета НДС"
+
+msgid "Select the company first."
+msgstr "Сначала выберите компанию."
+
+msgid "Template {0} is selected, but the document has no VAT row."
+msgstr "Выбран шаблон {0}, но в документе нет строки НДС."
+
+# A2: chart of accounts
+
+msgid "A group: the company adds one account per currency below it."
+msgstr "Группа: компания добавляет под ней по одному счету на каждую валюту."
+
+msgid "Account Type"
+msgstr "Тип счета"
+
+msgid "Account number “{0}” must continue the code of a chart account, for example 44101 for 4410."
+msgstr "Номер «{0}» должен продолжать код счета из плана, например 44101 для 4410."
+
+msgid "Account {0} belongs under {1} or {2}."
+msgstr "Счет {0} должен находиться под {1} или {2}."
+
+msgid "Account {0}: the parent account is not in use."
+msgstr "Счет {0}: вышестоящий счет не используется."
+
+msgid "Accounts"
+msgstr "Счета"
+
+msgid "Accounts created: {0}. Accounts disabled: {1}."
+msgstr "Создано счетов: {0}. Отключено: {1}."
+
+msgid "Accounts of {0} cannot be merged: posted entries would move to another account."
+msgstr "Счета {0} нельзя объединять: проведенные записи перешли бы на другой счет."
+
+msgid "Accounts to create: {0}. Accounts to disable: {1}."
+msgstr "Будет создано счетов: {0}. Будет отключено: {1}."
+
+msgid "Activation is not possible yet:"
+msgstr "Активация пока невозможна:"
+
+msgid "An existing account is used in {0}. Remove the reference first."
+msgstr "Существующий счет используется в {0}. Сначала уберите ссылку."
+
+msgid "Chart of accounts"
+msgstr "План счетов"
+
+msgid "Chart of accounts is not valid"
+msgstr "План счетов некорректен"
+
+msgid "Chart rule parameters must be exactly {0}."
+msgstr "Параметры правила плана должны быть ровно {0}."
+
+msgid "Chart {0} is in use and cannot be disabled: {1}"
+msgstr "План {0} используется, его нельзя отключить: {1}"
+
+msgid "Chart {0} is not active."
+msgstr "План {0} не активен."
+
+msgid "Check"
+msgstr "Проверить"
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Company default"
+msgstr "Счет компании по умолчанию"
+
+msgid "Disabled: replaced by the statutory chart of accounts."
+msgstr "Отключен: заменен установленным планом счетов."
+
+msgid "Exactly as in the official text."
+msgstr "Точно как в официальном тексте."
+
+msgid "Foreign currency"
+msgstr "Иностранная валюта"
+
+msgid "Group (no postings)"
+msgstr "Группа (без проводок)"
+
+msgid "In use from"
+msgstr "Используется с"
+
+msgid "Language of account names"
+msgstr "Язык названий счетов"
+
+msgid "Name (en)"
+msgstr "Название (en)"
+
+msgid "Name (ru)"
+msgstr "Название (ru)"
+
+msgid "Name (uz)"
+msgstr "Название (uz)"
+
+msgid "Nature"
+msgstr "Характер"
+
+msgid "Official name"
+msgstr "Официальное название"
+
+msgid "On {0} rule version {1} is in force for {2}, not {3}."
+msgstr "На {0} для {2} действует версия правил {1}, а не {3}."
+
+msgid "One of the two persons must have chart authority (Chief Accountant or Chief Financial Officer)."
+msgstr "Один из двух участников должен иметь полномочия по плану счетов (главный бухгалтер или финансовый директор)."
+
+msgid "Only the wording changed"
+msgstr "Изменилась только формулировка"
+
+msgid "Root Type"
+msgstr "Корневой тип"
+
+msgid "Rule version (legal source)"
+msgstr "Версия правил (правовой источник)"
+
+msgid "Rule version {0} already has an active chart: {1}."
+msgstr "У версии правил {0} уже есть активный план: {1}."
+
+msgid "Rule version {0} is not about the chart of accounts."
+msgstr "Версия правил {0} не относится к плану счетов."
+
+msgid "Rule version {0} is not active. The official text is verified and activated there first."
+msgstr "Версия правил {0} не активна. Сначала официальный текст проверяется и активируется там."
+
+msgid "Statutory chart of accounts"
+msgstr "Установленный план счетов"
+
+msgid "Summary code"
+msgstr "Сводный код"
+
+msgid "The act that approves this chart. Its dates are the dates of the chart."
+msgstr "Акт, утвердивший этот план. Его даты — это даты плана."
+
+msgid "The chart cannot be installed"
+msgstr "План нельзя установить"
+
+msgid "The chart has no accounts."
+msgstr "В плане нет счетов."
+
+msgid "The chart in use can only be replaced by another version with a later start date."
+msgstr "Действующий план можно заменить только другой версией с более поздней датой начала."
+
+msgid "The chart must be in force for this company on this date."
+msgstr "На эту дату план должен действовать для этой компании."
+
+msgid "The chart of accounts is kept in a separate rule version with the single subject {0}."
+msgstr "План счетов ведется в отдельной версии правил с единственной темой {0}."
+
+msgid "The chart of {0} has no other top-level accounts."
+msgstr "В плане {0} нет других счетов верхнего уровня."
+
+msgid "The chart requires company currency {0}."
+msgstr "Для плана валюта компании должна быть {0}."
+
+msgid "The installed accounts do not match the chart: {0}"
+msgstr "Установленные счета не совпадают с планом: {0}"
+
+msgid "The name differs from the previous version of the chart, but it is the same account."
+msgstr "Название отличается от предыдущей версии плана, но это тот же счет."
+
+msgid "The name of an account follows from its number and name."
+msgstr "Имя счета складывается из его номера и названия."
+
+msgid "The statutory chart of {0} cannot be copied. Create the company with a standard chart and then its company chart."
+msgstr "Установленный план {0} нельзя скопировать. Создайте компанию со стандартным планом, затем ее собственный план."
+
+msgid "These accounts already use a code of the chart: {0}"
+msgstr "Эти счета уже используют код из плана: {0}"
+
+msgid "TwoB Chart Template"
+msgstr "2B План счетов"
+
+msgid "TwoB Chart Template Account"
+msgstr "2B Счет плана"
+
+msgid "TwoB Company Chart"
+msgstr "2B План счетов компании"
+
+msgid "What activation would do"
+msgstr "Что сделает активация"
+
+msgid "a foreign currency account must be a group with one account per currency."
+msgstr "счет в иностранной валюте должен быть группой с отдельным счетом на каждую валюту."
+
+msgid "a group cannot be a company default."
+msgstr "группа не может быть счетом по умолчанию."
+
+msgid "account type {0} does not fit root type {1}."
+msgstr "тип счета {0} не подходит к корневому типу {1}."
+
+msgid "an account without a summary account must itself be a group."
+msgstr "счет без сводного счета сам должен быть группой."
+
+msgid "an off-balance account has only a code and names."
+msgstr "у забалансового счета есть только код и названия."
+
+msgid "root type differs from summary account {0}."
+msgstr "корневой тип отличается от сводного счета {0}."
+
+msgid "root type {0} does not fit the nature {1}."
+msgstr "корневой тип {0} не соответствует характеру {1}."
+
+msgid "summary account {0} is not in the chart."
+msgstr "сводного счета {0} нет в плане."
+
+msgid "the code must have exactly {0} digits."
+msgstr "код должен состоять ровно из {0} цифр."
+
+msgid "{0} already has ledger entries. Move it with opening balances instead; entries are never re-coded."
+msgstr "У {0} уже есть проводки. Переносите ее через начальные остатки; проводки никогда не перекодируются."
+
+msgid "{0} has been in force and cannot be deleted."
+msgstr "{0} уже действовал, удалить нельзя."
+
+msgid "{0} has been in force; its company and language can no longer change."
+msgstr "{0} уже действовал; компанию и язык изменить нельзя."
+
+msgid "{0} is already set by {1}."
+msgstr "{0} уже задан счетом {1}."
+
+msgid "{0} is an account of the statutory chart and cannot be deleted. Disable it if it is not used."
+msgstr "{0} — счет установленного плана, удалить его нельзя. Если он не используется, отключите его."
+
+msgid "{0} is an account of the statutory chart; its name, place, type and currency cannot change."
+msgstr "{0} — счет установленного плана; его название, место, тип и валюта не меняются."
+
+msgid "{0} is for foreign currency; account {1} cannot be in {2}."
+msgstr "{0} предназначен для иностранной валюты; счет {1} не может быть в {2}."
+
+msgid "{0} is no longer in the chart but cannot be disabled: {1}"
+msgstr "{0} больше нет в плане, но отключить его нельзя: {1}"
+
+msgid "{0} is no longer in the chart but still has accounts: {1}"
+msgstr "{0} больше нет в плане, но под ним есть счета: {1}"
+
+msgid "{0} is not a summary account."
+msgstr "{0} не является сводным счетом."
+
+msgid "{0} must have 1 to {1} characters."
+msgstr "{0}: должно быть от 1 до {1} символов."
+
+msgid "{0}: the code already exists in {1}."
+msgstr "{0}: этот код уже есть в {1}."
+
+msgid "{0}: the code is used twice."
+msgstr "{0}: код использован дважды."
+
+msgid "{0}: the name changed from “{1}” to “{2}”. Confirm in the chart that only the wording changed; a code with another meaning needs a separate migration."
+msgstr "{0}: название изменилось с «{1}» на «{2}». Если изменилась только формулировка, подтвердите это в плане; для кода с другим смыслом нужна отдельная миграция."
+
+msgid "{0}: {1} changed. This needs a separate migration."
+msgstr "{0}: изменено {1}. Для этого нужна отдельная миграция."
+
+msgid "… and {0} more"
+msgstr "… и еще {0}"

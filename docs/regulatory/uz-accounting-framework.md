@@ -15,6 +15,8 @@ Source quality: **[O]** official (lex.uz, gov.uz) read directly. **[S]** seconda
 
 **This confirms the PO's direction:** the transition is phased, standard by standard, and not a single switch on 01.01.2027. The NAS No. 21 chart of accounts stays in force until a replacement is registered.
 
+**NAS No. 21, read on lex.uz on 2026-12-14 [O]:** the version in force is order No. 191 of 14.11.2024, reg. **3593** of 27.12.2024, effective 01.01.2025 (https://lex.uz/uz/docs/7282737), amended by reg. 3593-1 (in force 24.09.2025, adds account 0870) and reg. 3593-2 (2026, instruction only). The 2002 standard (reg. 1181) is repealed. The ministry has published a chart for NFRS, but only as a recommendation [S] (buxgalter.uz, 04.11.2026); its numbers have other meanings. See [chart-of-accounts.md](../architecture/chart-of-accounts.md).
+
 ## 2. Who must apply IFRS (as of the acts read)
 - PP-282 (in force 17.12.2025) ties mandatory IFRS to **public-interest-entity (ОЗО) status**. ОЗО are listed in a registry, updated annually by 1 July (electronic from 01.01.2026), and apply IFRS from 1 January of the year after inclusion. [O]
 - PP-4611 (24.02.2020) para 1, the earlier IFRS transition for large taxpayers and JSCs, **lost force on 17.12.2025** per the lex.uz note. [O] https://www.lex.uz/ru/docs/4746049
@@ -35,6 +37,9 @@ Source quality: **[O]** official (lex.uz, gov.uz) read directly. **[S]** seconda
 Until all three are confirmed, the design keeps IFRS **available but not assumed mandatory** for either pilot.
 
 ## 5. Architecture requirements derived (PO direction D3)
+
+Implemented as the [accounting framework registry](../architecture/accounting-framework-registry.md) (A1, 2026-12-14). Re-read on lex.uz that day: NSBU 1 is in force from 01.01.2025 and is repealed from 01.01.2027; NSFO 1 and NSFO 2 take effect on 01.01.2027.
+
 - `Accounting Framework` per company with **effective-dated assignments** (e.g. NAS until 2026-12-31, NFRS from 2027-01-01, plus IFRS as a parallel book where required or chosen).
 - **Versioned rule sets**, one per standard, each with `valid_from` and `valid_to`, so a standard can be switched individually as each NFRS is registered.
 - Posting rules, report layouts and chart mappings resolve by **(company, framework, posting date)**. A historical period always reports under the rules in force for that period.

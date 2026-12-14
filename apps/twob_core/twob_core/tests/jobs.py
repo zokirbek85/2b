@@ -14,3 +14,25 @@ def approve_request(request):
 
 	approve(request, "from a background job")
 	frappe.db.commit()
+
+
+def visible_rows(doctype, filters):
+	"""What a list query returns inside a worker, as the enqueuing user (G40)."""
+	return frappe.get_list(doctype, filters=filters, pluck="name", limit=0)
+
+
+def export_rows(doctype, filters):
+	"""The file of Desk's "export in background", without the mail (G40)."""
+	from frappe.desk.reportview import _export_query
+
+	params = frappe._dict(doctype=doctype, fields=["name"], filters=filters, as_list=True, limit_page_length=None,
+	                      file_format_type="CSV", title=doctype)
+	content = _export_query(params, frappe._dict(delimiter=",", quoting=2, decimal_sep="."), populate_response=False)[2]
+	return content.decode() if isinstance(content, bytes) else content
+
+
+def request_change(user, add_roles):
+	from twob_core.access import request_access_change
+
+	request_access_change(user=user, reason="from a background job", add_roles=add_roles)
+	frappe.db.commit()

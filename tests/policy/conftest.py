@@ -7,7 +7,7 @@ Reference approval rules come from twob_core.setup.demo (configuration data, edi
 import pytest
 
 from frappe_client import SITE, Frappe
-from policy_lib import (ABBR, ABBR2, BOOTSTRAP_ADMINS, COMPANY, COMPANY2, DOMAIN, PWD, USERS,  # noqa: F401
+from policy_lib import (ABBR, ABBR2, BOOTSTRAP_ADMINS, COMPANY, COMPANY2, COMPANY3, DOMAIN, PWD, USERS,  # noqa: F401
                         access_change, bench_execute, ensure, ensure_rule, one)
 
 
@@ -27,6 +27,8 @@ def setup(admin):
 		admin.insert({"doctype": "Company", "company_name": COMPANY2, "abbr": ABBR2, "default_currency": "UZS",
 		              "country": "Uzbekistan", "create_chart_of_accounts_based_on": "Standard Template",
 		              "chart_of_accounts": "Standard"})
+	if not admin.exists("Company", [["name", "=", COMPANY3]]):
+		bench_execute(SITE, "twob_uz.tests.chart_company.reset")
 	ensure(admin, "Supplier Group", [["name", "=", "Local"]], {"supplier_group_name": "Local"})
 	ensure(admin, "Supplier", [["name", "=", "C3 Supplier"]], {"supplier_name": "C3 Supplier", "supplier_group": "Local"})
 	ensure(admin, "Customer", [["name", "=", "P Customer"]], {"customer_name": "P Customer", "customer_type": "Company"})

@@ -11,6 +11,7 @@ from policy_lib import (COMPANY, approve, bench_execute, denied, docstatus, jour
 from test_stock_assets_accounts import receipt
 
 APPROVAL = "ApprovalRequiredError"
+ADMIN = "AdminBusinessActionError"  # D18: refused before any approval check
 SELF = "SelfApprovalError"
 
 
@@ -31,7 +32,7 @@ def test_direct_cancel_is_blocked_for_everyone_including_administrator(admin, s,
 	je = posted_journal(s, setup)
 	for who in ("accountant", "chief", "cfo"):
 		denied(s[who].call, "frappe.client.cancel", doctype="Journal Entry", name=je, exc=APPROVAL)
-	denied(admin.call, "frappe.client.cancel", doctype="Journal Entry", name=je, exc=APPROVAL)
+	denied(admin.call, "frappe.client.cancel", doctype="Journal Entry", name=je, exc=ADMIN)
 	assert docstatus(admin, "Journal Entry", je) == 1
 	assert all(not g["is_cancelled"] for g in all_gl(admin, je))
 

@@ -1,0 +1,21 @@
+== containers of project twob-a5-bench (label twob.purpose)
+twob-a5-bench-db-1	a5-benchmark	twob-a5-bench_…
+twob-a5-bench-scheduler-1	a5-benchmark	/host_mnt/User…,/host_mnt/User…,twob-a5-bench_…,twob-a5-bench_…
+twob-a5-bench-backend-1	a5-benchmark	/host_mnt/User…,/host_mnt/User…,twob-a5-bench_…,twob-a5-bench_…
+twob-a5-bench-worker-1	a5-benchmark	/host_mnt/User…,twob-a5-bench_…,twob-a5-bench_…,/host_mnt/User…
+twob-a5-bench-redis-cache-1	a5-benchmark	ef78c4f815104e…
+twob-a5-bench-redis-queue-1	a5-benchmark	f3322f9c21a011…
+== volumes of project twob-a5-bench
+twob-a5-bench_a5-db
+twob-a5-bench_a5-logs
+twob-a5-bench_a5-sites
+== networks of project twob-a5-bench
+twob-a5-bench_a5net
+== mounts that are not a5 volumes or the read-only app code
+ volume /var/lib/docker/volumes/ef78c4f815104e64af9318e1dc5cac9c3fccba668c40ad4516b2d77576f558a8/_data -> /data rw=true
+ volume /var/lib/docker/volumes/f3322f9c21a0112c6de8abfdd03915425e8ef1f5001d34605a3730893fbbd8ee/_data -> /data rw=true
+== other containers on network twob-a5-bench_a5net
+(none)
+== anonymous volumes
+ef78c4f815104e64af9318e1dc5cac9c3fccba668c40ad4516b2d77576f558a8 used by: twob-a5-bench-redis-cache-1, created 2026-12-12T06:06:24Z
+f3322f9c21a0112c6de8abfdd03915425e8ef1f5001d34605a3730893fbbd8ee used by: twob-a5-bench-redis-queue-1, created 2026-12-12T06:06:24Z

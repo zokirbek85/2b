@@ -145,11 +145,17 @@ def test_access_change_is_requested_and_approved_by_two_different_administrators
 def test_requester_target_and_self_cannot_decide(admin, s, target):
 	denied(s["sysadmin"].call, ACCESS + "request_access_change", user=s["sysadmin"].user, reason="me",
 	       add_roles=["2B Auditor"])
-	r = s["sysadmin2"].call(ACCESS + "request_access_change", user=s["sysadmin"].user, reason="extra role",
-	                        add_roles=["2B Auditor"])
-	denied(s["sysadmin"].call, ACCESS + "approve_access_change", name=r["name"])  # the affected user
-	s["coadmin"].call(ACCESS + "reject_access_change", name=r["name"], comment="not needed")
-	assert "2B Auditor" not in _roles(admin, s["sysadmin"].user)
+	for affected, other in (("sysadmin", "coadmin"), ("coadmin", "sysadmin")):
+		user = s[affected].user
+		r = s["sysadmin2"].call(ACCESS + "request_access_change", user=user, reason="extra role", add_roles=["2B Auditor"])
+		for act in ("approve", "reject"):
+			e = denied(s[affected].call, f"{ACCESS}{act}_access_change", name=r["name"], comment="mine")
+			assert "affected user" in e.message
+		if affected == "sysadmin":  # G42: a company administrator does not decide about a user of all companies
+			denied(s[other].call, ACCESS + "reject_access_change", name=r["name"], comment="not needed")
+		else:
+			s[other].call(ACCESS + "reject_access_change", name=r["name"], comment="not needed")
+		assert "2B Auditor" not in _roles(admin, user)
 
 
 def test_company_administrator_cannot_grant_administrator_roles(admin, s, target):
@@ -238,7 +244,7 @@ def test_direct_database_access_is_written_to_the_db_audit_log():
 	               capture_output=True, text=True, timeout=60, check=True)
 	time.sleep(1)
 	log = subprocess.run(["docker", "exec", DB_CONTAINER, "sh", "-c",
-	                      f"grep -h {marker} /var/lib/mysql/server_audit.log* || true"], capture_output=True, text=True)
+	                      f"grep -h {marker} /var/log/mysql/server_audit.log* || true"], capture_output=True, text=True)
 	lines = log.stdout.splitlines()
 	assert any("root" in ln and "create table" in ln.lower() for ln in lines), lines[-5:]
 	assert any("root" in ln and "drop table" in ln.lower() for ln in lines), lines[-5:]
@@ -246,3 +252,83 @@ def test_direct_database_access_is_written_to_the_db_audit_log():
 	                         'mariadb -uroot -p"$MYSQL_ROOT_PASSWORD" -N -e "show global variables like \'server_audit_logging\'"'],
 	                        capture_output=True, text=True)
 	assert "ON" in plugin.stdout
+
+
+# --------------------------------------------------------------------------- A5: audit of every DB user (dev rollout)
+
+AUDIT_LOG = "/var/log/mysql/server_audit.log"  # A6: own volume
+
+
+def _site_db_credentials():
+	"""The application DB user of the site under test (read from the backend container, never printed)."""
+	import json
+
+	from policy_lib import BACKEND
+
+	cfg = json.loads(subprocess.run(["docker", "exec", BACKEND, "cat", f"sites/{SITE}/site_config.json"],
+	                                capture_output=True, text=True, check=True).stdout)
+	return cfg["db_name"], cfg["db_password"]
+
+
+def _as_app_user(sql):
+	user, pwd = _site_db_credentials()
+	return subprocess.run(["docker", "exec", "-e", f"MYSQL_PWD={pwd}", DB_CONTAINER, "mariadb", f"-u{user}", user,
+	                       "-N", "-e", sql], capture_output=True, text=True, timeout=60)
+
+
+def _as_root(sql):
+	return subprocess.run(["docker", "exec", DB_CONTAINER, "sh", "-c", 'mariadb -uroot -p"$MYSQL_ROOT_PASSWORD" -N -e "$0"', sql],
+	                      capture_output=True, text=True, timeout=60)
+
+
+def _audit_lines(marker):
+	time.sleep(1)
+	out = subprocess.run(["docker", "exec", DB_CONTAINER, "sh", "-c", f'grep -h -F -- "$0" {AUDIT_LOG}* || true', marker],
+	                     capture_output=True, text=True)
+	return out.stdout.splitlines()
+
+
+def test_application_db_user_changes_are_audited_but_selects_are_not(admin):
+	user, _pwd = _site_db_credentials()
+	marker = uniq("a5app").replace("-", "_")
+	todo = admin.insert({"doctype": "ToDo", "description": marker})
+	admin.update("ToDo", todo["name"], {"description": marker + "_upd"})
+	lines = _audit_lines(marker)
+	assert any(f",{user}," in ln and "INSERT INTO `tabToDo`" in ln for ln in lines), lines[-5:]
+	assert any(f",{user}," in ln and "UPDATE `tabToDo`" in ln and marker + "_upd" in ln for ln in lines), lines[-5:]
+	# a SELECT that names the marker (by the application user and by root) is not logged
+	sel = uniq("a5select").replace("-", "_")
+	assert _as_app_user(f"select '{sel}' from dual").returncode == 0
+	assert _as_root(f"select '{sel}' from dual").returncode == 0
+	assert _audit_lines(sel) == []
+
+
+def test_application_db_user_cannot_change_evade_or_read_the_audit():
+	attempts = {
+		"SET GLOBAL server_audit_logging=OFF": "1227",
+		"SET GLOBAL server_audit_excl_users='x'": "1227",
+		"SET GLOBAL server_audit_events='CONNECT'": "1227",
+		"SET SESSION sql_log_off=1": "1227",
+		"UNINSTALL PLUGIN server_audit": "1142",
+		"SET GLOBAL event_scheduler=ON": "1227",
+		"CREATE EVENT a5_probe_event ON SCHEDULE EVERY 1 DAY DO SELECT 1": "1044",  # EVENT revoked (A5)
+	}
+	for sql, code in attempts.items():
+		run = _as_app_user(sql)
+		assert run.returncode != 0 and f"ERROR {code}" in run.stderr, (sql, run.stderr)
+	read = _as_app_user(f"select load_file('{AUDIT_LOG}') is null")
+	assert read.returncode == 0 and read.stdout.strip() == "1", read.stdout
+
+
+def test_audit_plugin_cannot_be_uninstalled_even_by_root():
+	run = _as_root("UNINSTALL PLUGIN server_audit")
+	if run.returncode == 0:  # regression: put the audit back before failing
+		_as_root("INSTALL SONAME 'server_audit'")
+	assert run.returncode != 0 and "ERROR 1702" in run.stderr, run.stderr
+	assert "FORCE_PLUS_PERMANENT" in _as_root(
+		"select LOAD_OPTION from information_schema.PLUGINS where PLUGIN_NAME='SERVER_AUDIT'").stdout
+
+
+def test_db_audit_configuration_monitor_reports_no_drift(s):
+	res = s["auditor"].call("twob_core.db_audit.check_config")
+	assert res["ok"], res["problems"]

@@ -443,21 +443,33 @@ SYSTEM_ORIGINS = {
 	# common-party advance netting created / reversed with a posted invoice
 	("erpnext.controllers.accounts_controller", "create_advance_and_reconcile"),
 	("erpnext.accounts.utils", "cancel_common_party_journal"),
-	# payroll accrual posted by an approved Payroll Entry (hrms)
+	# payroll accrual / employer contribution entries; allowed only inside the atomic 2B posting (B1)
 	("hrms.payroll.doctype.payroll_entry.payroll_entry", "make_accrual_jv_entry"),
 }
-# Salary slips submitted in bulk by an approved Payroll Entry
+# Salary slips posted by a payroll run: the atomic 2B routine (allowed under its approval) and
+# Frappe HR's own bulk routine (detected so that it is refused with a clear reason)
 SYSTEM_SLIP_ORIGINS = {
+	("twob_core.approvals.payroll", "post_payroll"),
 	("hrms.payroll.doctype.payroll_entry.payroll_entry", "submit_salary_slips_for_employees"),
 }
 
 
-def system_origin(doc):
-	"""(function name, frame) of the ERPNext/HRMS routine that is posting this document, or None."""
+# Payroll cancellation (B3): the slips and accrual entries of a payroll are cancelled only by the
+# Payroll Entry's own cancellation, while the 2B routine cancels it under its approved request.
+PAYROLL_CANCEL_ORIGINS = {
+	("twob_core.overrides.payroll", "delete_linked_salary_slips"),
+	("hrms.payroll.doctype.payroll_entry.payroll_entry", "delete_linked_salary_slips"),  # detected and refused
+	("hrms.payroll.doctype.payroll_entry.payroll_entry", "cancel_linked_journal_entries"),
+}
+
+
+def system_origin(doc, cancel: bool = False):
+	"""(function name, frame) of the ERPNext/HRMS routine that is posting (or, with cancel, cancelling)
+	this document, or None."""
 	if doc.doctype == "Journal Entry":
-		origins = SYSTEM_ORIGINS
+		origins = SYSTEM_ORIGINS | PAYROLL_CANCEL_ORIGINS if cancel else SYSTEM_ORIGINS
 	elif doc.doctype == "Salary Slip":
-		origins = SYSTEM_SLIP_ORIGINS
+		origins = PAYROLL_CANCEL_ORIGINS if cancel else SYSTEM_SLIP_ORIGINS
 	else:
 		return None
 	f = sys._getframe(1)
@@ -486,15 +498,63 @@ def payroll_posting_request(payroll_entry_name):
 
 
 def _origin_ok(doc, origin) -> bool:
-	"""A system routine may post only on the back of the approval that governs its source."""
+	"""A system routine may post only on the back of the approval that governs its source.
+
+	Payroll (B1): slips and accrual entries are system postings only while the atomic 2B routine
+	posts that Payroll Entry; it has already verified the approval and the slip fingerprint after
+	locking the slips. Anything else, including Frappe HR's own bulk submission, is refused."""
+	from twob_core.approvals.payroll import posting_in_progress
+
 	name, frame = origin
-	if name == "submit_salary_slips_for_employees":
-		payroll_posting_request(doc.payroll_entry)
-		return True
+	if name in ("post_payroll", "submit_salary_slips_for_employees"):
+		if name == "post_payroll" and posting_in_progress(doc.payroll_entry):
+			return True
+		frappe.throw(_("Salary slips are posted only together with the payroll accrual through an approved payroll "
+		               "posting request ({0}).").format(doc.payroll_entry or _("no payroll")), ApprovalRequiredError,
+		             title=_("Approval required"))
 	if name == "make_accrual_jv_entry":
-		payroll_posting_request(frame.f_locals["self"].name)
+		pe = frame.f_locals["self"].name
+		if not posting_in_progress(pe):
+			frappe.throw(_("Payroll accounting entries for {0} are created only by the approved atomic payroll posting.").format(pe),
+			             ApprovalRequiredError, title=_("Approval required"))
 		return True
 	return True
+
+
+def _cancel_origin_ok(doc, origin) -> bool:
+	"""Payroll (B3): slips and payroll journal entries are cancelled by a system routine only while
+	the 2B routine cancels that Payroll Entry under its approved cancellation request."""
+	from twob_core.approvals.payroll import cancellation_in_progress
+
+	name, frame = origin
+	if (name, frame.f_globals.get("__name__")) == ("delete_linked_salary_slips", "twob_core.overrides.payroll") or \
+	   name == "cancel_linked_journal_entries":
+		pe = frame.f_locals["self"].name
+		if cancellation_in_progress(pe) and (doc.doctype != "Salary Slip" or doc.payroll_entry == pe):
+			return True
+	if name in ("delete_linked_salary_slips", "cancel_linked_journal_entries"):
+		frappe.throw(_("Salary slips and payroll entries are cancelled only together, through an approved cancellation "
+		               "of their Payroll Entry."), ApprovalRequiredError, title=_("Approval required"))
+	return True
+
+
+def payroll_posted_slip(doc) -> bool:
+	"""A salary slip posted by a payroll run (its accrual is in the payroll's journal entry)."""
+	return doc.doctype == "Salary Slip" and bool(doc.get("payroll_entry")) and bool(doc.get("journal_entry"))
+
+
+def payroll_journal(doc) -> str | None:
+	"""The Payroll Entry whose accrual / employer-contribution entry this Journal Entry is, else None."""
+	if doc.doctype != "Journal Entry":
+		return None
+	return next((a.reference_name for a in doc.get("accounts") or [] if a.reference_type == "Payroll Entry"), None)
+
+
+def parties(req) -> dict:
+	"""Requester and the approvers so far, from the request and its audit trail."""
+	approvers = frappe.get_all(LOG, filters={"request": req.name, "action": ["in", ("Approved", "Final Approval")]},
+	                           fields=["user"], order_by="creation", pluck="user")
+	return {"requested_by": req.requested_by, "approved_by": approvers}
 
 
 # --------------------------------------------------------------------------- hooks
@@ -577,6 +637,11 @@ def _require_approved(doc, purpose):
 		)
 	if req.posted_on:
 		frappe.throw(_("Approval {0} has already been used.").format(req.name), ApprovalRequiredError)
+	if frappe.session.user in ("Administrator", "Guest"):
+		# PO 2026-12-12: an approved action is executed by a named user with the 2B rights for it
+		# (auto-execution runs as the requester); Administrator's unrestricted permissions do not count
+		frappe.throw(_("{0} cannot execute approved actions; a named user with the rights for {1} {2} must do it.").format(
+			frappe.session.user, _(doc.doctype), doc.name), ApprovalRequiredError, title=_("Approval required"))
 	if req.rule != rule.name:
 		frappe.throw(
 			_("Approval {0} was granted under rule {1}, but rule {2} now applies. Request approval again.").format(
@@ -600,10 +665,9 @@ def check_submit(doc, method=None):
 		if method == "on_submit":
 			log_event("System Posting", (doc.doctype, doc.name), comment=origin[0])
 			if origin[0] == "make_accrual_jv_entry":
-				req = payroll_posting_request(origin[1].f_locals["self"].name)
-				req.posted_on = now_datetime()
-				_save_request(req)
-				_log("Posted", req, comment=_("Payroll accrual {0}").format(doc.name))
+				from twob_core.testing import maybe_fail
+
+				maybe_fail("payroll.accrual_on_submit", origin[1].f_locals["self"].name)
 		return
 	if doc.doctype not in governed_doctypes():
 		return
@@ -621,10 +685,33 @@ def check_cancel(doc, method=None):
 	with an approved cancellation request."""
 	if _skip():
 		return
-	origin = system_origin(doc)
-	if origin:
+	origin = system_origin(doc, cancel=True)
+	if origin and _cancel_origin_ok(doc, origin):
 		if method == "on_cancel":
 			log_event("System Cancellation", (doc.doctype, doc.name), comment=origin[0])
+			if origin[0] == "cancel_linked_journal_entries":
+				from twob_core.testing import maybe_fail
+
+				maybe_fail("payroll_cancel.journal_on_cancel", origin[1].f_locals["self"].name)
+		return
+	if payroll_posted_slip(doc):
+		frappe.throw(_("Salary slip {0} was posted with payroll {1}; it is cancelled only together with the payroll "
+		               "(approved cancellation of the Payroll Entry).").format(doc.name, doc.payroll_entry),
+		             ApprovalRequiredError, title=_("Approval required"))
+	if payroll_journal(doc):
+		frappe.throw(_("Journal Entry {0} is the accounting entry of payroll {1}; it is reversed only together with the "
+		               "payroll (approved cancellation of the Payroll Entry).").format(doc.name, payroll_journal(doc)),
+		             ApprovalRequiredError, title=_("Approval required"))
+	if doc.doctype == "Payroll Entry" and not _payroll_cancel_ok(doc):
+		frappe.throw(_("Payroll Entry {0} is cancelled only through the 2B payroll cancellation.").format(doc.name),
+		             ApprovalRequiredError, title=_("Approval required"))
+	if doc.doctype == "Payroll Entry" and method == "on_cancel":
+		# verified in before_cancel and by the payroll routine (Frappe HR has reset the slip flags by
+		# now, so the fingerprint is not recomputed); marked used here, and the routine verifies the
+		# reversal and writes the "Cancelled" entry
+		req = latest_request(doc.doctype, doc.name, "Cancel")
+		req.posted_on = now_datetime()
+		_save_request(req)
 		return
 	if not is_governed(doc, "Cancel"):
 		return
@@ -636,6 +723,12 @@ def check_cancel(doc, method=None):
 		                    fields=["name", "posting_date", "is_cancelled"], order_by="creation")
 		_log("Cancelled", req, comment=_("Reason: {0}. Ledger rows for the voucher after reversal: {1}").format(
 			req.reason, len(gl)))
+
+
+def _payroll_cancel_ok(doc) -> bool:
+	from twob_core.approvals.payroll import cancellation_in_progress
+
+	return cancellation_in_progress(doc.name)
 
 
 def on_update_after_submit(doc, method=None):
@@ -724,6 +817,7 @@ def _execute(req, doc):
 	approver = frappe.session.user
 	assert_requester_can_execute(req.requested_by, doc, req.purpose)
 	frappe.set_user(req.requested_by)
+	prev_approver, frappe.flags.twob_approver = frappe.flags.twob_approver, approver
 	try:
 		doc = frappe.get_doc(doc.doctype, doc.name)
 		if req.purpose == "Submit":
@@ -744,12 +838,12 @@ def _execute(req, doc):
 
 			scrap_asset(doc.name)
 		elif req.purpose == "Post Payroll":
-			doc.submit_salary_slips()
-			if not cint(frappe.db.get_value("Payroll Entry", doc.name, "salary_slips_submitted")):
-				frappe.throw(_("Payroll {0} could not be posted: {1}").format(
-					doc.name, frappe.db.get_value("Payroll Entry", doc.name, "error_message") or _("see Error Log")))
+			from twob_core.approvals.payroll import run_posting
+
+			run_posting(doc.name, req.name, decided_by=approver)  # all slips + accrual entry, or nothing (B1/B2)
 	finally:
 		frappe.set_user(approver)
+		frappe.flags.twob_approver = prev_approver
 
 
 # --------------------------------------------------------------------------- API
@@ -768,6 +862,12 @@ def request_approval(doctype: str, name: str, purpose: str = "Submit", comment: 
 	if purpose == "Cancel":
 		if doc.docstatus != 1:
 			frappe.throw(_("Only posted documents can be cancelled."))
+		if payroll_journal(doc):
+			frappe.throw(_("Journal Entry {0} belongs to payroll {1}. Request cancellation of the Payroll Entry; its "
+			               "slips and accrual entries are reversed together.").format(doc.name, payroll_journal(doc)))
+		if payroll_posted_slip(doc):
+			frappe.throw(_("Salary slip {0} was posted with payroll {1}. Request cancellation of the Payroll Entry; its "
+			               "slips and accrual entries are reversed together.").format(doc.name, doc.payroll_entry))
 		if not (comment or "").strip():
 			frappe.throw(_("A cancellation reason is mandatory."))
 	if purpose == "Post Payroll" and (doctype != "Payroll Entry" or doc.docstatus != 1 or not cint(doc.salary_slips_created)

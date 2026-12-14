@@ -1,0 +1,21 @@
+A3 fresh install on temporary site a3-install.localhost, 2026-12-14 12:47:30
+*** Scheduler is disabled ***
+Installing erpnext...
+Installing frappe...
+Installing twob_core...
+Installing twob_uz...
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env
+rule versions: [{'standard_code': 'Tax Code Art. 258', 'activation_status': 'Pending activation', 'source_status': 'Not verified'}, {'standard_code': 'NSFO 2', 'activation_status': 'Pending activation', 'source_status': 'Not verified'}, {'standard_code': 'NSFO 1', 'activation_status': 'Pending activation', 'source_status': 'Not verified'}, {'standard_code': 'NSBU 1', 'activation_status': 'Pending activation', 'source_status': 'Not verified'}]
+VAT setups: 0
+Chief Accountant on VAT Setup: [{'read': 1, 'write': 1, 'create': 1, 'delete': 0}]
+Dropping site database and user
+Moving site to archive under /home/frappe/frappe-bench/archived/sites
+sites after:
+apps.json
+apps.txt
+assets
+common_site_config.json
+dev.localhost
+flow-server
+vanilla.localhost

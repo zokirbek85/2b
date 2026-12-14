@@ -1,0 +1,22 @@
+A5 rollout, step 7: does the application depend on the MariaDB EVENT privilege? (2026-12-12)
+
+1. Code search in the dev image apps (frappe, erpnext, hrms, twob_core, twob_uz) for
+   CREATE/ALTER/DROP EVENT, event_scheduler, information_schema.EVENTS, SHOW EVENTS:
+   only matches are the Frappe calendar "Event" doctype (erpnext patch v14_0/crm_ux_cleanup.py,
+   frappe realtime comments, a frappe test). No MariaDB event is created or read.
+2. Backup path: frappe.database.get_command(dump=True) runs mariadb-dump with
+   --single-transaction --quick --lock-tables=false; no --events, so EVENT is not needed.
+3. Frappe grant path: frappe/database/db_manager.py grant_all_privileges() grants ALL PRIVILEGES
+   (EVENT included) on bench new-site / restore. -> EVENT can reappear after a site restore;
+   the A5 monitor checks for it.
+4. Dev DB inventory before the change: information_schema.EVENTS empty, event_scheduler OFF.
+5. Empirical test in the temporary twob-a5-bench (copy of the dev site), EVENT revoked from the app user:
+   - grants after REVOKE: SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER,
+     CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE,
+     ALTER ROUTINE, TRIGGER, DELETE HISTORY, SHOW CREATE ROUTINE on its own schema only
+   - app CREATE EVENT -> ERROR 1044 Access denied (refused); the refused attempt is not in the audit log
+   - bench --site dev.localhost backup -> rc=0 (database 6.4 MiB)
+   - bench --site dev.localhost migrate -> rc=0
+   - API suite -> 148 passed, 1 skipped (on-demand payroll scale test), 0 failed, 68.9 s
+     (UI test excluded in the bench: bound to the dev port)
+Conclusion: the application does not depend on EVENT; REVOKE EVENT is safe for dev.

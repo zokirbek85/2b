@@ -1,0 +1,22 @@
+A5 rollout, steps 4-5: backup and restore verification (2026-12-12)
+
+Backup (before any change), taken as root with a consistent snapshot:
+  mariadb-dump --all-databases --single-transaction --routines --events --triggers --hex-blob
+  file      : /Users/zokir/Documents/Projects/2B-backups/a5-rollout-20261212/dev-all-databases.sql.gz  (outside the repository, directory mode 700; never committed)
+  size      : 7287836 bytes
+  sha256    : 75d3435d80b5b91954d8680ef8517ba20021e599d972b968a9fd23e2365ac8cf
+  gzip -t   : OK; dump footer "-- Dump completed on 2026-12-12  8:08:45" (UTC); dump stderr empty
+  databases : _d7a347acb5210d48 (dev.localhost), _65adf7b311889508 (vanilla.localhost), mysql (users, grants)
+
+Restore test in an isolated container (twob-a5-restore-test, mariadb:11.8, --network none, random root
+password, anonymous volume; removed after the test):
+  restore   : rc=0 in 9 s
+  tables    : 1745 base tables in both site schemas, source and restore
+  row counts: 1744 of 1745 tables identical (151,531 rows in the source count).
+              tabScheduled Job Log: source 505, restored 488. The source count was taken ~5 minutes after
+              the dump; exactly 17 rows have creation > 13:08:45 Asia/Tashkent (= dump time 08:08:45 UTC),
+              first at 13:12:00, and 488 rows existed at dump time = restored count. Explained, not a loss.
+  audit chain head: APL-2026-026606, entry_hash 2876636ae4219c7374873c0da092e564161565072ab4ba0efb32cf8291dee009
+              identical in source and restore
+  CHECKSUM TABLE identical: tabTwoB Approval Log 536936097, tabGL Entry 2461472820, tabSalary Slip 2017292888
+  users     : both application accounts restored (from the mysql schema)

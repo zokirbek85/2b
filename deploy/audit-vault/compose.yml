@@ -1,0 +1,135 @@
+# A6 local audit vault (PO decision D23). LOCAL DEVELOPMENT ONLY: on one laptop the "separate host" is a
+# separate compose project with its own internal networks and volumes. Production needs a real separate
+# host and write-once storage (D8).
+#
+#   setup:  deploy/audit-vault/setup.sh        (PKI, DB heartbeat account, start)
+#   ops:    docker exec twob-audit-vault-1 python vaultctl.py summary|verify|alerts|hb ...
+name: twob-audit
+
+x-a6: &a6
+  image: twob/a6:local
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  labels:
+    twob.purpose: a6-audit-vault
+
+services:
+  pki:  # one-off, run by setup.sh
+    <<: *a6
+    restart: "no"
+    user: "0:0"
+    cap_drop: []
+    profiles: [setup]
+    command: [python, pki.py]
+    volumes:
+      - pki-ca:/out/ca
+      - pki-vault:/out/vault
+      - pki-signer:/out/signer
+      - pki-shipper-dev:/out/shipper-dev
+      - pki-shipper-lab:/out/shipper-lab
+      - pki-checker:/out/checker
+      - vault-data:/data/vault
+      - signer-data:/data/signer
+      - checker-data:/data/checker
+      - checker-secrets:/data/checker-secrets
+      - shipper-dev-data:/data/shipper-dev
+      - shipper-lab-data:/data/shipper-lab
+      - lab-audit:/data/lab-audit
+
+  signer:  # the external checkpoint key; reachable only from the vault
+    <<: *a6
+    command: [python, signer.py]
+    volumes:
+      - pki-signer:/pki:ro
+      - signer-data:/signer-data
+    networks: [vault-net]
+
+  vault:
+    <<: *a6
+    command: [python, vault.py]
+    environment:
+      A6_EXPECTED_STREAMS: dev
+      A6_APP_DB_USERS: ${A6_APP_DB_USERS:-_d7a347acb5210d48,_65adf7b311889508}
+      A6_CHECKER_DB_USER: twob_checker
+      # local test values (production proposal in docs/architecture/a6-audit-shipping-design.md)
+      A6_SILENCE_S: ${A6_SILENCE_S:-60}
+      A6_GAP_GRACE_S: ${A6_GAP_GRACE_S:-20}
+      A6_LAG_S: ${A6_LAG_S:-120}
+      A6_HB_DEADLINE_S: ${A6_HB_DEADLINE_S:-60}
+      A6_CHECKPOINT_S: ${A6_CHECKPOINT_S:-30}
+      A6_BUCKET_BYTES: ${A6_BUCKET_BYTES:-32768}
+    volumes:
+      - pki-vault:/pki:ro
+      - vault-data:/vault-data
+    networks: [transport, vault-net]
+
+  shipper-dev:  # "DB host" side: reads the dev DB audit volume read-only
+    <<: *a6
+    user: "999:999"
+    command: [python, shipper.py]
+    environment:
+      A6_STREAM: dev
+      A6_STATUS_S: 10
+    volumes:
+      - pki-shipper-dev:/pki:ro
+      - twob-dev-db-audit:/audit:ro
+      - shipper-dev-data:/shipper-data
+    networks: [transport]
+
+  shipper-lab:  # test stream for destructive file scenarios (truncation, rotation, forged lines)
+    <<: *a6
+    command: [python, shipper.py]
+    environment:
+      A6_STREAM: lab
+      A6_STATUS_S: 10
+    volumes:
+      - pki-shipper-lab:/pki:ro
+      - lab-audit:/audit
+      - shipper-lab-data:/shipper-data
+    networks: [transport]
+
+  checker:  # vault side: heartbeat end to end, DB audit configuration, application chain head (G24)
+    <<: *a6
+    command: [python, checker.py]
+    environment:
+      A6_DB_HOST: db
+      A6_CHECKER_DB_USER: twob_checker
+      A6_HB_INTERVAL_S: ${A6_HB_INTERVAL_S:-20}
+      A6_HB_OK_S: ${A6_HB_OK_S:-15}
+      A6_HB_DEADLINE_S: ${A6_HB_DEADLINE_S:-60}
+      A6_CONFIG_S: 30
+      A6_CHAIN_S: 60
+      A6_CHAIN_SOURCES: "dev.localhost=`_d7a347acb5210d48`.`tabTwoB Approval Log`"
+    volumes:
+      - pki-checker:/pki:ro
+      - checker-secrets:/checker-secrets:ro
+      - checker-data:/checker-data
+    networks: [transport, devdb]
+
+networks:
+  transport: {internal: true}
+  vault-net: {internal: true}
+  devdb:
+    external: true
+    name: twob-dev_frappe_network
+
+volumes:
+  pki-ca: {}
+  pki-vault: {}
+  pki-signer: {}
+  pki-shipper-dev: {}
+  pki-shipper-lab: {}
+  pki-checker: {}
+  vault-data: {}
+  signer-data: {}
+  checker-data: {}
+  checker-secrets: {}
+  shipper-dev-data: {}
+  shipper-lab-data: {}
+  lab-audit: {}
+  twob-dev-db-audit:
+    external: true
+    name: twob-dev_db-audit

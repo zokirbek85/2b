@@ -24,3 +24,4 @@ poc/odoo/oca19/
 
 # PoC run state holds live local API tokens: keep on disk as evidence, never commit
 poc/**/state.json
+tests/.artifacts/

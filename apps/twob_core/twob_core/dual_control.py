@@ -39,6 +39,15 @@ def settings_config(doc) -> dict:
 CONFIG = {"TwoB Approval Rule": rule_config, "TwoB Security Settings": settings_config}
 
 
+def config_function(doctype):
+	"""Snapshot function of a dual-controlled document type, or None. Other 2B apps register theirs in
+	hooks.py: twob_dual_control = {"<DocType>": "app.module.function"}."""
+	if doctype in CONFIG:
+		return CONFIG[doctype]
+	path = (frappe.get_hooks("twob_dual_control") or {}).get(doctype)
+	return frappe.get_attr(path[-1]) if path else None
+
+
 def _dump(cfg):
 	return json.dumps(cfg, sort_keys=True, indent=1, default=str)
 
@@ -49,7 +58,7 @@ def on_validate(doc):
 	if not doc.flags.twob_activate:
 		for f in ("active_config", "activated_by", "activated_on", "activation_status", "pending_changed_by"):
 			doc.set(f, before.get(f) if before else None)
-	draft = _dump(CONFIG[doc.doctype](doc))
+	draft = _dump(config_function(doc.doctype)(doc))
 	if doc.active_config and draft == _dump(json.loads(doc.active_config)):
 		doc.activation_status = "Active"
 		doc.pending_changed_by = None
@@ -69,7 +78,7 @@ def on_update(doc):
 
 
 def _activate(doc, user, comment):
-	cfg = CONFIG[doc.doctype](doc)
+	cfg = config_function(doc.doctype)(doc)
 	doc.active_config = _dump(cfg)
 	doc.activation_status = "Active"
 	doc.activated_by = user
@@ -86,7 +95,7 @@ def _activate(doc, user, comment):
 
 @frappe.whitelist(methods=["POST"])
 def activate(doctype: str, name: str, comment: str | None = None):
-	if doctype not in CONFIG:
+	if not config_function(doctype):
 		frappe.throw(_("Not a dual-controlled document type."))
 	user = frappe.session.user
 	if user in ("Administrator", "Guest"):

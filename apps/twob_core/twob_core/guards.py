@@ -56,13 +56,16 @@ STRUCTURAL_FIELDS = (
 def chart_authority_roles() -> set[str]:
 	from twob_core.twob_core.doctype.twob_security_settings.twob_security_settings import active_settings
 
-	roles = set(active_settings().get("chart_authority_roles") or [])
-	return roles or {"2B Chief Accountant", "2B Chief Financial Officer", "System Manager"}
+	# D18: only 2B business roles count; a technical role (e.g. System Manager) in the setting is ignored
+	roles = {r for r in (active_settings().get("chart_authority_roles") or []) if r.startswith(ROLE_PREFIX)}
+	return roles or {"2B Chief Accountant", "2B Chief Financial Officer"}
 
 
 def has_chart_authority(user=None) -> bool:
 	user = user or frappe.session.user
-	return user == "Administrator" or bool(chart_authority_roles() & set(frappe.get_roles(user)))
+	if user in ("Administrator", "Guest"):
+		return False  # D18: technical administration does not grant chart-of-accounts authority
+	return bool(chart_authority_roles() & set(frappe.get_roles(user)))
 
 
 def _company_default_refs(account) -> list[str]:
@@ -109,6 +112,8 @@ def _is_critical(doc) -> bool:
 def validate_account(doc, method=None):
 	if _skip() or frappe.flags.in_setup_wizard:
 		return
+	if frappe.flags.twob_chart_install and frappe.flags.twob_chart_install == doc.company:
+		return  # A2: installation of a statutory chart, authorised by two persons, one of them with chart authority
 	need = None
 	if doc.is_new():
 		if cint(doc.is_group):
@@ -132,7 +137,7 @@ def validate_account(doc, method=None):
 					)
 	if need and not has_chart_authority():
 		frappe.throw(
-			_("Chief Accountant or Administrator authorization is required for {0}.").format(need),
+			_("Chief Accountant (chart authority) authorization is required for {0}.").format(need),
 			frappe.PermissionError,
 			title=_("Not authorized"),
 		)
@@ -148,7 +153,7 @@ def protect_account_delete(doc, method=None):
 			title=_("Not allowed"),
 		)
 	if _is_critical(doc) and not has_chart_authority():
-		frappe.throw(_("Chief Accountant or Administrator authorization is required to delete {0}.").format(doc.name), frappe.PermissionError)
+		frappe.throw(_("Chief Accountant (chart authority) authorization is required to delete {0}.").format(doc.name), frappe.PermissionError)
 
 
 # --------------------------------------------------------------------------- stock

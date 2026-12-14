@@ -1,0 +1,152 @@
+{
+ "doctype": "DocType",
+ "name": "TwoB VAT Setup",
+ "module": "TwoB Uzbekistan",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-12-14 15:00:00.000000",
+ "modified": "2026-12-14 15:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company / Legal Entity",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "description": "Only for a company registered as a VAT payer."
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "output_account",
+   "fieldtype": "Link",
+   "label": "Output VAT account (sales)",
+   "options": "Account",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Liability account of type Tax."
+  },
+  {
+   "fieldname": "input_account",
+   "fieldtype": "Link",
+   "label": "Input VAT account (purchases)",
+   "options": "Account",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Asset account of type Tax."
+  },
+  {
+   "fieldname": "sb_desc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Reason / legal basis"
+  },
+  {
+   "fieldname": "sb_control",
+   "fieldtype": "Section Break",
+   "label": "Dual control"
+  },
+  {
+   "fieldname": "activation_status",
+   "fieldtype": "Select",
+   "label": "Activation Status",
+   "options": "Pending activation\nActive",
+   "default": "Pending activation",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1,
+   "description": "Edits take effect only after a second authorized person activates them."
+  },
+  {
+   "fieldname": "pending_changed_by",
+   "fieldtype": "Small Text",
+   "label": "Changed since last activation by",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_control",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activated_by",
+   "fieldtype": "Link",
+   "label": "Activated By",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "activated_on",
+   "fieldtype": "Datetime",
+   "label": "Activated On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "active_config",
+   "fieldtype": "Code",
+   "label": "Active configuration (in force)",
+   "options": "JSON",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "field_order": [
+  "company",
+  "enabled",
+  "cb1",
+  "output_account",
+  "input_account",
+  "sb_desc",
+  "description",
+  "sb_control",
+  "activation_status",
+  "pending_changed_by",
+  "cb_control",
+  "activated_by",
+  "activated_on",
+  "active_config"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "actions": [],
+ "links": [],
+ "index_web_pages_for_search": 0,
+ "allow_rename": 0,
+ "track_changes": 1,
+ "autoname": "field:company",
+ "naming_rule": "By fieldname",
+ "title_field": "company"
+}

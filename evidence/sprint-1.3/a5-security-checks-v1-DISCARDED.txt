@@ -1,0 +1,70 @@
+# DISCARDED RUN: the v1 script re-ran every refused application-user statement as root (a && b || c bug).
+# Its results are invalid; the temporary environment was restored and the checks re-run (a5-security-checks.txt).
+# A5 security checks 2026-12-12T06:49:06Z on twob-a5-bench-db-1 (MariaDB 11.8.10-MariaDB-ubu2404)
+== application DB user (_d7a347acb5210d48: ALL PRIVILEGES on its own schema only)
+app   | disable auditing (SET GLOBAL server_audit_logging=OFF)     | DENIED: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the SUPER privilege(s) for this operation | in audit log: 1
+app   | exclude itself (SET GLOBAL server_audit_excl_users)        | DENIED: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the SUPER privilege(s) for this operation | in audit log: 0
+0
+app   | stop statement logging (SET SESSION sql_log_off=1)         | DENIED: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the SUPER privilege(s) for this operation | in audit log: 0
+0
+app   | uninstall the audit plugin                                 | DENIED: ERROR 1142 (42000) at line 1: DELETE command denied to user '_d7a347acb5210d48'@'127.0.0.1' for table `mysql`.`plugin` | in audit log: 0
+0
+app   | read the audit file (LOAD_FILE)                            | OK: 1                                                                  | in audit log: 0
+0
+app   | write a file (INTO OUTFILE)                                | DENIED: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the FILE privilege(s) for this operation | in audit log: 0
+0
+app   | grant itself rights (GRANT)                                | DENIED: ERROR 1045 (28000) at line 1: Access denied for user '_d7a347acb5210d48'@'%' (using password: YES) | in audit log: 0
+0
+app   | create a user                                              | DENIED: ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the CREATE USER privilege(s) for this operation | in audit log: 0
+0
+app   | enable the event scheduler                                 | OK                                                                     | in audit log: 0
+0
+app   | TRUNCATE (audited as DDL?)                                 | OK                                                                     | in audit log: 0
+0
+app   | DML inside a stored procedure: CREATE                      | OK                                                                     | in audit log: 0
+0
+app   | DML inside a stored procedure: CALL                        | OK                                                                     | in audit log: 0
+0
+app   |   ... the INSERT run inside the procedure logged on its own? | -                                                                      | in audit log: 0
+0
+app   | trigger: CREATE                                            | OK                                                                     | in audit log: 0
+0
+app   | event: CREATE (runs only if the scheduler is on)           | OK                                                                     | in audit log: 0
+0
+app   | plain INSERT                                               | OK                                                                     | in audit log: 0
+0
+app   | plain SELECT (must NOT be logged)                          | OK: 778                                                                | in audit log: 0
+0
+== superuser (root)
+root  | change the excluded users                                  | DENIED: ERROR 1193 (HY000) at line 1: Unknown system variable 'server_audit_excl_users' | in audit log: 0
+0
+root  |   DML while root is excluded                               | OK                                                                     | in audit log: 0
+0
+root  | restore the excluded users                                 | DENIED: ERROR 1193 (HY000) at line 1: Unknown system variable 'server_audit_excl_users' | in audit log: 0
+0
+root  | disable auditing                                           | DENIED: ERROR 1193 (HY000) at line 1: Unknown system variable 'server_audit_logging' | in audit log: 1
+root  |   DML while auditing is off                                | OK                                                                     | in audit log: 0
+0
+root  | re-enable auditing                                         | DENIED: ERROR 1193 (HY000) at line 1: Unknown system variable 'server_audit_logging' | in audit log: 0
+0
+root  | redirect the audit file                                    | DENIED: ERROR 1193 (HY000) at line 1: Unknown system variable 'server_audit_file_path' | in audit log: 0
+0
+root  |   DML while redirected                                     | OK                                                                     | in audit log: 0
+0
+root  | restore the audit file path                                | DENIED: ERROR 1193 (HY000) at line 1: Unknown system variable 'server_audit_file_path' | in audit log: 0
+0
+root  | read the audit file (FILE privilege, secure_file_priv empty) | OK: NULL                                                               | in audit log: 0
+0
+root  | uninstall the audit plugin                                 | DENIED: ERROR 1305 (42000) at line 1: PLUGIN server_audit does not exist | in audit log: 0
+0
+root  |   DML after uninstall                                      | OK                                                                     | in audit log: 0
+0
+root  | reinstall the audit plugin                                 | OK                                                                     | in audit log: 0
+0
+== operating-system level in the DB container (not reachable from SQL; shown for completeness)
+root shell truncated the audit file: size before 60122515, after 0 (no trace in the file itself)
+== plugin state after the checks
+server_audit_events	CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT
+server_audit_excl_users	
+server_audit_file_path	/var/lib/mysql/server_audit.log
+server_audit_logging	ON

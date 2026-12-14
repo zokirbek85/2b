@@ -1,0 +1,15 @@
+twob-a5-bench cleanup (D22 part C), 2026-12-12
+Preconditions: all A5 evidence committed (ea4ae4d, 36a8bdb); raw bench audit log preserved compressed outside git:
+  ~/Documents/Projects/2B-backups/a5-rollout-20261212/a5-bench-server_audit.log.gz (sha256 in SHA256SUMS)
+Ownership re-checked right before removal (bench.sh check): 6 containers labelled twob.purpose=a5-benchmark,
+  3 named volumes twob-a5-bench_*, network twob-a5-bench_a5net with no other containers, 2 anonymous volumes
+  used only by twob-a5-bench-redis-cache-1 / -redis-queue-1.
+Removed: deploy/a5-bench/bench.sh down (compose -p twob-a5-bench down -v --remove-orphans) rc=0:
+  containers backend, worker, scheduler, db, redis-cache, redis-queue; volumes a5-db, a5-logs, a5-sites;
+  network a5net; both anonymous redis volumes (verified gone). Scratchpad a5/ removed (bench root password
+  a5.env, copied site config with credentials, logs); no credential file left in the scratchpad.
+Untouched (snapshot before vs after): container IDs and names identical for all 39 non-bench containers
+  (twob-dev, twob-erpnext PoC, asptex, gold_ai, kip_tarozi); networks identical; volumes identical except the 2 bench
+  anonymous volumes. twob-erpnext queue workers were already in a restart loop before (pre-existing, not touched).
+Remaining twob-a5 resources: 0 containers, 0 volumes, 0 networks
+Dev after cleanup: ping {"message":"pong"}; monitor: ok = True []

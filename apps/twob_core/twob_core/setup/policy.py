@@ -140,7 +140,7 @@ def ensure_security_settings():
 					s.append("stock_operations", {"role": role, "stock_entry_type": t})
 					changed = True
 	if not s.chart_authority_roles:
-		s.chart_authority_roles = "2B Chief Accountant\n2B Chief Financial Officer\nSystem Manager"
+		s.chart_authority_roles = "2B Chief Accountant\n2B Chief Financial Officer"
 		changed = True
 	if changed:
 		s.flags.ignore_permissions = True

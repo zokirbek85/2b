@@ -1,0 +1,50 @@
+A5 dev rollout: migrate, backup and test runs (2026-12-12)
+
+== bench migrate (dev.localhost)
+rc=0 in 4 s
+Queued rebuilding of search index for dev.localhost
+
+audit lines written during migrate: 964; by user:
+    953 _d7a347acb5210d48,QUERY
+      3 _d7a347acb5210d48,CONNECT
+      2 healthcheck,DISCONNECT
+      2 healthcheck,CONNECT
+      2 _d7a347acb5210d48,DISCONNECT
+      1 ,FAILED_CONNECT
+      1 ,DISCONNECT
+
+== bench backup (dev.localhost, application DB user, no EVENT privilege)
+Config  : /home/frappe/frappe-bench/sites/dev.localhost/private/backups/20261212_131819-dev_localhost-site_config_backup.json 346.0B
+Database: /home/frappe/frappe-bench/sites/dev.localhost/private/backups/20261212_131819-dev_localhost-database.sql.gz 5.1MiB
+Backup for Site dev.localhost has been successfully completed
+rc=
+gzip -t OK: sites/dev.localhost/private/backups/20261212_131819-dev_localhost-database.sql.gz
+CREATE TABLE statements: 953
+
+== FULL RUN 1: scripts/test.sh (08:18:27Z)
+Ran 33 tests in 5.003s
+OK
+Ran 4 tests in 0.048s
+OK
+SKIPPED [1] tests/policy/test_payroll_scale.py:57: set TWOB_PERF_SLIPS to run the payroll measurement
+154 passed, 1 skipped in 104.43s (0:01:44)
+exit=
+
+== FULL RUN 2: scripts/test.sh (finished 08:22:18Z)
+Ran 33 tests in 4.983s
+OK
+Ran 4 tests in 0.043s
+OK
+SKIPPED [1] tests/policy/test_payroll_scale.py:57: set TWOB_PERF_SLIPS to run the payroll measurement
+154 passed, 1 skipped in 104.79s (0:01:44)
+exit=0
+
+== payroll scale, 200 slips, on dev under A5
+{"slips": 200, "payroll_entry": "HR-PRUN-2026-00430", "hire_s": 68.7, "slip_creation_s": 4.1, "post_request_s": 2.84, "post_ms_per_slip": 14, "cancel_request_s": 2.47, "cancel_ms_per_slip": 12, "post_peak": {"twob-dev-backend-1": {"cpu_pct": 73.9, "mem_mib": 327.5}, "twob-dev-db-1": {"cpu_pct": 18.97, "mem_mib": 420.9}, "twob-dev-queue-long-1": {"cpu_pct": 0, "mem_mib": 44.98}}, "cancel_peak": {"twob-dev-backend-1": {"cpu_pct": 43.36, "mem_mib": 327.6}, "twob-dev-db-1": {"cpu_pct": 52.82, "mem_mib": 421.3}, "twob-dev-queue-long-1": {"cpu_pct": 0, "mem_mib": 44.98}}}
+1 passed in 83.26s (0:01:23)
+exit=0
+audit bytes written during the payroll run: 10021826
+-rw-rw---- 1 mysql mysql 44818535 Dec 12 08:23 /var/lib/mysql/server_audit.log
+
+Note: run 1 printed "exit=" empty because the shell is zsh ($PIPESTATUS unsupported); its output (33 OK, 4 OK, 154 passed, 1 skipped) is identical to run 2, whose exit code was captured as 0.
+The migrate block line "rc=" for bench backup is empty for the same reason; the backup reported success and its file passed gzip -t.

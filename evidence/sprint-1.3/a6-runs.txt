@@ -1,0 +1,14 @@
+run 1 start 2026-12-14 09:45:23
+run 1 end 2026-12-14 09:55:47 exit=1
+run 2 start 2026-12-14 09:55:47
+run 2 end 2026-12-14 10:06:01 exit=1
+run 3 start 2026-12-14 10:06:36
+run 3 end 2026-12-14 10:16:43 exit=0
+run 4 start 2026-12-14 10:16:43
+run 4 end 2026-12-14 10:26:55 exit=0
+--- vault acknowledgement fix applied; code under test:
+b17c00f2014e6d328d319a6ceb5a2b70d2d72d8619e538a66708cb3a4ab0c675  -
+run 5 start 2026-12-14 10:34:21
+run 5 end 2026-12-14 10:46:27 exit=0
+run 6 start 2026-12-14 10:46:27
+run 6 end 2026-12-14 10:58:35 exit=0

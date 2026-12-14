@@ -1,0 +1,17 @@
+# A5 only: FORCE_PLUS_PERMANENT test. Applied ONLY to the temporary twob-a5-bench db:
+#   docker compose -p twob-a5-bench --env-file $A5_WORK/a5.env -f compose.yml -f compose.force.yml up -d db
+services:
+  db:
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --innodb-snapshot-isolation=OFF
+      - --plugin-load-add=server_audit
+      - --server-audit=FORCE_PLUS_PERMANENT
+      - --server-audit-logging=ON
+      - --server-audit-events=CONNECT,QUERY_DDL,QUERY_DML_NO_SELECT,QUERY_DCL
+      - --server-audit-excl-users=
+      - --server-audit-file-path=/var/lib/mysql/server_audit.log
+      - --server-audit-file-rotate-size=100000000
+      - --server-audit-file-rotations=9

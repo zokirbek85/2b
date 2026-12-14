@@ -1,0 +1,29 @@
+2026-12-14 11:34:29 fresh install on a new temporary site (erpnext, twob_core, twob_uz)
+Updating Dashboard for twob_core
+App erpnext already installed
+App erpnext already installed
+App twob_core already installed
+
+Installing twob_uz...
+Updating Dashboard for twob_uz
+*** Scheduler is disabled ***
+## state after install
+[{"name": "IFRS", "activation_status": "Active", "continues_from": null, "requires_finance_book": 1}, {"name": "NAS", "activation_status": "Active", "continues_from": null, "requires_finance_book": 0}, {"name": "NFRS", "activation_status": "Active", "continues_from": "NAS", "requires_finance_book": 0}]
+[{"name": "RSV-00001", "standard_code": "NSBU 1", "activation_status": "Pending activation", "valid_from": "2025-01-01", "valid_to": "2026-12-31"}, {"name": "RSV-00002", "standard_code": "NSFO 1", "activation_status": "Pending activation", "valid_from": "2027-01-01", "valid_to": null}, {"name": "RSV-00003", "standard_code": "NSFO 2", "activation_status": "Pending activation", "valid_from": "2027-01-01", "valid_to": null}]
+[{"role": "2B Accountant", "read": 1, "write": 0, "create": 0, "delete": 0}, {"role": "2B Auditor", "read": 1, "write": 0, "create": 0, "delete": 0}, {"role": "2B Chief Accountant", "read": 1, "write": 0, "create": 0, "delete": 0}, {"role": "2B Chief Financial Officer", "read": 1, "write": 0, "create": 0, "delete": 0}, {"role": "2B Company Administrator", "read": 1, "write": 1, "create": 1, "delete": 0}, {"role": "2B Director", "read": 1, "write": 0, "create": 0, "delete": 0}, {"role": "2B System Administrator", "read": 1, "write": 1, "create": 1, "delete": 1}]
+{"ok": true, "entries": 15, "problems": []}
+## migrate again
+rc=0
+3
+## remove the temporary site
+Dropping site database and user
+Moving site to archive under /home/frappe/frappe-bench/archived/sites
+apps.json
+apps.txt
+assets
+common_site_config.json
+dev.localhost
+flow-server
+vanilla.localhost
+archived:
+sites

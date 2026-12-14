@@ -1,6 +1,6 @@
 {
- "version": "1.1",
- "status": "v1.0 approved by PO 2026-12-11 (D12); v1.1 per D13/D14/D15 2026-12-11",
+ "version": "1.5",
+ "status": "v1.0 approved by PO 2026-12-11 (D12); v1.1 per D13/D14/D15 2026-12-11; v1.2 adds the three framework registry documents (A1, 2026-12-14) with the same rights as TwoB Approval Rule; v1.3: the Chief Accountant prepares drafts of them but never activates (D24, PO 2026-12-14); v1.4: TwoB VAT Setup (A3) with the same rights, approved by the PO (D25, 2026-12-14); v1.5: TwoB Chart Template and TwoB Company Chart (A2) with the same rights",
  "legend": {
   "c": "create",
   "r": "read (+report, print)",
@@ -351,6 +351,60 @@
    "2B Company Administrator": "rw",
    "2B Chief Accountant": "r",
    "2B Auditor": "r"
+  },
+  "TwoB Accounting Framework": {
+   "2B System Administrator": "crwd",
+   "2B Company Administrator": "crw",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "crw",
+   "2B Accountant": "r",
+   "2B Director": "r",
+   "2B Auditor": "re"
+  },
+  "TwoB Rule Set Version": {
+   "2B System Administrator": "crwd",
+   "2B Company Administrator": "crw",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "crw",
+   "2B Accountant": "r",
+   "2B Director": "r",
+   "2B Auditor": "re"
+  },
+  "TwoB Framework Assignment": {
+   "2B System Administrator": "crwd",
+   "2B Company Administrator": "crw",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "crw",
+   "2B Accountant": "r",
+   "2B Director": "r",
+   "2B Auditor": "re"
+  },
+  "TwoB VAT Setup": {
+   "2B System Administrator": "crwd",
+   "2B Company Administrator": "crw",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "crw",
+   "2B Accountant": "r",
+   "2B Director": "r",
+   "2B Auditor": "re"
+  },
+  "TwoB Chart Template": {
+   "2B System Administrator": "crwd",
+   "2B Company Administrator": "crw",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "crw",
+   "2B Accountant": "r",
+   "2B Director": "r",
+   "2B Auditor": "re"
+  },
+  "TwoB Company Chart": {
+   "2B System Administrator": "crwd",
+   "2B Company Administrator": "crw",
+   "2B Chief Financial Officer": "r",
+   "2B Chief Accountant": "crw",
+   "2B Accountant": "r",
+   "2B Director": "r",
+   "2B Auditor": "re"
   },
   "User": {
    "2B System Administrator": "crw",

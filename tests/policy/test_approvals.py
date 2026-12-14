@@ -9,6 +9,7 @@ from policy_lib import (COMPANY, COMPANY2, approve, denied, docstatus, gl, journ
                       reject, request, status, uniq)
 
 APPROVAL = "ApprovalRequiredError"
+ADMIN = "AdminBusinessActionError"  # D18: refused before any approval check
 SELF = "SelfApprovalError"
 
 
@@ -18,7 +19,7 @@ def test_outgoing_payment_cannot_be_posted_without_approval_by_anyone(admin, s, 
 	pe = payment(s["accountant"], setup)
 	for who in ("chief", "cfo"):  # both hold Submit permission on Payment Entry
 		denied(s[who].submit, "Payment Entry", pe, exc=APPROVAL)
-	denied(admin.submit, "Payment Entry", pe, exc=APPROVAL)  # Administrator is not exempt
+	denied(admin.submit, "Payment Entry", pe, exc=ADMIN)  # Administrator is not exempt
 	assert docstatus(admin, "Payment Entry", pe) == 0 and not gl(admin, pe)
 
 
@@ -173,10 +174,10 @@ def test_rejected_document_cannot_be_posted_or_rerequested(admin, s, setup):
 	reject(s["chief"], r["request"], "duplicate payment")
 	for who in ("chief", "cfo"):
 		denied(s[who].submit, "Payment Entry", pe, exc=APPROVAL)
-	denied(admin.submit, "Payment Entry", pe, exc=APPROVAL)
+	denied(admin.submit, "Payment Entry", pe, exc=ADMIN)
 	denied(request, s["accountant"], "Payment Entry", pe)  # unchanged: refused
 	assert not gl(admin, pe)
-	assert logs(admin, "Payment Entry", pe) == ["Requested", "Rejected"]
+	assert logs(admin, "Payment Entry", pe) == ["Requested", "Rejected", "Administrator Action Refused"]  # D18 trail
 
 
 def test_rejected_document_is_permanently_blocked_and_corrected_as_new_document(admin, s, setup):
@@ -206,7 +207,7 @@ def test_pending_document_cannot_be_posted(admin, s, setup):
 	approve(s["chief"], r["request"])  # level 1 of 2 done
 	for who in ("chief2", "cfo"):
 		denied(s[who].submit, "Payment Entry", pe, exc=APPROVAL)
-	denied(admin.submit, "Payment Entry", pe, exc=APPROVAL)
+	denied(admin.submit, "Payment Entry", pe, exc=ADMIN)
 	assert not gl(admin, pe)
 
 
@@ -295,10 +296,11 @@ def test_material_change_after_approval_invalidates_and_restarts(admin, s, setup
 	assert [q["status"] for q in st["requests"]][:2] == ["Pending", "Invalidated"]
 	denied(s["accountant"].submit, "Purchase Invoice", pi, exc=APPROVAL)
 	approve(s["chief"], st["latest"]["name"])
+	denied(admin.submit, "Purchase Invoice", pi, exc=ADMIN)  # Administrator never executes an approval (PO 2026-12-12)
 	s["accountant"].submit("Purchase Invoice", pi)  # approved and unchanged: requester may post
 	assert docstatus(admin, "Purchase Invoice", pi) == 1
 	assert logs(admin, "Purchase Invoice", pi) == ["Requested", "Final Approval", "Invalidated", "Requested",
-	                                               "Final Approval", "Posted"]
+	                                               "Final Approval", "Administrator Action Refused", "Posted"]
 
 
 def test_change_while_pending_restarts_approval_chain(admin, s, setup):
