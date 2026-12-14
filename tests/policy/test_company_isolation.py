@@ -223,6 +223,7 @@ def test_company_administrator_cannot_request_for_another_company(admin, s, pers
 		(person, {"add_roles": ["2B Accountant"]}),                                            # role without a company
 		(person, {"add_roles": ["2B Accountant"], "add_permissions": [_company(COMPANY2)]}),
 		(s["sysadmin2"].user, {"add_roles": ["2B Auditor"]}),                               # unrestricted user
+		(s["sysadmin2"].user, {"add_permissions": [_company(COMPANY)]}),                    # ... locked into one company
 	):
 		denied(_ask, s["coadmin"], user, **kw)
 	# the administrator of the other company may do what coadmin may not
