@@ -21,6 +21,8 @@ EXPECTED = {
 	"server_audit_excl_users": "",
 	"server_audit_query_log_limit": "65535",
 	"event_scheduler": "OFF",
+	"server_audit_file_path": "/var/log/mysql/server_audit.log",  # A6: own volume, read by the shipper
+	"general_log": "OFF",  # a general log would expose every statement text (and the A6 heartbeat nonce)
 }
 EXPECTED_LOAD_OPTION = "FORCE_PLUS_PERMANENT"
 DRIFT_TITLE = "2B DB audit configuration drift"

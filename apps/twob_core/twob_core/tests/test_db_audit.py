@@ -38,6 +38,8 @@ class TestDbAuditMonitor(IntegrationTestCase):
 			"server_audit_excl_users": "root",
 			"server_audit_query_log_limit": "1024",
 			"event_scheduler": "ON",
+			"server_audit_file_path": "/tmp/elsewhere.log",  # redirect
+			"general_log": "ON",
 			"plugin_load_option": "ON",
 			"plugin_status": None,
 			"app_user_has_event_privilege": True,

@@ -238,7 +238,7 @@ def test_direct_database_access_is_written_to_the_db_audit_log():
 	               capture_output=True, text=True, timeout=60, check=True)
 	time.sleep(1)
 	log = subprocess.run(["docker", "exec", DB_CONTAINER, "sh", "-c",
-	                      f"grep -h {marker} /var/lib/mysql/server_audit.log* || true"], capture_output=True, text=True)
+	                      f"grep -h {marker} /var/log/mysql/server_audit.log* || true"], capture_output=True, text=True)
 	lines = log.stdout.splitlines()
 	assert any("root" in ln and "create table" in ln.lower() for ln in lines), lines[-5:]
 	assert any("root" in ln and "drop table" in ln.lower() for ln in lines), lines[-5:]
@@ -250,7 +250,7 @@ def test_direct_database_access_is_written_to_the_db_audit_log():
 
 # --------------------------------------------------------------------------- A5: audit of every DB user (dev rollout)
 
-AUDIT_LOG = "/var/lib/mysql/server_audit.log"
+AUDIT_LOG = "/var/log/mysql/server_audit.log"  # A6: own volume
 
 
 def _site_db_credentials():

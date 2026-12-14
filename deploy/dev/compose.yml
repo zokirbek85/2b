@@ -125,7 +125,8 @@ services:
       - --server-audit-events=CONNECT,QUERY_DDL,QUERY_DML_NO_SELECT,QUERY_DCL
       - --server-audit-excl-users=
       - --server-audit-query-log-limit=65535
-      - --server-audit-file-path=/var/lib/mysql/server_audit.log
+      # A6: the audit file lives on its own volume, so the shipper reads it without access to the data files
+      - --server-audit-file-path=/var/log/mysql/server_audit.log
       - --server-audit-file-rotate-size=100000000
       - --server-audit-file-rotations=9
     environment:
@@ -133,6 +134,7 @@ services:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
     volumes:
       - db-data:/var/lib/mysql
+      - db-audit:/var/log/mysql
 
   frontend:
     image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
@@ -274,6 +276,7 @@ services:
 
 volumes:
   db-data:
+  db-audit:
   redis-queue-data:
   sites:
   logs:
