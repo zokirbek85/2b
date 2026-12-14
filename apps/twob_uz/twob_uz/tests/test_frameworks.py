@@ -292,6 +292,15 @@ class TestSeedAndTranslations(IntegrationTestCase):
 			self.assertTrue(row, spec["standard_code"])
 			self.assertNotEqual(row.activated_by, "Administrator")  # never activated by the installer
 
+	def test_seeded_rule_versions_cannot_be_activated_before_the_official_text_is_checked(self):
+		self.assertFalse([s for s in seed.RULE_VERSIONS if s.get("source_status")])
+		for spec in seed.RULE_VERSIONS:
+			flt = {"standard_code": spec["standard_code"], "framework": spec["framework"], "source_status": "Not verified"}
+			for name in frappe.get_all(RULE_VERSION, flt, pluck="name"):
+				with self.assertRaises(frappe.ValidationError) as e:
+					_activate(frappe.get_doc(RULE_VERSION, name), "Administrator", "test")
+				self.assertIn("must be verified", str(e.exception))
+
 	def test_every_label_and_message_is_translated(self):
 		texts = set()
 		for dt in (FRAMEWORK, RULE_VERSION, ASSIGNMENT):

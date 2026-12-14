@@ -28,6 +28,7 @@ USERS = {
 	"chief": (["2B Chief Accountant"], {"Company": [COMPANY]}),
 	"chief2": (["2B Chief Accountant"], {"Company": [COMPANY]}),
 	"chiefdir": (["2B Chief Accountant", "2B Director"], {"Company": [COMPANY]}),
+	"chiefcfo": (["2B Chief Accountant", "2B Chief Financial Officer"], {"Company": [COMPANY]}),
 	"accountant": (["2B Accountant"], {"Company": [COMPANY]}),
 	"accountant2": (["2B Accountant"], {"Company": [COMPANY]}),
 	"procurement": (["2B Procurement Manager"], {"Company": [COMPANY]}),

@@ -1,8 +1,8 @@
 """Initial registry content. Idempotent; existing records are never changed.
 
 - The three frameworks and the IFRS Finance Book are structure: activated at install, logged as Bootstrap.
-- Rule versions are legal data: created as drafts. They take effect only after a named administrator
-  has compared them with the official text and activated them (dual control).
+- Rule versions are legal data: created as drafts with the source "Not verified". A named person compares
+  them with the official text and records it; a second person activates them (dual control).
 - No company is assigned: that is a decision per company (D4).
 
 Dates and numbers were read on lex.uz on 2026-12-14 (docs/regulatory/uz-accounting-framework.md).
@@ -12,7 +12,6 @@ import frappe
 
 from twob_core.dual_control import bootstrap_activate
 from twob_uz.frameworks import FRAMEWORK, RULE_VERSION
-from twob_uz.frameworks.registry import VERIFIED
 
 IFRS_BOOK = "IFRS"
 
@@ -50,7 +49,7 @@ def seed():
 			bootstrap_activate(FRAMEWORK, spec["framework_code"], "initial accounting frameworks (A1)")
 	for spec in RULE_VERSIONS:
 		if not frappe.db.exists(RULE_VERSION, {"framework": spec["framework"], "standard_code": spec["standard_code"]}):
-			frappe.get_doc({"doctype": RULE_VERSION, "source_status": VERIFIED, **spec}).insert(ignore_permissions=True)
+			frappe.get_doc({"doctype": RULE_VERSION, "source_status": "Not verified", **spec}).insert(ignore_permissions=True)
 
 
 def after_install():

@@ -1,6 +1,6 @@
 {
- "version": "1.2",
- "status": "v1.0 approved by PO 2026-12-11 (D12); v1.1 per D13/D14/D15 2026-12-11; v1.2 adds the three framework registry documents (A1, 2026-12-14) with the same rights as TwoB Approval Rule, to be confirmed by the PO",
+ "version": "1.3",
+ "status": "v1.0 approved by PO 2026-12-11 (D12); v1.1 per D13/D14/D15 2026-12-11; v1.2 adds the three framework registry documents (A1, 2026-12-14) with the same rights as TwoB Approval Rule; v1.3: the Chief Accountant prepares drafts of them but never activates (D24, PO 2026-12-14)",
  "legend": {
   "c": "create",
   "r": "read (+report, print)",
@@ -356,7 +356,7 @@
    "2B System Administrator": "crwd",
    "2B Company Administrator": "crw",
    "2B Chief Financial Officer": "r",
-   "2B Chief Accountant": "r",
+   "2B Chief Accountant": "crw",
    "2B Accountant": "r",
    "2B Director": "r",
    "2B Auditor": "re"
@@ -365,7 +365,7 @@
    "2B System Administrator": "crwd",
    "2B Company Administrator": "crw",
    "2B Chief Financial Officer": "r",
-   "2B Chief Accountant": "r",
+   "2B Chief Accountant": "crw",
    "2B Accountant": "r",
    "2B Director": "r",
    "2B Auditor": "re"
@@ -374,7 +374,7 @@
    "2B System Administrator": "crwd",
    "2B Company Administrator": "crw",
    "2B Chief Financial Officer": "r",
-   "2B Chief Accountant": "r",
+   "2B Chief Accountant": "crw",
    "2B Accountant": "r",
    "2B Director": "r",
    "2B Auditor": "re"

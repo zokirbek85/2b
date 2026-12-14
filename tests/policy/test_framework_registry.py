@@ -86,8 +86,8 @@ def test_rule_version_flow_and_parallel_ifrs_through_the_api(admin, s):
 	assert context(s["accountant"], "1989-12-31")["primary"] is None and context(s["accountant"], "1991-01-01")["primary"] is None
 
 
-@pytest.mark.parametrize("who", ["director", "cfo", "chief", "accountant", "procurement", "sales", "wm", "ws", "hrm", "auditor", "api"])
-def test_only_administrators_can_prepare_configuration(s, who):
+@pytest.mark.parametrize("who", ["director", "cfo", "accountant", "procurement", "sales", "wm", "ws", "hrm", "auditor", "api"])
+def test_other_roles_cannot_prepare_configuration(s, who):
 	denied(assignment, s[who])
 	denied(version, s[who], uniq("tsubj").lower())
 	denied(s[who].insert, {"doctype": FW, "framework_code": uniq("TFW"), "title": "x"})
@@ -96,6 +96,87 @@ def test_only_administrators_can_prepare_configuration(s, who):
 @pytest.mark.parametrize("who", ["sales", "ws", "hrm", "api"])
 def test_roles_without_read_right_get_no_context(s, who):
 	denied(context, s[who])
+
+
+# --------------------------------------------------------------------------- D24: the Chief Accountant prepares, never activates
+
+
+def _drafts(sess):
+	"""One draft of each registry document."""
+	code = uniq("TFW")
+	sess.insert({"doctype": FW, "framework_code": code, "title": "A1 test framework"})
+	return [(FW, code), (RSV, version(sess, uniq("tsubj").lower())), (FWA, assignment(sess))]
+
+
+def test_chief_accountant_prepares_and_another_person_activates(admin, s):
+	for (dt, name), activator in zip(_drafts(s["chief"]), ("cfo", "coadmin", "sysadmin")):
+		s["chief"].update(dt, name, {"title": "A1 test edited"} if dt != FWA else {"description": "edited by the chief"})
+		doc = admin.get(dt, name)  # a saved draft waits for approval; there is no separate send step
+		assert doc["activation_status"] == "Pending activation" and doc["pending_changed_by"] == s["chief"].user
+		denied(activate, s["chief"], dt, name)  # own draft
+		denied(activate, s["chief2"], dt, name)  # another Chief Accountant is not an activator either
+		denied(activate, admin, dt, name)
+		assert admin.get(dt, name)["activation_status"] == "Pending activation"
+		activate(s[activator], dt, name)
+		doc = admin.get(dt, name)
+		assert doc["activation_status"] == "Active" and doc["activated_by"] == s[activator].user
+		log = admin.get_list("TwoB Approval Log", [["reference_doctype", "=", dt], ["reference_name", "=", name]], ["action", "user"], limit=0)
+		assert {(r["action"], r["user"]) for r in log} == {("Config Changed", s["chief"].user), ("Config Activated", s[activator].user)}
+		if dt == FW:  # leave no enabled test framework behind
+			s["chief"].update(FW, name, {"enabled": 0})
+			activate(s["cfo"], FW, name)
+	assert admin.call("twob_core.audit.verify_chain")["ok"]
+
+
+def test_chief_accountant_who_is_also_cfo_cannot_activate_own_draft(admin, s):
+	name = assignment(s["chiefcfo"])
+	denied(activate, s["chiefcfo"], FWA, name)
+	s["chief"].update(FWA, name, {"valid_to": "1990-11-30"})
+	denied(activate, s["chiefcfo"], FWA, name)  # still one of the editors
+	activate(s["cfo"], FWA, name)
+	assert context(s["chief"])["primary"]["assignment"] == name
+
+
+def test_chief_accountant_is_limited_to_own_company_and_cannot_delete(admin, s):
+	denied(assignment, s["chief"], company=COMPANY2)
+	other = assignment(s["sysadmin"], company=COMPANY2)
+	denied(s["chief"].update, FWA, other, {"valid_to": "1990-06-30"})
+	own = assignment(s["chief"])
+	denied(s["chief"].update, FWA, own, {"company": COMPANY2})
+	denied(s["chief"].call, "frappe.client.delete", doctype=FWA, name=own)
+	assert admin.get(FWA, own)["company"] == COMPANY
+
+
+def test_chief_accountant_cannot_bypass_activation_on_any_path(admin, s):
+	chief = s["chief"]
+	name = assignment(chief)
+	config = json.dumps({"company": COMPANY, "framework": "NAS", "basis": "Primary", "finance_book": None, "enabled": 1,
+	                     "valid_from": "1990-01-01", "valid_to": None})
+	forged = {"activation_status": "Active", "active_config": config, "activated_by": s["cfo"].user, "pending_changed_by": s["cfo"].user,
+	          "flags": {"twob_activate": 1, "ignore_permissions": 1}}
+
+	def attempt(fn, *a, **kw):
+		try:
+			fn(*a, **kw)
+		except FrappeError:
+			pass
+		doc = admin.get(FWA, name)
+		assert doc["activation_status"] == "Pending activation" and not doc.get("active_config") and not doc.get("activated_by")
+		assert chief.user in doc["pending_changed_by"].split()
+		assert context(chief)["primary"] is None
+
+	attempt(chief.update, FWA, name, forged)  # REST
+	attempt(chief.call, "frappe.client.set_value", doctype=FWA, name=name, fieldname=forged)
+	attempt(chief.call, "frappe.client.save", doc=json.dumps({**admin.get(FWA, name), **forged}))
+	for action in ("Save", "Submit", "Update"):  # the request the Desk form sends
+		attempt(chief.call, "frappe.desk.form.save.savedocs", doc=json.dumps({**admin.get(FWA, name), **forged}), action=action)
+	attempt(chief.call, "frappe.client.bulk_update", docs=json.dumps([{"doctype": FWA, "docname": name, **forged}]))
+	for method in ("twob_core.dual_control._activate", "twob_core.dual_control.bootstrap_activate", "twob_uz.frameworks.seed.seed"):
+		denied(chief.call, method, doctype=FWA, name=name, doc=name, user=s["cfo"].user, comment="x")  # not callable from the web
+	attempt(chief.call, "run_doc_method", dt=FWA, dn=name, method="on_update")
+	# a forged new document
+	new = assignment(chief, "1991-01-01", "1991-12-31", **forged)
+	assert admin.get(FWA, new)["activation_status"] == "Pending activation" and not admin.get(FWA, new).get("active_config")
 
 
 def test_activation_fields_cannot_be_forged(admin, s):
