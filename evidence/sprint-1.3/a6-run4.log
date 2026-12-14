@@ -1,0 +1,8 @@
+twob-audit-checker-1 Up 36 minutes
+twob-audit-shipper-dev-1 Up 36 minutes
+twob-audit-shipper-lab-1 Up 36 minutes
+twob-audit-signer-1 Up 36 minutes
+twob-audit-vault-1 Up 18 seconds
+......................                                                   [100%]
+22 passed in 611.55s (0:10:11)
+{"ok": true, "problems": [], "state": {"variables": {"event_scheduler": "OFF", "general_log": "OFF", "server_audit_events": "CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT", "server_audit_excl_users": "", "server_audit_file_path": "/var/log/mysql/server_audit.log", "server_audit_logging": "ON", "server_audit_query_log_limit": "65535"}, "plugin_status": "ACTIVE", "plugin_load_option": "FORCE_PLUS_PERMANENT", "app_user_has_event_privilege": false, "events_in_schema": []}}
