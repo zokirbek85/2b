@@ -1,0 +1,25 @@
+G40 list filter removed | CAUGHT  | ['test_access_changes_and_user_permissions_follow_the_company', 'test_audit_rows_follow_the_company', 'test_business_roles_see_only_their_own_log', 'test_group_counts_and_dashboard_numbers_do_not_count_other_companies', 'test_no_user_sees_an_audit_row_of_another_company', 'test_own_rows_stay_visible_and_list_agrees_with_single_row_check', 'test_rows_about_deleted_and_unknown_documents_are_hidden', 'test_worker_list_and_background_export_keep_the_limit']
+G40 single-row check removed | CAUGHT  | ['test_a_sent_document_does_not_change_the_answer', 'test_access_changes_and_user_permissions_follow_the_company', 'test_audit_rows_follow_the_company', 'test_business_roles_see_only_their_own_log', 'test_own_rows_stay_visible_and_list_agrees_with_single_row_check', 'test_rows_about_deleted_and_unknown_documents_are_hidden']
+G40 unknown doctype shown | CAUGHT  | ['test_rows_about_deleted_and_unknown_documents_are_hidden']
+G40 caller-sent reference trusted | CAUGHT  | ['test_a_sent_document_does_not_change_the_answer', 'test_rows_about_deleted_and_unknown_documents_are_hidden']
+G40 percent sign not handled | CAUGHT  | ['test_company_names_with_special_characters']
+G40 all users' access rows shown | CAUGHT  | ['test_access_changes_and_user_permissions_follow_the_company']
+G40 access changes not filtered | CAUGHT  | ['test_access_changes_and_user_permissions_follow_the_company']
+G40 user permissions not filtered | CAUGHT  | ['test_access_changes_and_user_permissions_follow_the_company']
+G41 standard roles granted | CAUGHT  | ['test_old_request_with_a_standard_role_or_other_spelling_is_not_applied', 'test_standard_roles_are_refused_for_a_user_without_2b_roles']
+G41 not checked again on approval | CAUGHT  | ['test_old_request_with_a_standard_role_or_other_spelling_is_not_applied']
+G41 role spelling kept | CAUGHT  | ['test_old_request_with_a_standard_role_or_other_spelling_is_not_applied', 'test_self_request_is_refused_also_with_other_spelling', 'test_spelling_of_a_role_does_not_avoid_the_administrator_check']
+G41 Has Role row accepted | CAUGHT  | ['test_roles_cannot_be_written_next_to_the_user_document']
+G42 no limit on request | CAUGHT  | ['test_background_job_has_the_same_limit', 'test_company_administrator_cannot_request_for_another_company', 'test_company_administrator_stays_inside_the_company', 'test_company_administrator_without_a_company_handles_nobody', 'test_warehouse_limits_must_belong_to_the_own_company']
+G42 decider not checked | CAUGHT  | ['test_company_administrator_cannot_decide_for_another_company']
+G42 requester not checked again | CAUGHT  | ['test_old_request_with_a_standard_role_or_other_spelling_is_not_applied', 'test_the_limit_is_checked_again_when_the_change_is_approved']
+G42 last company may be removed | CAUGHT  | ['test_company_administrator_cannot_request_for_another_company']
+G42 unlimited user accepted | NOT CAUGHT  | []
+G42 other company accepted | CAUGHT  | ['test_background_job_has_the_same_limit', 'test_company_administrator_cannot_decide_for_another_company', 'test_company_administrator_cannot_request_for_another_company', 'test_company_administrator_stays_inside_the_company', 'test_company_administrator_without_a_company_handles_nobody', 'test_the_limit_is_checked_again_when_the_change_is_approved']
+G42 foreign warehouse accepted | CAUGHT  | ['test_warehouse_limits_must_belong_to_the_own_company']
+G42 company administrator without company | CAUGHT  | ['test_company_administrator_without_a_company_handles_nobody']
+restored code: OK [] 32 passed in 10.81s
+
+second run, after a test was added for the rule that was not caught:
+G42 unlimited user accepted | CAUGHT  | ['test_company_administrator_cannot_request_for_another_company']
+restored code: OK [] 32 passed in 12.98s
