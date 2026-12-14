@@ -53,7 +53,17 @@ Existing standard-role users on dev (C3 test users and the setup user) were not 
 | HTTP: REST, client API, Desk list, counter, form, group count, CSV export; allowed and refused for each rule | [test_company_isolation.py](../../tests/policy/test_company_isolation.py) |
 | In bench: sweep over every user with a company limit against plain SQL, real worker (list, background export, access request), deleted documents, forged documents, role profile, requests written before the rule | [test_company_scope.py](../../apps/twob_core/twob_core/tests/test_company_scope.py) |
 
-@@RESULTS@@
+Results (2026-12-14, dev site), logs in `evidence/sprint-1.3/`:
+
+| Check | Result | Evidence |
+|---|---|---|
+| New tests before the fix | Failed, as expected | `g40-g42-before-fix-FAILED.log` |
+| Full regression, two runs | Each: 44 + 95 in bench and 243 over HTTP passed, 23 skipped (22 A6 tests, which need `TWOB_A6=1`, and 1 payroll scale measurement) | `g40-g42-full-run1.log`, `g40-g42-full-run2.log` |
+| Sweep over all test users with a company limit (79 and 80 users) | No audit row of another company visible | same logs |
+| Each rule removed in turn (20 rules) | 19 caught at first; a test was added for the last one, then caught | `g40-g42-mutation-check.txt` |
+| Hash chain after the tests | Intact, 40,795 entries | `verify_chain` |
+
+Not run: the A6 tests (A6 was not changed) and an installation on a fresh site.
 
 Two existing tests were adapted because they relied on the old behaviour:
 
