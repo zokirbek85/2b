@@ -1,0 +1,229 @@
+{
+ "doctype": "DocType",
+ "name": "TwoB Rule Set Version",
+ "module": "TwoB Uzbekistan",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-14 12:30:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "framework",
+   "fieldtype": "Link",
+   "label": "Accounting Framework",
+   "options": "TwoB Accounting Framework",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "standard_code",
+   "fieldtype": "Data",
+   "label": "Standard",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "e.g. NSBU 1, NSFO 1"
+  },
+  {
+   "fieldname": "subjects",
+   "fieldtype": "Small Text",
+   "label": "Subjects Regulated",
+   "reqd": 1,
+   "description": "One code per line, e.g. financial-statements. On any date, one framework has at most one version in force per subject."
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "Valid To (inclusive)",
+   "in_list_view": 1,
+   "description": "Last day in force. Empty = no end date."
+  },
+  {
+   "fieldname": "sb_source",
+   "fieldtype": "Section Break",
+   "label": "Legal source"
+  },
+  {
+   "fieldname": "legal_act",
+   "fieldtype": "Small Text",
+   "label": "Legal Act",
+   "reqd": 1,
+   "description": "Issuing body, number and date of the act."
+  },
+  {
+   "fieldname": "registration_no",
+   "fieldtype": "Data",
+   "label": "Registration Number"
+  },
+  {
+   "fieldname": "registration_date",
+   "fieldtype": "Date",
+   "label": "Registration Date"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Official Text (URL)",
+   "options": "URL",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source_status",
+   "fieldtype": "Select",
+   "label": "Source Verification",
+   "options": "Not verified\nOfficial text verified",
+   "default": "Not verified",
+   "reqd": 1,
+   "description": "Only a version verified against the official text can be activated."
+  },
+  {
+   "fieldname": "sb_rules",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "fieldname": "rules",
+   "fieldtype": "Code",
+   "label": "Rule Parameters (JSON)",
+   "options": "JSON",
+   "description": "Machine-readable parameters of this version (a JSON object)."
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "sb_control",
+   "fieldtype": "Section Break",
+   "label": "Dual control"
+  },
+  {
+   "fieldname": "activation_status",
+   "fieldtype": "Select",
+   "label": "Activation Status",
+   "options": "Pending activation\nActive",
+   "default": "Pending activation",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1,
+   "description": "Edits take effect only after a second authorized person activates them."
+  },
+  {
+   "fieldname": "pending_changed_by",
+   "fieldtype": "Small Text",
+   "label": "Changed since last activation by",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_control",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activated_by",
+   "fieldtype": "Link",
+   "label": "Activated By",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "activated_on",
+   "fieldtype": "Datetime",
+   "label": "Activated On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "active_config",
+   "fieldtype": "Code",
+   "label": "Active configuration (in force)",
+   "options": "JSON",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "field_order": [
+  "title",
+  "framework",
+  "standard_code",
+  "subjects",
+  "enabled",
+  "cb1",
+  "valid_from",
+  "valid_to",
+  "sb_source",
+  "legal_act",
+  "registration_no",
+  "registration_date",
+  "cb2",
+  "source_url",
+  "source_status",
+  "sb_rules",
+  "rules",
+  "description",
+  "sb_control",
+  "activation_status",
+  "pending_changed_by",
+  "cb_control",
+  "activated_by",
+  "activated_on",
+  "active_config"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "actions": [],
+ "links": [],
+ "index_web_pages_for_search": 0,
+ "allow_rename": 0,
+ "track_changes": 1,
+ "autoname": "RSV-.#####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "title"
+}

@@ -16,3 +16,233 @@ msgstr "tiyin"
 
 msgid "so'm"
 msgstr "so'm"
+
+# A1: accounting framework registry
+
+msgid "TwoB Accounting Framework"
+msgstr "2B Buxgalteriya hisobi tizimi"
+
+msgid "Framework Code"
+msgstr "Tizim kodi"
+
+msgid "Short permanent code, e.g. NAS, NFRS, IFRS."
+msgstr "Qisqa doimiy kod, masalan NAS, NFRS, IFRS."
+
+msgid "Title"
+msgstr "Nomi"
+
+msgid "Enabled"
+msgstr "Yoqilgan"
+
+msgid "Continues From"
+msgstr "Davom ettiradigan tizim"
+
+msgid "Phased transition: a subject that this framework does not regulate yet is taken from here (e.g. NFRS continues from NAS)."
+msgstr "Bosqichma-bosqich o'tish: bu tizim hali tartibga solmagan mavzu shu yerdan olinadi (masalan, NFRS NASni davom ettiradi)."
+
+msgid "Requires a Finance Book"
+msgstr "Moliyaviy kitob talab qilinadi"
+
+msgid "Entries of this framework are kept in a separate Finance Book (e.g. IFRS)."
+msgstr "Bu tizim yozuvlari alohida moliyaviy kitobda yuritiladi (masalan, IFRS)."
+
+msgid "Notes"
+msgstr "Izohlar"
+
+msgid "Dual control"
+msgstr "Ikki kishilik nazorat"
+
+msgid "Activation Status"
+msgstr "Faollashtirish holati"
+
+msgid "Edits take effect only after a second authorized person activates them."
+msgstr "O'zgarishlar faqat ikkinchi vakolatli shaxs faollashtirganidan keyin kuchga kiradi."
+
+msgid "Pending activation"
+msgstr "Faollashtirish kutilmoqda"
+
+msgid "Active"
+msgstr "Faol"
+
+msgid "Changed since last activation by"
+msgstr "Oxirgi faollashtirishdan keyin o'zgartirganlar"
+
+msgid "Activated By"
+msgstr "Kim faollashtirgan"
+
+msgid "Activated On"
+msgstr "Faollashtirilgan vaqt"
+
+msgid "Active configuration (in force)"
+msgstr "Amaldagi sozlama"
+
+msgid "TwoB Framework Assignment"
+msgstr "2B Hisob tizimini biriktirish"
+
+msgid "Company / Legal Entity"
+msgstr "Kompaniya / yuridik shaxs"
+
+msgid "Accounting Framework"
+msgstr "Buxgalteriya hisobi tizimi"
+
+msgid "Basis"
+msgstr "Asos"
+
+msgid "Primary = the statutory framework (exactly one per date). Parallel = an additional framework kept in its own Finance Book."
+msgstr "Asosiy = qonunchilik talab qilgan tizim (har bir sanada faqat bitta). Parallel = o'z moliyaviy kitobida yuritiladigan qo'shimcha tizim."
+
+msgid "Primary"
+msgstr "Asosiy"
+
+msgid "Parallel"
+msgstr "Parallel"
+
+msgid "Finance Book"
+msgstr "Moliyaviy kitob"
+
+msgid "Required for a parallel framework and for a framework that requires a Finance Book."
+msgstr "Parallel tizim va moliyaviy kitob talab qiladigan tizim uchun majburiy."
+
+msgid "Valid From"
+msgstr "Amal qilish boshlanishi"
+
+msgid "Valid To (inclusive)"
+msgstr "Amal qilish tugashi (shu kun ham kiradi)"
+
+msgid "Last day in force. Empty = no end date."
+msgstr "Amal qiladigan oxirgi kun. Bo'sh = tugash sanasi yo'q."
+
+msgid "Reason / legal basis"
+msgstr "Sabab / huquqiy asos"
+
+msgid "TwoB Rule Set Version"
+msgstr "2B Qoidalar to'plami versiyasi"
+
+msgid "Standard"
+msgstr "Standart"
+
+msgid "e.g. NSBU 1, NSFO 1"
+msgstr "masalan, NSBU 1, NSFO 1"
+
+msgid "Subjects Regulated"
+msgstr "Tartibga solinadigan mavzular"
+
+msgid "One code per line, e.g. financial-statements. On any date, one framework has at most one version in force per subject."
+msgstr "Har qatorda bitta kod, masalan financial-statements. Har bir sanada bitta tizimda har bir mavzu bo'yicha ko'pi bilan bitta versiya amal qiladi."
+
+msgid "Legal source"
+msgstr "Huquqiy manba"
+
+msgid "Legal Act"
+msgstr "Huquqiy hujjat"
+
+msgid "Issuing body, number and date of the act."
+msgstr "Hujjatni qabul qilgan organ, raqami va sanasi."
+
+msgid "Registration Number"
+msgstr "Ro'yxatga olish raqami"
+
+msgid "Registration Date"
+msgstr "Ro'yxatga olish sanasi"
+
+msgid "Official Text (URL)"
+msgstr "Rasmiy matn (URL)"
+
+msgid "Source Verification"
+msgstr "Manbani tekshirish"
+
+msgid "Only a version verified against the official text can be activated."
+msgstr "Faqat rasmiy matn bilan solishtirilgan versiyani faollashtirish mumkin."
+
+msgid "Not verified"
+msgstr "Tekshirilmagan"
+
+msgid "Official text verified"
+msgstr "Rasmiy matn tekshirilgan"
+
+msgid "Rules"
+msgstr "Qoidalar"
+
+msgid "Rule Parameters (JSON)"
+msgstr "Qoida parametrlari (JSON)"
+
+msgid "Machine-readable parameters of this version (a JSON object)."
+msgstr "Bu versiyaning mashina o'qiydigan parametrlari (JSON obyekti)."
+
+msgid "Valid To cannot be before Valid From."
+msgstr "Tugash sanasi boshlanish sanasidan oldin bo'lishi mumkin emas."
+
+msgid "{0} has been in force; these fields can no longer change: {1}. Set an end date or disable it and create a new record."
+msgstr "{0} amalda bo'lgan; bu maydonlarni endi o'zgartirib bo'lmaydi: {1}. Tugash sanasini qo'ying yoki yozuvni o'chirib qo'yib, yangisini yarating."
+
+msgid "Version is locked"
+msgstr "Versiya qulflangan"
+
+msgid "Accounting framework {0} is not active."
+msgstr "{0} buxgalteriya hisobi tizimi faol emas."
+
+msgid "Frameworks cannot continue from each other in a circle: {0}."
+msgstr "Hisob tizimlari bir-birini aylana bo'ylab davom ettira olmaydi: {0}."
+
+msgid "Framework {0} is in use and cannot be disabled: {1}"
+msgstr "{0} tizimi ishlatilmoqda, uni o'chirib qo'yib bo'lmaydi: {1}"
+
+msgid "Rule parameters are not valid JSON: {0}"
+msgstr "Qoida parametrlari yaroqli JSON emas: {0}"
+
+msgid "Rule parameters must be a JSON object."
+msgstr "Qoida parametrlari JSON obyekti bo'lishi kerak."
+
+msgid "Subjects must be lower-case codes such as financial-statements, one per line. Not valid: {0}"
+msgstr "Mavzular financial-statements kabi kichik harfli kodlar bo'lishi kerak, har qatorda bitta. Yaroqsiz: {0}"
+
+msgid "The official text must be an https:// address."
+msgstr "Rasmiy matn manzili https:// bilan boshlanishi kerak."
+
+msgid "The legal source must be verified against the official text before activation."
+msgstr "Faollashtirishdan oldin huquqiy manba rasmiy matn bilan solishtirilishi kerak."
+
+msgid "Overlaps {0} ({1}, {2}) for: {3}"
+msgstr "{0} bilan ustma-ust tushadi ({1}, {2}), mavzu: {3}"
+
+msgid "Overlapping periods"
+msgstr "Davrlar ustma-ust tushgan"
+
+msgid "Finance Book {0} already belongs to framework {1} ({2})."
+msgstr "{0} moliyaviy kitobi allaqachon {1} tizimiga tegishli ({2})."
+
+msgid "Overlaps {0} ({1}, {2}): a company has exactly one primary framework on any date."
+msgstr "{0} bilan ustma-ust tushadi ({1}, {2}): har bir sanada kompaniyaning faqat bitta asosiy hisob tizimi bo'ladi."
+
+msgid "Overlaps {0}: framework {1} is already assigned to this company for {2}."
+msgstr "{0} bilan ustma-ust tushadi: {1} tizimi bu kompaniyaga {2} davri uchun allaqachon biriktirilgan."
+
+msgid "A Finance Book is required for this assignment."
+msgstr "Bu biriktirish uchun moliyaviy kitob ko'rsatilishi shart."
+
+msgid "The statutory primary framework uses the entries without a Finance Book; leave it empty."
+msgstr "Qonuniy asosiy tizim moliyaviy kitobsiz yozuvlardan foydalanadi; maydonni bo'sh qoldiring."
+
+msgid "Finance Book {0} is the company's default book; a parallel framework needs a separate one."
+msgstr "{0} kompaniyaning standart moliyaviy kitobi; parallel tizimga alohida kitob kerak."
+
+msgid "Finance Book {0} holds the parallel framework {1} ({2}) and cannot be the default book."
+msgstr "{0} moliyaviy kitobida parallel {1} tizimi yuritiladi ({2}), u standart kitob bo'la olmaydi."
+
+msgid "{0} has been in force; disable it (with dual control) instead of deleting."
+msgstr "{0} amalda bo'lgan; uni o'chirib tashlamang, ikki kishilik nazorat bilan faolsizlantiring."
+
+msgid "A date is required to resolve accounting rules."
+msgstr "Hisob qoidalarini aniqlash uchun sana kerak."
+
+msgid "Configuration error: more than one record in force for {0}: {1}"
+msgstr "Sozlama xatosi: {0} uchun bir vaqtda bir nechta yozuv amalda: {1}"
+
+msgid "Company {0} has no primary accounting framework on {1}."
+msgstr "{0} kompaniyasining {1} sanasida asosiy buxgalteriya hisobi tizimi yo'q."
+
+msgid "No rule version is in force for {0} / {1} on {2}."
+msgstr "{2} sanasida {0} / {1} bo'yicha amaldagi qoidalar versiyasi yo'q."
+
+msgid "Framework {0} is not assigned to {1} on {2}."
+msgstr "{2} sanasida {0} tizimi {1} kompaniyasiga biriktirilmagan."

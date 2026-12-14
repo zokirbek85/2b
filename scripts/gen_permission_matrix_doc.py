@@ -27,6 +27,7 @@ GROUPS = [
 	  "Salary Structure Assignment", "Additional Salary", "Salary Component", "Payroll Settings"]),
 	("2B approval engine", ["TwoB Approval Rule", "TwoB Approval Request", "TwoB Approval Log", "TwoB Security Settings",
 	  "TwoB Access Change"]),
+	("Accounting framework registry (A1)", ["TwoB Accounting Framework", "TwoB Rule Set Version", "TwoB Framework Assignment"]),
 	("Administration and audit", ["User", "User Permission", "Role", "Version"]),
 ]
 listed = {d for _, ds in GROUPS for d in ds}

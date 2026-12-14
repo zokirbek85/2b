@@ -82,6 +82,19 @@
 		}
 	}
 
+	// Dual control: a second authorized person activates a saved draft (the server decides who may)
+	$(document).on("form-refresh", function (e, frm) {
+		if (!frm || frm.is_new() || !frm.doc || frm.is_dirty()) return;
+		if (!frm.fields_dict.activation_status || !frm.fields_dict.active_config || frm.doc.activation_status === "Active") return;
+		if ((frm.doc.pending_changed_by || "").split("\n").includes(frappe.session.user) || frappe.session.user === "Administrator") return;
+		frm.add_custom_button(__("Activate (second person)"), () => {
+			frappe.prompt({ fieldname: "comment", fieldtype: "Small Text", label: __("Comment") }, (v) => {
+				frappe.call({ method: "twob_core.dual_control.activate", type: "POST", freeze: true,
+					args: { doctype: frm.doctype, name: frm.docname, comment: v.comment } }).then(() => frm.reload_doc());
+			}, __("Activate {0}", [frm.docname]));
+		});
+	});
+
 	$(document).on("form-refresh", function (e, frm) {
 		if (!frm || frm.is_new() || !frm.doc || !frm.doc.company) return;
 		if (!frm.meta.fields.some((df) => df.fieldname === "twob_approval_status") && frm.doctype !== "Asset") return;

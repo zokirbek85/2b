@@ -1,0 +1,60 @@
+"""Initial registry content. Idempotent; existing records are never changed.
+
+- The three frameworks and the IFRS Finance Book are structure: activated at install, logged as Bootstrap.
+- Rule versions are legal data: created as drafts. They take effect only after a named administrator
+  has compared them with the official text and activated them (dual control).
+- No company is assigned: that is a decision per company (D4).
+
+Dates and numbers were read on lex.uz on 2026-12-14 (docs/regulatory/uz-accounting-framework.md).
+"""
+
+import frappe
+
+from twob_core.dual_control import bootstrap_activate
+from twob_uz.frameworks import FRAMEWORK, RULE_VERSION
+from twob_uz.frameworks.registry import VERIFIED
+
+IFRS_BOOK = "IFRS"
+
+FRAMEWORKS = (  # order matters: NFRS continues from NAS
+	{"framework_code": "NAS", "title": "NAS of Uzbekistan (BHMS / НСБУ)"},
+	{"framework_code": "NFRS", "title": "NFRS of Uzbekistan (MHMS / НСФО)", "continues_from": "NAS",
+	 "description": "Phased transition: subjects without a registered NFRS continue under NAS."},
+	{"framework_code": "IFRS", "title": "IFRS (MHXS / МСФО)", "requires_finance_book": 1},
+)
+
+RULE_VERSIONS = (
+	{"framework": "NAS", "standard_code": "NSBU 1", "title": "NSBU 1 (reg. 3544): financial statements and accounting policy",
+	 "subjects": "accounting-policy\nfinancial-statements", "valid_from": "2025-01-01", "valid_to": "2026-12-31",
+	 "legal_act": "Order No. 130 of the Minister of Economy and Finance of 14.06.2024; repealed from 01.01.2027 by order No. 392 of 23.07.2026",
+	 "registration_no": "3544", "registration_date": "2024-08-06", "source_url": "https://lex.uz/ru/docs/7050608"},
+	{"framework": "NFRS", "standard_code": "NSFO 1", "title": "NSFO 1 (reg. 3923): presentation and disclosure in financial statements",
+	 "subjects": "financial-statements", "valid_from": "2027-01-01",
+	 "legal_act": "Order No. 392 of the Minister of Economy and Finance of 23.07.2026",
+	 "registration_no": "3923", "registration_date": "2026-08-13", "source_url": "https://lex.uz/uz/docs/-8405084",
+	 "description": "Not for public-interest entities and budget organizations."},
+	{"framework": "NFRS", "standard_code": "NSFO 2", "title": "NSFO 2 (reg. 3810): accounting policy and accounting estimates",
+	 "subjects": "accounting-policy", "valid_from": "2027-01-01",
+	 "legal_act": "Order No. 345 of the Minister of Economy and Finance of 12.03.2026",
+	 "registration_no": "3810", "registration_date": "2026-04-11", "source_url": "https://lex.uz/ru/docs/-8130039",
+	 "description": "Not for public-interest entities and budget organizations."},
+)
+
+
+def seed():
+	if not frappe.db.exists("Finance Book", IFRS_BOOK):
+		frappe.get_doc({"doctype": "Finance Book", "finance_book_name": IFRS_BOOK}).insert(ignore_permissions=True)
+	for spec in FRAMEWORKS:
+		if not frappe.db.exists(FRAMEWORK, spec["framework_code"]):
+			frappe.get_doc({"doctype": FRAMEWORK, **spec}).insert(ignore_permissions=True)
+			bootstrap_activate(FRAMEWORK, spec["framework_code"], "initial accounting frameworks (A1)")
+	for spec in RULE_VERSIONS:
+		if not frappe.db.exists(RULE_VERSION, {"framework": spec["framework"], "standard_code": spec["standard_code"]}):
+			frappe.get_doc({"doctype": RULE_VERSION, "source_status": VERIFIED, **spec}).insert(ignore_permissions=True)
+
+
+def after_install():
+	from twob_core.setup.policy import apply_permission_policy
+
+	seed()
+	apply_permission_policy()  # twob_core was installed first, before these document types existed

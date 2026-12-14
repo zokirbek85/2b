@@ -8,7 +8,7 @@ app_license = "LicenseRef-2B-pending-D2"
 # Apps
 # ------------------
 
-required_apps = ["frappe/erpnext"]
+required_apps = ["frappe/erpnext", "twob_core"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -96,7 +96,14 @@ required_apps = ["frappe/erpnext"]
 # ------------
 
 # before_install = "twob_uz.install.before_install"
-after_install = "twob_uz.utils.uzs.after_install"
+after_install = ["twob_uz.utils.uzs.after_install", "twob_uz.frameworks.seed.after_install"]
+
+# A1: framework registry records take effect only after activation by a second person
+twob_dual_control = {
+	"TwoB Accounting Framework": "twob_uz.frameworks.registry.framework_config",
+	"TwoB Rule Set Version": "twob_uz.frameworks.registry.rule_version_config",
+	"TwoB Framework Assignment": "twob_uz.frameworks.registry.assignment_config",
+}
 setup_wizard_complete = "twob_uz.utils.uzs.after_setup_wizard"
 
 # Uninstallation
@@ -164,7 +171,9 @@ doc_events = {
 	"*": {
 		# V5: UZS amount in words in uz-Latn / ru / en
 		"validate": "twob_uz.utils.uzs.set_in_words",
-	}
+	},
+	# A1: the default Finance Book may not be the book of a parallel framework
+	"Company": {"validate": "twob_uz.frameworks.registry.guard_company_default_book"}
 }
 
 # doc_events = {

@@ -16,3 +16,233 @@ msgstr "тийин"
 
 msgid "so'm"
 msgstr "сум"
+
+# A1: accounting framework registry
+
+msgid "TwoB Accounting Framework"
+msgstr "2B Система бухгалтерского учёта"
+
+msgid "Framework Code"
+msgstr "Код системы учёта"
+
+msgid "Short permanent code, e.g. NAS, NFRS, IFRS."
+msgstr "Короткий постоянный код, например NAS, NFRS, IFRS."
+
+msgid "Title"
+msgstr "Наименование"
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "Continues From"
+msgstr "Продолжает систему"
+
+msgid "Phased transition: a subject that this framework does not regulate yet is taken from here (e.g. NFRS continues from NAS)."
+msgstr "Поэтапный переход: предмет, который эта система ещё не регулирует, берётся отсюда (например, NFRS продолжает NAS)."
+
+msgid "Requires a Finance Book"
+msgstr "Требуется финансовая книга"
+
+msgid "Entries of this framework are kept in a separate Finance Book (e.g. IFRS)."
+msgstr "Записи этой системы ведутся в отдельной финансовой книге (например, IFRS)."
+
+msgid "Notes"
+msgstr "Примечания"
+
+msgid "Dual control"
+msgstr "Двойной контроль"
+
+msgid "Activation Status"
+msgstr "Статус активации"
+
+msgid "Edits take effect only after a second authorized person activates them."
+msgstr "Изменения вступают в силу только после активации вторым уполномоченным лицом."
+
+msgid "Pending activation"
+msgstr "Ожидает активации"
+
+msgid "Active"
+msgstr "Активно"
+
+msgid "Changed since last activation by"
+msgstr "Кто изменил после последней активации"
+
+msgid "Activated By"
+msgstr "Кем активировано"
+
+msgid "Activated On"
+msgstr "Время активации"
+
+msgid "Active configuration (in force)"
+msgstr "Действующая конфигурация"
+
+msgid "TwoB Framework Assignment"
+msgstr "2B Назначение системы учёта"
+
+msgid "Company / Legal Entity"
+msgstr "Компания / юридическое лицо"
+
+msgid "Accounting Framework"
+msgstr "Система бухгалтерского учёта"
+
+msgid "Basis"
+msgstr "Основа"
+
+msgid "Primary = the statutory framework (exactly one per date). Parallel = an additional framework kept in its own Finance Book."
+msgstr "Основная = система, требуемая законодательством (ровно одна на каждую дату). Параллельная = дополнительная система в собственной финансовой книге."
+
+msgid "Primary"
+msgstr "Основная"
+
+msgid "Parallel"
+msgstr "Параллельная"
+
+msgid "Finance Book"
+msgstr "Финансовая книга"
+
+msgid "Required for a parallel framework and for a framework that requires a Finance Book."
+msgstr "Обязательно для параллельной системы и для системы, требующей финансовую книгу."
+
+msgid "Valid From"
+msgstr "Действует с"
+
+msgid "Valid To (inclusive)"
+msgstr "Действует по (включительно)"
+
+msgid "Last day in force. Empty = no end date."
+msgstr "Последний день действия. Пусто = без даты окончания."
+
+msgid "Reason / legal basis"
+msgstr "Причина / правовое основание"
+
+msgid "TwoB Rule Set Version"
+msgstr "2B Версия набора правил"
+
+msgid "Standard"
+msgstr "Стандарт"
+
+msgid "e.g. NSBU 1, NSFO 1"
+msgstr "например, НСБУ 1, НСФО 1"
+
+msgid "Subjects Regulated"
+msgstr "Регулируемые предметы"
+
+msgid "One code per line, e.g. financial-statements. On any date, one framework has at most one version in force per subject."
+msgstr "Один код в строке, например financial-statements. На любую дату в одной системе действует не более одной версии по каждому предмету."
+
+msgid "Legal source"
+msgstr "Правовой источник"
+
+msgid "Legal Act"
+msgstr "Правовой акт"
+
+msgid "Issuing body, number and date of the act."
+msgstr "Орган, номер и дата акта."
+
+msgid "Registration Number"
+msgstr "Регистрационный номер"
+
+msgid "Registration Date"
+msgstr "Дата регистрации"
+
+msgid "Official Text (URL)"
+msgstr "Официальный текст (URL)"
+
+msgid "Source Verification"
+msgstr "Проверка источника"
+
+msgid "Only a version verified against the official text can be activated."
+msgstr "Активировать можно только версию, сверенную с официальным текстом."
+
+msgid "Not verified"
+msgstr "Не проверено"
+
+msgid "Official text verified"
+msgstr "Сверено с официальным текстом"
+
+msgid "Rules"
+msgstr "Правила"
+
+msgid "Rule Parameters (JSON)"
+msgstr "Параметры правил (JSON)"
+
+msgid "Machine-readable parameters of this version (a JSON object)."
+msgstr "Машиночитаемые параметры этой версии (объект JSON)."
+
+msgid "Valid To cannot be before Valid From."
+msgstr "Дата окончания не может быть раньше даты начала."
+
+msgid "{0} has been in force; these fields can no longer change: {1}. Set an end date or disable it and create a new record."
+msgstr "{0} уже действовал; эти поля больше нельзя менять: {1}. Укажите дату окончания или отключите запись и создайте новую."
+
+msgid "Version is locked"
+msgstr "Версия заблокирована"
+
+msgid "Accounting framework {0} is not active."
+msgstr "Система учёта {0} не активна."
+
+msgid "Frameworks cannot continue from each other in a circle: {0}."
+msgstr "Системы учёта не могут продолжать друг друга по кругу: {0}."
+
+msgid "Framework {0} is in use and cannot be disabled: {1}"
+msgstr "Система {0} используется и не может быть отключена: {1}"
+
+msgid "Rule parameters are not valid JSON: {0}"
+msgstr "Параметры правил не являются корректным JSON: {0}"
+
+msgid "Rule parameters must be a JSON object."
+msgstr "Параметры правил должны быть объектом JSON."
+
+msgid "Subjects must be lower-case codes such as financial-statements, one per line. Not valid: {0}"
+msgstr "Предметы должны быть кодами в нижнем регистре, например financial-statements, по одному в строке. Недопустимо: {0}"
+
+msgid "The official text must be an https:// address."
+msgstr "Адрес официального текста должен начинаться с https://."
+
+msgid "The legal source must be verified against the official text before activation."
+msgstr "Перед активацией правовой источник нужно сверить с официальным текстом."
+
+msgid "Overlaps {0} ({1}, {2}) for: {3}"
+msgstr "Пересекается с {0} ({1}, {2}) по: {3}"
+
+msgid "Overlapping periods"
+msgstr "Пересечение периодов"
+
+msgid "Finance Book {0} already belongs to framework {1} ({2})."
+msgstr "Финансовая книга {0} уже относится к системе {1} ({2})."
+
+msgid "Overlaps {0} ({1}, {2}): a company has exactly one primary framework on any date."
+msgstr "Пересекается с {0} ({1}, {2}): на любую дату у компании ровно одна основная система учёта."
+
+msgid "Overlaps {0}: framework {1} is already assigned to this company for {2}."
+msgstr "Пересекается с {0}: система {1} уже назначена этой компании на период {2}."
+
+msgid "A Finance Book is required for this assignment."
+msgstr "Для этого назначения требуется финансовая книга."
+
+msgid "The statutory primary framework uses the entries without a Finance Book; leave it empty."
+msgstr "Основная система по законодательству использует записи без финансовой книги; оставьте поле пустым."
+
+msgid "Finance Book {0} is the company's default book; a parallel framework needs a separate one."
+msgstr "{0} является основной финансовой книгой компании; параллельной системе нужна отдельная книга."
+
+msgid "Finance Book {0} holds the parallel framework {1} ({2}) and cannot be the default book."
+msgstr "В финансовой книге {0} ведётся параллельная система {1} ({2}); она не может быть книгой по умолчанию."
+
+msgid "{0} has been in force; disable it (with dual control) instead of deleting."
+msgstr "{0} уже действовал; вместо удаления отключите запись (с двойным контролем)."
+
+msgid "A date is required to resolve accounting rules."
+msgstr "Для определения правил учёта требуется дата."
+
+msgid "Configuration error: more than one record in force for {0}: {1}"
+msgstr "Ошибка конфигурации: для {0} одновременно действует более одной записи: {1}"
+
+msgid "Company {0} has no primary accounting framework on {1}."
+msgstr "У компании {0} на {1} нет основной системы учёта."
+
+msgid "No rule version is in force for {0} / {1} on {2}."
+msgstr "На {2} нет действующей версии правил для {0} / {1}."
+
+msgid "Framework {0} is not assigned to {1} on {2}."
+msgstr "На {2} система {0} не назначена компании {1}."
