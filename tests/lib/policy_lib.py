@@ -10,6 +10,7 @@ from frappe_client import FrappeError
 
 COMPANY, ABBR = "2B Test Co", "TBT"
 COMPANY2, ABBR2 = "2B Second Co", "TB2"
+COMPANY3, ABBR3 = "A2 NAS Test Co", "A2N"  # reset by twob_uz.tests.chart_company (A2)
 PWD = "Test-Only-Pass1!"  # local dev test users only
 DOMAIN = "policy.test"
 
@@ -43,6 +44,9 @@ USERS = {
 	"accountant_tb2": (["2B Accountant"], {"Company": [COMPANY2]}),
 	"director_tb2": (["2B Director"], {"Company": [COMPANY2]}),
 	"hrm_tb2": (["2B HR Manager"], {"Company": [COMPANY2]}),
+	"chief_nas": (["2B Chief Accountant"], {"Company": [COMPANY3]}),
+	"cfo_nas": (["2B Chief Financial Officer"], {"Company": [COMPANY3]}),
+	"accountant_nas": (["2B Accountant"], {"Company": [COMPANY3]}),
 }
 
 # unique per run and per process: consecutive runs started seconds apart must not reuse names

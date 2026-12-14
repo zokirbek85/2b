@@ -42,6 +42,13 @@ RULE_VERSIONS = (
 	 "legal_act": "Tax Code of 30.12.2019, Art. 258 as amended by Law No. ZRU-812 of 30.12.2022",
 	 "source_url": "https://lex.uz/ru/docs/4674893",
 	 "description": "Tax law, the same under every accounting framework (A3)."},
+	{"framework": "NAS", "standard_code": "NSBU 21", "title": "NSBU 21 (reg. 3593): chart of accounts, edition of 24.09.2025",
+	 "subjects": "chart-of-accounts", "valid_from": "2025-09-24",
+	 "rules": '{"code_length": 4, "off_balance_code_length": 3, "currency": "UZS"}',
+	 "legal_act": "Order No. 191 of the Minister of Economy and Finance of 14.11.2024; Annex 1 (the chart) as amended by order No. 282 of 26.08.2025 (reg. 3593-1)",
+	 "registration_no": "3593", "registration_date": "2024-12-27", "source_url": "https://lex.uz/uz/docs/7282737",
+	 "description": "Not for budget organizations and non-bank credit organizations (para. 2). Replaced the 2002 chart (reg. 1181) on 01.01.2025. "
+	                "The edition of 24.09.2025 added account 0870. Order reg. 3593-2 (16.03.2026) changed only the instruction, not the chart (A2)."},
 )
 
 
@@ -59,6 +66,8 @@ def seed():
 
 def after_install():
 	from twob_core.setup.policy import apply_permission_policy
+	from twob_uz.charts.seed import seed as seed_chart
 
 	seed()
+	seed_chart()
 	apply_permission_policy()  # twob_core was installed first, before these document types existed

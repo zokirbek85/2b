@@ -8,3 +8,4 @@ twob_uz.patches.v0_1.fix_uzs_currency
 twob_uz.patches.v0_1.seed_framework_registry
 twob_uz.patches.v0_1.unverify_seeded_rule_drafts
 twob_uz.patches.v0_1.vat_rates
+twob_uz.patches.v0_1.nas_chart

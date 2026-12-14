@@ -1,0 +1,147 @@
+{
+ "doctype": "DocType",
+ "name": "TwoB Chart Template Account",
+ "module": "TwoB Uzbekistan",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-12-14 18:30:00.000000",
+ "modified": "2026-12-14 18:30:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "fields": [
+  {
+   "fieldname": "account_code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "parent_code",
+   "fieldtype": "Data",
+   "label": "Summary code",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "official_name",
+   "fieldtype": "Small Text",
+   "label": "Official name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "Exactly as in the official text."
+  },
+  {
+   "fieldname": "nature",
+   "fieldtype": "Select",
+   "label": "Nature",
+   "options": "Active\nContra-active\nPassive\nContra-passive\nTransit\nOff-balance",
+   "reqd": 1
+  },
+  {
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "label": "Group (no postings)",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "name_uz",
+   "fieldtype": "Data",
+   "label": "Name (uz)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "name_ru",
+   "fieldtype": "Data",
+   "label": "Name (ru)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "name_en",
+   "fieldtype": "Data",
+   "label": "Name (en)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_erp",
+   "fieldtype": "Section Break",
+   "label": "ERPNext"
+  },
+  {
+   "fieldname": "root_type",
+   "fieldtype": "Select",
+   "label": "Root Type",
+   "options": "\nAsset\nLiability\nEquity\nIncome\nExpense",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "account_type",
+   "fieldtype": "Select",
+   "label": "Account Type",
+   "options": "\nAccumulated Depreciation\nBank\nCapital Work in Progress\nCash\nCost of Goods Sold\nFixed Asset\nIncome Account\nPayable\nReceivable\nStock\nTax",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company_default",
+   "fieldtype": "Select",
+   "label": "Company default",
+   "options": "\ndefault_receivable_account\ndefault_payable_account\ndefault_cash_account\ndefault_bank_account\ndefault_advance_received_account\ndefault_advance_paid_account\nround_off_account\ndefault_payroll_payable_account\ndefault_employee_advance_account\ndefault_expense_claim_payable_account\nexpense_claim_account"
+  },
+  {
+   "fieldname": "foreign_currency",
+   "fieldtype": "Check",
+   "label": "Foreign currency",
+   "description": "A group: the company adds one account per currency below it."
+  },
+  {
+   "fieldname": "wording_only",
+   "fieldtype": "Check",
+   "label": "Only the wording changed",
+   "description": "The name differs from the previous version of the chart, but it is the same account."
+  }
+ ],
+ "field_order": [
+  "account_code",
+  "parent_code",
+  "official_name",
+  "nature",
+  "is_group",
+  "cb1",
+  "name_uz",
+  "name_ru",
+  "name_en",
+  "sb_erp",
+  "root_type",
+  "account_type",
+  "cb2",
+  "company_default",
+  "foreign_currency",
+  "wording_only"
+ ],
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "actions": [],
+ "links": [],
+ "index_web_pages_for_search": 0,
+ "allow_rename": 0,
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -348,3 +348,251 @@ msgstr "Сначала выберите компанию."
 
 msgid "Template {0} is selected, but the document has no VAT row."
 msgstr "Выбран шаблон {0}, но в документе нет строки НДС."
+
+# A2: chart of accounts
+
+msgid "A group: the company adds one account per currency below it."
+msgstr "Группа: компания добавляет под ней по одному счету на каждую валюту."
+
+msgid "Account Type"
+msgstr "Тип счета"
+
+msgid "Account number “{0}” must continue the code of a chart account, for example 44101 for 4410."
+msgstr "Номер «{0}» должен продолжать код счета из плана, например 44101 для 4410."
+
+msgid "Account {0} belongs under {1} or {2}."
+msgstr "Счет {0} должен находиться под {1} или {2}."
+
+msgid "Account {0}: the parent account is not in use."
+msgstr "Счет {0}: вышестоящий счет не используется."
+
+msgid "Accounts"
+msgstr "Счета"
+
+msgid "Accounts created: {0}. Accounts disabled: {1}."
+msgstr "Создано счетов: {0}. Отключено: {1}."
+
+msgid "Accounts of {0} cannot be merged: posted entries would move to another account."
+msgstr "Счета {0} нельзя объединять: проведенные записи перешли бы на другой счет."
+
+msgid "Accounts to create: {0}. Accounts to disable: {1}."
+msgstr "Будет создано счетов: {0}. Будет отключено: {1}."
+
+msgid "Activation is not possible yet:"
+msgstr "Активация пока невозможна:"
+
+msgid "An existing account is used in {0}. Remove the reference first."
+msgstr "Существующий счет используется в {0}. Сначала уберите ссылку."
+
+msgid "Chart of accounts"
+msgstr "План счетов"
+
+msgid "Chart of accounts is not valid"
+msgstr "План счетов некорректен"
+
+msgid "Chart rule parameters must be exactly {0}."
+msgstr "Параметры правила плана должны быть ровно {0}."
+
+msgid "Chart {0} is in use and cannot be disabled: {1}"
+msgstr "План {0} используется, его нельзя отключить: {1}"
+
+msgid "Chart {0} is not active."
+msgstr "План {0} не активен."
+
+msgid "Check"
+msgstr "Проверить"
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Company default"
+msgstr "Счет компании по умолчанию"
+
+msgid "Disabled: replaced by the statutory chart of accounts."
+msgstr "Отключен: заменен установленным планом счетов."
+
+msgid "Exactly as in the official text."
+msgstr "Точно как в официальном тексте."
+
+msgid "Foreign currency"
+msgstr "Иностранная валюта"
+
+msgid "Group (no postings)"
+msgstr "Группа (без проводок)"
+
+msgid "In use from"
+msgstr "Используется с"
+
+msgid "Language of account names"
+msgstr "Язык названий счетов"
+
+msgid "Name (en)"
+msgstr "Название (en)"
+
+msgid "Name (ru)"
+msgstr "Название (ru)"
+
+msgid "Name (uz)"
+msgstr "Название (uz)"
+
+msgid "Nature"
+msgstr "Характер"
+
+msgid "Official name"
+msgstr "Официальное название"
+
+msgid "On {0} rule version {1} is in force for {2}, not {3}."
+msgstr "На {0} для {2} действует версия правил {1}, а не {3}."
+
+msgid "One of the two persons must have chart authority (Chief Accountant or Chief Financial Officer)."
+msgstr "Один из двух участников должен иметь полномочия по плану счетов (главный бухгалтер или финансовый директор)."
+
+msgid "Only the wording changed"
+msgstr "Изменилась только формулировка"
+
+msgid "Root Type"
+msgstr "Корневой тип"
+
+msgid "Rule version (legal source)"
+msgstr "Версия правил (правовой источник)"
+
+msgid "Rule version {0} already has an active chart: {1}."
+msgstr "У версии правил {0} уже есть активный план: {1}."
+
+msgid "Rule version {0} is not about the chart of accounts."
+msgstr "Версия правил {0} не относится к плану счетов."
+
+msgid "Rule version {0} is not active. The official text is verified and activated there first."
+msgstr "Версия правил {0} не активна. Сначала официальный текст проверяется и активируется там."
+
+msgid "Statutory chart of accounts"
+msgstr "Установленный план счетов"
+
+msgid "Summary code"
+msgstr "Сводный код"
+
+msgid "The act that approves this chart. Its dates are the dates of the chart."
+msgstr "Акт, утвердивший этот план. Его даты — это даты плана."
+
+msgid "The chart cannot be installed"
+msgstr "План нельзя установить"
+
+msgid "The chart has no accounts."
+msgstr "В плане нет счетов."
+
+msgid "The chart in use can only be replaced by another version with a later start date."
+msgstr "Действующий план можно заменить только другой версией с более поздней датой начала."
+
+msgid "The chart must be in force for this company on this date."
+msgstr "На эту дату план должен действовать для этой компании."
+
+msgid "The chart of accounts is kept in a separate rule version with the single subject {0}."
+msgstr "План счетов ведется в отдельной версии правил с единственной темой {0}."
+
+msgid "The chart of {0} has no other top-level accounts."
+msgstr "В плане {0} нет других счетов верхнего уровня."
+
+msgid "The chart requires company currency {0}."
+msgstr "Для плана валюта компании должна быть {0}."
+
+msgid "The installed accounts do not match the chart: {0}"
+msgstr "Установленные счета не совпадают с планом: {0}"
+
+msgid "The name differs from the previous version of the chart, but it is the same account."
+msgstr "Название отличается от предыдущей версии плана, но это тот же счет."
+
+msgid "The name of an account follows from its number and name."
+msgstr "Имя счета складывается из его номера и названия."
+
+msgid "The statutory chart of {0} cannot be copied. Create the company with a standard chart and then its company chart."
+msgstr "Установленный план {0} нельзя скопировать. Создайте компанию со стандартным планом, затем ее собственный план."
+
+msgid "These accounts already use a code of the chart: {0}"
+msgstr "Эти счета уже используют код из плана: {0}"
+
+msgid "TwoB Chart Template"
+msgstr "2B План счетов"
+
+msgid "TwoB Chart Template Account"
+msgstr "2B Счет плана"
+
+msgid "TwoB Company Chart"
+msgstr "2B План счетов компании"
+
+msgid "What activation would do"
+msgstr "Что сделает активация"
+
+msgid "a foreign currency account must be a group with one account per currency."
+msgstr "счет в иностранной валюте должен быть группой с отдельным счетом на каждую валюту."
+
+msgid "a group cannot be a company default."
+msgstr "группа не может быть счетом по умолчанию."
+
+msgid "account type {0} does not fit root type {1}."
+msgstr "тип счета {0} не подходит к корневому типу {1}."
+
+msgid "an account without a summary account must itself be a group."
+msgstr "счет без сводного счета сам должен быть группой."
+
+msgid "an off-balance account has only a code and names."
+msgstr "у забалансового счета есть только код и названия."
+
+msgid "root type differs from summary account {0}."
+msgstr "корневой тип отличается от сводного счета {0}."
+
+msgid "root type {0} does not fit the nature {1}."
+msgstr "корневой тип {0} не соответствует характеру {1}."
+
+msgid "summary account {0} is not in the chart."
+msgstr "сводного счета {0} нет в плане."
+
+msgid "the code must have exactly {0} digits."
+msgstr "код должен состоять ровно из {0} цифр."
+
+msgid "{0} already has ledger entries. Move it with opening balances instead; entries are never re-coded."
+msgstr "У {0} уже есть проводки. Переносите ее через начальные остатки; проводки никогда не перекодируются."
+
+msgid "{0} has been in force and cannot be deleted."
+msgstr "{0} уже действовал, удалить нельзя."
+
+msgid "{0} has been in force; its company and language can no longer change."
+msgstr "{0} уже действовал; компанию и язык изменить нельзя."
+
+msgid "{0} is already set by {1}."
+msgstr "{0} уже задан счетом {1}."
+
+msgid "{0} is an account of the statutory chart and cannot be deleted. Disable it if it is not used."
+msgstr "{0} — счет установленного плана, удалить его нельзя. Если он не используется, отключите его."
+
+msgid "{0} is an account of the statutory chart; its name, place, type and currency cannot change."
+msgstr "{0} — счет установленного плана; его название, место, тип и валюта не меняются."
+
+msgid "{0} is for foreign currency; account {1} cannot be in {2}."
+msgstr "{0} предназначен для иностранной валюты; счет {1} не может быть в {2}."
+
+msgid "{0} is no longer in the chart but cannot be disabled: {1}"
+msgstr "{0} больше нет в плане, но отключить его нельзя: {1}"
+
+msgid "{0} is no longer in the chart but still has accounts: {1}"
+msgstr "{0} больше нет в плане, но под ним есть счета: {1}"
+
+msgid "{0} is not a summary account."
+msgstr "{0} не является сводным счетом."
+
+msgid "{0} must have 1 to {1} characters."
+msgstr "{0}: должно быть от 1 до {1} символов."
+
+msgid "{0}: the code already exists in {1}."
+msgstr "{0}: этот код уже есть в {1}."
+
+msgid "{0}: the code is used twice."
+msgstr "{0}: код использован дважды."
+
+msgid "{0}: the name changed from “{1}” to “{2}”. Confirm in the chart that only the wording changed; a code with another meaning needs a separate migration."
+msgstr "{0}: название изменилось с «{1}» на «{2}». Если изменилась только формулировка, подтвердите это в плане; для кода с другим смыслом нужна отдельная миграция."
+
+msgid "{0}: {1} changed. This needs a separate migration."
+msgstr "{0}: изменено {1}. Для этого нужна отдельная миграция."
+
+msgid "… and {0} more"
+msgstr "… и еще {0}"

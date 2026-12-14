@@ -104,6 +104,8 @@ twob_dual_control = {
 	"TwoB Rule Set Version": "twob_uz.frameworks.registry.rule_version_config",
 	"TwoB Framework Assignment": "twob_uz.frameworks.registry.assignment_config",
 	"TwoB VAT Setup": "twob_uz.vat.setup.setup_config",  # A3
+	"TwoB Chart Template": "twob_uz.charts.template.template_config",  # A2
+	"TwoB Company Chart": "twob_uz.charts.company_chart.company_chart_config",
 }
 setup_wizard_complete = "twob_uz.utils.uzs.after_setup_wizard"
 
@@ -175,12 +177,16 @@ doc_events = {
 	},
 	# A1: the default Finance Book may not be the book of a parallel framework
 	# A3: ERPNext's outdated 20 % VAT templates are disabled as soon as it creates them
-	"Company": {"validate": "twob_uz.frameworks.registry.guard_company_default_book",
+	# A2: a statutory chart is not copied from another company
+	"Company": {"validate": ["twob_uz.frameworks.registry.guard_company_default_book", "twob_uz.charts.guard.guard_company"],
 	            "on_update": "twob_uz.vat.setup.on_company_update"},
 	# A3: VAT rate by date, accounts and invoice checks
-	"TwoB Rule Set Version": {"validate": "twob_uz.vat.rules.validate_rule_version",
+	"TwoB Rule Set Version": {"validate": ["twob_uz.vat.rules.validate_rule_version", "twob_uz.charts.template.validate_rule_version"],
 	                          "on_update": "twob_uz.vat.rules.on_rule_version_update"},
-	"Account": {"after_rename": "twob_uz.vat.setup.on_account_rename"},
+	# A2: accounts of a company with a statutory chart stay consistent with it
+	"Account": {"validate": "twob_uz.charts.guard.validate_account",
+	            "on_trash": "twob_uz.charts.guard.protect_delete",
+	            "after_rename": ["twob_uz.vat.setup.on_account_rename", "twob_uz.charts.guard.on_account_rename"]},
 	"Sales Invoice": {"validate": "twob_uz.vat.guard.validate_invoice"},
 	"Purchase Invoice": {"validate": "twob_uz.vat.guard.validate_invoice"},
 }

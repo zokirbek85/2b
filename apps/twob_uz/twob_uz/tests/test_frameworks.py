@@ -207,11 +207,14 @@ class TestLockAndSource(RegistryCase):
 			self.refused(fn, "T-PEND", text="not active")
 
 
+CHART_RULES = {"code_length": 4, "off_balance_code_length": 3, "currency": "UZS"}  # A2 checks the parameters of this subject
+
+
 class TestResolver(RegistryCase):
 	def setUp(self):
 		super().setUp()
 		self.nas1 = self.rules("T-NAS", "NSBU 1", "financial-statements\naccounting-policy", "2025-01-01", "2026-12-31")
-		self.nas21 = self.rules("T-NAS", "NSBU 21", "chart-of-accounts", "2025-01-01", rules='{"v": 21}')
+		self.nas21 = self.rules("T-NAS", "NSBU 21", "chart-of-accounts", "2025-01-01", rules=json.dumps(CHART_RULES))
 		self.nfrs1 = self.rules("T-NFRS", "NSFO 1", "financial-statements", "2027-01-01")
 		self.nfrs2 = self.rules("T-NFRS", "NSFO 2", "accounting-policy", "2027-01-01")
 		self.assign("T-NAS", "2025-01-01", "2026-12-31")
@@ -225,11 +228,11 @@ class TestResolver(RegistryCase):
 
 	def test_subject_not_yet_replaced_continues_under_nas(self):
 		v = rule_for(self.c1, "chart-of-accounts", "2027-06-30")
-		self.assertEqual((v["name"], v["framework"], v["rules"]), (self.nas21.name, "T-NAS", {"v": 21}))
+		self.assertEqual((v["name"], v["framework"], v["rules"]), (self.nas21.name, "T-NAS", CHART_RULES))
 		self.assertEqual(framework_chain("T-NFRS"), ["T-NFRS", "T-NAS"])
 
 	def test_later_nfrs_version_takes_over_one_subject_only(self):
-		new = self.rules("T-NFRS", "NSFO 21", "chart-of-accounts", "2028-01-01")
+		new = self.rules("T-NFRS", "NSFO 21", "chart-of-accounts", "2028-01-01", rules=json.dumps(CHART_RULES))
 		self.assertEqual(rule_for(self.c1, "chart-of-accounts", "2027-12-31")["name"], self.nas21.name)
 		self.assertEqual(rule_for(self.c1, "chart-of-accounts", "2028-01-01")["name"], new.name)
 

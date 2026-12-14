@@ -81,12 +81,14 @@ def _check_period(doc):
 		frappe.throw(_("Valid To cannot be before Valid From."))
 
 
-def _check_locked_fields(doc, cfg):
+def check_locked_fields(doc, cfg, mutable=None):
+	"""`mutable`: fields that may change after activation; the registry's own documents use MUTABLE."""
+	mutable = mutable or MUTABLE[doc.doctype]
 	before = doc.get_doc_before_save()
 	if not before or not before.active_config:
 		return
 	old = json.loads(before.active_config)
-	changed = sorted(k for k in cfg if k not in MUTABLE[doc.doctype] and cfg[k] != old.get(k))
+	changed = sorted(k for k in cfg if k not in mutable and cfg[k] != old.get(k))
 	if changed:
 		labels = ", ".join(_(doc.meta.get_label(k)) for k in changed)
 		frappe.throw(_("{0} has been in force; these fields can no longer change: {1}. Set an end date or disable it and create a new record.").format(
@@ -124,7 +126,7 @@ def validate_framework(doc):
 		seen.add(cur)
 		cur = frappe.db.get_value(FRAMEWORK, cur, "continues_from")
 	dual_control.on_validate(doc)
-	_check_locked_fields(doc, framework_config(doc))
+	check_locked_fields(doc, framework_config(doc))
 	if not cint(doc.enabled):
 		users = [r["name"] for dt in (ASSIGNMENT, RULE_VERSION) for r in active_rows(dt, {"framework": doc.name})]
 		users += [r["name"] for r in active_rows(FRAMEWORK, {"continues_from": doc.name})]
@@ -158,7 +160,7 @@ def validate_rule_version(doc):
 	_normalise_rules(doc)
 	dual_control.on_validate(doc)
 	cfg = rule_version_config(doc)
-	_check_locked_fields(doc, cfg)
+	check_locked_fields(doc, cfg)
 	_require_active_framework(doc)
 	if doc.flags.twob_activate and doc.source_status != VERIFIED:
 		frappe.throw(_("The legal source must be verified against the official text before activation."))
@@ -179,7 +181,7 @@ def validate_assignment(doc):
 	_check_finance_book(doc)
 	dual_control.on_validate(doc)
 	cfg = assignment_config(doc)
-	_check_locked_fields(doc, cfg)
+	check_locked_fields(doc, cfg)
 	_require_active_framework(doc)
 	if not cfg["enabled"]:
 		return

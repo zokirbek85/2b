@@ -112,6 +112,8 @@ def _is_critical(doc) -> bool:
 def validate_account(doc, method=None):
 	if _skip() or frappe.flags.in_setup_wizard:
 		return
+	if frappe.flags.twob_chart_install and frappe.flags.twob_chart_install == doc.company:
+		return  # A2: installation of a statutory chart, authorised by two persons, one of them with chart authority
 	need = None
 	if doc.is_new():
 		if cint(doc.is_group):

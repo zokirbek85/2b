@@ -348,3 +348,251 @@ msgstr "Avval kompaniyani tanlang."
 
 msgid "Template {0} is selected, but the document has no VAT row."
 msgstr "{0} shabloni tanlangan, lekin hujjatda QQS qatori yo'q."
+
+# A2: chart of accounts
+
+msgid "A group: the company adds one account per currency below it."
+msgstr "Guruh: kompaniya uning ostida har bir valyuta uchun bitta hisobvaraq ochadi."
+
+msgid "Account Type"
+msgstr "Hisobvaraq turi"
+
+msgid "Account number “{0}” must continue the code of a chart account, for example 44101 for 4410."
+msgstr "“{0}” raqami rejadagi hisobvaraq kodini davom ettirishi kerak, masalan 4410 uchun 44101."
+
+msgid "Account {0} belongs under {1} or {2}."
+msgstr "{0} hisobvarag'i {1} yoki {2} ostida bo'lishi kerak."
+
+msgid "Account {0}: the parent account is not in use."
+msgstr "{0} hisobvarag'i: yuqori hisobvaraq ishlatilmaydi."
+
+msgid "Accounts"
+msgstr "Hisobvaraqlar"
+
+msgid "Accounts created: {0}. Accounts disabled: {1}."
+msgstr "Yaratilgan hisobvaraqlar: {0}. O'chirib qo'yilganlari: {1}."
+
+msgid "Accounts of {0} cannot be merged: posted entries would move to another account."
+msgstr "{0} hisobvaraqlarini birlashtirib bo'lmaydi: o'tkazilgan yozuvlar boshqa hisobvaraqqa ko'chib ketadi."
+
+msgid "Accounts to create: {0}. Accounts to disable: {1}."
+msgstr "Yaratiladigan hisobvaraqlar: {0}. O'chirib qo'yiladiganlari: {1}."
+
+msgid "Activation is not possible yet:"
+msgstr "Hozircha faollashtirib bo'lmaydi:"
+
+msgid "An existing account is used in {0}. Remove the reference first."
+msgstr "Mavjud hisobvaraq {0} da ishlatilgan. Avval havolani olib tashlang."
+
+msgid "Chart of accounts"
+msgstr "Hisobvaraqlar rejasi"
+
+msgid "Chart of accounts is not valid"
+msgstr "Hisobvaraqlar rejasi noto'g'ri"
+
+msgid "Chart rule parameters must be exactly {0}."
+msgstr "Reja qoidasi parametrlari aynan {0} ko'rinishida bo'lishi kerak."
+
+msgid "Chart {0} is in use and cannot be disabled: {1}"
+msgstr "{0} rejasi ishlatilmoqda, uni o'chirib bo'lmaydi: {1}"
+
+msgid "Chart {0} is not active."
+msgstr "{0} rejasi faol emas."
+
+msgid "Check"
+msgstr "Tekshirish"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Company default"
+msgstr "Kompaniyaning standart hisobvarag'i"
+
+msgid "Disabled: replaced by the statutory chart of accounts."
+msgstr "O'chirildi: o'rnini qonuniy hisobvaraqlar rejasi egalladi."
+
+msgid "Exactly as in the official text."
+msgstr "Aynan rasmiy matndagidek."
+
+msgid "Foreign currency"
+msgstr "Chet el valyutasi"
+
+msgid "Group (no postings)"
+msgstr "Guruh (yozuv o'tkazilmaydi)"
+
+msgid "In use from"
+msgstr "Qachondan ishlatiladi"
+
+msgid "Language of account names"
+msgstr "Hisobvaraq nomlari tili"
+
+msgid "Name (en)"
+msgstr "Nomi (en)"
+
+msgid "Name (ru)"
+msgstr "Nomi (ru)"
+
+msgid "Name (uz)"
+msgstr "Nomi (uz)"
+
+msgid "Nature"
+msgstr "Tabiati"
+
+msgid "Official name"
+msgstr "Rasmiy nomi"
+
+msgid "On {0} rule version {1} is in force for {2}, not {3}."
+msgstr "{0} sanasida {2} uchun {3} emas, {1} qoida versiyasi amalda."
+
+msgid "One of the two persons must have chart authority (Chief Accountant or Chief Financial Officer)."
+msgstr "Ikki shaxsdan biri hisobvaraqlar rejasi vakolatiga ega bo'lishi kerak (Bosh buxgalter yoki Moliya direktori)."
+
+msgid "Only the wording changed"
+msgstr "Faqat so'zlashuvi o'zgargan"
+
+msgid "Root Type"
+msgstr "Ildiz turi"
+
+msgid "Rule version (legal source)"
+msgstr "Qoida versiyasi (huquqiy manba)"
+
+msgid "Rule version {0} already has an active chart: {1}."
+msgstr "{0} qoida versiyasida faol reja bor: {1}."
+
+msgid "Rule version {0} is not about the chart of accounts."
+msgstr "{0} qoida versiyasi hisobvaraqlar rejasiga tegishli emas."
+
+msgid "Rule version {0} is not active. The official text is verified and activated there first."
+msgstr "{0} qoida versiyasi faol emas. Avval rasmiy matn o'sha yerda tekshiriladi va faollashtiriladi."
+
+msgid "Statutory chart of accounts"
+msgstr "Qonuniy hisobvaraqlar rejasi"
+
+msgid "Summary code"
+msgstr "Jamlovchi kod"
+
+msgid "The act that approves this chart. Its dates are the dates of the chart."
+msgstr "Ushbu rejani tasdiqlagan hujjat. Rejaning sanalari shu hujjatdan olinadi."
+
+msgid "The chart cannot be installed"
+msgstr "Rejani o'rnatib bo'lmaydi"
+
+msgid "The chart has no accounts."
+msgstr "Rejada hisobvaraqlar yo'q."
+
+msgid "The chart in use can only be replaced by another version with a later start date."
+msgstr "Ishlatilayotgan rejani faqat boshlanish sanasi keyinroq bo'lgan boshqa versiyaga almashtirish mumkin."
+
+msgid "The chart must be in force for this company on this date."
+msgstr "Reja shu sanada ushbu kompaniya uchun amalda bo'lishi kerak."
+
+msgid "The chart of accounts is kept in a separate rule version with the single subject {0}."
+msgstr "Hisobvaraqlar rejasi faqat {0} mavzusi bor alohida qoida versiyasida yuritiladi."
+
+msgid "The chart of {0} has no other top-level accounts."
+msgstr "{0} rejasida boshqa yuqori darajali hisobvaraq bo'lmaydi."
+
+msgid "The chart requires company currency {0}."
+msgstr "Reja uchun kompaniya valyutasi {0} bo'lishi kerak."
+
+msgid "The installed accounts do not match the chart: {0}"
+msgstr "O'rnatilgan hisobvaraqlar rejaga mos emas: {0}"
+
+msgid "The name differs from the previous version of the chart, but it is the same account."
+msgstr "Nomi rejaning oldingi versiyasidan farq qiladi, lekin bu o'sha hisobvaraq."
+
+msgid "The name of an account follows from its number and name."
+msgstr "Hisobvaraq nomi uning raqami va nomidan kelib chiqadi."
+
+msgid "The statutory chart of {0} cannot be copied. Create the company with a standard chart and then its company chart."
+msgstr "{0} ning qonuniy rejasidan nusxa olib bo'lmaydi. Kompaniyani standart reja bilan yarating, keyin uning o'z rejasini kiriting."
+
+msgid "These accounts already use a code of the chart: {0}"
+msgstr "Bu hisobvaraqlar rejadagi kodni allaqachon ishlatgan: {0}"
+
+msgid "TwoB Chart Template"
+msgstr "2B Hisobvaraqlar rejasi"
+
+msgid "TwoB Chart Template Account"
+msgstr "2B Rejadagi hisobvaraq"
+
+msgid "TwoB Company Chart"
+msgstr "2B Kompaniyaning hisobvaraqlar rejasi"
+
+msgid "What activation would do"
+msgstr "Faollashtirish nima qiladi"
+
+msgid "a foreign currency account must be a group with one account per currency."
+msgstr "chet el valyutasi hisobvarag'i har bir valyuta uchun bittadan hisobvarag'i bor guruh bo'lishi kerak."
+
+msgid "a group cannot be a company default."
+msgstr "guruh kompaniyaning standart hisobvarag'i bo'la olmaydi."
+
+msgid "account type {0} does not fit root type {1}."
+msgstr "{0} hisobvaraq turi {1} ildiz turiga mos emas."
+
+msgid "an account without a summary account must itself be a group."
+msgstr "jamlovchi hisobvarag'i yo'q hisobvaraqning o'zi guruh bo'lishi kerak."
+
+msgid "an off-balance account has only a code and names."
+msgstr "balansdan tashqari hisobvaraqda faqat kod va nomlar bo'ladi."
+
+msgid "root type differs from summary account {0}."
+msgstr "ildiz turi {0} jamlovchi hisobvarag'idan farq qiladi."
+
+msgid "root type {0} does not fit the nature {1}."
+msgstr "{0} ildiz turi {1} tabiatiga mos emas."
+
+msgid "summary account {0} is not in the chart."
+msgstr "{0} jamlovchi hisobvarag'i rejada yo'q."
+
+msgid "the code must have exactly {0} digits."
+msgstr "kod aynan {0} ta raqamdan iborat bo'lishi kerak."
+
+msgid "{0} already has ledger entries. Move it with opening balances instead; entries are never re-coded."
+msgstr "{0} da buxgalteriya yozuvlari bor. Uni boshlang'ich qoldiqlar bilan ko'chiring; yozuvlar hech qachon qayta kodlanmaydi."
+
+msgid "{0} has been in force and cannot be deleted."
+msgstr "{0} amalda bo'lgan, uni o'chirib bo'lmaydi."
+
+msgid "{0} has been in force; its company and language can no longer change."
+msgstr "{0} amalda bo'lgan; uning kompaniyasi va tili endi o'zgarmaydi."
+
+msgid "{0} is already set by {1}."
+msgstr "{0} allaqachon {1} da belgilangan."
+
+msgid "{0} is an account of the statutory chart and cannot be deleted. Disable it if it is not used."
+msgstr "{0} qonuniy reja hisobvarag'i, uni o'chirib tashlab bo'lmaydi. Ishlatilmasa, faolsizlantiring."
+
+msgid "{0} is an account of the statutory chart; its name, place, type and currency cannot change."
+msgstr "{0} qonuniy reja hisobvarag'i; uning nomi, o'rni, turi va valyutasi o'zgarmaydi."
+
+msgid "{0} is for foreign currency; account {1} cannot be in {2}."
+msgstr "{0} chet el valyutasi uchun; {1} hisobvarag'i {2} da bo'la olmaydi."
+
+msgid "{0} is no longer in the chart but cannot be disabled: {1}"
+msgstr "{0} endi rejada yo'q, lekin uni faolsizlantirib bo'lmaydi: {1}"
+
+msgid "{0} is no longer in the chart but still has accounts: {1}"
+msgstr "{0} endi rejada yo'q, lekin ostida hisobvaraqlar bor: {1}"
+
+msgid "{0} is not a summary account."
+msgstr "{0} jamlovchi hisobvaraq emas."
+
+msgid "{0} must have 1 to {1} characters."
+msgstr "{0}: 1 dan {1} gacha belgi bo'lishi kerak."
+
+msgid "{0}: the code already exists in {1}."
+msgstr "{0}: bu kod {1} da allaqachon bor."
+
+msgid "{0}: the code is used twice."
+msgstr "{0}: kod ikki marta ishlatilgan."
+
+msgid "{0}: the name changed from “{1}” to “{2}”. Confirm in the chart that only the wording changed; a code with another meaning needs a separate migration."
+msgstr "{0}: nomi “{1}” dan “{2}” ga o'zgargan. Faqat so'zlashuvi o'zgargan bo'lsa, buni rejada tasdiqlang; ma'nosi boshqa kod uchun alohida ko'chirish kerak."
+
+msgid "{0}: {1} changed. This needs a separate migration."
+msgstr "{0}: {1} o'zgargan. Buning uchun alohida ko'chirish kerak."
+
+msgid "… and {0} more"
+msgstr "… va yana {0} ta"
