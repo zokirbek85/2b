@@ -246,3 +246,105 @@ msgstr "{2} sanasida {0} / {1} bo'yicha amaldagi qoidalar versiyasi yo'q."
 
 msgid "Framework {0} is not assigned to {1} on {2}."
 msgstr "{2} sanasida {0} tizimi {1} kompaniyasiga biriktirilmagan."
+
+msgid "VAT rates are kept in a separate rule version of framework {0} with the single subject {1}."
+msgstr "QQS stavkalari {0} tizimining alohida qoidalar versiyasida, faqat {1} mavzusi bilan saqlanadi."
+
+msgid "VAT rule parameters must be exactly {0}, with a percentage above 0 and below 100."
+msgstr "QQS qoidasi parametrlari aynan {0} ko'rinishida bo'lishi kerak; foiz 0 dan katta va 100 dan kichik."
+
+msgid "VAT setup is for companies in Uzbekistan."
+msgstr "QQS sozlamasi O'zbekistondagi kompaniyalar uchun."
+
+msgid "{0}: account {1} does not belong to {2}."
+msgstr "{0}: {1} hisobvarag'i {2} kompaniyasiga tegishli emas."
+
+msgid "{0}: {1} must be an active, non-group account of type Tax under {2}."
+msgstr "{0}: {1} faol, guruh bo'lmagan, «Soliq» turidagi va {2} bo'limidagi hisobvaraq bo'lishi kerak."
+
+msgid "{0}: account {1} has its own tax rate; the rate comes only from the rule version."
+msgstr "{0}: {1} hisobvarag'ida o'z soliq stavkasi bor; stavka faqat qoidalar versiyasidan olinadi."
+
+msgid "{0}: account {1} must be in the company currency."
+msgstr "{0}: {1} hisobvarag'i kompaniya valyutasida bo'lishi kerak."
+
+msgid "{0} has been in force; its VAT accounts can no longer change."
+msgstr "{0} amalda bo'lgan; uning QQS hisobvaraqlarini endi o'zgartirib bo'lmaydi."
+
+msgid "Account {0} is a VAT account of {1} and cannot be merged."
+msgstr "{0} — {1} kompaniyasining QQS hisobvarag'i, uni birlashtirib bo'lmaydi."
+
+msgid "VAT setup of {0} is not active."
+msgstr "{0} kompaniyasining QQS sozlamasi faol emas."
+
+msgid "No VAT rate is in force. Activate the VAT rule version first."
+msgstr "Amaldagi QQS stavkasi yo'q. Avval QQS qoidalari versiyasini faollashtiring."
+
+msgid "{0} {1} differs from the VAT rules; rename or correct it first."
+msgstr "{0} {1} QQS qoidalariga mos emas; avval uni tuzating yoki nomini o'zgartiring."
+
+msgid "The group for account {0} is not clear in this chart. Create the account by hand and select it."
+msgstr "Bu hisobvaraqlar rejasida {0} uchun guruh aniq emas. Hisobvaraqni qo'lda yarating va tanlang."
+
+msgid "VAT account {0} is used in more than one tax row."
+msgstr "{0} QQS hisobvarag'i bir nechta soliq qatorida ishlatilgan."
+
+msgid "{0} is the VAT account of the other side: sales use the output account, purchases the input account."
+msgstr "{0} boshqa tomonning QQS hisobvarag'i: sotuvda chiquvchi, xaridda kiruvchi QQS hisobvarag'i ishlatiladi."
+
+msgid "{0} is ERPNext's outdated 20% VAT account. Use {1}."
+msgstr "{0} — ERPNext'ning eskirgan 20% QQS hisobvarag'i. {1} dan foydalaning."
+
+msgid "tax row {0}"
+msgstr "{0}-soliq qatori"
+
+msgid "item row {0}"
+msgstr "{0}-mahsulot qatori"
+
+msgid "VAT {0}% ({1}) is not in force on {2}. Allowed: {3}%, 0% or exempt."
+msgstr "QQS {0}% ({1}) {2} sanasida amalda emas. Ruxsat etilgan: {3}%, 0% yoki ozod."
+
+msgid "Wrong VAT rate"
+msgstr "QQS stavkasi noto'g'ri"
+
+msgid "VAT is calculated from the price; a fixed VAT amount is not allowed (tax row {0})."
+msgstr "QQS narxdan hisoblanadi; qat'iy summa kiritib bo'lmaydi ({0}-soliq qatori)."
+
+msgid "The VAT amount cannot be entered by hand (tax row {0})."
+msgstr "QQS summasini qo'lda kiritib bo'lmaydi ({0}-soliq qatori)."
+
+msgid "Input VAT is added to the total and is not part of the item cost (tax row {0})."
+msgstr "Kiruvchi QQS jami summaga qo'shiladi va tovar tannarxiga kirmaydi ({0}-soliq qatori)."
+
+msgid "Item row {0} has the tax template {1}, but the document has no VAT row. Select a VAT template."
+msgstr "{0}-mahsulot qatorida {1} soliq shabloni bor, lekin hujjatda QQS qatori yo'q. QQS shablonini tanlang."
+
+msgid "Item row {0}: VAT differs from the corrected invoice {1}."
+msgstr "{0}-mahsulot qatori: QQS tuzatilayotgan {1} hisob-fakturadagidan farq qiladi."
+
+msgid "TwoB VAT Setup"
+msgstr "2B QQS sozlamasi"
+
+msgid "Only for a company registered as a VAT payer."
+msgstr "Faqat QQS to'lovchisi sifatida ro'yxatdan o'tgan kompaniya uchun."
+
+msgid "Output VAT account (sales)"
+msgstr "Chiquvchi QQS hisobvarag'i (sotuv)"
+
+msgid "Input VAT account (purchases)"
+msgstr "Kiruvchi QQS hisobvarag'i (xarid)"
+
+msgid "Liability account of type Tax."
+msgstr "«Soliq» turidagi majburiyat hisobvarag'i."
+
+msgid "Asset account of type Tax."
+msgstr "«Soliq» turidagi aktiv hisobvarag'i."
+
+msgid "Create VAT accounts"
+msgstr "QQS hisobvaraqlarini yaratish"
+
+msgid "Select the company first."
+msgstr "Avval kompaniyani tanlang."
+
+msgid "Template {0} is selected, but the document has no VAT row."
+msgstr "{0} shabloni tanlangan, lekin hujjatda QQS qatori yo'q."

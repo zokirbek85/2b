@@ -37,6 +37,11 @@ RULE_VERSIONS = (
 	 "legal_act": "Order No. 345 of the Minister of Economy and Finance of 12.03.2026",
 	 "registration_no": "3810", "registration_date": "2026-04-11", "source_url": "https://lex.uz/ru/docs/-8130039",
 	 "description": "Not for public-interest entities and budget organizations."},
+	{"framework": "NAS", "standard_code": "Tax Code Art. 258", "title": "VAT rates (Tax Code, Art. 258)",
+	 "subjects": "vat-rates", "valid_from": "2023-01-01", "rules": '{"standard_rate": 12}',
+	 "legal_act": "Tax Code of 30.12.2019, Art. 258 as amended by Law No. ZRU-812 of 30.12.2022",
+	 "source_url": "https://lex.uz/ru/docs/4674893",
+	 "description": "Tax law, the same under every accounting framework (A3)."},
 )
 
 

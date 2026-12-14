@@ -246,3 +246,105 @@ msgstr "На {2} нет действующей версии правил для 
 
 msgid "Framework {0} is not assigned to {1} on {2}."
 msgstr "На {2} система {0} не назначена компании {1}."
+
+msgid "VAT rates are kept in a separate rule version of framework {0} with the single subject {1}."
+msgstr "Ставки НДС хранятся в отдельной версии правил системы {0} с единственной темой {1}."
+
+msgid "VAT rule parameters must be exactly {0}, with a percentage above 0 and below 100."
+msgstr "Параметры правила НДС должны иметь вид {0}; процент больше 0 и меньше 100."
+
+msgid "VAT setup is for companies in Uzbekistan."
+msgstr "Настройка НДС предназначена для компаний в Узбекистане."
+
+msgid "{0}: account {1} does not belong to {2}."
+msgstr "{0}: счёт {1} не принадлежит компании {2}."
+
+msgid "{0}: {1} must be an active, non-group account of type Tax under {2}."
+msgstr "{0}: {1} должен быть активным счётом типа «Налог», не группой, в разделе {2}."
+
+msgid "{0}: account {1} has its own tax rate; the rate comes only from the rule version."
+msgstr "{0}: у счёта {1} указана собственная ставка; ставка берётся только из версии правил."
+
+msgid "{0}: account {1} must be in the company currency."
+msgstr "{0}: счёт {1} должен быть в валюте компании."
+
+msgid "{0} has been in force; its VAT accounts can no longer change."
+msgstr "{0} уже действовала; её счета НДС больше нельзя изменить."
+
+msgid "Account {0} is a VAT account of {1} and cannot be merged."
+msgstr "Счёт {0} — счёт НДС компании {1}, его нельзя объединить."
+
+msgid "VAT setup of {0} is not active."
+msgstr "Настройка НДС компании {0} не активна."
+
+msgid "No VAT rate is in force. Activate the VAT rule version first."
+msgstr "Нет действующей ставки НДС. Сначала активируйте версию правил НДС."
+
+msgid "{0} {1} differs from the VAT rules; rename or correct it first."
+msgstr "{0} {1} не соответствует правилам НДС; сначала исправьте или переименуйте."
+
+msgid "The group for account {0} is not clear in this chart. Create the account by hand and select it."
+msgstr "В этом плане счетов группа для счёта {0} неоднозначна. Создайте счёт вручную и выберите его."
+
+msgid "VAT account {0} is used in more than one tax row."
+msgstr "Счёт НДС {0} указан более чем в одной налоговой строке."
+
+msgid "{0} is the VAT account of the other side: sales use the output account, purchases the input account."
+msgstr "{0} — счёт НДС другой стороны: для продаж используется исходящий НДС, для закупок — входящий."
+
+msgid "{0} is ERPNext's outdated 20% VAT account. Use {1}."
+msgstr "{0} — устаревший счёт НДС 20% из ERPNext. Используйте {1}."
+
+msgid "tax row {0}"
+msgstr "налоговая строка {0}"
+
+msgid "item row {0}"
+msgstr "строка товара {0}"
+
+msgid "VAT {0}% ({1}) is not in force on {2}. Allowed: {3}%, 0% or exempt."
+msgstr "НДС {0}% ({1}) не действует на {2}. Допустимо: {3}%, 0% или освобождение."
+
+msgid "Wrong VAT rate"
+msgstr "Неверная ставка НДС"
+
+msgid "VAT is calculated from the price; a fixed VAT amount is not allowed (tax row {0})."
+msgstr "НДС рассчитывается от цены; фиксированная сумма не допускается (налоговая строка {0})."
+
+msgid "The VAT amount cannot be entered by hand (tax row {0})."
+msgstr "Сумму НДС нельзя ввести вручную (налоговая строка {0})."
+
+msgid "Input VAT is added to the total and is not part of the item cost (tax row {0})."
+msgstr "Входящий НДС прибавляется к итогу и не входит в стоимость товара (налоговая строка {0})."
+
+msgid "Item row {0} has the tax template {1}, but the document has no VAT row. Select a VAT template."
+msgstr "В строке товара {0} указан налоговый шаблон {1}, но в документе нет строки НДС. Выберите шаблон НДС."
+
+msgid "Item row {0}: VAT differs from the corrected invoice {1}."
+msgstr "Строка товара {0}: НДС отличается от исправляемого счёта {1}."
+
+msgid "TwoB VAT Setup"
+msgstr "2B Настройка НДС"
+
+msgid "Only for a company registered as a VAT payer."
+msgstr "Только для компании, зарегистрированной плательщиком НДС."
+
+msgid "Output VAT account (sales)"
+msgstr "Счёт исходящего НДС (продажи)"
+
+msgid "Input VAT account (purchases)"
+msgstr "Счёт входящего НДС (закупки)"
+
+msgid "Liability account of type Tax."
+msgstr "Счёт обязательств типа «Налог»."
+
+msgid "Asset account of type Tax."
+msgstr "Счёт активов типа «Налог»."
+
+msgid "Create VAT accounts"
+msgstr "Создать счета НДС"
+
+msgid "Select the company first."
+msgstr "Сначала выберите компанию."
+
+msgid "Template {0} is selected, but the document has no VAT row."
+msgstr "Выбран шаблон {0}, но в документе нет строки НДС."

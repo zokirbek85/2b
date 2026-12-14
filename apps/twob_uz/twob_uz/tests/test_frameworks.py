@@ -303,14 +303,15 @@ class TestSeedAndTranslations(IntegrationTestCase):
 
 	def test_every_label_and_message_is_translated(self):
 		texts = set()
-		for dt in (FRAMEWORK, RULE_VERSION, ASSIGNMENT):
+		for dt in (FRAMEWORK, RULE_VERSION, ASSIGNMENT, "TwoB VAT Setup"):
 			texts.add(dt)
 			for df in frappe.get_meta(dt).fields:
 				texts |= {t for t in (df.label, df.description) if t}
 				if df.fieldtype == "Select":
 					texts |= set(df.options.split("\n"))
-		for f in (APP / "frameworks").glob("*.py"):
-			texts |= set(re.findall(r'_\("((?:[^"\\]|\\.)*)"\)', f.read_text()))
+		for f in [*(APP / "frameworks").glob("*.py"), *(APP / "vat").glob("*.py"), *APP.glob("twob_uzbekistan/doctype/*/*.js")]:
+			texts |= set(re.findall(r'_\("((?:[^"\\]|\\.)*)"[,)]', f.read_text())) | set(re.findall(r"_\('((?:[^'\\]|\\.)*)'\)", f.read_text()))
+		texts = {t.replace('"', '\\"') for t in texts}  # as written in a .po file
 		for lang in ("uz", "ru"):
 			po = (APP / "locale" / f"{lang}.po").read_text()
 			entries = dict(re.findall(r'^msgid "(.+)"\nmsgstr "(.*)"$', po, re.M))
