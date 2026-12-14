@@ -63,6 +63,7 @@ PO priorities for Sprint 1.2 (in order): 1 dual authorization of rule changes, 2
 
 | G37 | **A host root who steals the shipper certificate can inject new fabricated lines** into the vault (in a new file). Forged heartbeats (unknown nonce) and different content for stored offsets are already refused and alerted. | Medium | A6 alerts on unknown nonces, conflicts and gaps; certificates per stream. | Vault on a separate host; alert on unexpected new files per stream; certificates in a hardware key store. | Production |
 | G38 | **A6 alerts are not delivered to a person** (rows in the vault and container logs only). | Medium | `vaultctl summary` lists open alerts; acknowledgement is append-only. | Notification channel to the security officer (mail or chat). | Before pilot |
+| G39 | **An amount of 1 trillion or more does not fit** ERPNext's amount fields (`decimal(21,9)`, at most 12 digits before the decimal point). In UZS this is reachable in annual totals and very large contracts. Found by the A3 tests: the save fails with a database error, nothing is posted. | Medium | None; the failure is loud, not silent. | Measure the largest pilot amounts first. Frappe fixes this column type in its code and has no setting for it, so a wider column needs a design that survives migrations. | Before pilot |
 
 ## Not gaps (verified behaviours worth knowing)
 
