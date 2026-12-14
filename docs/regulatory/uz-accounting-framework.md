@@ -35,6 +35,9 @@ Source quality: **[O]** official (lex.uz, gov.uz) read directly. **[S]** seconda
 Until all three are confirmed, the design keeps IFRS **available but not assumed mandatory** for either pilot.
 
 ## 5. Architecture requirements derived (PO direction D3)
+
+Implemented as the [accounting framework registry](../architecture/accounting-framework-registry.md) (A1, 2026-12-14). Re-read on lex.uz that day: NSBU 1 is in force from 01.01.2025 and is repealed from 01.01.2027; NSFO 1 and NSFO 2 take effect on 01.01.2027.
+
 - `Accounting Framework` per company with **effective-dated assignments** (e.g. NAS until 2026-12-31, NFRS from 2027-01-01, plus IFRS as a parallel book where required or chosen).
 - **Versioned rule sets**, one per standard, each with `valid_from` and `valid_to`, so a standard can be switched individually as each NFRS is registered.
 - Posting rules, report layouts and chart mappings resolve by **(company, framework, posting date)**. A historical period always reports under the rules in force for that period.
