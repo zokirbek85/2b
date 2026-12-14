@@ -195,6 +195,7 @@ Separation of duties applies to every level. The approver must not be the docume
 ## 4. Scope restrictions
 
 - **Company:** User Permission on Company (`apply_to_all_doctypes`). Checked on every document, plus an explicit company check on stock documents.
+- **Audit rows** (TwoB Approval Log, Version), access changes and user permissions: for a user with a company limit only rows about documents they may read, or users of their companies ([g40-g42-fixes.md](g40-g42-fixes.md)).
 - **Warehouse:** Warehouse Staff and Warehouse Manager must have at least one Warehouse User Permission. Every warehouse in a stock document (header and rows) must be among them.
 - **Operation type:** TwoB Security Settings → *Stock operations by role* lists the Stock Entry Types each role may use. Default: Warehouse Staff may use Material Transfer, Material Receipt and Material Transfer for Manufacture; Warehouse Manager may also use Material Issue, Manufacture, Repack and Material Consumption.
 - **Chart of accounts:** Accountants create leaf accounts and edit non-structural fields. Group accounts, structural fields (parent, type, root/report type, number, company, currency, freeze, critical flag) and anything on critical, root, group or company-default accounts require a role listed in TwoB Security Settings → *chart authority* (default: Chief Accountant, CFO, System Manager).

@@ -1,6 +1,15 @@
 # A4: permission matrix for 37 financial document types, review package
 
-Date: 2026-12-14. **Status: proposal, waiting for Product Owner approval. Nothing is implemented:** no code, rights, database structure or settings were changed.
+Date: 2026-12-14. **Status: the Product Owner answered Q1–Q8 on 2026-12-14 (D28 in the [decision register](../decision-register.md)). No right of this package is active.**
+
+Where the answers differ from the proposal below, the answers apply:
+
+- Payment Reconciliation and undoing it: Chief Accountant only, not the Accountant.
+- Period closing and bank accounts are not granted through A4 (D29, D30). Period Closing Voucher therefore stays closed.
+- W1–W8 and the limit of 100 million UZS are conditional until the Chief Accountant has reviewed them.
+- F1–F3 (G40–G42): see [g40-g42-fixes.md](g40-g42-fixes.md).
+
+The text below is the package as it was presented.
 
 ## 1. Summary
 

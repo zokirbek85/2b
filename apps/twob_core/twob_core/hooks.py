@@ -63,11 +63,27 @@ doc_events = {
 		"on_trash": "twob_core.access.guard_policy_perms",
 	},
 	"Role": {"validate": "twob_core.access.guard_policy_perms", "on_trash": "twob_core.access.guard_policy_perms"},
+	# G41: child rows saved with their User do not fire this; a row written on its own does
+	"Has Role": {"validate": "twob_core.access.guard_role_row", "on_trash": "twob_core.access.guard_role_row"},
 	"Salary Slip": {"before_submit": "twob_core.testing.on_slip_before_submit"},  # inert outside test sites
 	"Stock Entry": {"validate": "twob_core.guards.validate_stock_scope"},
 	"Stock Reconciliation": {"validate": "twob_core.guards.validate_stock_scope"},
 	"Purchase Receipt": {"validate": "twob_core.guards.validate_stock_scope"},
 	"Delivery Note": {"validate": "twob_core.guards.validate_stock_scope"},
+}
+
+# G40: audit rows and access records are limited to the companies of the reader
+permission_query_conditions = {
+	"TwoB Approval Log": "twob_core.company_scope.query_condition",
+	"Version": "twob_core.company_scope.query_condition",
+	"TwoB Access Change": "twob_core.company_scope.query_condition",
+	"User Permission": "twob_core.company_scope.query_condition",
+}
+has_permission = {
+	"TwoB Approval Log": "twob_core.company_scope.has_permission",
+	"Version": "twob_core.company_scope.has_permission",
+	"TwoB Access Change": "twob_core.company_scope.has_permission",
+	"User Permission": "twob_core.company_scope.has_permission",
 }
 
 # B1: Frappe HR's partial bulk slip submission is replaced by the atomic, approval-gated 2B routine

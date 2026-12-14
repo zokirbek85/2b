@@ -1,0 +1,775 @@
+FFFFFFFFF..FFFFFFF.FFFFF.FFFFF.F                                         [100%]
+=================================== FAILURES ===================================
+_ test_audit_rows_follow_the_company[auditor-2B Test Co-2B Second Co-TwoB Approval Log-log-reference_name-log_doc] _
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...accountant_tb2': <frappe_client.Frappe object at 0x10910a8d0>, 'auditor': <frappe_client.Frappe object at 0x1092ce090>}
+vouchers = {'2B Second Co': {'log': 'APL-2026-042104', 'log_doc': 'ACC-PINV-2026-00857', 'version': 'kk41i16c9b', 'version_doc': ...': 'APL-2026-042102', 'log_doc': 'ACC-PINV-2026-00855', 'version': 'kjube43a69', 'version_doc': 'ACC-PINV-2026-00856'}}
+who = 'auditor', own = '2B Test Co', other = '2B Second Co'
+doctype = 'TwoB Approval Log', row = 'log', field = 'reference_name'
+doc = 'log_doc'
+
+    @pytest.mark.parametrize("doctype,row,field,doc", ROWS)
+    @pytest.mark.parametrize("who,own,other", [("auditor", COMPANY, COMPANY2), ("auditor_tb2", COMPANY2, COMPANY)])
+    def test_audit_rows_follow_the_company(s, vouchers, who, own, other, doctype, row, field, doc):
+    	mine, theirs, sess = vouchers[own], vouchers[other], s[who]
+    	f_mine, f_theirs = [[doctype, field, "=", mine[doc]]], [[doctype, field, "=", theirs[doc]]]
+    	# REST list and single document
+    	assert sess.get_list(doctype, f_mine) and sess.get(doctype, mine[row])
+>   	assert sess.get_list(doctype, f_theirs) == []
+E    AssertionError: assert [{'name': 'APL-2026-042104'}] == []
+E      
+E      Left contains one more item: {'name': 'APL-2026-042104'}
+E      Use -v to get more diff
+
+tests/policy/test_company_isolation.py:68: AssertionError
+_ test_audit_rows_follow_the_company[auditor-2B Test Co-2B Second Co-Version-version-docname-version_doc] _
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...accountant_tb2': <frappe_client.Frappe object at 0x10910a8d0>, 'auditor': <frappe_client.Frappe object at 0x1092ce090>}
+vouchers = {'2B Second Co': {'log': 'APL-2026-042104', 'log_doc': 'ACC-PINV-2026-00857', 'version': 'kk41i16c9b', 'version_doc': ...': 'APL-2026-042102', 'log_doc': 'ACC-PINV-2026-00855', 'version': 'kjube43a69', 'version_doc': 'ACC-PINV-2026-00856'}}
+who = 'auditor', own = '2B Test Co', other = '2B Second Co', doctype = 'Version'
+row = 'version', field = 'docname', doc = 'version_doc'
+
+    @pytest.mark.parametrize("doctype,row,field,doc", ROWS)
+    @pytest.mark.parametrize("who,own,other", [("auditor", COMPANY, COMPANY2), ("auditor_tb2", COMPANY2, COMPANY)])
+    def test_audit_rows_follow_the_company(s, vouchers, who, own, other, doctype, row, field, doc):
+    	mine, theirs, sess = vouchers[own], vouchers[other], s[who]
+    	f_mine, f_theirs = [[doctype, field, "=", mine[doc]]], [[doctype, field, "=", theirs[doc]]]
+    	# REST list and single document
+    	assert sess.get_list(doctype, f_mine) and sess.get(doctype, mine[row])
+>   	assert sess.get_list(doctype, f_theirs) == []
+E    AssertionError: assert [{'name': 'kk41i16c9b'}] == []
+E      
+E      Left contains one more item: {'name': 'kk41i16c9b'}
+E      Use -v to get more diff
+
+tests/policy/test_company_isolation.py:68: AssertionError
+_ test_audit_rows_follow_the_company[auditor_tb2-2B Second Co-2B Test Co-TwoB Approval Log-log-reference_name-log_doc] _
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ..., 'auditor': <frappe_client.Frappe object at 0x1092ce090>, 'auditor_tb2': <frappe_client.Frappe object at 0x1092084d0>}
+vouchers = {'2B Second Co': {'log': 'APL-2026-042104', 'log_doc': 'ACC-PINV-2026-00857', 'version': 'kk41i16c9b', 'version_doc': ...': 'APL-2026-042102', 'log_doc': 'ACC-PINV-2026-00855', 'version': 'kjube43a69', 'version_doc': 'ACC-PINV-2026-00856'}}
+who = 'auditor_tb2', own = '2B Second Co', other = '2B Test Co'
+doctype = 'TwoB Approval Log', row = 'log', field = 'reference_name'
+doc = 'log_doc'
+
+    @pytest.mark.parametrize("doctype,row,field,doc", ROWS)
+    @pytest.mark.parametrize("who,own,other", [("auditor", COMPANY, COMPANY2), ("auditor_tb2", COMPANY2, COMPANY)])
+    def test_audit_rows_follow_the_company(s, vouchers, who, own, other, doctype, row, field, doc):
+    	mine, theirs, sess = vouchers[own], vouchers[other], s[who]
+    	f_mine, f_theirs = [[doctype, field, "=", mine[doc]]], [[doctype, field, "=", theirs[doc]]]
+    	# REST list and single document
+    	assert sess.get_list(doctype, f_mine) and sess.get(doctype, mine[row])
+>   	assert sess.get_list(doctype, f_theirs) == []
+E    AssertionError: assert [{'name': 'APL-2026-042102'}] == []
+E      
+E      Left contains one more item: {'name': 'APL-2026-042102'}
+E      Use -v to get more diff
+
+tests/policy/test_company_isolation.py:68: AssertionError
+_ test_audit_rows_follow_the_company[auditor_tb2-2B Second Co-2B Test Co-Version-version-docname-version_doc] _
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ..., 'auditor': <frappe_client.Frappe object at 0x1092ce090>, 'auditor_tb2': <frappe_client.Frappe object at 0x1092084d0>}
+vouchers = {'2B Second Co': {'log': 'APL-2026-042104', 'log_doc': 'ACC-PINV-2026-00857', 'version': 'kk41i16c9b', 'version_doc': ...': 'APL-2026-042102', 'log_doc': 'ACC-PINV-2026-00855', 'version': 'kjube43a69', 'version_doc': 'ACC-PINV-2026-00856'}}
+who = 'auditor_tb2', own = '2B Second Co', other = '2B Test Co'
+doctype = 'Version', row = 'version', field = 'docname', doc = 'version_doc'
+
+    @pytest.mark.parametrize("doctype,row,field,doc", ROWS)
+    @pytest.mark.parametrize("who,own,other", [("auditor", COMPANY, COMPANY2), ("auditor_tb2", COMPANY2, COMPANY)])
+    def test_audit_rows_follow_the_company(s, vouchers, who, own, other, doctype, row, field, doc):
+    	mine, theirs, sess = vouchers[own], vouchers[other], s[who]
+    	f_mine, f_theirs = [[doctype, field, "=", mine[doc]]], [[doctype, field, "=", theirs[doc]]]
+    	# REST list and single document
+    	assert sess.get_list(doctype, f_mine) and sess.get(doctype, mine[row])
+>   	assert sess.get_list(doctype, f_theirs) == []
+E    AssertionError: assert [{'name': 'kjube43a69'}] == []
+E      
+E      Left contains one more item: {'name': 'kjube43a69'}
+E      Use -v to get more diff
+
+tests/policy/test_company_isolation.py:68: AssertionError
+_ test_business_roles_see_only_their_own_log[accountant-2B Test Co-2B Second Co] _
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ..., 'auditor': <frappe_client.Frappe object at 0x1092ce090>, 'auditor_tb2': <frappe_client.Frappe object at 0x1092084d0>}
+vouchers = {'2B Second Co': {'log': 'APL-2026-042104', 'log_doc': 'ACC-PINV-2026-00857', 'version': 'kk41i16c9b', 'version_doc': ...': 'APL-2026-042102', 'log_doc': 'ACC-PINV-2026-00855', 'version': 'kjube43a69', 'version_doc': 'ACC-PINV-2026-00856'}}
+who = 'accountant', own = '2B Test Co', other = '2B Second Co'
+
+    @pytest.mark.parametrize("who,own,other", [
+    	("accountant", COMPANY, COMPANY2), ("accountant_tb2", COMPANY2, COMPANY),
+    	("director", COMPANY, COMPANY2), ("director_tb2", COMPANY2, COMPANY)])
+    def test_business_roles_see_only_their_own_log(s, vouchers, who, own, other):
+    	assert s[who].get_list(LOG, [["reference_name", "=", vouchers[own]["log_doc"]]])
+>   	assert s[who].get_list(LOG, [["reference_name", "=", vouchers[other]["log_doc"]]]) == []
+E    AssertionError: assert [{'name': 'APL-2026-042104'}] == []
+E      
+E      Left contains one more item: {'name': 'APL-2026-042104'}
+E      Use -v to get more diff
+
+tests/policy/test_company_isolation.py:96: AssertionError
+_ test_business_roles_see_only_their_own_log[accountant_tb2-2B Second Co-2B Test Co] _
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ..., 'auditor': <frappe_client.Frappe object at 0x1092ce090>, 'auditor_tb2': <frappe_client.Frappe object at 0x1092084d0>}
+vouchers = {'2B Second Co': {'log': 'APL-2026-042104', 'log_doc': 'ACC-PINV-2026-00857', 'version': 'kk41i16c9b', 'version_doc': ...': 'APL-2026-042102', 'log_doc': 'ACC-PINV-2026-00855', 'version': 'kjube43a69', 'version_doc': 'ACC-PINV-2026-00856'}}
+who = 'accountant_tb2', own = '2B Second Co', other = '2B Test Co'
+
+    @pytest.mark.parametrize("who,own,other", [
+    	("accountant", COMPANY, COMPANY2), ("accountant_tb2", COMPANY2, COMPANY),
+    	("director", COMPANY, COMPANY2), ("director_tb2", COMPANY2, COMPANY)])
+    def test_business_roles_see_only_their_own_log(s, vouchers, who, own, other):
+    	assert s[who].get_list(LOG, [["reference_name", "=", vouchers[own]["log_doc"]]])
+>   	assert s[who].get_list(LOG, [["reference_name", "=", vouchers[other]["log_doc"]]]) == []
+E    AssertionError: assert [{'name': 'APL-2026-042102'}] == []
+E      
+E      Left contains one more item: {'name': 'APL-2026-042102'}
+E      Use -v to get more diff
+
+tests/policy/test_company_isolation.py:96: AssertionError
+_ test_business_roles_see_only_their_own_log[director-2B Test Co-2B Second Co] _
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ... 'auditor_tb2': <frappe_client.Frappe object at 0x1092084d0>, 'director': <frappe_client.Frappe object at 0x1092a9bd0>}
+vouchers = {'2B Second Co': {'log': 'APL-2026-042104', 'log_doc': 'ACC-PINV-2026-00857', 'version': 'kk41i16c9b', 'version_doc': ...': 'APL-2026-042102', 'log_doc': 'ACC-PINV-2026-00855', 'version': 'kjube43a69', 'version_doc': 'ACC-PINV-2026-00856'}}
+who = 'director', own = '2B Test Co', other = '2B Second Co'
+
+    @pytest.mark.parametrize("who,own,other", [
+    	("accountant", COMPANY, COMPANY2), ("accountant_tb2", COMPANY2, COMPANY),
+    	("director", COMPANY, COMPANY2), ("director_tb2", COMPANY2, COMPANY)])
+    def test_business_roles_see_only_their_own_log(s, vouchers, who, own, other):
+    	assert s[who].get_list(LOG, [["reference_name", "=", vouchers[own]["log_doc"]]])
+>   	assert s[who].get_list(LOG, [["reference_name", "=", vouchers[other]["log_doc"]]]) == []
+E    AssertionError: assert [{'name': 'APL-2026-042104'}] == []
+E      
+E      Left contains one more item: {'name': 'APL-2026-042104'}
+E      Use -v to get more diff
+
+tests/policy/test_company_isolation.py:96: AssertionError
+_ test_business_roles_see_only_their_own_log[director_tb2-2B Second Co-2B Test Co] _
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+vouchers = {'2B Second Co': {'log': 'APL-2026-042104', 'log_doc': 'ACC-PINV-2026-00857', 'version': 'kk41i16c9b', 'version_doc': ...': 'APL-2026-042102', 'log_doc': 'ACC-PINV-2026-00855', 'version': 'kjube43a69', 'version_doc': 'ACC-PINV-2026-00856'}}
+who = 'director_tb2', own = '2B Second Co', other = '2B Test Co'
+
+    @pytest.mark.parametrize("who,own,other", [
+    	("accountant", COMPANY, COMPANY2), ("accountant_tb2", COMPANY2, COMPANY),
+    	("director", COMPANY, COMPANY2), ("director_tb2", COMPANY2, COMPANY)])
+    def test_business_roles_see_only_their_own_log(s, vouchers, who, own, other):
+    	assert s[who].get_list(LOG, [["reference_name", "=", vouchers[own]["log_doc"]]])
+>   	assert s[who].get_list(LOG, [["reference_name", "=", vouchers[other]["log_doc"]]]) == []
+E    AssertionError: assert [{'name': 'APL-2026-042102'}] == []
+E      
+E      Left contains one more item: {'name': 'APL-2026-042102'}
+E      Use -v to get more diff
+
+tests/policy/test_company_isolation.py:96: AssertionError
+_____ test_group_counts_and_dashboard_numbers_do_not_count_other_companies _____
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+vouchers = {'2B Second Co': {'log': 'APL-2026-042104', 'log_doc': 'ACC-PINV-2026-00857', 'version': 'kk41i16c9b', 'version_doc': ...': 'APL-2026-042102', 'log_doc': 'ACC-PINV-2026-00855', 'version': 'kjube43a69', 'version_doc': 'ACC-PINV-2026-00856'}}
+
+    def test_group_counts_and_dashboard_numbers_do_not_count_other_companies(s, vouchers):
+    	r = _form(s["auditor_tb2"], "frappe.desk.listview.get_group_by_count", doctype=LOG,
+    	          current_filters=[[LOG, "reference_name", "=", vouchers[COMPANY]["log_doc"]]], field="action")
+>   	assert r.status_code == 200 and not r.json().get("message"), r.text[:300]
+E    AssertionError: {"message":[{"count":1,"name":"Requested"}]}
+E    assert (200 == 200 and not [{'count': 1, 'name': 'Requested'}])
+E     +  where 200 = <Response [200]>.status_code
+E     +  and   [{'count': 1, 'name': 'Requested'}] = <built-in method get of dict object at 0x1091c4340>('message')
+E     +    where <built-in method get of dict object at 0x1091c4340> = {'message': [{'count': 1, 'name': 'Requested'}]}.get
+E     +      where {'message': [{'count': 1, 'name': 'Requested'}]} = json()
+E     +        where json = <Response [200]>.json
+
+tests/policy/test_company_isolation.py:106: AssertionError
+_________ test_access_changes_and_user_permissions_follow_the_company __________
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+
+    def test_access_changes_and_user_permissions_follow_the_company(admin, s):
+    	tb2 = s["accountant_tb2"].user
+    	own = s["accountant"].user
+    	theirs = admin.get_list(CHANGE, [["user", "=", tb2]])
+    	mine = admin.get_list(CHANGE, [["user", "=", own]])
+    	assert theirs and mine
+    	for who in ("coadmin", "auditor"):
+>   		assert s[who].get_list(CHANGE, [["user", "=", tb2]]) == []
+E     AssertionError: assert [{'name': 'AC...-2026-42055'}] == []
+E       
+E       Left contains 2 more items, first extra item: {'name': 'ACC-CHG-2026-42051'}
+E       Use -v to get more diff
+
+tests/policy/test_company_isolation.py:128: AssertionError
+__ test_standard_roles_are_refused_for_a_user_without_2b_roles[Accounts User] __
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+role = 'Accounts User'
+
+    @pytest.mark.parametrize("role", ["Accounts User", "Accounts Manager", "Stock Manager", "HR Manager", "System Manager",
+                                      "system manager"])
+    def test_standard_roles_are_refused_for_a_user_without_2b_roles(admin, s, role):
+    	email = _new_user(s, "g41.plain")
+    	for who in ("sysadmin", "sysadmin2"):
+>   		e = denied(s[who].call, ACCESS + "request_access_change", user=email, reason="x", add_roles=[role])
+
+tests/policy/test_company_isolation.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x109302010>>
+exc = None, a = ('twob_core.access.request_access_change',)
+kw = {'add_roles': ['Accounts User'], 'reason': 'x', 'user': 'g41.plain-4498890387007@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_ test_standard_roles_are_refused_for_a_user_without_2b_roles[Accounts Manager] _
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+role = 'Accounts Manager'
+
+    @pytest.mark.parametrize("role", ["Accounts User", "Accounts Manager", "Stock Manager", "HR Manager", "System Manager",
+                                      "system manager"])
+    def test_standard_roles_are_refused_for_a_user_without_2b_roles(admin, s, role):
+    	email = _new_user(s, "g41.plain")
+    	for who in ("sysadmin", "sysadmin2"):
+>   		e = denied(s[who].call, ACCESS + "request_access_change", user=email, reason="x", add_roles=[role])
+
+tests/policy/test_company_isolation.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x109302010>>
+exc = None, a = ('twob_core.access.request_access_change',)
+kw = {'add_roles': ['Accounts Manager'], 'reason': 'x', 'user': 'g41.plain-4498890387008@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+__ test_standard_roles_are_refused_for_a_user_without_2b_roles[Stock Manager] __
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+role = 'Stock Manager'
+
+    @pytest.mark.parametrize("role", ["Accounts User", "Accounts Manager", "Stock Manager", "HR Manager", "System Manager",
+                                      "system manager"])
+    def test_standard_roles_are_refused_for_a_user_without_2b_roles(admin, s, role):
+    	email = _new_user(s, "g41.plain")
+    	for who in ("sysadmin", "sysadmin2"):
+>   		e = denied(s[who].call, ACCESS + "request_access_change", user=email, reason="x", add_roles=[role])
+
+tests/policy/test_company_isolation.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x109302010>>
+exc = None, a = ('twob_core.access.request_access_change',)
+kw = {'add_roles': ['Stock Manager'], 'reason': 'x', 'user': 'g41.plain-4498890387009@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+___ test_standard_roles_are_refused_for_a_user_without_2b_roles[HR Manager] ____
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+role = 'HR Manager'
+
+    @pytest.mark.parametrize("role", ["Accounts User", "Accounts Manager", "Stock Manager", "HR Manager", "System Manager",
+                                      "system manager"])
+    def test_standard_roles_are_refused_for_a_user_without_2b_roles(admin, s, role):
+    	email = _new_user(s, "g41.plain")
+    	for who in ("sysadmin", "sysadmin2"):
+>   		e = denied(s[who].call, ACCESS + "request_access_change", user=email, reason="x", add_roles=[role])
+
+tests/policy/test_company_isolation.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x109302010>>
+exc = None, a = ('twob_core.access.request_access_change',)
+kw = {'add_roles': ['HR Manager'], 'reason': 'x', 'user': 'g41.plain-4498890387010@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_ test_standard_roles_are_refused_for_a_user_without_2b_roles[System Manager] __
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+role = 'System Manager'
+
+    @pytest.mark.parametrize("role", ["Accounts User", "Accounts Manager", "Stock Manager", "HR Manager", "System Manager",
+                                      "system manager"])
+    def test_standard_roles_are_refused_for_a_user_without_2b_roles(admin, s, role):
+    	email = _new_user(s, "g41.plain")
+    	for who in ("sysadmin", "sysadmin2"):
+>   		e = denied(s[who].call, ACCESS + "request_access_change", user=email, reason="x", add_roles=[role])
+
+tests/policy/test_company_isolation.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x109302010>>
+exc = None, a = ('twob_core.access.request_access_change',)
+kw = {'add_roles': ['System Manager'], 'reason': 'x', 'user': 'g41.plain-4498890387011@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_ test_standard_roles_are_refused_for_a_user_without_2b_roles[system manager] __
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+role = 'system manager'
+
+    @pytest.mark.parametrize("role", ["Accounts User", "Accounts Manager", "Stock Manager", "HR Manager", "System Manager",
+                                      "system manager"])
+    def test_standard_roles_are_refused_for_a_user_without_2b_roles(admin, s, role):
+    	email = _new_user(s, "g41.plain")
+    	for who in ("sysadmin", "sysadmin2"):
+>   		e = denied(s[who].call, ACCESS + "request_access_change", user=email, reason="x", add_roles=[role])
+
+tests/policy/test_company_isolation.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x109302010>>
+exc = None, a = ('twob_core.access.request_access_change',)
+kw = {'add_roles': ['system manager'], 'reason': 'x', 'user': 'g41.plain-4498890387012@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_ test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B system administrator] _
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+role = '2B system administrator'
+
+    @pytest.mark.parametrize("role", ["2B system administrator", "2B SYSTEM ADMINISTRATOR", "2B Company administrator",
+                                      "2B System Administrator "])
+    def test_spelling_of_a_role_does_not_avoid_the_administrator_check(admin, s, role):
+    	target = s["accountant"].user
+>   	denied(s["coadmin"].call, ACCESS + "request_access_change", user=target, reason="x", add_roles=[role])
+
+tests/policy/test_company_isolation.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x1092bdad0>>
+exc = None, a = ('twob_core.access.request_access_change',)
+kw = {'add_roles': ['2B system administrator'], 'reason': 'x', 'user': 'accountant@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_ test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B SYSTEM ADMINISTRATOR] _
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+role = '2B SYSTEM ADMINISTRATOR'
+
+    @pytest.mark.parametrize("role", ["2B system administrator", "2B SYSTEM ADMINISTRATOR", "2B Company administrator",
+                                      "2B System Administrator "])
+    def test_spelling_of_a_role_does_not_avoid_the_administrator_check(admin, s, role):
+    	target = s["accountant"].user
+>   	denied(s["coadmin"].call, ACCESS + "request_access_change", user=target, reason="x", add_roles=[role])
+
+tests/policy/test_company_isolation.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x1092bdad0>>
+exc = None, a = ('twob_core.access.request_access_change',)
+kw = {'add_roles': ['2B SYSTEM ADMINISTRATOR'], 'reason': 'x', 'user': 'accountant@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_ test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B Company administrator] _
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+role = '2B Company administrator'
+
+    @pytest.mark.parametrize("role", ["2B system administrator", "2B SYSTEM ADMINISTRATOR", "2B Company administrator",
+                                      "2B System Administrator "])
+    def test_spelling_of_a_role_does_not_avoid_the_administrator_check(admin, s, role):
+    	target = s["accountant"].user
+>   	denied(s["coadmin"].call, ACCESS + "request_access_change", user=target, reason="x", add_roles=[role])
+
+tests/policy/test_company_isolation.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x1092bdad0>>
+exc = None, a = ('twob_core.access.request_access_change',)
+kw = {'add_roles': ['2B Company administrator'], 'reason': 'x', 'user': 'accountant@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_ test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B System Administrator ] _
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+role = '2B System Administrator '
+
+    @pytest.mark.parametrize("role", ["2B system administrator", "2B SYSTEM ADMINISTRATOR", "2B Company administrator",
+                                      "2B System Administrator "])
+    def test_spelling_of_a_role_does_not_avoid_the_administrator_check(admin, s, role):
+    	target = s["accountant"].user
+>   	denied(s["coadmin"].call, ACCESS + "request_access_change", user=target, reason="x", add_roles=[role])
+
+tests/policy/test_company_isolation.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x1092bdad0>>
+exc = None, a = ('twob_core.access.request_access_change',)
+kw = {'add_roles': ['2B System Administrator '], 'reason': 'x', 'user': 'accountant@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+____________ test_roles_cannot_be_written_next_to_the_user_document ____________
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director': <frappe_client.Frappe object at 0x1092a9bd0>, 'director_tb2': <frappe_client.Frappe object at 0x109303dd0>}
+
+    def test_roles_cannot_be_written_next_to_the_user_document(admin, s):
+    	target = s["accountant"].user
+    	before = _roles(admin, target)
+    	row = {"doctype": "Has Role", "parent": target, "parenttype": "User", "parentfield": "roles", "role": "2B Director"}
+    	for sess in (admin, s["sysadmin"], s["coadmin"]):
+>   		denied(sess.insert, row)
+
+tests/policy/test_company_isolation.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.insert of <frappe_client.Frappe object at 0x1092cc050>>
+exc = None
+a = ({'doctype': 'Has Role', 'parent': 'accountant@policy.test', 'parentfield': 'roles', 'parenttype': 'User', ...},)
+kw = {}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+________ test_company_administrator_cannot_request_for_another_company _________
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director_tb2': <frappe_client.Frappe object at 0x109303dd0>, 'coadmin2': <frappe_client.Frappe object at 0x1090e4b10>}
+
+    def test_company_administrator_cannot_request_for_another_company(admin, s):
+    	new = _new_user(s, "g42.other")
+    	tb2, mine = s["accountant_tb2"].user, s["accountant"].user
+    	for user, kw in (
+    		(tb2, {"add_roles": ["2B Director"]}),                                              # user of another company
+    		(tb2, {"remove_roles": ["2B Accountant"]}),
+    		(tb2, {"add_permissions": [_company(COMPANY)]}),                                    # pulling a user over
+    		(mine, {"add_permissions": [_company(COMPANY2)]}),                                  # opening another company
+    		(mine, {"add_permissions": [{"allow": "company", "for_value": COMPANY2.lower()}]}),  # ... by spelling
+    		(mine, {"remove_permissions": [_company(COMPANY)]}),                                # no company = all companies
+    		(new, {"add_roles": ["2B Accountant"]}),                                            # role without a company
+    		(new, {"add_roles": ["2B Accountant"], "add_permissions": [_company(COMPANY2)]}),
+    		(s["sysadmin2"].user, {"add_roles": ["2B Auditor"]}),                               # unrestricted user
+    	):
+>   		denied(_ask, s["coadmin"], user, **kw)
+
+tests/policy/test_company_isolation.py:210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <function _ask at 0x10911c2c0>, exc = None
+a = (<frappe_client.Frappe object at 0x1092bdad0>, 'accountant_tb2@policy.test')
+kw = {'add_roles': ['2B Director']}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_____________ test_warehouse_limits_must_belong_to_the_own_company _____________
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director_tb2': <frappe_client.Frappe object at 0x109303dd0>, 'coadmin2': <frappe_client.Frappe object at 0x1090e4b10>}
+
+    def test_warehouse_limits_must_belong_to_the_own_company(admin, s):
+    	wh2 = one(admin, "Warehouse", [["company", "=", COMPANY2], ["is_group", "=", 0]])
+    	wh1 = one(admin, "Warehouse", [["company", "=", COMPANY], ["is_group", "=", 0]])
+    	email = _new_user(s, "g42.wh")
+    	base = {"add_roles": ["2B Warehouse Staff"]}
+>   	denied(_ask, s["coadmin"], email, **base, add_permissions=[_company(COMPANY), {"allow": "Warehouse", "for_value": wh2}])
+
+tests/policy/test_company_isolation.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <function _ask at 0x10911c2c0>, exc = None
+a = (<frappe_client.Frappe object at 0x1092bdad0>, 'g42.wh-4498890387016@policy.test')
+kw = {'add_permissions': [{'allow': 'Company', 'for_value': '2B Test Co'}, {'allow': 'Warehouse', 'for_value': 'Finished Goods - TB2'}], 'add_roles': ['2B Warehouse Staff']}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_________ test_company_administrator_cannot_decide_for_another_company _________
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director_tb2': <frappe_client.Frappe object at 0x109303dd0>, 'coadmin2': <frappe_client.Frappe object at 0x1090e4b10>}
+
+    def test_company_administrator_cannot_decide_for_another_company(admin, s):
+    	tb2 = s["accountant_tb2"].user
+    	r = _ask(s["sysadmin"], tb2, add_roles=["2B Director"])
+>   	denied(s["coadmin"].call, ACCESS + "approve_access_change", name=r["name"])
+
+tests/policy/test_company_isolation.py:230: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x1092bdad0>>
+exc = None, a = ('twob_core.access.approve_access_change',)
+kw = {'name': 'ACC-CHG-2026-42142'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_________ test_the_limit_is_checked_again_when_the_change_is_approved __________
+
+admin = <frappe_client.Frappe object at 0x1092cc050>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director_tb2': <frappe_client.Frappe object at 0x109303dd0>, 'coadmin2': <frappe_client.Frappe object at 0x1090e4b10>}
+
+    def test_the_limit_is_checked_again_when_the_change_is_approved(admin, s):
+    	"""A request that was inside the company when written is refused once the user also has another company."""
+    	email = _new_user(s, "g42.moved")
+    	access_change(s["sysadmin"], s["sysadmin2"], email, add_roles=["2B Accountant"], add_permissions=[_company(COMPANY)])
+    	r = _ask(s["coadmin"], email, add_roles=["2B Sales Manager"])
+    	access_change(s["sysadmin"], s["sysadmin2"], email, add_permissions=[_company(COMPANY2)])
+>   	denied(s["coadmin2"].call, ACCESS + "approve_access_change", name=r["name"])    # decider outside
+
+tests/policy/test_company_isolation.py:243: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x1090e4b10>>
+exc = None, a = ('twob_core.access.approve_access_change',)
+kw = {'name': 'ACC-CHG-2026-42150'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+____________ test_self_request_is_refused_also_with_other_spelling _____________
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director_tb2': <frappe_client.Frappe object at 0x109303dd0>, 'coadmin2': <frappe_client.Frappe object at 0x1090e4b10>}
+
+    def test_self_request_is_refused_also_with_other_spelling(s):
+    	me = s["sysadmin"].user
+    	for name in (me, me.upper(), me.capitalize()):
+>   		denied(_ask, s["sysadmin"], name, add_roles=["2B Auditor"])
+
+tests/policy/test_company_isolation.py:252: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <function _ask at 0x10911c2c0>, exc = None
+a = (<frappe_client.Frappe object at 0x109302010>, 'SYSADMIN@POLICY.TEST')
+kw = {'add_roles': ['2B Auditor']}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_______________________ test_unknown_values_are_refused ________________________
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x1092abd90>, 'sysadmin': <frappe_client.Frappe object at 0x109302010>, ...'director_tb2': <frappe_client.Frappe object at 0x109303dd0>, 'coadmin2': <frappe_client.Frappe object at 0x1090e4b10>}
+
+    def test_unknown_values_are_refused(s):
+>   	with pytest.raises(FrappeError):
+E    Failed: DID NOT RAISE <class 'frappe_client.FrappeError'>
+
+tests/policy/test_company_isolation.py:263: Failed
+=========================== short test summary info ============================
+FAILED tests/policy/test_company_isolation.py::test_audit_rows_follow_the_company[auditor-2B Test Co-2B Second Co-TwoB Approval Log-log-reference_name-log_doc]
+FAILED tests/policy/test_company_isolation.py::test_audit_rows_follow_the_company[auditor-2B Test Co-2B Second Co-Version-version-docname-version_doc]
+FAILED tests/policy/test_company_isolation.py::test_audit_rows_follow_the_company[auditor_tb2-2B Second Co-2B Test Co-TwoB Approval Log-log-reference_name-log_doc]
+FAILED tests/policy/test_company_isolation.py::test_audit_rows_follow_the_company[auditor_tb2-2B Second Co-2B Test Co-Version-version-docname-version_doc]
+FAILED tests/policy/test_company_isolation.py::test_business_roles_see_only_their_own_log[accountant-2B Test Co-2B Second Co]
+FAILED tests/policy/test_company_isolation.py::test_business_roles_see_only_their_own_log[accountant_tb2-2B Second Co-2B Test Co]
+FAILED tests/policy/test_company_isolation.py::test_business_roles_see_only_their_own_log[director-2B Test Co-2B Second Co]
+FAILED tests/policy/test_company_isolation.py::test_business_roles_see_only_their_own_log[director_tb2-2B Second Co-2B Test Co]
+FAILED tests/policy/test_company_isolation.py::test_group_counts_and_dashboard_numbers_do_not_count_other_companies
+FAILED tests/policy/test_company_isolation.py::test_access_changes_and_user_permissions_follow_the_company
+FAILED tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[Accounts User]
+FAILED tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[Accounts Manager]
+FAILED tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[Stock Manager]
+FAILED tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[HR Manager]
+FAILED tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[System Manager]
+FAILED tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[system manager]
+FAILED tests/policy/test_company_isolation.py::test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B system administrator]
+FAILED tests/policy/test_company_isolation.py::test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B SYSTEM ADMINISTRATOR]
+FAILED tests/policy/test_company_isolation.py::test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B Company administrator]
+FAILED tests/policy/test_company_isolation.py::test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B System Administrator ]
+FAILED tests/policy/test_company_isolation.py::test_roles_cannot_be_written_next_to_the_user_document
+FAILED tests/policy/test_company_isolation.py::test_company_administrator_cannot_request_for_another_company
+FAILED tests/policy/test_company_isolation.py::test_warehouse_limits_must_belong_to_the_own_company
+FAILED tests/policy/test_company_isolation.py::test_company_administrator_cannot_decide_for_another_company
+FAILED tests/policy/test_company_isolation.py::test_the_limit_is_checked_again_when_the_change_is_approved
+FAILED tests/policy/test_company_isolation.py::test_self_request_is_refused_also_with_other_spelling
+FAILED tests/policy/test_company_isolation.py::test_unknown_values_are_refused
+27 failed, 5 passed in 6.67s

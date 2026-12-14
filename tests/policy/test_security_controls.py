@@ -145,11 +145,17 @@ def test_access_change_is_requested_and_approved_by_two_different_administrators
 def test_requester_target_and_self_cannot_decide(admin, s, target):
 	denied(s["sysadmin"].call, ACCESS + "request_access_change", user=s["sysadmin"].user, reason="me",
 	       add_roles=["2B Auditor"])
-	r = s["sysadmin2"].call(ACCESS + "request_access_change", user=s["sysadmin"].user, reason="extra role",
-	                        add_roles=["2B Auditor"])
-	denied(s["sysadmin"].call, ACCESS + "approve_access_change", name=r["name"])  # the affected user
-	s["coadmin"].call(ACCESS + "reject_access_change", name=r["name"], comment="not needed")
-	assert "2B Auditor" not in _roles(admin, s["sysadmin"].user)
+	for affected, other in (("sysadmin", "coadmin"), ("coadmin", "sysadmin")):
+		user = s[affected].user
+		r = s["sysadmin2"].call(ACCESS + "request_access_change", user=user, reason="extra role", add_roles=["2B Auditor"])
+		for act in ("approve", "reject"):
+			e = denied(s[affected].call, f"{ACCESS}{act}_access_change", name=r["name"], comment="mine")
+			assert "affected user" in e.message
+		if affected == "sysadmin":  # G42: a company administrator does not decide about a user of all companies
+			denied(s[other].call, ACCESS + "reject_access_change", name=r["name"], comment="not needed")
+		else:
+			s[other].call(ACCESS + "reject_access_change", name=r["name"], comment="not needed")
+		assert "2B Auditor" not in _roles(admin, user)
 
 
 def test_company_administrator_cannot_grant_administrator_roles(admin, s, target):

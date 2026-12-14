@@ -63,23 +63,20 @@ def users(admin, company):
 			try:  # ERPNext without 2B (vanilla control site): roles are assigned directly
 				admin.insert({**base, "roles": [{"role": r} for r in roles]})
 			except FrappeError as e:
-				# 2B site: role assignments need a dual-authorized access change (Sprint 1.2)
+				# 2B site: standard roles cannot be granted through the application (G41)
 				if "access change" not in e.message:
 					raise
-				_grant_by_access_change(admin, base, roles)
+				_create_from_console(base, roles)
 		out[u] = email
 	return out
 
 
-def _grant_by_access_change(admin, base, roles):
+def _create_from_console(base, roles):
 	from frappe_client import SITE
-	from policy_lib import BOOTSTRAP_ADMINS, DOMAIN, access_change, bench_execute
+	from policy_lib import bench_execute
 
-	for key in BOOTSTRAP_ADMINS:
-		bench_execute(SITE, "twob_core.access.bootstrap_admin", email=f"{key}@{DOMAIN}", first_name=key, password=PWD)
-	sa1, sa2 = (Frappe(user=f"{k}@{DOMAIN}", pwd=PWD) for k in BOOTSTRAP_ADMINS)
-	sa1.insert(base)
-	access_change(sa1, sa2, base["email"], reason="C3 test user (standard ERPNext roles, non-2B user)", add_roles=roles)
+	bench_execute(SITE, "twob_core.tests.standard_users.create", email=base["email"], first_name=base["first_name"],
+	              password=PWD, roles=roles)
 
 
 @pytest.fixture(scope="module")
