@@ -1,0 +1,61 @@
+Starting test run with parameters: site=dev.localhost, app=twob_uz, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 35 integration tests for twob_uz
+
+twob_uz.tests.test_frameworks.TestAssignmentRules
+   [32m ✔ [0m test_default_finance_book_cannot_be_a_parallel_book
+   [32m ✔ [0m test_finance_book_requirements
+   [32m ✔ [0m test_one_finance_book_never_serves_two_frameworks
+   [32m ✔ [0m test_same_framework_cannot_be_primary_and_parallel
+
+twob_uz.tests.test_frameworks.TestDualControlIntegration
+   [32m ✔ [0m test_administrator_cannot_activate
+   [32m ✔ [0m test_failure_while_logging_the_activation_leaves_the_draft_pending
+   [32m ✔ [0m test_only_registered_document_types_are_dual_controlled
+
+twob_uz.tests.test_frameworks.TestLockAndSource
+   [32m ✔ [0m test_activated_record_is_locked_except_end_date_and_enabled
+   [32m ✔ [0m test_circular_continuation_is_refused
+   [32m ✔ [0m test_draft_changes_are_not_in_force_until_activated
+   [32m ✔ [0m test_framework_in_use_cannot_be_disabled_or_deleted
+   [32m ✔ [0m test_nothing_is_activated_on_a_pending_framework
+   [32m ✔ [0m test_records_cannot_be_deleted
+   [32m ✔ [0m test_rule_parameters_must_be_a_json_object
+   [32m ✔ [0m test_unverified_source_cannot_be_activated
+
+twob_uz.tests.test_frameworks.TestPeriods
+   [32m ✔ [0m test_disabled_record_frees_the_period_and_cannot_return_over_a_new_one
+   [32m ✔ [0m test_end_date_before_start_is_refused
+   [32m ✔ [0m test_extending_the_end_date_into_the_next_period_is_refused
+   [32m ✔ [0m test_overlap_is_inclusive_on_both_ends
+   [32m ✔ [0m test_rule_versions_overlap_by_subject_or_standard
+   [32m ✔ [0m test_second_primary_framework_in_the_same_period_is_refused
+   [32m ✔ [0m test_two_overlapping_drafts_cannot_both_be_activated
+
+twob_uz.tests.test_frameworks.TestResolver
+   [32m ✔ [0m test_it_never_guesses
+   [32m ✔ [0m test_later_nfrs_version_takes_over_one_subject_only
+   [32m ✔ [0m test_parallel_framework_has_its_own_book_and_no_nas_fallback
+   [32m ✔ [0m test_subject_not_yet_replaced_continues_under_nas
+   [32m ✔ [0m test_transition_from_nas_to_nfrs_on_the_exact_day
+   [32m ✔ [0m test_two_records_in_force_through_direct_sql_are_refused_not_chosen
+
+twob_uz.tests.test_frameworks.TestSeedAndTranslations
+   [32m ✔ [0m test_every_label_and_message_is_translated
+   [32m ✔ [0m test_seed_is_idempotent_and_rule_versions_wait_for_a_person
+   [32m ✔ [0m test_seeded_rule_versions_cannot_be_activated_before_the_official_text_is_checked
+
+twob_uz.tests.test_uzs.TestUZSCurrency
+   [32m ✔ [0m test_currency_record
+   [32m ✔ [0m test_fmt_money
+
+twob_uz.tests.test_uzs.TestUzbekWords
+   [32m ✔ [0m test_cardinals
+   [32m ✔ [0m test_money_in_words_three_languages
+----------------------------------------------------------------------
+Ran 35 tests in 1.719s
+
+
+
+OK

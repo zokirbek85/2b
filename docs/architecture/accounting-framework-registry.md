@@ -59,11 +59,23 @@ Other code must use the resolver and never read the documents directly. It **nev
 | NSFO 1 (reg. 3923) and NSFO 2 (reg. 3810), from 01.01.2027 | **Draft** |
 | Company assignments | None (D4 is open) |
 
-Dates and numbers were read on lex.uz on 2026-12-14. The versions stay drafts on purpose: a named administrator compares them with the official text and activates them.
+Dates and numbers were read on lex.uz on 2026-12-14. The versions stay drafts on purpose and are marked "Not verified", so they cannot be activated. A named person compares them with the official text and records the result; a second person then activates them.
 
 ## 6. Rights
 
-Same pattern as `TwoB Approval Rule`: the 2B System and Company Administrators prepare; a different System Administrator, Company Administrator or CFO activates; CFO, Chief Accountant, Accountant, Director and Auditor read. Policy file v1.2. **To be confirmed by the PO.** Open question: whether the Chief Accountant should prepare these records, since they are accounting decisions.
+Approved by the PO on 2026-12-14 (D24), policy file v1.3.
+
+| Who | Prepare and edit drafts | Activate |
+|---|---|---|
+| 2B System Administrator, 2B Company Administrator | yes | yes, but not a record they edited |
+| 2B Chief Financial Officer | no | yes, but not a record they edited |
+| 2B Chief Accountant | yes, own companies only | **never** |
+| Accountant, Director, Auditor | read only | no |
+| Administrator | technical only | no |
+
+Saving a draft puts it in "Pending activation"; that is how it is submitted for approval, and there is no separate send step. A person who holds both the Chief Accountant and the CFO role still cannot activate a record they edited. Nobody can delete a draft once the audit trail refers to it.
+
+Tested through REST, `frappe.client` calls, the Desk save request and bulk update in `tests/policy/test_framework_registry.py`.
 
 ## 7. Known limits
 
