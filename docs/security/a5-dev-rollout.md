@@ -90,3 +90,7 @@ Directory: `~/Documents/Projects/2B-backups/a5-rollout-20261212/` (mode 700)
 - **EVENT comes back after a restore.** `bench new-site` and `bench restore` grant `ALL PRIVILEGES` again, which includes EVENT. The hourly monitor reports that. Revoke EVENT again after any site restore.
 - **The monitor runs inside the database it checks.** A DB superuser can change the configuration and can also silence the Error Log. Independent detection is A6 (see [a6-audit-shipping-design.md](../architecture/a6-audit-shipping-design.md)).
 - **The audit file now also holds the application users' writes.** At the rates measured in A5, rotation (100 MB × 9) keeps about 40 days for a small pilot site, but only about 9 days for a medium one. Until A6 ships the file off the server, older rotated files are lost when rotation runs.
+
+> **Update 2026-12-12 (A6, D23):** the audit file moved to its own volume (`twob-dev_db-audit`,
+> `/var/log/mysql/server_audit.log`). The pre-A6 file was kept unchanged in the data volume, and copied to
+> `legacy/` in the new volume. `twob_core.db_audit` also expects this path and `general_log=OFF`.

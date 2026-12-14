@@ -1,6 +1,10 @@
 # A6: off-server audit shipping and checkpoints (technical design, not implemented)
 
 Status: **design only** (PO decision D22, 2026-12-12).
+
+> **Update 2026-12-12 (D23):** implemented locally, with the differences listed in
+> [a6-local-implementation.md](../security/a6-local-implementation.md) §3: a Python shipper instead of Vector, and a
+> separate signer service that refuses head regression. Retention now follows the PO's categories (§4 there).
 - No infrastructure has been bought and no paid service is used.
 - **Production storage (a separate host or write-once storage) is pending D8 approval.**
 
