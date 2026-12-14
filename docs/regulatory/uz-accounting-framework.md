@@ -15,6 +15,8 @@ Source quality: **[O]** official (lex.uz, gov.uz) read directly. **[S]** seconda
 
 **This confirms the PO's direction:** the transition is phased, standard by standard, and not a single switch on 01.01.2027. The NAS No. 21 chart of accounts stays in force until a replacement is registered.
 
+**NAS No. 21, read on lex.uz on 2026-12-14 [O]:** the version in force is order No. 191 of 14.11.2024, reg. **3593** of 27.12.2024, effective 01.01.2025 (https://lex.uz/uz/docs/7282737), amended by reg. 3593-1 (in force 24.09.2025, adds account 0870) and reg. 3593-2 (2026, instruction only). The 2002 standard (reg. 1181) is repealed. The ministry has published a chart for NFRS, but only as a recommendation [S] (buxgalter.uz, 04.11.2026); its numbers have other meanings. See [chart-of-accounts.md](../architecture/chart-of-accounts.md).
+
 ## 2. Who must apply IFRS (as of the acts read)
 - PP-282 (in force 17.12.2025) ties mandatory IFRS to **public-interest-entity (ОЗО) status**. ОЗО are listed in a registry, updated annually by 1 July (electronic from 01.01.2026), and apply IFRS from 1 January of the year after inclusion. [O]
 - PP-4611 (24.02.2020) para 1, the earlier IFRS transition for large taxpayers and JSCs, **lost force on 17.12.2025** per the lex.uz note. [O] https://www.lex.uz/ru/docs/4746049

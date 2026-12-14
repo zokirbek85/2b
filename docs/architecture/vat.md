@@ -28,12 +28,12 @@ Tax Code of 30.12.2019, read on [lex.uz](https://lex.uz/ru/docs/4674893) on 2026
 | Date of turnover | 242 | Sale: invoice date. Purchase: the supplier's invoice date, otherwise the posting date |
 | Returns, price changes and discounts are corrected by an additional invoice | 257 | Credit and debit notes carry the VAT rate of the original invoice, even after a rate change |
 
-The Tax Code names no ledger accounts. They come from the NAS chart, which is item A2. Until then the setup uses "VAT payable" and "VAT recoverable", created without numbers.
+The Tax Code names no ledger accounts. They come from the NAS chart ([chart-of-accounts.md](chart-of-accounts.md), A2), where 4410 and 6410 are groups by type of tax. In a company with that chart the Chief Accountant adds two working accounts by hand, for example 44101 (input) and 64101 (output), and selects them in the setup. In other companies the setup uses "VAT payable" and "VAT recoverable", created without numbers.
 
 ## 3. How it works
 
 1. The VAT rule version is activated by two persons, like every rule version.
-2. The Chief Accountant or an administrator prepares the VAT setup of a company. "Create VAT accounts" on the form adds the two accounts if the chart has none.
+2. The Chief Accountant or an administrator prepares the VAT setup of a company. "Create VAT accounts" on the form adds the two accounts if the chart has none; with the statutory chart it is refused, because every account there needs a number.
 3. A different authorized administrator or CFO activates it. The templates are created in the same transaction: if anything fails, nothing is created and the setup stays a draft.
 4. When a new rate is activated, its templates are added in every company with VAT. Old templates stay, because corrections of older invoices need them.
 
@@ -64,18 +64,28 @@ No ERPNext or Frappe code was changed.
 
 ## 6. Rights
 
-Policy v1.4. `TwoB VAT Setup` has the rights approved for the framework registry (D24): administrators and the Chief Accountant prepare, a different administrator or CFO activates, and the Chief Accountant never activates. **D24 names only the registry records, so the PO is asked to confirm it for VAT (D25).** After activation the accounts are locked; only "Enabled" can change.
+Policy v1.4. `TwoB VAT Setup` has the rights approved for the framework registry (D24): administrators and the Chief Accountant prepare, a different administrator or CFO activates, and the Chief Accountant never activates. The PO approved this for VAT on 2026-12-14 (D25). After activation the accounts are locked; only "Enabled" can change.
 
-## 7. Open decision: rounding (D25)
+## 7. Rounding: provisional (D25)
 
-No VAT rounding rule was found in the Tax Code text. The site setting was **not changed**. Present behaviour, fixed in a test:
+**The PO approved rounding on the whole invoice for local development and testing only. It is not approved for production or real e-invoices.** No VAT rounding rule was found in the Tax Code text. The site setting was not changed. Present behaviour, fixed in a test:
 
 | Question | Now | Alternative |
 |---|---|---|
 | Where is VAT rounded? | On the whole invoice: three lines of 10.04 give 3.61 | On each line: 3.60 |
 | How is an exact half rounded? | To the even digit (banker's) | Half up |
 
-**Recommendation:** decide together with the e-invoice (EHF) integration. Electronic invoices are expected to show VAT per line, so line rounding with half up would make the ledger equal the e-invoice. This must first be checked against the official e-invoice format. The difference is a few tiyin per invoice, but switching after real postings would mix two methods.
+**What the official text says.** Regulation on invoice forms, Annex 2 to Cabinet resolution No. 489 of 14.08.2020, read on [lex.uz](https://lex.uz/docs/4948595) on 2026-12-14:
+
+| Para. | Rule |
+|---|---|
+| 8 | The value of goods is shown in so'm, rounded to hundredths |
+| 15 | VAT is shown **for each line** (column 10), and so is the value with VAT (column 11) |
+| 15, last sentence (resolution No. 471 of 22.08.2022) | For correct e-invoices, numbers are rounded "within up to 10 digits" after the whole number |
+
+**Still unknown:** how paras. 8 and 15 work together, how an exact half is rounded, and whether the operators check the total against the sum of the lines. The technical format used by the e-invoice operators was not found in public sources.
+
+**Recommendation:** line rounding to hundredths, half up, because the official form shows VAT per line. Confirm it first with the technical documentation of the chosen operator or the Tax Committee, before the first real posting. The difference is a few tiyin per invoice, but switching after real postings would mix two methods.
 
 ## 8. Limits
 

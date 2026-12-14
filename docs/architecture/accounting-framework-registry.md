@@ -17,7 +17,7 @@ From the approved Sprint 1.3 plan (PO, 2026-12-12), item A1:
 | A resolver answers which framework and rule version applies on a date | `resolver.py` |
 | Changes go through the existing dual control | `twob_core.dual_control`, opened to other 2B apps through the `twob_dual_control` hook |
 
-**Not in scope:** reports that change per framework (C2, Phase 2), the NAS chart (A2). VAT (A3) is the first user of the registry: invoices take the rate from it ([vat.md](vat.md)). No company is assigned to a framework.
+**Not in scope:** reports that change per framework (C2, Phase 2). Two modules use the registry: VAT (A3) takes the rate from it ([vat.md](vat.md)), and the statutory chart (A2) takes its legal source, dates and format ([chart-of-accounts.md](chart-of-accounts.md)). No company is assigned to a framework.
 
 ## 2. How it works
 
@@ -58,9 +58,10 @@ Other code must use the resolver and never read the documents directly. It **nev
 | NSBU 1 (reg. 3544), 01.01.2025 – 31.12.2026 | **Draft** |
 | NSFO 1 (reg. 3923) and NSFO 2 (reg. 3810), from 01.01.2027 | **Draft** |
 | VAT rates (Tax Code, Art. 258), from 01.01.2023 (A3) | **Draft** |
+| Chart of accounts NSBU 21 (reg. 3593), from 24.09.2025 (A2) | **Draft** |
 | Company assignments | None (D4 is open) |
 
-Dates and numbers were read on lex.uz on 2026-12-14. The versions stay drafts on purpose and are marked "Not verified", so they cannot be activated. A named person compares them with the official text and records the result; a second person then activates them.
+Dates and numbers were read on lex.uz on 2026-12-14. The versions stay drafts on purpose and are marked "Not verified", so they cannot be activated. The Chief Accountant verifies the official texts and effective dates and records the result; a different CFO or administrator then activates them (PO, 2026-12-14).
 
 ## 6. Rights
 
