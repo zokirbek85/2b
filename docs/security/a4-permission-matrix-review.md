@@ -79,7 +79,7 @@ SysAdm System Administrator · CoAdm Company Administrator · Dir Director · CF
 |---|---|
 | Desk and API | The same document checks run on both, because the controls are in document events and not in the screen |
 | Background jobs | A job started by a user runs as that user. Scheduled jobs run as Administrator and are refused for business documents, except type **T** |
-| ERPNext functions that write directly to the database | **They skip document events.** These are the source of F3, F5 and F6 |
+| ERPNext functions that write directly to the database | **They skip document events.** Examples: Payment Reconciliation (E1) and the repost types (section 3.2) |
 
 ## 3. Proposed matrix
 
