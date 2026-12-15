@@ -2,6 +2,12 @@
 
 Date: 2026-12-15. Step 1 of the [security hardening plan](security-hardening-plan.md), approved by the Product Owner the same day (D32). Scope: local development only. No accounting right (A4) was opened. G43, G46, G47, G49 and G51 are unchanged.
 
+> **Status: Closed (dev only).** The Product Owner accepted G50, G44 and the G52 fix on 2026-12-15, for commits `8fc9351` (code), `51b21c0` (tests), `4e7eddb` (evidence) and `6097f97` (documents). The acceptance covers the implementation and the test results in the local dev environment. It does not mean production-ready or pilot-ready.
+>
+> - Production: `twob_admin_web_access` must be set to `deny`.
+> - The 23 skipped HTTP tests were not run and do not count as passed (section 4).
+> - G43, G46, G47, G49 and G51 stay open. A4 rights stay closed.
+
 | Gap | Before | Now |
 |---|---|---|
 | **G50** | On a site that allows web access, `Administrator` could enter any account | `Administrator` is refused on the web unless a site allows it. Where it is allowed (dev, test), every known way into another account is closed too |
@@ -78,7 +84,7 @@ Frappe cleans HTML in a comment when it saves the entry, but 2B took the hash be
 ## 7. What remains
 
 - **The server console, the database root user and whoever can edit the site config** are outside the application (gaps G4, G24).
-- **Where `Administrator` is allowed (dev, test)**, that account can still change print formats, letter heads and e-mail templates, and read data through System Console and backups. Production must not contain the `allow` setting.
+- **Where `Administrator` is allowed (dev, test)**, that account can still change print formats, letter heads and e-mail templates, and read data through System Console and backups. Production must be set to `deny`.
 - Differences that already exist on a site are reported, not removed.
 - LDAP and external login stay off until the Product Owner decides.
 - G51, G49, G47, G43 and G46 are open, as planned.
