@@ -5,6 +5,11 @@ import threading
 import time
 
 
+def text_of(data):
+	return "".join(p.get_payload(decode=True).decode(errors="replace") for p in email.message_from_bytes(data).walk()
+	               if p.get_content_maintype() == "text")
+
+
 class Mailbox:
 	def __enter__(self):
 		box = self
@@ -25,10 +30,7 @@ class Mailbox:
 						data = b""
 						while (row := self.rfile.readline()) not in (b".\r\n", b""):
 							data += row
-						msg = email.message_from_bytes(data)
-						text = "".join(p.get_payload(decode=True).decode(errors="replace") for p in msg.walk()
-						               if p.get_content_maintype() == "text")
-						box.messages.append((to, text))
+						box.messages.append((to, text_of(data)))
 						to = []
 					if verb == "QUIT":
 						return say("221 bye")

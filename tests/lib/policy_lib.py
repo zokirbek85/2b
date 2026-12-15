@@ -1,5 +1,6 @@
 """Shared constants and helpers for tests/policy (imported by its conftest and test modules)."""
 import ast
+import contextlib
 import itertools
 import json
 import os
@@ -218,3 +219,26 @@ def ensure_rule(creator, activator, spec):
 		creator.insert({"doctype": "TwoB Approval Rule", **spec})
 	if creator.get("TwoB Approval Rule", name)["activation_status"] != "Active":
 		activate(activator, "TwoB Approval Rule", name)
+
+
+# --------------------------------------------------------------------------- outgoing mail (G50)
+
+MAIL = "twob_core.mail_control."
+
+
+def mail_change(s, name, box, **values):
+	"""An outgoing account changes only by two System Administrators: one requests, the other approves."""
+	r = s["sysadmin"].call(MAIL + "request_mail_change", account=name, reason="test mailbox", values={
+		"email_id": f"noreply@{DOMAIN}", "enable_outgoing": 1, "default_outgoing": 1, "smtp_server": "host.docker.internal",
+		"smtp_port": box.port, "use_tls": 0, "use_ssl_for_outgoing": 0, "no_smtp_authentication": 1, **values})
+	return s["sysadmin2"].call(MAIL + "approve_mail_change", name=r["name"], comment="ok")
+
+
+@contextlib.contextmanager
+def mail_account(admin, s, box, name="G45 Test Mailbox"):
+	"""A working outgoing account for the test; switched off afterwards, not deleted (the audit trail refers to it)."""
+	mail_change(s, name, box)
+	try:
+		yield name
+	finally:
+		mail_change(s, name, box, enable_outgoing=0, default_outgoing=0)

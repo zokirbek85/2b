@@ -12,7 +12,7 @@ import pytest
 
 from frappe_client import SITE, Frappe, FrappeError
 from mailbox import Mailbox
-from policy_lib import COMPANY, DOMAIN, PWD, access_change, bench_execute, denied, own_password, uniq
+from policy_lib import COMPANY, DOMAIN, PWD, access_change, bench_execute, denied, mail_account, own_password, uniq
 
 ACCESS, USER = "twob_core.access.", "frappe.core.doctype.user.user."
 LOG, CHANGE = "TwoB Approval Log", "TwoB Access Change"
@@ -303,22 +303,9 @@ def _reject_open(admin, s, user):
 
 
 @pytest.fixture
-def mailbox(admin):
-	name = "G45 Test Mailbox"
-
-	off = {"enable_outgoing": 0, "default_outgoing": 0}  # not deleted: the audit trail refers to it
-	with Mailbox() as box:
-		on = {"email_id": f"noreply@{DOMAIN}", "enable_outgoing": 1, "default_outgoing": 1, "enable_incoming": 0,
-		      "smtp_server": "host.docker.internal", "smtp_port": box.port, "use_tls": 0, "use_ssl_for_outgoing": 0,
-		      "no_smtp_authentication": 1}
-		if admin.exists("Email Account", [["name", "=", name]]):
-			admin.update("Email Account", name, on)
-		else:
-			admin.insert({"doctype": "Email Account", "email_account_name": name, **on})
-		try:
-			yield box
-		finally:
-			admin.update("Email Account", name, off)
+def mailbox(admin, s):
+	with Mailbox() as box, mail_account(admin, s, box):  # two persons since G50
+		yield box
 
 
 def test_recovery_needs_two_other_persons_and_only_the_owner_gets_the_link(admin, s, victim, mailbox):

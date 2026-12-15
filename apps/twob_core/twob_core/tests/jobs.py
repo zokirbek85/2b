@@ -50,3 +50,9 @@ def approve_change(name):
 
 	approve_access_change(name)
 	frappe.db.commit()
+
+
+def add_right(role):
+	"""G44: a rule for every login, from a worker."""
+	frappe.get_doc({"doctype": "Custom DocPerm", "parent": "Salary Slip", "parenttype": "DocType", "parentfield": "permissions", "role": role,
+	                "read": 1}).insert(ignore_permissions=True)

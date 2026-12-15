@@ -12,6 +12,7 @@ from frappe.tests import IntegrationTestCase
 from twob_core import company_scope
 from twob_core.access import approve_access_change, request_access_change
 from twob_core.company_scope import ACCESS, LOG, REFERENCE
+from twob_core.setup.policy import reviewed_code
 from twob_core.tests.test_bypass import CHIEF, COMPANY, _payment, _user, _wait
 
 OTHER = "2B Second Co"
@@ -239,8 +240,11 @@ class TestAccessChangeLimits(IntegrationTestCase):
 		self.assertIn("PermissionError", job.latest_result().exc_string)
 
 	def test_role_profile_does_not_bring_roles(self):
-		profile = frappe.get_doc({"doctype": "Role Profile", "role_profile": f"G41 {frappe.generate_hash(length=6)}",
-		                          "roles": [{"role": "Accounts Manager"}]}).insert(ignore_permissions=True)
+		values = {"doctype": "Role Profile", "role_profile": f"G41 {frappe.generate_hash(length=6)}", "roles": [{"role": "Accounts Manager"}]}
+		with self.assertRaises(frappe.PermissionError):  # G44: not even the profile can be made on the site
+			frappe.get_doc(values).insert(ignore_permissions=True)
+		with reviewed_code():  # a profile that came with an app still brings no role
+			profile = frappe.get_doc(values).insert(ignore_permissions=True)
 		user = frappe.get_doc("User", self.own)
 		with self.assertRaises(frappe.PermissionError):
 			user.update({"role_profiles": [{"role_profile": profile.name}], "role_profile_name": profile.name})
