@@ -81,7 +81,7 @@ On dev no such change exists today: no added right for an automatic role, no iso
 **Recommended**
 1. Rights of **every** role change only through the reviewed policy file, at installation or migration.
 2. Settings that weaken protection are refused at runtime: `ignore_user_permissions`, permission levels, switching off the history, sharing of governed documents, report roles, scripts, webhooks, notifications on salary and finance documents.
-3. After every `migrate` and once a day the rights are compared with the shipped state (`erpnext_defaults.snapshot.json`) and each difference is reported. Nothing is removed automatically.
+3. After every `migrate` and once a day the rights are compared with the rights files of the installed apps plus the 2B policy (the present `erpnext_defaults.snapshot.json` covers only 15 document types) and each difference is reported. Nothing is removed automatically.
 4. The log entry names the role, document type and right.
 
 **Alternative:** add only `All`, `Desk User` and `Guest` to the present check. Smaller, but leaves the isolation switch, shares and scripts open.
