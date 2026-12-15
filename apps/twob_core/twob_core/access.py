@@ -10,11 +10,10 @@ Administrator hardening (PO priorities 2 and 3 before any pilot).
   those companies; a Company Administrator without any company handles nobody.
 - G45: regaining access to an account (account recovery) is an access change like any other: one
   administrator requests, another approves, the owner gets a link by e-mail. See credentials.py.
-- Rights of 2B roles (Custom DocPerm) can change only through the reviewed policy file, applied
-  on migrate. The Role Permission Manager cannot change them at runtime.
-- Administrator: cannot approve, activate configuration or decide access changes; every
-  Administrator web session is written to the audit trail; with site config
-  `twob_admin_web_access = "deny"` web/API access as Administrator is refused (production setting).
+- Rights of every role change only through reviewed code (G44, policy_guard.py).
+- Administrator: cannot approve, activate configuration or decide access changes. Web and API access as
+  Administrator is refused (G50) unless the site config says `twob_admin_web_access = "allow"`, which
+  is meant for development and test sites only; every such session is written to the audit trail.
 """
 
 import json
@@ -95,18 +94,6 @@ def guard_role_row(doc, method=None):
 		_("Role changes require an approved access change (TwoB Access Change), requested and approved by two different administrators."),
 		frappe.PermissionError, title=_("Dual authorization required"),
 	)
-
-
-def guard_policy_perms(doc, method=None):
-	"""Custom DocPerm / Role: rights of 2B roles change only through the reviewed policy file."""
-	if frappe.flags.in_install or frappe.flags.in_migrate or frappe.flags.in_patch or frappe.flags.twob_policy_apply:
-		return
-	role = doc.get("role") if doc.doctype == "Custom DocPerm" else doc.name
-	if role and str(role).startswith(ROLE_PREFIX):
-		frappe.throw(
-			_("Rights of 2B roles are defined by the reviewed permission policy (policy.json) and applied on migrate; they cannot be changed here."),
-			frappe.PermissionError, title=_("Not allowed"),
-		)
 
 
 # --------------------------------------------------------------------------- access change API
@@ -435,6 +422,11 @@ def bootstrap_admin(email: str, first_name: str = "Admin", password: str | None 
 
 # --------------------------------------------------------------------------- Administrator hardening
 
+def admin_web_access() -> bool:
+	"""A missing or misspelled setting means no."""
+	return frappe.conf.get("twob_admin_web_access") == "allow"
+
+
 def on_session_creation(login_manager=None):
 	user = frappe.session.user
 	if user != "Administrator":
@@ -442,7 +434,7 @@ def on_session_creation(login_manager=None):
 	from twob_core.approvals.engine import log_event
 
 	ip = getattr(frappe.local, "request_ip", None)
-	if frappe.conf.get("twob_admin_web_access") == "deny":
+	if not admin_web_access():
 		log_event("Administrator Session Refused", ("User", "Administrator"), user="Administrator", comment=f"ip={ip}")
 		frappe.db.commit()
 		frappe.throw(_("Administrator web/API access is disabled on this site. Use a named account."),
@@ -451,6 +443,6 @@ def on_session_creation(login_manager=None):
 
 
 def deny_admin_requests():
-	"""auth_hooks: refuse every web/API request as Administrator (session or token) when disabled."""
-	if frappe.session.user == "Administrator" and frappe.conf.get("twob_admin_web_access") == "deny":
+	"""auth_hooks: refuse every web/API request as Administrator (session or token) unless allowed."""
+	if frappe.session.user == "Administrator" and not admin_web_access():
 		frappe.throw(_("Administrator web/API access is disabled on this site."), frappe.AuthenticationError)

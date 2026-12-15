@@ -8,6 +8,7 @@ those roles (twob_core.guards.enforce_role_separation).
 
 import json
 import os
+from contextlib import contextmanager
 
 import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
@@ -39,12 +40,20 @@ def role_rights(policy) -> dict[str, dict[str, str]]:
 	return out
 
 
-def apply_permission_policy():
+@contextmanager
+def reviewed_code():
+	"""Lets code of this app change what policy_guard.py refuses."""
+	before = frappe.flags.twob_policy_apply
 	frappe.flags.twob_policy_apply = True
 	try:
-		return _apply_permission_policy()
+		yield
 	finally:
-		frappe.flags.twob_policy_apply = False
+		frappe.flags.twob_policy_apply = before
+
+
+def apply_permission_policy():
+	with reviewed_code():
+		return _apply_permission_policy()
 
 
 def _apply_permission_policy():
@@ -52,6 +61,7 @@ def _apply_permission_policy():
 	ensure_roles(policy)
 	roles = list(policy["roles"])
 	rights = role_rights(policy)
+	before = stored_rights(roles)
 	skipped = []
 	for dt, per_role in rights.items():
 		if not frappe.db.exists("DocType", dt):
@@ -63,21 +73,46 @@ def _apply_permission_policy():
 		for role, letters in per_role.items():
 			row = {"doctype": "Custom DocPerm", "parent": dt, "parenttype": "DocType", "parentfield": "permissions",
 			       "role": role, "permlevel": 0}
-			for ch in letters:
-				ptype = LETTERS[ch]
-				if ptype in ("submit", "cancel") and not meta.is_submittable:
-					continue
-				row[ptype] = 1
-			if row.get("read"):
-				row["report"] = 1
-				row["print"] = 1
+			row.update(dict.fromkeys(expected_rights(letters, meta.is_submittable), 1))
 			frappe.get_doc(row).db_insert()
 		frappe.clear_cache(doctype=dt)
 	# remove 2B-role rights from any doctype not in the policy (least privilege)
 	frappe.db.delete("Custom DocPerm", {"parent": ["not in", list(rights)], "role": ["in", roles]})
 	frappe.db.delete("DocPerm", {"parent": ["not in", list(rights)], "role": ["in", roles]})
 	frappe.clear_cache()
+	log_changes(policy["version"], before, stored_rights(roles))
 	return skipped
+
+
+def expected_rights(letters: str, submittable) -> set:
+	rights = {LETTERS[ch] for ch in letters}
+	if not submittable:
+		rights -= {"submit", "cancel"}
+	return rights | ({"report", "print"} if "read" in rights else set())
+
+
+def stored_rights(roles) -> dict:
+	"""(document type, role) -> rights of the 2B roles on this site"""
+	from twob_core.policy_guard import RIGHTS
+
+	out = {}
+	for r in frappe.get_all("Custom DocPerm", {"role": ["in", roles]}, ["parent", "role", *RIGHTS], limit=0):
+		out.setdefault((r.parent, r.role), set()).update(p for p in RIGHTS if r[p])
+	return out
+
+
+def log_changes(version, before, after):
+	"""Every right given or taken away by a new version of the policy is named in the audit trail."""
+	from twob_core.approvals.engine import log_event
+
+	where = ("User", "Administrator")
+	if not before:
+		log_event("Policy Applied", where, comment=f"permission policy {version}: {len(after)} rights of 2B roles set on a new site; company: all companies")
+		return
+	for (dt, role) in sorted(k for k in set(before) | set(after) if before.get(k, set()) != after.get(k, set())):
+		old, new = before.get((dt, role), set()), after.get((dt, role), set())
+		log_event("Policy Applied", where, comment=f"permission policy {version}: role {role}, document type {dt}, given: "
+		          f"{' '.join(sorted(new - old)) or '-'}, removed: {' '.join(sorted(old - new)) or '-'}; company: all companies")
 
 
 def ensure_approval_fields(doctype: str):
@@ -86,6 +121,11 @@ def ensure_approval_fields(doctype: str):
 	if meta.has_field("twob_supersedes"):
 		return
 	last = meta.fields[-1].fieldname if meta.fields else None
+	with reviewed_code():  # also called when a rule for a new document type is saved
+		_create_approval_fields(doctype, last)
+
+
+def _create_approval_fields(doctype, last):
 	create_custom_fields(
 		{
 			doctype: [
@@ -188,3 +228,6 @@ def after_migrate():
 	if skipped:
 		print("twob_core policy: doctypes not installed, skipped:", ", ".join(skipped))
 	frappe.db.commit()
+	from twob_core.policy_drift import check
+
+	check()

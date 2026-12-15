@@ -37,6 +37,9 @@ def chain(doc):
 	doc.prev_hash = last[0][0] if last else GENESIS
 	if last and get_datetime(doc.creation or now_datetime()) <= last[0][1]:
 		doc.creation = str(last[0][1] + timedelta(microseconds=1))
+	# Frappe cleans HTML out of the comment after this hook; the hash must be taken from what is stored,
+	# or a comment like "<script>" typed by any approver looks like a changed entry
+	doc._sanitize_content()
 	doc.entry_hash = entry_hash(doc.as_dict(), doc.prev_hash)
 
 

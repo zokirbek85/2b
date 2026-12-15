@@ -1,0 +1,676 @@
+{
+ "about": "Rights and field limits that the install code of ERPNext and Frappe HR sets on top of their own files. Reviewed; see policy_drift.py.",
+ "apps": {
+  "erpnext": "16.62.0",
+  "frappe": "16.65.0",
+  "hrms": "16.60.3"
+ },
+ "custom_fields": [
+  "Address|is_your_company_address|permlevel|1",
+  "Communication|company|fetch_from|email_account.company",
+  "Company|default_expense_claim_payable_account|ignore_user_permissions|1",
+  "Company|default_payroll_payable_account|ignore_user_permissions|1",
+  "Employee|employment_type|ignore_user_permissions|1",
+  "Employee|expense_approver|ignore_user_permissions|1",
+  "Employee|leave_approver|ignore_user_permissions|1",
+  "Employee|payroll_cost_center|fetch_from|department.payroll_cost_center",
+  "Employee|shift_request_approver|ignore_user_permissions|1"
+ ],
+ "property_setters": [
+  "Account||track_changes|1",
+  "Employee|employment_details|fieldtype|Section Break",
+  "Employee|personal_details|fieldtype|Section Break",
+  "Employee|profile_tab|fieldtype|Section Break"
+ ],
+ "rights": {
+  "Account": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Activity Type": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Additional Salary": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Address": {
+   "Accounts Manager|0|0": [
+    "read"
+   ],
+   "Accounts Manager|1|0": [
+    "export",
+    "read",
+    "write"
+   ],
+   "System Manager|1|0": [
+    "export",
+    "read",
+    "write"
+   ]
+  },
+  "Attendance": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Attendance Request": {
+   "Employee Self Service|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "Authorization Control": {
+   "System Manager|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "report",
+    "share",
+    "write"
+   ]
+  },
+  "Branch": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Company": {
+   "Employee Self Service|0|0": [
+    "email",
+    "export",
+    "print",
+    "read",
+    "share"
+   ]
+  },
+  "Compensatory Leave Request": {
+   "Employee Self Service|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "Contact": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Cost Center": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Country": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Currency": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ],
+   "HR Manager|0|0": [
+    "export",
+    "read"
+   ],
+   "HR User|0|0": [
+    "export",
+    "read"
+   ]
+  },
+  "Customer": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Delivery Trip": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Department": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Designation": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "DocType": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Email Account": {
+   "HR Manager|0|0": [
+    "export",
+    "read"
+   ]
+  },
+  "Employee": {
+   "Employee Self Service|0|0": [
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "Employee Advance": {
+   "Employee Self Service|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "Employee Benefit Application": {
+   "Employee Self Service|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "Employee Checkin": {
+   "Employee Self Service|0|0": [
+    "email",
+    "export",
+    "print",
+    "read",
+    "share"
+   ]
+  },
+  "Employee Document Type": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Employee Grade": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Employee Grievance": {
+   "Employee Self Service|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "Employee Health Insurance": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Employee Referral": {
+   "Employee Self Service|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "Employee Tax Exemption Category": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Employee Tax Exemption Declaration": {
+   "Employee Self Service|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "Employee Tax Exemption Proof Submission": {
+   "Employee Self Service|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "Employee Tax Exemption Sub Category": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Employment Type": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Expense Claim": {
+   "Employee Self Service|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "Expense Claim Type": {
+   "Employee Self Service|0|0": [
+    "email",
+    "export",
+    "print",
+    "read",
+    "share"
+   ]
+  },
+  "File": {
+   "Employee Self Service|0|0": [
+    "create",
+    "export",
+    "read",
+    "write"
+   ]
+  },
+  "Finance Book": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Gender": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Grievance Type": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Holiday List": {
+   "Employee Self Service|0|0": [
+    "email",
+    "export",
+    "print",
+    "read",
+    "share"
+   ]
+  },
+  "Import Supplier Invoice": {
+   "System Manager|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "report",
+    "share",
+    "write"
+   ]
+  },
+  "Job Applicant": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Job Offer": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Journal Entry": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Leave Allocation": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Leave Application": {
+   "Employee Self Service|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "Leave Type": {
+   "Employee Self Service|0|0": [
+    "email",
+    "export",
+    "print",
+    "read",
+    "share"
+   ]
+  },
+  "Letter Head": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Mode of Payment": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Overtime Type": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Payment Terms Template": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Payroll Entry": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Payroll Period": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Project": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ],
+   "HR Manager|0|0": [
+    "create",
+    "delete",
+    "read",
+    "select",
+    "write"
+   ],
+   "HR User|0|0": [
+    "create",
+    "delete",
+    "read",
+    "select",
+    "write"
+   ]
+  },
+  "Purpose of Travel": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Role": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ],
+   "HR Manager|0|0": [
+    "export",
+    "read"
+   ],
+   "HR User|0|0": [
+    "export",
+    "read"
+   ]
+  },
+  "Salary Component": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Salary Slip": {
+   "Employee Self Service|0|0": [
+    "email",
+    "export",
+    "print",
+    "read",
+    "share"
+   ]
+  },
+  "Salary Structure": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Salary Withholding": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Sales Invoice": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Salutation": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Shift Request": {
+   "Employee Self Service|0|0": [
+    "amend",
+    "cancel",
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "submit",
+    "write"
+   ]
+  },
+  "Shift Type": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Supplier": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Task": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ],
+   "HR User|0|0": [
+    "create",
+    "delete",
+    "read",
+    "select",
+    "write"
+   ]
+  },
+  "Terms and Conditions": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Timesheet": {
+   "Employee Self Service|0|0": [
+    "amend",
+    "cancel",
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "submit",
+    "write"
+   ]
+  },
+  "Training Event": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Training Feedback": {
+   "Employee Self Service|0|0": [
+    "amend",
+    "cancel",
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "submit",
+    "write"
+   ]
+  },
+  "Training Program": {
+   "Employee Self Service|0|0": [
+    "email",
+    "export",
+    "print",
+    "read",
+    "share"
+   ]
+  },
+  "Travel Request": {
+   "Employee Self Service|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "share",
+    "write"
+   ]
+  },
+  "UAE VAT Settings": {
+   "System Manager|0|0": [
+    "create",
+    "delete",
+    "email",
+    "export",
+    "print",
+    "read",
+    "report",
+    "share",
+    "write"
+   ]
+  },
+  "User": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Vehicle Log": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  },
+  "Warehouse": {
+   "Employee Self Service|0|0": [
+    "export",
+    "select"
+   ]
+  }
+ }
+}

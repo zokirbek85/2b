@@ -15,6 +15,11 @@ under the name of another. Therefore:
   password through the link sent to the e-mail address of the account.
 
 A link is only ever mailed to the address of the account. No function returns or prints it.
+
+G50 adds the ways around the User document: a session over the web starts only from the login page, from
+the own reset link or from an e-mailed login link (on_login); tokens and links to an external login are
+not written for anybody (guard_token); LDAP and external login providers stay off until the Product
+Owner decides otherwise (guard_external_login). The outgoing mail is in mail_control.py.
 Successful and refused attempts go to the hash-chained audit trail.
 """
 
@@ -102,11 +107,59 @@ def block_impersonation(doc, method=None):
 		refuse(doc.user, "impersonate", _("Working under the name of another user is not allowed."))
 
 
+EMAILED_LINK = "frappe.www.login.login_via_key"
+# the only functions after which a session may start: each of them has checked a secret of the owner
+SIGN_IN = ("login", "frappe.core.doctype.user.user.update_password", EMAILED_LINK)
+
+
+def entry_point(request) -> str:
+	"""The function this request calls. The path decides; `cmd` counts only without one."""
+	path = request.path or ""
+	return path.split("/method/", 1)[1].strip("/") if "/method/" in path else str(frappe.form_dict.get("cmd") or "")
+
+
 def on_login(login_manager):
-	"""A login link from an e-mail is a password reset without the reset: not for administrators."""
-	request = getattr(frappe.local, "request", None)
-	if request and "login_via_key" in f"{request.path} {frappe.form_dict.get('cmd')}" and is_administrator_account(login_manager.user):
-		refuse(login_manager.user, "sign in with an e-mailed link", _("Administrators sign in with their password."))
+	"""Every new session passes here, whoever opens it: wizard, LDAP, external login, invitation, ..."""
+	request, user = getattr(frappe.local, "request", None), login_manager.user
+	if not request or user in (None, "", "Guest"):
+		return  # server console; signing out
+	called = entry_point(request)
+	if called not in SIGN_IN:
+		refuse(user, f"open a session through {called[:100] or 'an unknown way'}", _("Sign in on the login page with the own password."))
+	# a login link from an e-mail is a password reset without the reset: not for administrators
+	if called == EMAILED_LINK and is_administrator_account(user):
+		refuse(user, "sign in with an e-mailed link", _("Administrators sign in with their password."))
+
+
+def refuse_foreign_keys():
+	"""auth_hooks. With this header Frappe takes the API key from any document type and signs in as the
+	user named there. Keys of persons belong to their User record only."""
+	source = frappe.get_request_header("Frappe-Authorization-Source")
+	if source and source != "User":
+		user = frappe.session.user
+		frappe.set_user("Guest")
+		refuse(user, f"sign in with an API key of document type {source[:100]}", _("API keys belong to a user account."))
+
+
+def guard_token(doc, method=None, *args, **kwargs):
+	"""OAuth Bearer Token, OAuth Authorization Code, User Social Login written on their own: each one is a
+	way to sign in without the password. Rows of the own user record do not fire this."""
+	from twob_core.policy_guard import installing
+
+	if installing() or method == "on_trash":
+		return
+	owner = doc.parent if doc.doctype == "User Social Login" else doc.get("user")
+	refuse(owner if owner and frappe.db.exists("User", owner) else frappe.session.user, f"write {doc.doctype}",
+	       _("Tokens and external logins are not created for a user. External login is switched off."))
+
+
+def guard_external_login(doc, method=None, *args, **kwargs):
+	"""LDAP Settings and Social Login Key."""
+	from twob_core.policy_guard import installing, refuse as refuse_policy
+
+	if not installing() and (doc.get("enabled") or doc.get("enable_social_login")):
+		refuse_policy(f"switch on external login: {doc.doctype} {doc.name or ''}",
+		              _("Sign-in through LDAP or an external provider needs a decision of the Product Owner."))
 
 
 class UserCredentialControl:

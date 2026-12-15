@@ -26,7 +26,7 @@ GROUPS = [
 	("Payroll (Frappe HR, local development only, D15)", ["Payroll Entry", "Salary Slip", "Salary Structure",
 	  "Salary Structure Assignment", "Additional Salary", "Salary Component", "Payroll Settings"]),
 	("2B approval engine", ["TwoB Approval Rule", "TwoB Approval Request", "TwoB Approval Log", "TwoB Security Settings",
-	  "TwoB Access Change"]),
+	  "TwoB Access Change", "TwoB Mail Change"]),
 	("Accounting framework registry (A1), chart of accounts (A2) and VAT setup (A3)", ["TwoB Accounting Framework", "TwoB Rule Set Version", "TwoB Framework Assignment",
 	  "TwoB Chart Template", "TwoB Company Chart", "TwoB VAT Setup"]),
 	("Administration and audit", ["User", "User Permission", "Role", "Version"]),
