@@ -19,6 +19,10 @@ diagnosing a failure) is done from the server console as Administrator inside an
   submit, post or cancel business documents, approve, activate configuration or change access
   (admin_policy, engine, dual_control, access). Refused attempts are logged as well.
 
+- Account recovery in an emergency: emergency.recover_account(user) when fewer than two other System
+  Administrators are left to do it the normal way. It opens nothing for the operator: the link goes
+  to the address of the account and is never shown (G45).
+
 Outside a window, every document write by Administrator from the console or the web is recorded as
 "Administrator Action" (scheduled jobs and install / migrate are not).
 """
@@ -84,6 +88,33 @@ def finish(summary: str) -> dict:
 	frappe.local.flags.twob_emergency = None
 	print(w["id"], "closed")
 	return w
+
+
+def recover_account(user: str) -> None:
+	from twob_core import credentials
+	from twob_core.approvals.engine import log_event
+
+	_console_admin()
+	w = current()
+	if not w:
+		frappe.throw(_("Open an emergency window first."), frappe.PermissionError)
+
+	def refuse(reason):
+		log_event(credentials.ACTION_REFUSED, ("User", user), user="Administrator", comment=f"{w['id']}: emergency recovery: {reason}")
+		frappe.db.commit()
+		frappe.throw(reason, frappe.PermissionError)
+
+	if user in ("Administrator", "Guest") or not frappe.db.get_value("User", user, "enabled"):
+		frappe.throw(_("Unknown or disabled user {0}").format(user))
+	if credentials.other_system_administrators(user) >= 2:
+		refuse(_("Two other System Administrators can request and approve this recovery."))
+	credentials.require_mail()
+	credentials.revoke(user)
+	w["actions"] += 1
+	log_event("Emergency Action", ("User", user), user="Administrator", comment=f"{w['id']}: account recovery, link to the account's address")
+	frappe.db.commit()
+	credentials.send_link(user)
+	frappe.db.commit()
 
 
 def audit_admin_write(doc, method=None):

@@ -193,6 +193,20 @@ def access_change(requester, approver, user, reason="test setup", add_roles=(), 
 	return approver.call("twob_core.access.approve_access_change", name=r["name"], comment="ok")
 
 
+def create_from_console(email, first_name, roles):
+	"""Test user with ERPNext's own roles (the application refuses to grant those, G41)."""
+	from frappe_client import SITE
+
+	bench_execute(SITE, "twob_core.tests.standard_users.create", email=email, first_name=first_name, password=PWD, roles=roles)
+
+
+def own_password(user, password=PWD):
+	"""The owner sets the password (see twob_core.tests.standard_users.set_password)."""
+	from frappe_client import SITE
+
+	bench_execute(SITE, "twob_core.tests.standard_users.set_password", email=user, password=password)
+
+
 def activate(sess, doctype, name):
 	return sess.call("twob_core.dual_control.activate", doctype=doctype, name=name)
 

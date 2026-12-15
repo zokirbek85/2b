@@ -24,6 +24,8 @@ def make_user(email, roles, companies=()):
 		if not frappe.db.exists("User", email):
 			frappe.get_doc({"doctype": "User", "email": email, "first_name": email.split("@")[0], "send_welcome_email": 0,
 			                "user_type": "System User", "roles": [{"role": r} for r in roles]}).insert(ignore_permissions=True)
+		else:
+			frappe.db.set_value("User", email, "enabled", 1)  # see retire()
 		for c in companies:
 			if not frappe.db.exists("User Permission", {"user": email, "allow": "Company", "for_value": c}):
 				frappe.get_doc({"doctype": "User Permission", "user": email, "allow": "Company", "for_value": c,
@@ -31,6 +33,17 @@ def make_user(email, roles, companies=()):
 	finally:
 		frappe.flags.twob_access_apply = False
 	return email
+
+
+def retire(*emails):
+	"""Disable test administrators after a class. `bootstrap_admin` refuses a further administrator when
+	two enabled ones exist (G45), so leftovers would stop the setup of the HTTP tests on a new site."""
+	frappe.set_user("Administrator")
+	frappe.db.rollback()
+	frappe.db.set_value("User", {"name": ["in", emails]}, "enabled", 0)
+	frappe.db.commit()
+	for e in emails:
+		frappe.clear_cache(user=e)
 
 
 def limited_users():
@@ -170,6 +183,11 @@ class TestCompanyScope(IntegrationTestCase):
 
 class TestAccessChangeLimits(IntegrationTestCase):
 	"""G41 / G42 in process: no request object, no HTTP method check."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		cls.addClassCleanup(retire, "scope.sys@policy.test")
 
 	def setUp(self):
 		self.co = make_user("scope.co@policy.test", ["2B Company Administrator"], [COMPANY])

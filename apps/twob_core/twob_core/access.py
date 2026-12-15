@@ -8,6 +8,8 @@ Administrator hardening (PO priorities 2 and 3 before any pilot).
 - G41: only 2B roles and the technical roles of the policy can be granted, to any user.
 - G42: an administrator with Company User Permissions handles only users and permissions inside
   those companies; a Company Administrator without any company handles nobody.
+- G45: regaining access to an account (account recovery) is an access change like any other: one
+  administrator requests, another approves, the owner gets a link by e-mail. See credentials.py.
 - Rights of 2B roles (Custom DocPerm) can change only through the reviewed policy file, applied
   on migrate. The Role Permission Manager cannot change them at runtime.
 - Administrator: cannot approve, activate configuration or decide access changes; every
@@ -16,10 +18,14 @@ Administrator hardening (PO priorities 2 and 3 before any pilot).
 """
 
 import json
+from contextlib import contextmanager
 
 import frappe
 from frappe import _
-from frappe.utils import now_datetime
+from frappe.utils import cint, now_datetime, strip_html
+
+from twob_core import credentials
+from twob_core.audit import context, log_when_settled
 
 ACCESS = "TwoB Access Change"
 ROLE_PREFIX = "2B "
@@ -203,9 +209,25 @@ def _assert_company_scope(admin, user, add_permissions, remove_permissions):
 				refuse(_("{0} {1} belongs to another company").format(p["allow"], p["for_value"]))
 
 
+@contextmanager
+def _refusals_logged(what, user=None):
+	"""Every refused request or decision is recorded, although its transaction is rolled back."""
+	try:
+		yield
+	except frappe.PermissionError as e:
+		ref = user if user and frappe.db.exists("User", user) else frappe.session.user
+		log_when_settled("Access Change Refused", ("User", ref), comment=f"{what} refused ({context()}): {strip_html(str(e))}"[:500])
+		raise
+
+
 @frappe.whitelist(methods=["POST"])
 def request_access_change(user: str, reason: str, add_roles=None, remove_roles=None, add_permissions=None,
                           remove_permissions=None):
+	with _refusals_logged("request", user):
+		return _request(user, reason, add_roles, remove_roles, add_permissions, remove_permissions)
+
+
+def _request(user, reason, add_roles, remove_roles, add_permissions, remove_permissions):
 	me = frappe.session.user
 	add_roles, remove_roles = _lines(add_roles), _lines(remove_roles)
 	add_permissions, remove_permissions = _lines(add_permissions), _lines(remove_permissions)
@@ -232,20 +254,51 @@ def request_access_change(user: str, reason: str, add_roles=None, remove_roles=N
 		if bad:
 			frappe.throw(_("A user with 2B business roles may not hold standard business roles: {0}").format(", ".join(bad)),
 			             frappe.PermissionError, title=_("Least privilege"))
+	return _new_change(user, reason, add_roles=add_roles, remove_roles=remove_roles, add_permissions=add_permissions,
+	                   remove_permissions=remove_permissions)
+
+
+def _new_change(user, reason, add_roles=(), remove_roles=(), add_permissions=(), remove_permissions=(), account_recovery=0):
 	doc = frappe.get_doc({
-		"doctype": ACCESS, "user": user, "status": "Pending", "reason": reason, "requested_by": me,
+		"doctype": ACCESS, "user": user, "status": "Pending", "reason": reason, "requested_by": frappe.session.user,
 		"requested_on": now_datetime(), "add_roles": "\n".join(add_roles), "remove_roles": "\n".join(remove_roles),
-		"add_permissions": json.dumps(add_permissions), "remove_permissions": json.dumps(remove_permissions),
+		"add_permissions": json.dumps(list(add_permissions)), "remove_permissions": json.dumps(list(remove_permissions)),
+		"account_recovery": account_recovery,
 	})
 	doc.flags.twob_engine = True
 	doc.insert(ignore_permissions=True)
 	from twob_core.approvals.engine import log_event
 
-	log_event("Access Change Requested", ("User", user), comment=f"{doc.name}: {reason}")
+	what = "account recovery: " if account_recovery else ""
+	log_event("Access Change Requested", ("User", user), comment=f"{doc.name}: {what}{reason}")
 	return {"name": doc.name}
 
 
+@frappe.whitelist(methods=["POST"])
+def request_account_recovery(user: str, reason: str):
+	"""Ask that the owner of an account gets a new sign-in link. Approval by a second administrator
+	removes the old password, keys and sessions and mails the link to the address of the account."""
+	with _refusals_logged("account recovery request", user):
+		me = frappe.session.user
+		_assert_access_admin(me)
+		if not (reason or "").strip():
+			frappe.throw(_("A reason is mandatory."))
+		user = _stored_name("User", user) or user
+		if user == me:
+			frappe.throw(_("You cannot request access changes for yourself."), frappe.PermissionError)
+		# the lock makes a second, simultaneous request wait and then see the first one
+		if user in ("Administrator", "Guest") or not cint(frappe.db.get_value("User", user, "enabled", for_update=True)):
+			frappe.throw(_("Unknown or disabled user {0}").format(user))
+		_assert_access_admin(me, credentials.business_roles(user))
+		_assert_company_scope(me, user, [], [])
+		if frappe.db.get_value(ACCESS, {"user": user, "account_recovery": 1, "status": "Pending"}, for_update=True):
+			frappe.throw(_("An account recovery for {0} is already waiting for a decision.").format(user))
+		return _new_change(user, reason, account_recovery=1)
+
+
 def _apply(doc):
+	"""Apply the change. Returns True if the old sign-in data was removed and the owner needs a link."""
+	before = credentials.business_roles(doc.user)
 	frappe.flags.twob_access_apply = True
 	try:
 		user = frappe.get_doc("User", doc.user)
@@ -266,11 +319,19 @@ def _apply(doc):
 				frappe.delete_doc("User Permission", n, ignore_permissions=True)
 	finally:
 		frappe.flags.twob_access_apply = False
+	gained = credentials.business_roles(doc.user) - before
+	# G45: whoever created the account may know its password, so it must not carry over to the first
+	# role or to an administrator role
+	if not (doc.account_recovery or (gained and not before) or gained & PRIVILEGED_ROLES):
+		return False
+	credentials.revoke(doc.user)
+	return True
 
 
 def _decide(name, approve, comment):
 	me = frappe.session.user
-	doc = frappe.get_doc(ACCESS, name)
+	# locked: of two simultaneous decisions the second waits and then finds the change decided
+	doc = frappe.get_doc(ACCESS, name, for_update=True)
 	_assert_access_admin(me)
 	if doc.status != "Pending":
 		frappe.throw(_("{0} is {1}, not Pending.").format(name, doc.status))
@@ -285,8 +346,13 @@ def _decide(name, approve, comment):
 		add_permissions, remove_permissions = _stored_permissions(add_permissions), _stored_permissions(remove_permissions)
 		doc.add_permissions, doc.remove_permissions = json.dumps(add_permissions), json.dumps(remove_permissions)
 		_assert_grantable(_lines(doc.add_roles))
+	touched = _lines(doc.add_roles) + _lines(doc.remove_roles)
+	if doc.account_recovery:
+		touched += credentials.business_roles(doc.user)  # whoever opens an account reaches its roles
+		if approve:
+			credentials.require_mail()
 	for admin in (me, doc.requested_by) if approve else (me,):
-		_assert_access_admin(admin, _lines(doc.add_roles) + _lines(doc.remove_roles))
+		_assert_access_admin(admin, touched)
 		_assert_company_scope(admin, doc.user, add_permissions, remove_permissions)
 	from twob_core.approvals.engine import log_event
 
@@ -294,52 +360,77 @@ def _decide(name, approve, comment):
 	doc.decided_by, doc.decided_on, doc.decision_comment = me, now_datetime(), comment
 	doc.flags.twob_engine = True
 	doc.save(ignore_permissions=True)
+	needs_link = False
 	if approve:
-		_apply(doc)
+		needs_link = _apply(doc)
 		log_event("Access Change Approved", ("User", doc.user), comment=f"{name}: {comment or ''}")
 		log_event("Access Change Applied", ("User", doc.user),
 		          comment=f"{name}: +roles {_lines(doc.add_roles)} -roles {_lines(doc.remove_roles)} "
-		                  f"+perms {_lines(doc.add_permissions)} -perms {_lines(doc.remove_permissions)}")
+		                  f"+perms {_lines(doc.add_permissions)} -perms {_lines(doc.remove_permissions)}"
+		                  + (" account recovery" if doc.account_recovery else "")
+		                  + (" old sign-in data removed" if needs_link else ""))
 	else:
 		log_event("Access Change Rejected", ("User", doc.user), comment=f"{name}: {comment or ''}")
-	return {"name": name, "status": doc.status}
+	link_sent = needs_link and credentials.mail_is_configured()
+	if link_sent:
+		credentials.send_link(doc.user)  # last: sending commits
+	return {"name": name, "status": doc.status, "credentials_removed": needs_link, "link_sent": link_sent}
 
 
 @frappe.whitelist(methods=["POST"])
 def approve_access_change(name: str, comment: str | None = None):
-	return _decide(name, True, comment)
+	with _refusals_logged(f"approval of {name}", frappe.db.get_value(ACCESS, name, "user")):
+		return _decide(name, True, comment)
 
 
 @frappe.whitelist(methods=["POST"])
 def reject_access_change(name: str, comment: str):
 	if not (comment or "").strip():
 		frappe.throw(_("A reason is required to reject."))
-	return _decide(name, False, comment)
+	with _refusals_logged(f"rejection of {name}", frappe.db.get_value(ACCESS, name, "user")):
+		return _decide(name, False, comment)
 
 
 def bootstrap_admin(email: str, first_name: str = "Admin", password: str | None = None):
 	"""Console only (bench execute): create or grant a 2B System Administrator without a second
-	person. Used for the first two administrators of a new site; always logged as Bootstrap."""
+	person, for the first two administrators of a site. Refused as soon as two others exist: then the
+	normal two-person access change is possible. Always logged.
+
+	`password` is for test sites only. Elsewhere the person sets it through the link sent to their
+	address; otherwise the operator of the console would hold both first accounts (G45)."""
 	if frappe.session.user != "Administrator" or getattr(frappe.local, "request", None):
 		frappe.throw(_("Bootstrap runs from the server console only."), frappe.PermissionError)
+	from twob_core.approvals.engine import log_event
+
+	if frappe.db.exists("User", email) and credentials.SYSTEM_ADMIN in credentials.business_roles(email):
+		return
+	if credentials.other_system_administrators(email) >= 2:
+		log_event("Access Change Refused", ("User", "Administrator"), comment=f"bootstrap of {email} refused: two System Administrators exist")
+		frappe.db.commit()
+		frappe.throw(_("Two System Administrators exist. Use an access change, requested and approved by them."), frappe.PermissionError)
+	if password and not frappe.conf.allow_tests:
+		frappe.throw(_("A password may be given only on a test site."), frappe.PermissionError)
 	frappe.flags.twob_access_apply = True
 	try:
-		if not frappe.db.exists("User", email):
+		new = not frappe.db.exists("User", email)
+		if new:
 			u = frappe.get_doc({"doctype": "User", "email": email, "first_name": first_name, "send_welcome_email": 0,
 			                    "user_type": "System User"})
 			if password:
 				u.new_password = password
 			u.insert(ignore_permissions=True)
 		u = frappe.get_doc("User", email)
-		if "2B System Administrator" not in {r.role for r in u.roles}:
-			u.append("roles", {"role": "2B System Administrator"})
-			u.save(ignore_permissions=True)
+		u.append("roles", {"role": credentials.SYSTEM_ADMIN})
+		u.save(ignore_permissions=True)
 	finally:
 		frappe.flags.twob_access_apply = False
-	from twob_core.approvals.engine import log_event
-
-	log_event("Bootstrap", ("User", email), comment="2B System Administrator granted from the server console")
+	if not new:
+		credentials.revoke(u.name)
+	log_event("Bootstrap", ("User", u.name), comment="2B System Administrator granted from the server console")
 	frappe.db.commit()
+	if not password and credentials.mail_is_configured():
+		credentials.send_link(u.name)
+		frappe.db.commit()
 
 
 # --------------------------------------------------------------------------- Administrator hardening

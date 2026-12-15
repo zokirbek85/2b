@@ -16,6 +16,7 @@ app_include_js = ["/assets/twob_core/js/twob_approval.js"]
 
 # Administrator hardening: every Administrator web session is audited; refused when
 # site config twob_admin_web_access = "deny"
+on_login = "twob_core.credentials.on_login"
 on_session_creation = "twob_core.access.on_session_creation"
 auth_hooks = ["twob_core.access.deny_admin_requests"]
 
@@ -53,7 +54,12 @@ doc_events = {
 		"validate": "twob_core.guards.validate_account",
 		"on_trash": "twob_core.guards.protect_account_delete",
 	},
-	"User": {"validate": "twob_core.access.guard_user_roles"},
+	"User": {
+		"before_validate": "twob_core.credentials.guard_credentials",
+		"validate": "twob_core.access.guard_user_roles",
+		"on_update": "twob_core.credentials.log_change",
+	},
+	"Activity Log": {"before_insert": "twob_core.credentials.block_impersonation"},
 	"User Permission": {
 		"validate": "twob_core.access.guard_user_permission",
 		"on_trash": "twob_core.access.guard_user_permission",
@@ -88,6 +94,9 @@ has_permission = {
 
 # B1: Frappe HR's partial bulk slip submission is replaced by the atomic, approval-gated 2B routine
 override_doctype_class = {"Payroll Entry": "twob_core.overrides.payroll.TwoBPayrollEntry"}
+
+# G45: reset links for accounts with roles
+extend_doctype_class = {"User": "twob_core.credentials.UserCredentialControl"}
 
 override_whitelisted_methods = {
 	"erpnext.assets.doctype.asset.depreciation.scrap_asset": "twob_core.overrides.assets.scrap_asset",

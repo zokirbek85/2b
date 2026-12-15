@@ -22,6 +22,8 @@ even though the attempted change is not.
 import frappe
 from frappe import _
 
+from twob_core.audit import context, log_when_settled
+
 ADMIN_USERS = ("Administrator", "Guest")
 BUSINESS_MODULES = {
 	"Accounts", "Assets", "Buying", "Selling", "Stock", "Manufacturing", "Subcontracting", "Projects",
@@ -69,34 +71,8 @@ def block_admin_business_action(doc, method=None):
 	if system_origin(doc) or system_origin(doc, cancel=True):
 		return  # the engine verifies the approval behind the system posting
 	action = ACTIONS.get(method, method or "post")
-	_log_refusal_when_settled(doc.doctype, doc.name, action, user)
+	log_when_settled("Administrator Action Refused", (doc.doctype, doc.name), user=user, comment=f"{action} refused ({context()})")
 	frappe.throw(
 		_("{0} cannot {1} business documents ({2} {3}). Technical administration does not grant business authority; "
 		  "a named user with the 2B rights must do it.").format(user, _(action), _(doc.doctype), doc.name),
 		AdminBusinessActionError, title=_("Not authorized"))
-
-
-def _context() -> str:
-	if getattr(frappe.local, "request", None):
-		return "web"
-	if getattr(frappe.local, "job", None):
-		return "background job"
-	return "console"
-
-
-def _log_refusal_when_settled(doctype, name, action, user):
-	"""Write the refusal after the caller's transaction ends: on rollback (usual) or commit."""
-	from twob_core.approvals.engine import log_event
-
-	done = []
-	comment = f"{action} refused ({_context()})"
-
-	def write():
-		if done:
-			return
-		done.append(1)
-		log_event("Administrator Action Refused", (doctype, name), user=user, comment=comment)
-		frappe.db.commit()
-
-	frappe.db.after_rollback.add(write)
-	frappe.db.after_commit.add(write)

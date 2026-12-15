@@ -7,9 +7,11 @@ breaks the chain, which verify_chain() reports. A daily job runs the verificatio
 
 import hashlib
 import json
+from datetime import timedelta
 
 import frappe
 from frappe import _
+from frappe.utils import get_datetime, now_datetime
 
 LOG = "TwoB Approval Log"
 FIELDS = ("name", "request", "reference_doctype", "reference_name", "action", "level", "user", "timestamp",
@@ -23,13 +25,47 @@ def entry_hash(row, prev_hash) -> str:
 
 
 def chain(doc):
-	"""Called from TwoB Approval Log.before_insert: link the entry to the previous one.
-	The row lock on the last entry serializes concurrent writers."""
+	"""Called from TwoB Approval Log.validate: link the entry to the previous one.
+	The row lock on the last entry serializes concurrent writers.
+
+	`creation` is the order of the chain, so it is set here, under the lock, and is always later than
+	the previous entry. Frappe sets it before the lock, and two simultaneous entries, or a clock that
+	goes back, would look like a reordered trail. `timestamp` (part of the hash) keeps the real time."""
 	last = frappe.db.sql(
-		f"select entry_hash from `tab{LOG}` where entry_hash is not null order by creation desc, name desc limit 1 for update"
+		f"select entry_hash, creation from `tab{LOG}` where entry_hash is not null order by creation desc, name desc limit 1 for update"
 	)
 	doc.prev_hash = last[0][0] if last else GENESIS
+	if last and get_datetime(doc.creation or now_datetime()) <= last[0][1]:
+		doc.creation = str(last[0][1] + timedelta(microseconds=1))
 	doc.entry_hash = entry_hash(doc.as_dict(), doc.prev_hash)
+
+
+def context() -> str:
+	if getattr(frappe.local, "request", None):
+		return "web"
+	if getattr(frappe.local, "job", None):
+		return "background job"
+	return "console"
+
+
+def log_when_settled(action, ref, user=None, comment=None, on_rollback=True):
+	"""Write an entry after the caller's transaction ends. A refusal must survive the rollback it
+	causes; a success (on_rollback=False) is written only if the change was really saved."""
+	from twob_core.approvals.engine import log_event
+
+	user = user or frappe.session.user
+	done = []
+
+	def write():
+		if done:
+			return
+		done.append(1)
+		log_event(action, ref, user=user, comment=comment)
+		frappe.db.commit()
+
+	if on_rollback:
+		frappe.db.after_rollback.add(write)
+	frappe.db.after_commit.add(write)
 
 
 @frappe.whitelist()

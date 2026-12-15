@@ -5,7 +5,7 @@
  "custom": 0,
  "engine": "InnoDB",
  "creation": "2026-12-11 09:00:00.000000",
- "modified": "2026-12-11 09:00:00.000000",
+ "modified": "2026-12-15 09:00:00.000000",
  "owner": "Administrator",
  "modified_by": "Administrator",
  "fields": [
@@ -73,6 +73,14 @@
    "fieldname": "sb2",
    "fieldtype": "Section Break",
    "label": "Requested changes"
+  },
+  {
+   "fieldname": "account_recovery",
+   "fieldtype": "Check",
+   "label": "Account recovery",
+   "default": "0",
+   "read_only": 1,
+   "in_standard_filter": 1
   },
   {
    "fieldname": "add_roles",

@@ -18,3 +18,24 @@ def create(email: str, first_name: str, password: str, roles: list):
 	finally:
 		frappe.flags.twob_access_apply = False
 	frappe.db.commit()
+
+
+def set_password(email: str, password: str):
+	"""Stands for the owner who opened the personal link: an account loses the password given by its
+	creator when it gets its first role (G45), and dev has no mail server."""
+	if getattr(frappe.local, "request", None) or frappe.session.user != "Administrator" or not email.endswith(".test"):
+		raise frappe.PermissionError("local test helper, console only")
+	from frappe.utils.password import update_password
+
+	from twob_core.credentials import revoke
+
+	revoke(email)
+	update_password(email, password)
+	frappe.db.commit()
+
+
+def clear_reset_limit():
+	"""Frappe allows a few password resets per hour and address; the suite may run twice in an hour."""
+	if getattr(frappe.local, "request", None) or frappe.session.user != "Administrator" or not frappe.conf.allow_tests:
+		raise frappe.PermissionError("local test helper, console only")
+	frappe.cache.delete_keys("rl:frappe.core.doctype.user.user.reset_password")

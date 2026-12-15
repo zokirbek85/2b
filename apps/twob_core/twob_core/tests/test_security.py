@@ -6,11 +6,14 @@
   (update or delete) is detected by the hash-chain verification.
 """
 
+from unittest.mock import patch
+
 import frappe
 from frappe.tests import IntegrationTestCase
+from frappe.utils import add_to_date, now_datetime
 
 from twob_core.access import approve_access_change
-from twob_core.approvals.engine import approve, request_approval
+from twob_core.approvals.engine import approve, log_event, request_approval
 from twob_core.audit import verify_chain
 from twob_core.dual_control import activate
 from twob_core.tests.test_bypass import CHIEF, _payment, _user, _wait
@@ -88,6 +91,19 @@ class TestAuditTrailTamperEvidence(IntegrationTestCase):
 		with self.assertRaises((frappe.ValidationError, frappe.PermissionError)):
 			frappe.delete_doc(LOG, name, ignore_permissions=True, force=True)
 		self.assertTrue(frappe.db.exists(LOG, name))
+
+	def test_chain_order_does_not_depend_on_the_clock(self):
+		"""Two refusals at the same moment (the later one gets the lock first) and a clock that goes back
+		(time zone changed by the setup wizard) must not look like tampering."""
+		before = {p["entry"] for p in verify_chain()["problems"]}
+		now = now_datetime()
+		names = []
+		for clock in (now, add_to_date(now, seconds=-1), add_to_date(now, minutes=-30), add_to_date(now, minutes=-29), now):
+			with patch("frappe.model.document.now", return_value=str(clock)):
+				names.append(log_event("Access Change Refused", ("User", "Administrator"), comment="clock test").name)
+		self.assertFalse({p["entry"] for p in verify_chain()["problems"]} - before)
+		order = frappe.get_all(LOG, {"name": ["in", names]}, pluck="name", order_by="creation asc")
+		self.assertEqual(order, names)
 
 	def test_direct_sql_update_is_detected(self):
 		names = frappe.get_all(LOG, pluck="name", order_by="creation asc", limit=3)

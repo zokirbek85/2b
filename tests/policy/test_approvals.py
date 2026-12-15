@@ -357,7 +357,7 @@ def test_requester_without_posting_right_cannot_request(admin, s, setup):
 def test_requester_rights_are_revalidated_at_posting_time(admin, s, setup, users):
 	"""D13: if the requester lost the right between request and final approval, nothing is posted and
 	the approval is not recorded; the approver's rights are never used instead."""
-	from policy_lib import access_change, DOMAIN, PWD
+	from policy_lib import access_change, DOMAIN, own_password, PWD
 	from frappe_client import Frappe
 
 	email = f"tmp.requester@{DOMAIN}"
@@ -369,6 +369,7 @@ def test_requester_rights_are_revalidated_at_posting_time(admin, s, setup, users
 		access_change(s["sysadmin"], s["sysadmin2"], email, add_roles=["2B Accountant"],
 		              add_permissions=[] if admin.exists("User Permission", [["user", "=", email]])
 		              else [{"allow": "Company", "for_value": COMPANY}])
+	own_password(email)  # also after the last run: the role restored below ended the password (G45)
 	tmp = Frappe(user=email, pwd=PWD)
 	pe = payment(tmp, setup)
 	r = request(tmp, "Payment Entry", pe)

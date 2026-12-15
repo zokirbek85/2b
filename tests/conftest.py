@@ -41,7 +41,7 @@ def company(admin):
 	if not admin.get("System Settings", "System Settings").get("setup_complete"):
 		admin.call("frappe.desk.page.setup_wizard.setup_wizard.setup_complete", args={
 			"language": "English", "country": "Uzbekistan", "timezone": "Asia/Tashkent", "currency": "UZS",
-			"full_name": "2B Dev Admin", "email": "dev.admin@example.com", "password": "unused-local",
+			# no first user: the wizard would give it every role, which the 2B role guard refuses
 			"company_name": COMPANY, "company_abbr": ABBR, "chart_of_accounts": "Standard",
 			"fy_start_date": "2026-01-01", "fy_end_date": "2026-12-31"})
 	ensure(admin, "Supplier Group", [["name", "=", "Local"]], {"supplier_group_name": "Local"})
@@ -66,17 +66,11 @@ def users(admin, company):
 				# 2B site: standard roles cannot be granted through the application (G41)
 				if "access change" not in e.message:
 					raise
-				_create_from_console(base, roles)
+				from policy_lib import create_from_console
+
+				create_from_console(email, base["first_name"], roles)
 		out[u] = email
 	return out
-
-
-def _create_from_console(base, roles):
-	from frappe_client import SITE
-	from policy_lib import bench_execute
-
-	bench_execute(SITE, "twob_core.tests.standard_users.create", email=base["email"], first_name=base["first_name"],
-	              password=PWD, roles=roles)
 
 
 @pytest.fixture(scope="module")

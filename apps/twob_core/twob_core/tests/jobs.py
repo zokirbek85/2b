@@ -36,3 +36,17 @@ def request_change(user, add_roles):
 
 	request_access_change(user=user, reason="from a background job", add_roles=add_roles)
 	frappe.db.commit()
+
+
+def set_password_of(user, password):
+	from frappe.core.doctype.user.user import change_password
+
+	change_password(user, password)
+	frappe.db.commit()
+
+
+def approve_change(name):
+	from twob_core.access import approve_access_change
+
+	approve_access_change(name)
+	frappe.db.commit()
