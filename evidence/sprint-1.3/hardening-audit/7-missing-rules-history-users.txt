@@ -1,0 +1,38 @@
+=== rules missing for a company
+rules for company 2: 0 rules without company: 0
+FAIL accountant of company 1 posts payment 900 mln alone -> 403 ApprovalRequiredError Payment Entry ACC-PAY-2026-00001 requires approval under rule <strong>TBT PE pay large</strong> before posting (approval status: <strong>Not requested</strong>).
+OK   accountant of company 2 posts payment 900 mln alone -> ('ACC-PAY-2026-00002', 'docstatus', 1, 'GL', 2)
+=== G43
+FAIL sysadmin: the document itself -> 403 PermissionError User <strong>sysadmin@policy.test</strong> does not have doctype access via role permission for document <strong>Salary Structure Assignment</strong>
+OK   sysadmin: Version list -> [False]
+FAIL chief_all: the document itself -> 403 PermissionError User <strong>chief_all@policy.test</strong> does not have doctype access via role permission for document <strong>Salary Structure Assignment</strong>
+OK   chief_all: Version list -> [False]
+FAIL chief: the document itself -> 403 PermissionError User <strong>chief@policy.test</strong> does not have doctype access via role permission for document <strong>Salary Structure Assignment</strong>
+OK   chief: Version list -> []
+OK   cfo: the document itself -> 8888888.0
+OK   cfo: Version list -> [False]
+OK   auditor: the document itself -> 8888888.0
+OK   auditor: Version list -> [False]
+FAIL coadmin: the document itself -> 403 PermissionError User <strong>coadmin@policy.test</strong> does not have doctype access via role permission for document <strong>Salary Structure Assignment</strong>
+FAIL coadmin: Version list -> 403 PermissionError Insufficient Permission for <strong>Version</strong>
+FAIL accountant: the document itself -> 403 PermissionError User <strong>accountant@policy.test</strong> does not have doctype access via role permission for document <strong>Salary Structure Assignment</strong>
+FAIL accountant: Version list -> 403 PermissionError Insufficient Permission for <strong>Version</strong>
+FAIL plain: the document itself -> 403 PermissionError User <strong>plain@policy.test</strong> does not have doctype access via role permission for document <strong>Salary Structure Assignment</strong>
+FAIL plain: Version list -> 403 PermissionError Insufficient Permission for <strong>Version</strong>
+OK   sysadmin: one Version by name (REST) -> False
+OK   sysadmin: Desk getdoc -> opened
+sysadmin: export CSV -> 403 False {"exception":"frappe.exceptions.PermissionError: You are not allowed to export Version doctype","exc_type":"PermissionEr
+sysadmin sees history of: {'Buying Settings': 2, 'Company': 2, 'Global Search Settings': 3, 'Item Tax Template': 2, 'Item Variant Settings': 1, 'Navbar Settings': 2, 'Payment Entry': 1, 'Purchase Taxes and Charges Template': 2, 'Salary Component': 3, 'Salary Structure': 1, 'Salary Structure Assignment': 1, 'Sales Taxes and Charges Template': 2, 'Selling Settings': 2, 'Stock Entry': 3, 'Stock Settings': 1, 'System Settings': 2, 'TwoB Access Change': 11, 'TwoB Approval Rule': 41, 'TwoB Security Settings': 2, 'User': 13}
+chief_all sees history of: {'Buying Settings': 2, 'Company': 2, 'Global Search Settings': 3, 'Item Tax Template': 2, 'Item Variant Settings': 1, 'Navbar Settings': 2, 'Payment Entry': 1, 'Purchase Taxes and Charges Template': 2, 'Salary Component': 3, 'Salary Structure': 1, 'Salary Structure Assignment': 1, 'Sales Taxes and Charges Template': 2, 'Selling Settings': 2, 'Stock Entry': 3, 'Stock Settings': 1, 'System Settings': 2, 'TwoB Access Change': 11, 'TwoB Approval Rule': 41, 'TwoB Security Settings': 2, 'User': 13}
+=== G46
+OK   tb2 accountant: User list -> (14, "[{'name': 'accountant_tb2@policy.test', 'full_name': 'accountant_tb2'}, {'name': 'accountant@policy.test', 'full_name': 'accountant'}, {'name': 'auditor@policy.test', 'full_name': 'auditor'}, {'name': 'cfo@policy.test', 'full_name': 'cfo'}, {'name': 'chief_all")
+OK     with phone/last login/ip -> (14, "[{'name': 'wm@policy.test'}, {'name': 'ws@policy.test'}, {'name': 'sysadmin2@policy.test'}, {'name': 'hrm2@policy.test'}, {'name': 'accountant@policy.test'}, {'name': 'coadmin@policy.test'}, {'name': 'plain@policy.test'}, {'name': 'hrm@policy.test'}, {'name': ")
+OK     search_link -> (2, "[{'value': 'sysadmin@policy.test', 'description': 'sysadmin', 'label': 'sysadmin@policy.test'}, {'value': 'sysadmin2@policy.test', 'description': 'sysadmin2', 'label': 'sysadmin2@policy.test'}]")
+OK     mentions -> (3, "[{'id': 'sysadmin@policy.test', 'value': 'sysadmin', 'email': 'sysadmin@policy.test', 'link': 'http://hardening-probe.localhost/desk/user/sysadmin%40policy.test'}, {'id': 'sysadmin2@policy.test', 'value': 'sysadmin2', 'email': 'sysadmin2@policy.test', 'link': ")
+OK     get_user_info_for_viewers -> {'cfo@policy.test': {'fullname': 'cfo', 'image': None, 'name': 'cfo@policy.test', 'email': 'cfo@policy.test', 'time_zone': 'Asia/Tashkent'}, 'Administrator': {'fullname': 'Administrator', 'image': None, 'name': 'Administrator', 'email': 'admin@example.com', 'time_zone': 'Asia/Tashkent'}}
+FAIL   open User doc -> 403 PermissionError User <strong>accountant_tb2@policy.test</strong> does not have doctype access via role permission for document <strong>User</strong>
+OK     Contact list -> (14, "[{'name': 'accountant', 'email_id': 'accountant@policy.test', 'mobile_no': '', 'user': 'accountant@policy.test'}, {'name': 'accountant_tb2', 'email_id': 'accountant_tb2@policy.test', 'mobile_no': '', 'user': 'accountant_tb2@policy.test'}, {'name': 'auditor', '")
+OK   plain (no role): User list -> (1, "[{'name': 'plain@policy.test'}]")
+OK   plain: mentions -> (6, "[{'id': 'accountant@policy.test', 'value': 'accountant', 'email': 'accountant@policy.test', 'link': 'http://hardening-probe.localhost/desk/user/accountant%40policy.test'}, {'id': 'accountant_tb2@policy.test', 'value': 'accountant_tb2', 'email': 'accountant_tb2")
+OK   plain: Contact -> (0, '[]')
+FAIL guest: viewers -> 403 PermissionError <p>You are not permitted to access this resource. Login to access</p><div>Function <strong>frappe.desk.form.load.get_user_info_for_viewers</strong> is not whitelisted.</div>

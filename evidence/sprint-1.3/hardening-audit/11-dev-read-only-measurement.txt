@@ -1,0 +1,19 @@
+== rights of automatic roles in use on dev, by module (effective table)
+custom rows 18 standard rows 71
+custom rows of automatic roles that are NOT shipped: []
+business: [('Company', 'Desk User', '', '', ''), ('Expense Claim', 'All', 'read', '', ''), ('Item', 'Desk User', '', '', ''), ('Item Group', 'Desk User', '', '', ''), ('Lead', 'Desk User', 'read', '', ''), ('Leave Application', 'All', 'read', '', ''), ('Leave Ledger Entry', 'All', 'read', 'write', 'own'), ('POS Invoice', 'All', 'read', '', ''), ('Project', 'Desk User', 'read', '', ''), ('Request for Quotation', 'All', 'read', '', ''), ('Sales Invoice', 'All', 'read', '', ''), ('UOM', 'Desk User', '', '', '')]
+property setters ignore_user_permissions: []
+Client Script 0
+Server Script 0
+Webhook 0
+Social Login Key 0
+Notification 10
+DocShare 135
+LDAP enabled 0 outgoing mail 0
+== unlimited readers of Version: {'2B System Administrator': ['cred.b@policy.test', 'cred.a@policy.test', 'g45.admin@policy.test', 'scope.sys@policy.test', 'sysadmin2@policy.test', 'sysadmin@policy.test'], '2B Chief Accountant': [], '2B Chief Financial Officer': [], '2B Auditor': []}
+now count 30255 16 ms
+now page 20 2 ms
+proposed count 3434 42 ms
+proposed page 20 2 ms
+kept for sysadmin: {'Company': 58, 'Global Search Settings': 2, 'Item Tax Template': 122, 'Purchase Taxes and Charges Template': 122, 'Sales Taxes and Charges Template': 122, 'TwoB Access Change': 803, 'TwoB Accounting Framework': 43, 'TwoB Approval Rule': 127, 'TwoB Chart Template': 25, 'TwoB Company Chart': 6, 'TwoB Framework Assignment': 751, 'TwoB Rule Set Version': 393, 'TwoB Security Settings': 110, 'TwoB VAT Setup': 67, 'User': 683}
+hidden: {'Account': 3284, 'Asset': 160, 'Buying Settings': 2, 'Custom Field': 8, 'Email Account': 314, 'Item Variant Settings': 1, 'Journal Entry': 1042, 'Log Settings': 1, 'Navbar Settings': 2, 'Notification Settings': 1, 'Payment Entry': 591, 'Purchase Invoice': 835, 'Purchase Receipt': 122, 'Salary Component': 69, 'Salary Structure': 1, 'Salary Structure Assignment': 3500, 'Sales Invoice': 190, 'Selling Settings': 2, 'Stock Entry': 64, 'Stock Settings': 1, 'System Settings': 1, 'ToDo': 15, 'TwoB Approval Request': 16477, 'TwoB Company Chart': 42, 'TwoB Framework Assignment': 43, 'Workflow': 53}

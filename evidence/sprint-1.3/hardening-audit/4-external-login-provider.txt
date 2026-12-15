@@ -1,0 +1,7 @@
+OK   Administrator defines own identity provider -> evil
+state found: True
+   idp: /t
+   idp: /me
+callback 403 None 
+session is: {"exc_type":"PermissionError","_server_messages":"[\"{\\\"message\\\":\\\"<p>You are not permitted t
+[('Credential Change Refused', 'set external login (web)')]

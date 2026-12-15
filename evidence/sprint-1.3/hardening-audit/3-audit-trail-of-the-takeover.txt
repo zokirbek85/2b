@@ -1,0 +1,5 @@
+Credential Change []
+Credential Change Refused []
+Installed Applications log: [{'action': 'Administrator Action', 'reference_doctype': 'Installed Applications', 'comment': 'on_update (web)'}, {'action': 'Administrator Action', 'reference_doctype': 'Installed Applications', 'comment': 'on_update (web)'}]
+Version of Installed Applications: []
+Activity Log for victims: [{'subject': 'Invalid login credentials', 'operation': 'Login', 'status': 'Failed', 'creation': '2026-12-15 13:05:29.103096'}, {'subject': 'sysadmin2 logged in', 'operation': 'Login', 'status': 'Success', 'creation': '2026-12-15 13:05:29.671289'}, {'subject': 'Invalid login credentials', 'operation': 'Login', 'status': 'Failed', 'creation': '2026-12-15 13:05:29.704407'}, {'subject': 'sysadmin logged in', 'operation': 'Login', 'status': 'Success', 'creation': '2026-12-15 13:05:30.584122'}, {'subject': 'sysadmin logged in', 'operation': 'Login', 'status': 'Success', 'creation': '2026-12-15 13:05:30.508029'}, {'subject': 'Invalid login credentials', 'operation': 'Login', 'status': 'Failed', 'creation': '2026-12-15 13:05:30.644392'}]

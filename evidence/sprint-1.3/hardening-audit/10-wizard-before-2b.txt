@@ -1,0 +1,7 @@
+OK   wizard with first user BEFORE 2B -> {'status': 'ok'}
+install twob_core 0
+install twob_uz 0
+first user roles after 2B: 46 True True []
+stock list: Active 10
+OK   first user posts Journal Entry 500 mln alone -> ('ACC-JV-2026-00001', 1)
+OK   first user adds salary right for Desk User -> None

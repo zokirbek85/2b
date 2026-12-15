@@ -1,0 +1,58 @@
+G43 sysadmin reads: {"added":[],"changed":[["base","7 777 777,00 so'm","8 888 888,00 so'm"],["annual_gross_earning","93 333 324,00 so'm","106 666 656,00 so'm"],["ctc","93 333 324,00 so'm","106 666 656,00 so'm"]],"data_im
+G43 chief_all reads: {"added":[],"changed":[["base","7 777 777,00 so'm","8 888 888,00 so'm"],["annual_gross_earning","93 333 324,00 so'm","106 666 656,00 so'm"],["ctc","93 333 324,00 so'm","106 666 656,00 so'm"]],"data_im
+G43 by name: {"added":[],"changed":[["base","7 777 777,00 so'm","8 888 888,00 so'm"],["annual_gross_earning","93 333 324,00 so'm","10
+G43 count: 1
+=== G44
+[{'name': 'HR-SSA-26-12-00001', 'company': '2B Test Co'}]
+   [before] accountant c1: salary list -> 403
+   [before] accountant c2: salary list -> 403
+   [before] sysadmin: salary list -> 403
+   [before] plain: salary list -> 403
+FAIL 2B sysadmin adds right for Desk User -> 403 PermissionError frappe.exceptions.PermissionError
+FAIL 2B sysadmin inserts Custom DocPerm -> 403 PermissionError User <strong>sysadmin@policy.test</strong> does not have doctype access via role permission for document <strong>Custom DocPerm</strong>
+FAIL Administrator: 2B Accountant -> 403 PermissionError Rights of 2B roles are defined by the reviewed permission policy (policy.json) and applied on migrate; they cannot be changed here.
+OK   Administrator: Desk User (permission manager) -> None
+   [Desk User read] accountant c1: salary list -> [8888888.0]
+   [Desk User read] accountant c2: salary list -> []
+   [Desk User read] sysadmin: salary list -> [8888888.0]
+   [Desk User read] plain: salary list -> 403
+OK   Administrator: All, write, REST -> 5f50tt4gdq
+OK   Administrator: Desk User may submit Journal Entry -> 5f6mhheqn0
+OK      warehouse staff reads Journal Entry list -> 0
+OK   Administrator: Guest read Employee -> 5f7foe1thj
+   without login, Employee: (200, '{"data":[{"name":"HR-EMP-00001"}]}')
+=== isolation switch off
+   accountant c1 sees payments of: ['2B Test Co'] | c2: ['2B Second Co']
+OK   Administrator: Property Setter ignore_user_permissions on Payment Entry.company -> Payment Entry-company-ignore_user_permissions
+   accountant c1 sees payments of: ['2B Test Co', '2B Second Co'] | c2: ['2B Test Co', '2B Second Co']
+=== other technical objects
+FAIL Administrator creates Client Script -> 417 ValidationError Please set the document name
+OK   Administrator creates Server Script -> probe
+OK   Administrator creates Notification -> probe
+OK   Administrator creates Webhook -> probe
+OK   Administrator creates DocShare -> 5f99897kq9
+OK   Administrator creates Custom Role -> 5f9dm5lveb
+=== audit of these actions
+   Administrator Action | Custom Role | 5f9dm5lveb | on_update (web)
+   Administrator Action | DocShare | 5f99897kq9 | on_update (web)
+   Administrator Action | Webhook | probe | on_update (web)
+   Administrator Action | Notification | probe | on_update (web)
+   Administrator Action | Server Script | probe | on_update (web)
+   Administrator Action | Property Setter | Payment Entry-company-ignore_user_permissions | on_update (web)
+   Administrator Action | Custom DocPerm | 5f7foe1thj | on_update (web)
+   Administrator Action | Custom DocPerm | 5f6mhheqn0 | on_update (web)
+   Administrator Action | Custom DocPerm | 5f50tt4gdq | on_update (web)
+   Administrator Action | Custom DocPerm | 5f30ngdhsv | on_update (web)
+   Administrator Session | User | Administrator | ip=172.23.0.1
+   Administrator Action | Supplier | C3 Supplier | on_update (web)
+   Access Change Applied | User | chief_all@policy.test | ACC-CHG-2026-01274: +roles ['2B Chief Accountant'] -roles [] +perms [] -perms [] old sign-in data removed
+   Access Change Approved | User | chief_all@policy.test | ACC-CHG-2026-01274: ok
+   Access Change Requested | User | chief_all@policy.test | ACC-CHG-2026-01274: test setup
+   Access Change Applied | User | accountant_tb2@policy.test | ACC-CHG-2026-01270: +roles ['2B Accountant'] -roles [] +perms [{'allow': 'Company', 'for_value': '2B Second Co'}] -perms [] old sign-in data removed
+migrate: 0
+   [after migrate] accountant c1: salary list -> [8888888.0]
+   [after migrate] accountant c2: salary list -> []
+   [after migrate] sysadmin: salary list -> [8888888.0]
+   [after migrate] plain: salary list -> 403
+   guest after migrate: 200
+   payments c1: ['2B Test Co', '2B Second Co']

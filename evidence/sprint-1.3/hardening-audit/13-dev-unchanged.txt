@@ -1,0 +1,30 @@
+before
+Custom DocPerm (1554, '5c90c63cfea496dd')
+DocPerm (1880, '32174154eaaca8c9')
+Has Role (1014, '6fae4f69a8a5ed21')
+User Permission (101, 'daad5a7bd28e66f8')
+TwoB Approval Rule (101, '78fce455fe07bf72')
+TwoB Approval Log (44980, 'edc6cc081041e01e')
+Singles (1200, '9124964a3e0c5937')
+Custom Field (150, 'c5491f62acbc5473')
+Property Setter (209, '5cbb626495ddfe29')
+Version (30255, 'ca89ddb07d4fa233')
+Patch Log (965, '69288374d80a8aa3')
+User (136, '6372b72616ab86de')
+
+after
+Custom DocPerm (1554, '5c90c63cfea496dd')
+DocPerm (1880, '32174154eaaca8c9')
+Has Role (1014, '6fae4f69a8a5ed21')
+User Permission (101, 'daad5a7bd28e66f8')
+TwoB Approval Rule (101, '78fce455fe07bf72')
+TwoB Approval Log (44980, 'edc6cc081041e01e')
+Singles (1200, '9124964a3e0c5937')
+Custom Field (150, 'c5491f62acbc5473')
+Property Setter (209, '5cbb626495ddfe29')
+Version (30255, 'ca89ddb07d4fa233')
+Patch Log (965, '69288374d80a8aa3')
+User (136, '6372b72616ab86de')
+
+audit chain of the probe site after the probes:
+{"ok": true, "entries": 1283, "problems": []}

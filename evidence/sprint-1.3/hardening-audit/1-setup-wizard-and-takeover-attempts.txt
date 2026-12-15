@@ -1,0 +1,26 @@
+stock entry types: 0
+settings: Active pending by None rows 0 active: { "chart_authority_roles": [  "2B Chief Accountant",  "2B Chief Financial Officer",  "System Manager" ], "stock_operations": []}
+OK   bootstrap sysadmin -> 
+OK   bootstrap sysadmin2 -> 
+OK   plain user -> plain@policy.test
+FAIL G47 wizard by Administrator with a NEW first user -> 403 PermissionError User first@policy.test: Removed Employee Self Service role as there is no mapped employee. | User first@policy.test has 2B business roles and may not also hold standard business roles: Academics User, Accounts Manager, Accounts User, Analytics, Auditor, Dashboard Manager, Delivery Manager, Delivery User, Expense Approver, Fleet Manager, Flow User, Fulfillment User, HR Manager, HR User, Inbox User,
+first user exists: False companies: []
+setup complete: 0
+FAIL takeover: plain runs setup_complete (no country) -> 500 AttributeError {"setup_wizard_failure_message":"We couldn't set up the basics","exc_type":"AttributeError"}
+   stolen password works: False own: True
+FAIL takeover: plain runs setup_complete (full) -> 403 PermissionError User <strong>plain@policy.test</strong> does not have access to this document: System Settings
+   stolen password works: False own: True
+FAIL takeover: plain runs initialize_system_settings_and_user (no data) -> 403 PermissionError User <strong>plain@policy.test</strong> does not have access to this document: System Settings
+   stolen password works: False own: True
+FAIL takeover: plain runs initialize_system_settings_and_user (full) -> 403 PermissionError User <strong>plain@policy.test</strong> does not have access to this document: System Settings
+   stolen password works: False own: True
+FAIL takeover: sysadmin runs setup_complete (no country) -> 500 AttributeError AttributeError: 'NoneType' object has no attribute 'replace'
+   stolen password works: False own: True
+FAIL takeover: sysadmin runs setup_complete (full) -> 403 PermissionError User <strong>sysadmin@policy.test</strong> does not have access to this document: System Settings
+   stolen password works: False own: True
+FAIL takeover: sysadmin runs initialize_system_settings_and_user (no data) -> 403 PermissionError User <strong>sysadmin@policy.test</strong> does not have access to this document: System Settings
+   stolen password works: False own: True
+FAIL takeover: sysadmin runs initialize_system_settings_and_user (full) -> 403 PermissionError User <strong>sysadmin@policy.test</strong> does not have access to this document: System Settings
+   stolen password works: False own: True
+setup complete: 0 companies: []
+settings: Active pending by None rows 0 active: { "chart_authority_roles": [  "2B Chief Accountant",  "2B Chief Financial Officer",  "System Manager" ], "stock_operations": []}

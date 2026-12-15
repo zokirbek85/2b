@@ -1,0 +1,12 @@
+permlevel of 'All' rows: (('Expense Claim', 1, 1, 0), ('Leave Application', 1, 1, 0), ('Sales Invoice', 1, 1, 0)) (('Expense Claim', 1, 1), ('Leave Application', 1, 1), ('POS Invoice', 1, 1), ('Request for Quotation', 1, 1), ('Sales Invoice', 1, 1))
+sysadmin ['Version', 'Communication', 'File', 'Notification Log', 'Contact', 'Address']
+coadmin ['Communication', 'File', 'Notification Log', 'TwoB Approval Log', 'TwoB Approval Request', 'Contact', 'Address']
+chief ['Version', 'Communication', 'File', 'Notification Log', 'TwoB Approval Log', 'TwoB Approval Request', 'Contact', 'Address']
+cfo ['Version', 'Communication', 'File', 'Notification Log', 'TwoB Approval Log', 'TwoB Approval Request', 'Contact', 'Address']
+accountant ['Communication', 'File', 'Notification Log', 'TwoB Approval Log', 'TwoB Approval Request', 'Contact', 'Address']
+auditor ['Version', 'Communication', 'File', 'Notification Log', 'TwoB Approval Log', 'TwoB Approval Request', 'Contact', 'Address']
+hrs ['Communication', 'File', 'Notification Log', 'Contact', 'Address']
+ws ['Communication', 'File', 'Notification Log', 'TwoB Approval Log', 'TwoB Approval Request', 'Contact', 'Address']
+2B roles with no company limit (enabled users): (('2B System Administrator', 6),)
+companies and active rules: (('2B Test Co', 45), ('2B Second Co', 1), ('A2 NAS Test Co', 0))
+System Manager holders: (('Administrator',), ('dev.admin@example.com',))

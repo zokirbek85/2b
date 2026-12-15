@@ -1,0 +1,25 @@
+OK   A. first-time wizard, Administrator names EXISTING user sysadmin2 + password -> {'status': 'ok'}
+   session is now: sysadmin2@policy.test  stolen works: True  own works: False
+setup complete: 1 [{'name': '2B Test Co'}]
+     log: Administrator Session | Administrator | ip=172.23.0.1
+     log: Administrator Action | Global Search Settings | on_update (web)
+     log: Administrator Action | Prof | on_update (web)
+     log: Administrator Action | Master | on_update (web)
+     log: Administrator Action | Miss | on_update (web)
+     log: Administrator Action | Madam | on_update (web)
+[('frappe', 1, 1), ('erpnext', 1, 1), ('hrms', 1, 0), ('twob_core', 0, 0), ('twob_uz', 1, 0)]
+OK   B0. wizard again when complete -> {'status': 'ok'}
+   stolen works: False
+OK   B1. Administrator reopens setup over REST (Installed Applications) -> saved
+OK   B1b. ... child row set_value -> saved
+[('frappe', 0), ('erpnext', 1), ('hrms', 1), ('twob_core', 0), ('twob_uz', 1)]
+OK   B2. wizard again, existing administrator + password -> {'status': 'ok'}
+   session is now: sysadmin@policy.test  stolen works: True  own works: False
+     log: Administrator Session | Administrator | ip=172.23.0.1
+     log: Administrator Action | Global Search Settings | on_update (web)
+     log: Administrator Action | Prof | on_update (web)
+     log: Administrator Action | Master | on_update (web)
+     log: Administrator Action | Miss | on_update (web)
+     log: Administrator Action | Madam | on_update (web)
+     log: Administrator Action | Mrs | on_update (web)
+     log: Administrator Action | Dr | on_update (web)

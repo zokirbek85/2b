@@ -1,0 +1,8 @@
+OK   Client Script on approval form -> probe-cs
+=== Administrator's own mail server, 'forgot password' of the CFO (business user)
+OK   Administrator sets outgoing account -> probe
+OK   anyone: forgot password for cfo -> None
+link seen by the mail server owner: True
+Email Queue rows readable by Administrator: 1 link inside: False
+OK   set password with the link -> /desk
+SIGNED IN AS CFO: True

@@ -1,0 +1,15 @@
+[after wizard, before migrate] Active | list rows 0 | ACTIVE list 0 | changed by None
+approval rules on site: 0
+OK   staff posts Material Receipt -> ('MAT-STE-2026-00001', 'docstatus', 1, 'GL rows', 2, 'value', 10000000.0)
+OK   staff POSTS write-off (Material Issue), alone, no approval -> ('MAT-STE-2026-00002', 'docstatus', 1, 'GL rows', 2, 'value', 5000000.0)
+0
+[after migrate] Pending activation | list rows 10 | ACTIVE list 0 | changed by Administrator
+OK   staff POSTS write-off after migrate (pending) -> ('MAT-STE-2026-00003', 'docstatus', 1, 'GL rows', 2, 'value', 1000000.0)
+cel", "TBT Asset Value Adjustment cancel", "TBT Payroll Entry cancel", "TBT Salary Slip cancel", "TBT Salary Structure Assignment cancel", "TBT Additional Salary cancel"], "skipped_not_installed": []}
+OK   staff DRAFTS write-off, rules installed, list pending -> ('MAT-STE-2026-00004', 'docstatus', 0, 'GL rows', 0, 'value', 10000.0)
+FAIL staff POSTS write-off, rules installed -> 403 ApprovalRequiredError Stock Entry MAT-STE-2026-00005 requires approval under rule <strong>TBT Stock write-off</strong> before posting (approval status: <strong>Not requested</strong>).
+OK   activation by second person -> {'name': 'TwoB Security Settings', 'activation_status': 'Active'}
+[activated] Active | list rows 10 | ACTIVE list 10 | changed by None
+FAIL staff drafts write-off after activation -> 403 PermissionError Stock operation <strong>Material Issue</strong> is not permitted for your role.
+OK   staff drafts Material Receipt after activation -> ('MAT-STE-2026-00006', 'docstatus', 0, 'GL rows', 0, 'value', 10000.0)
+OK   Stock Reconciliation draft by staff -> MAT-RECO-2026-00001
