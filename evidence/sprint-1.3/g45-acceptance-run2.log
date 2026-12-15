@@ -1,0 +1,605 @@
+commit 9775c949ffebf0117ce68b99b4b71b07e26ebb15, uncommitted code files:        0
+Tue Dec 15 11:39:43 +05 2026
+== in-bench tests (g45-test.localhost)
+Starting test run with parameters: site=g45-test.localhost, app=twob_core, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 56 integration tests for twob_core
+
+twob_core.tests.test_security.TestAdministratorCannotApprove
+   [32m ✔ [0m test_administrator_cannot_activate_configuration
+   [32m ✔ [0m test_administrator_cannot_approve_from_background_job
+   [32m ✔ [0m test_administrator_cannot_approve_in_process
+   [32m ✔ [0m test_administrator_cannot_decide_access_changes
+
+twob_core.tests.test_security.TestAuditTrailTamperEvidence
+   [32m ✔ [0m test_chain_is_intact
+   [32m ✔ [0m test_chain_order_does_not_depend_on_the_clock
+   [32m ✔ [0m test_direct_sql_delete_is_detected
+   [32m ✔ [0m test_direct_sql_update_is_detected
+   [32m ✔ [0m test_log_cannot_be_edited_or_deleted_through_the_application
+
+twob_core.tests.test_db_audit.TestDbAuditMonitor
+   [32m ✔ [0m test_each_drift_is_reported
+   [32m ✔ [0m test_events_with_select_are_drift
+   [32m ✔ [0m test_hourly_job_is_registered
+   [32m ✔ [0m test_hourly_job_logs_drift
+   [32m ✔ [0m test_live_configuration_passes
+
+twob_core.tests.test_company_scope.TestAccessChangeLimits
+   [32m ✔ [0m test_background_job_has_the_same_limit
+   [32m ✔ [0m test_company_administrator_stays_inside_the_company
+   [32m ✔ [0m test_company_administrator_without_a_company_handles_nobody
+   [32m ✔ [0m test_old_request_with_a_standard_role_or_other_spelling_is_not_applied
+   [32m ✔ [0m test_role_profile_does_not_bring_roles
+
+twob_core.tests.test_company_scope.TestCompanyScope
+   [32m ✔ [0m test_a_sent_document_does_not_change_the_answer
+   [32m ✔ [0m test_company_names_with_special_characters
+   [32m ✔ [0m test_no_user_sees_an_audit_row_of_another_company
+       ▹  
+       ▹  G40 sweep: 40 limited users, readers {'TwoB Approval Log': 38, 'Version': 16}, foreign rows checked [('TwoB Approval Log', '2B Second Co', 976), ('TwoB Approval Log', '2B Second Co', 2022), ('TwoB Approval Log', '2B Test Co', 1110), ('TwoB Approval Log', 'A2 NAS Test Co', 1180), ('Version', '2B Second Co', 479), ('Version', '2B Second Co', 1108), ('Version', '2B Test Co', 491), ('Version', 'A2 NAS Test Co', 641)]
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/model/qb_query.py:163: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2024-01-01) deprecated for removal (from v17 onwards); note:
+       ▸   The 'limit_page_length' parameter is deprecated. Use 'limit' instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_own_rows_stay_visible_and_list_agrees_with_single_row_check
+   [32m ✔ [0m test_rows_about_deleted_and_unknown_documents_are_hidden
+   [32m ✔ [0m test_worker_list_and_background_export_keep_the_limit [31m (2.04s)[0m
+
+twob_core.tests.test_admin_policy.TestAdministratorBusinessBan
+   [32m ✔ [0m test_administrator_has_no_chart_of_accounts_authority
+   [32m ✔ [0m test_background_job_as_administrator_is_refused
+   [32m ✔ [0m test_every_business_document_type_is_refused
+   [32m ✔ [0m test_hooks_are_registered_for_every_doctype
+   [32m ✔ [0m test_named_user_job_still_posts
+   [32m ✔ [0m test_real_submit_cancel_and_change_are_refused_in_process
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/utils/redis_wrapper.py:53: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2026-11-20) deprecated for removal (from v17 onwards); note:
+       ▸   `frappe.cache()` is deprecated, use `frappe.cache` instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_refusal_is_recorded_after_rollback
+   [32m ✔ [0m test_system_posting_routines_are_exempt
+   [32m ✔ [0m test_technical_scheduler_documents_are_not_business
+
+twob_core.tests.test_admin_policy.TestEmergencyAccess
+   [32m ✔ [0m test_outside_a_window_administrator_writes_are_recorded
+   [32m ✔ [0m test_window_is_console_only
+   [32m ✔ [0m test_window_needs_operator_reason_and_ticket
+   [32m ✔ [0m test_window_records_everything_and_bypasses_nothing
+       ▹  EMG-20261215113953-e35e97
+       ▹  EMG-20261215113953-e35e97 closed
+
+twob_core.tests.test_credentials.TestCredentials
+   [32m ✔ [0m test_background_job_is_refused
+   [32m ✔ [0m test_bootstrap_password_only_on_a_test_site
+   [32m ✔ [0m test_bootstrap_stops_when_two_system_administrators_exist
+   [32m ✔ [0m test_code_that_skips_permissions_or_validation_is_refused
+   [32m ✔ [0m test_emailed_login_link_is_refused_for_administrators
+   [32m ✔ [0m test_emergency_recovery
+       ▹  EMG-20261215113954-26b82f
+       ▹  EMG-20261215113954-26b82f closed
+   [32m ✔ [0m test_emergency_recovery_not_from_web_or_job
+       ▹  EMG-20261215113954-fea4d4
+       ▹  EMG-20261215113954-fea4d4 closed
+   [32m ✔ [0m test_recovery_rights_are_checked_again_when_approved
+   [32m ✔ [0m test_rename_and_merge_are_refused_everywhere
+   [32m ✔ [0m test_requester_cannot_approve_in_a_background_job
+   [32m ✔ [0m test_reset_link_is_never_handed_to_someone_else
+
+twob_core.tests.test_fault_injection.TestFaultInjectionIsInertWithoutAllowTests
+   [32m ✔ [0m test_armed_fault_fires_on_a_test_site
+   [32m ✔ [0m test_armed_fault_is_ignored_without_allow_tests
+   [32m ✔ [0m test_faults_cannot_be_armed_without_allow_tests
+
+twob_core.tests.test_bypass.TestServerSideBypass
+   [32m ✔ [0m test_background_job_cannot_post_governed_document
+   [32m ✔ [0m test_background_job_positive_control
+   [32m ✔ [0m test_direct_python_submit_by_privileged_user_is_blocked
+   [32m ✔ [0m test_ignore_permissions_and_administrator_do_not_bypass
+----------------------------------------------------------------------
+Ran 56 tests in 11.674s
+
+OK
+
+
+Starting test run with parameters: site=g45-test.localhost, app=twob_uz, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 95 integration tests for twob_uz
+
+twob_uz.tests.test_vat.TestVatCalculation
+   [32m ✔ [0m test_discount_reduces_the_base
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/utils/redis_wrapper.py:53: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2026-11-20) deprecated for removal (from v17 onwards); note:
+       ▸   `frappe.cache()` is deprecated, use `frappe.cache` instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_exclusive_and_inclusive_prices
+   [32m ✔ [0m test_foreign_currency
+   [32m ✔ [0m test_large_and_smallest_amounts
+   [32m ✔ [0m test_mixed_standard_zero_and_exempt_items
+   [32m ✔ [0m test_rounding_per_document_and_per_row
+
+twob_uz.tests.test_vat.TestVatGuard
+   [32m ✔ [0m test_a_company_without_setup_is_not_checked
+   [32m ✔ [0m test_a_correction_after_a_rate_change_uses_the_original_rate
+   [32m ✔ [0m test_a_forged_item_rate_is_rebuilt
+   [32m ✔ [0m test_a_taxable_item_without_a_vat_row_is_refused
+   [32m ✔ [0m test_amounts_cannot_be_entered_by_hand
+   [32m ✔ [0m test_no_rate_for_the_date_is_an_error_not_a_guess
+   [32m ✔ [0m test_purchase_uses_the_suppliers_invoice_date
+   [32m ✔ [0m test_wrong_rates_and_accounts_are_refused
+
+twob_uz.tests.test_vat.TestVatRate
+   [32m ✔ [0m test_a_draft_rate_is_not_in_force
+   [32m ✔ [0m test_parameters_are_checked
+   [32m ✔ [0m test_rate_follows_the_date_inclusive_on_both_ends
+   [32m ✔ [0m test_the_seeded_rate_waits_for_a_person
+
+twob_uz.tests.test_vat.TestVatSetup
+   [32m ✔ [0m test_a_changed_template_stops_the_installation
+   [32m ✔ [0m test_a_new_rate_adds_templates_and_keeps_the_old_ones
+   [32m ✔ [0m test_accounts_are_checked_and_locked
+   [32m ✔ [0m test_activation_creates_the_templates_and_repeating_changes_nothing
+   [32m ✔ [0m test_disabling_and_enabling_the_setup
+   [32m ✔ [0m test_nothing_is_created_without_a_rate_or_when_a_step_fails
+   [32m ✔ [0m test_outdated_20_percent_templates_are_disabled_for_a_new_company
+   [32m ✔ [0m test_renaming_an_account_keeps_the_checks
+
+twob_uz.tests.test_frameworks.TestAssignmentRules
+   [32m ✔ [0m test_default_finance_book_cannot_be_a_parallel_book
+   [32m ✔ [0m test_finance_book_requirements
+   [32m ✔ [0m test_one_finance_book_never_serves_two_frameworks
+   [32m ✔ [0m test_same_framework_cannot_be_primary_and_parallel
+
+twob_uz.tests.test_frameworks.TestDualControlIntegration
+   [32m ✔ [0m test_administrator_cannot_activate
+   [32m ✔ [0m test_failure_while_logging_the_activation_leaves_the_draft_pending
+   [32m ✔ [0m test_only_registered_document_types_are_dual_controlled
+
+twob_uz.tests.test_frameworks.TestLockAndSource
+   [32m ✔ [0m test_activated_record_is_locked_except_end_date_and_enabled
+   [32m ✔ [0m test_circular_continuation_is_refused
+   [32m ✔ [0m test_draft_changes_are_not_in_force_until_activated
+   [32m ✔ [0m test_framework_in_use_cannot_be_disabled_or_deleted
+   [32m ✔ [0m test_nothing_is_activated_on_a_pending_framework
+   [32m ✔ [0m test_records_cannot_be_deleted
+   [32m ✔ [0m test_rule_parameters_must_be_a_json_object
+   [32m ✔ [0m test_unverified_source_cannot_be_activated
+
+twob_uz.tests.test_frameworks.TestPeriods
+   [32m ✔ [0m test_disabled_record_frees_the_period_and_cannot_return_over_a_new_one
+   [32m ✔ [0m test_end_date_before_start_is_refused
+   [32m ✔ [0m test_extending_the_end_date_into_the_next_period_is_refused
+   [32m ✔ [0m test_overlap_is_inclusive_on_both_ends
+   [32m ✔ [0m test_rule_versions_overlap_by_subject_or_standard
+   [32m ✔ [0m test_second_primary_framework_in_the_same_period_is_refused
+   [32m ✔ [0m test_two_overlapping_drafts_cannot_both_be_activated
+
+twob_uz.tests.test_frameworks.TestResolver
+   [32m ✔ [0m test_it_never_guesses
+   [32m ✔ [0m test_later_nfrs_version_takes_over_one_subject_only
+   [32m ✔ [0m test_parallel_framework_has_its_own_book_and_no_nas_fallback
+   [32m ✔ [0m test_subject_not_yet_replaced_continues_under_nas
+   [32m ✔ [0m test_transition_from_nas_to_nfrs_on_the_exact_day
+   [32m ✔ [0m test_two_records_in_force_through_direct_sql_are_refused_not_chosen
+
+twob_uz.tests.test_frameworks.TestSeedAndTranslations
+   [32m ✔ [0m test_every_label_and_message_is_translated
+   [32m ✔ [0m test_seed_is_idempotent_and_rule_versions_wait_for_a_person
+   [32m ✔ [0m test_seeded_rule_versions_cannot_be_activated_before_the_official_text_is_checked
+
+twob_uz.tests.test_charts.TestAccounts
+   [32m ✔ [0m test_a_chart_account_may_be_disabled_and_enabled [31m (4.55s)[0m
+   [32m ✔ [0m test_a_chart_account_may_be_divided [31m (4.51s)[0m
+   [32m ✔ [0m test_chart_accounts_do_not_change [31m (4.56s)[0m
+   [32m ✔ [0m test_other_companies_keep_the_erpnext_rules [31m (4.59s)[0m
+   [32m ✔ [0m test_renaming_paths_that_skip_validation [31m (6.34s)[0m
+   [32m ✔ [0m test_the_chart_is_not_copied_to_another_company [31m (4.83s)[0m
+   [32m ✔ [0m test_vat_setup_uses_accounts_of_the_chart [31m (4.8s)[0m
+   [32m ✔ [0m test_working_accounts [31m (4.95s)[0m
+
+twob_uz.tests.test_charts.TestInstallation
+   [32m ✔ [0m test_account_names_in_other_languages [31m (5.06s)[0m
+   [32m ✔ [0m test_chart_authority_is_needed
+   [32m ✔ [0m test_installation [31m (4.5s)[0m
+   [32m ✔ [0m test_nfrs_company_uses_the_nas_chart_until_nfrs_has_its_own [31m (4.24s)[0m
+   [32m ✔ [0m test_no_chart_without_a_framework_assignment
+   [32m ✔ [0m test_nothing_is_left_after_a_failure [31m (4.26s)[0m
+   [32m ✔ [0m test_posting_and_closing_on_the_installed_chart [31m (4.49s)[0m
+   [32m ✔ [0m test_refused_for_a_company_with_entries
+   [32m ✔ [0m test_refused_for_another_company_currency
+   [32m ✔ [0m test_refused_when_another_version_is_in_force_on_the_start_date
+   [32m ✔ [0m test_refused_when_existing_accounts_are_in_use
+
+twob_uz.tests.test_charts.TestNewVersion
+   [32m ✔ [0m test_added_account_and_unchanged_history [31m (4.67s)[0m
+   [32m ✔ [0m test_code_with_another_meaning_is_refused [31m (4.35s)[0m
+   [32m ✔ [0m test_company_language_and_dates_are_locked [31m (4.36s)[0m
+   [32m ✔ [0m test_confirmed_wording_change_keeps_the_existing_name [31m (4.89s)[0m
+   [32m ✔ [0m test_dropped_account [31m (5.25s)[0m
+   [32m ✔ [0m test_dropped_account_with_working_accounts_is_refused [31m (4.8s)[0m
+
+twob_uz.tests.test_charts.TestOfficialChart
+   [32m ✔ [0m test_every_account_has_names_in_three_languages
+   [32m ✔ [0m test_known_accounts
+   [32m ✔ [0m test_size_and_structure
+   [32m ✔ [0m test_the_seeded_chart_waits_for_persons_and_nothing_is_assigned
+
+twob_uz.tests.test_charts.TestTemplate
+   [32m ✔ [0m test_a_chart_needs_its_verified_rule_version
+   [32m ✔ [0m test_a_draft_can_be_edited_and_only_the_active_state_counts
+   [32m ✔ [0m test_invalid_charts_are_refused
+   [32m ✔ [0m test_one_active_chart_per_rule_version_and_history_is_locked
+   [32m ✔ [0m test_rule_parameters_are_checked
+
+twob_uz.tests.test_uzs.TestUZSCurrency
+   [32m ✔ [0m test_currency_record
+   [32m ✔ [0m test_fmt_money
+
+twob_uz.tests.test_uzs.TestUzbekWords
+   [32m ✔ [0m test_cardinals
+   [32m ✔ [0m test_money_in_words_three_languages
+
+
+----------------------------------------------------------------------
+Ran 95 tests in 124.512s
+
+OK
+== API tests (g45-test.localhost)
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-8.3.4, pluggy-1.7.0 -- /Users/zokir/Documents/Projects/2B/.venv/bin/python
+rootdir: /Users/zokir/Documents/Projects/2B
+collecting ... collected 321 items
+
+tests/a6/test_a6_heartbeat.py::test_heartbeat_is_confirmed_by_the_vault_not_by_the_db SKIPPED [  0%]
+tests/a6/test_a6_heartbeat.py::test_events_change_is_detected_by_the_missing_heartbeat SKIPPED [  0%]
+tests/a6/test_a6_heartbeat.py::test_audit_switched_off_is_detected SKIPPED [  0%]
+tests/a6/test_a6_heartbeat.py::test_audit_redirected_to_another_file_is_detected SKIPPED [  1%]
+tests/a6/test_a6_heartbeat.py::test_checker_db_user_excluded_is_detected SKIPPED [  1%]
+tests/a6/test_a6_heartbeat.py::test_late_heartbeat_when_shipping_is_delayed SKIPPED [  1%]
+tests/a6/test_a6_heartbeat.py::test_issued_but_never_written_heartbeat_is_a_sequence_gap SKIPPED [  2%]
+tests/a6/test_a6_pipeline.py::test_vault_outage_is_queued_and_replayed_without_loss SKIPPED [  2%]
+tests/a6/test_a6_pipeline.py::test_rotation_closes_the_old_file_and_seals_it SKIPPED [  2%]
+tests/a6/test_a6_pipeline.py::test_replay_resends_everything_but_duplicates_are_only_counted SKIPPED [  3%]
+tests/a6/test_a6_pipeline.py::test_different_content_for_a_stored_offset_is_refused SKIPPED [  3%]
+tests/a6/test_a6_pipeline.py::test_missing_offsets_are_a_gap_until_filled SKIPPED [  3%]
+tests/a6/test_a6_pipeline.py::test_truncation_is_reported_and_later_lines_still_shipped SKIPPED [  4%]
+tests/a6/test_a6_pipeline.py::test_forged_heartbeat_lines_are_flagged SKIPPED [  4%]
+tests/a6/test_a6_vault.py::test_api_has_no_update_or_delete_and_certificates_are_bound_to_their_stream SKIPPED [  4%]
+tests/a6/test_a6_vault.py::test_networks_and_keys_are_separated SKIPPED  [  4%]
+tests/a6/test_a6_vault.py::test_vault_storage_is_append_only SKIPPED     [  5%]
+tests/a6/test_a6_vault.py::test_live_vault_verifies_against_the_external_signer SKIPPED [  5%]
+tests/a6/test_a6_vault.py::test_tampering_is_detected_at_every_level SKIPPED [  5%]
+tests/a6/test_a6_vault.py::test_retention_categories_hold_and_purge_on_a_copy SKIPPED [  6%]
+tests/a6/test_a6_vault.py::test_rewritten_application_chain_is_detected SKIPPED [  6%]
+tests/a6/test_a6_vault.py::test_restore_from_an_older_backup_then_replay_verifies_the_old_signatures SKIPPED [  6%]
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_pending_via_client_submit PASSED [  7%]
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_pending_with_forged_state PASSED [  7%]
+tests/c3/test_approval_invariant.py::test_accountant_cannot_submit_via_rest_docstatus PASSED [  7%]
+tests/c3/test_approval_invariant.py::test_integration_user_cannot_submit_pending PASSED [  8%]
+tests/c3/test_approval_invariant.py::test_accountant_cannot_approve PASSED [  8%]
+tests/c3/test_approval_invariant.py::test_draft_cannot_skip_approval_even_for_manager PASSED [  8%]
+tests/c3/test_approval_invariant.py::test_no_self_approval PASSED        [  9%]
+tests/c3/test_approval_invariant.py::test_manager_approval_posts PASSED  [  9%]
+tests/c3/test_approval_invariant.py::test_rejected_invoice_has_no_ledger_effect PASSED [  9%]
+tests/c3/test_approval_invariant.py::test_doctype_without_workflow_unaffected PASSED [  9%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-REST] PASSED [ 10%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-REST v2] PASSED [ 10%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-client.set_value] PASSED [ 10%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-client.save] PASSED [ 11%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-client.bulk_update] PASSED [ 11%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-Desk form] PASSED [ 11%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-Desk bulk edit] PASSED [ 12%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-change_password] PASSED [ 12%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-change_password v2] PASSED [ 12%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-REST] PASSED [ 13%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-REST v2] PASSED [ 13%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-client.set_value] PASSED [ 13%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-client.save] PASSED [ 14%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-client.bulk_update] PASSED [ 14%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-Desk form] PASSED [ 14%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-Desk bulk edit] PASSED [ 14%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-change_password] PASSED [ 15%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-change_password v2] PASSED [ 15%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-REST] PASSED [ 15%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-REST v2] PASSED [ 16%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-client.set_value] PASSED [ 16%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-client.save] PASSED [ 16%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-client.bulk_update] PASSED [ 17%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-Desk form] PASSED [ 17%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-Desk bulk edit] PASSED [ 17%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-change_password] PASSED [ 18%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-change_password v2] PASSED [ 18%]
+tests/policy/test_account_takeover.py::test_the_whole_attack_one_person_two_approvals PASSED [ 18%]
+tests/policy/test_account_takeover.py::test_passwords_of_business_approvers_are_protected_too[chief] PASSED [ 19%]
+tests/policy/test_account_takeover.py::test_passwords_of_business_approvers_are_protected_too[cfo] PASSED [ 19%]
+tests/policy/test_account_takeover.py::test_passwords_of_business_approvers_are_protected_too[director] PASSED [ 19%]
+tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[sysadmin-values0] PASSED [ 19%]
+tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[sysadmin-values1] PASSED [ 20%]
+tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values2] PASSED [ 20%]
+tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values3] PASSED [ 20%]
+tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values4] PASSED [ 21%]
+tests/policy/test_account_takeover.py::test_api_keys_for_another_administrator_are_refused PASSED [ 21%]
+tests/policy/test_account_takeover.py::test_accounts_are_not_renamed_or_merged PASSED [ 21%]
+tests/policy/test_account_takeover.py::test_nobody_works_under_another_name[/api/method/frappe.core.doctype.user.user.impersonate] PASSED [ 22%]
+tests/policy/test_account_takeover.py::test_nobody_works_under_another_name[/api/v2/method/User/impersonate] PASSED [ 22%]
+tests/policy/test_account_takeover.py::test_the_owner_changes_the_own_password PASSED [ 22%]
+tests/policy/test_account_takeover.py::test_the_user_card_stays_editable PASSED [ 23%]
+tests/policy/test_account_takeover.py::test_requester_cannot_approve_from_any_session_or_interface PASSED [ 23%]
+tests/policy/test_account_takeover.py::test_parallel_refusals_do_not_damage_the_audit_chain PASSED [ 23%]
+tests/policy/test_account_takeover.py::test_parallel_and_repeated_decisions PASSED [ 23%]
+tests/policy/test_account_takeover.py::test_password_of_the_creator_ends_with_the_first_role[2B System Administrator] PASSED [ 24%]
+tests/policy/test_account_takeover.py::test_password_of_the_creator_ends_with_the_first_role[2B Chief Accountant] PASSED [ 24%]
+tests/policy/test_account_takeover.py::test_administrator_role_for_an_existing_user_needs_a_new_password PASSED [ 24%]
+tests/policy/test_account_takeover.py::test_recovery_needs_two_other_persons_and_only_the_owner_gets_the_link PASSED [ 25%]
+tests/policy/test_account_takeover.py::test_without_mail_the_recovery_changes_nothing PASSED [ 25%]
+tests/policy/test_account_takeover.py::test_who_may_request_a_recovery PASSED [ 25%]
+tests/policy/test_account_takeover.py::test_company_administrator_does_not_recover_an_administrator_of_the_same_company PASSED [ 26%]
+tests/policy/test_account_takeover.py::test_attempt_without_any_right_is_logged PASSED [ 26%]
+tests/policy/test_account_takeover.py::test_parallel_recovery_requests_give_one_request PASSED [ 26%]
+tests/policy/test_account_takeover.py::test_forgotten_password_link PASSED [ 27%]
+tests/policy/test_admin_policy.py::test_administrator_cannot_submit_cancel_or_change_on_any_web_path PASSED [ 27%]
+tests/policy/test_admin_policy.py::test_administrator_cannot_request_approve_or_execute PASSED [ 27%]
+tests/policy/test_admin_policy.py::test_emergency_access_cannot_be_opened_over_the_web PASSED [ 28%]
+tests/policy/test_admin_policy.py::test_administrator_web_writes_are_recorded PASSED [ 28%]
+tests/policy/test_approvals.py::test_outgoing_payment_cannot_be_posted_without_approval_by_anyone PASSED [ 28%]
+tests/policy/test_approvals.py::test_outgoing_payment_approved_by_chief_is_posted PASSED [ 28%]
+tests/policy/test_approvals.py::test_incoming_payment_needs_no_approval PASSED [ 29%]
+tests/policy/test_approvals.py::test_large_payment_needs_two_levels_chief_then_cfo PASSED [ 29%]
+tests/policy/test_approvals.py::test_manual_journal_entry_requires_chief_accountant PASSED [ 29%]
+tests/policy/test_approvals.py::test_journal_entry_disguised_as_depreciation_is_still_manual PASSED [ 30%]
+tests/policy/test_approvals.py::test_purchase_invoice_below_threshold_posts_directly PASSED [ 30%]
+tests/policy/test_approvals.py::test_purchase_invoice_threshold_and_multilevel_separation_of_duties PASSED [ 30%]
+tests/policy/test_approvals.py::test_currency_specific_rule PASSED       [ 31%]
+tests/policy/test_approvals.py::test_rules_without_a_currency_are_not_silently_restricted PASSED [ 31%]
+tests/policy/test_approvals.py::test_business_unit_rule PASSED           [ 31%]
+tests/policy/test_approvals.py::test_policies_differ_per_legal_entity_and_approvers_are_company_scoped PASSED [ 32%]
+tests/policy/test_approvals.py::test_sales_invoice_exceptional_discount PASSED [ 32%]
+tests/policy/test_approvals.py::test_no_self_approval PASSED             [ 32%]
+tests/policy/test_approvals.py::test_owner_cannot_approve_even_if_someone_else_requested PASSED [ 33%]
+tests/policy/test_approvals.py::test_wrong_role_and_administrator_cannot_approve PASSED [ 33%]
+tests/policy/test_approvals.py::test_rejected_document_cannot_be_posted_or_rerequested PASSED [ 33%]
+tests/policy/test_approvals.py::test_rejected_document_is_permanently_blocked_and_corrected_as_new_document PASSED [ 33%]
+tests/policy/test_approvals.py::test_pending_document_cannot_be_posted PASSED [ 34%]
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[client.submit] PASSED [ 34%]
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[savedocs] PASSED [ 34%]
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[rest_put_docstatus] PASSED [ 35%]
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[insert_submitted] PASSED [ 35%]
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[insert_many_submitted] PASSED [ 35%]
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[bulk_submit] PASSED [ 36%]
+tests/policy/test_approvals.py::test_direct_submission_paths_cannot_bypass[client_save_docstatus] PASSED [ 36%]
+tests/policy/test_approvals.py::test_forged_approval_state_is_ignored PASSED [ 36%]
+tests/policy/test_approvals.py::test_engine_records_cannot_be_forged_or_altered PASSED [ 37%]
+tests/policy/test_approvals.py::test_material_change_after_approval_invalidates_and_restarts PASSED [ 37%]
+tests/policy/test_approvals.py::test_change_while_pending_restarts_approval_chain PASSED [ 37%]
+tests/policy/test_approvals.py::test_integration_user_follows_the_same_rules PASSED [ 38%]
+tests/policy/test_approvals.py::test_posted_financial_records_cannot_be_deleted_or_edited PASSED [ 38%]
+tests/policy/test_approvals.py::test_pending_dashboard_shows_only_decidable_requests PASSED [ 38%]
+tests/policy/test_approvals.py::test_requester_without_posting_right_cannot_request PASSED [ 38%]
+tests/policy/test_approvals.py::test_requester_rights_are_revalidated_at_posting_time PASSED [ 39%]
+tests/policy/test_cancellation.py::test_direct_cancel_is_blocked_for_everyone_including_administrator PASSED [ 39%]
+tests/policy/test_cancellation.py::test_posted_document_is_never_deleted PASSED [ 39%]
+tests/policy/test_cancellation.py::test_cancellation_reason_is_mandatory PASSED [ 40%]
+tests/policy/test_cancellation.py::test_cancellation_needs_cancel_right_to_request PASSED [ 40%]
+tests/policy/test_cancellation.py::test_approved_cancellation_posts_reversal_entries_with_full_audit_trail PASSED [ 40%]
+tests/policy/test_cancellation.py::test_large_cancellation_needs_chief_then_cfo PASSED [ 41%]
+tests/policy/test_cancellation.py::test_rejected_cancellation_is_permanently_blocked PASSED [ 41%]
+tests/policy/test_cancellation.py::test_closed_period_cancellation_needs_additional_authorization PASSED [ 41%]
+tests/policy/test_cancellation.py::test_stock_document_cancellation_needs_warehouse_manager_then_chief PASSED [ 42%]
+tests/policy/test_cancellation.py::test_changed_posted_document_invalidates_pending_cancellation PASSED [ 42%]
+tests/policy/test_chart.py::test_two_persons_install_the_chart_and_no_other_company_changes PASSED [ 42%]
+tests/policy/test_chart.py::test_chart_authority_of_one_person_is_required PASSED [ 42%]
+tests/policy/test_chart.py::test_other_roles_cannot_prepare[accountant] PASSED [ 43%]
+tests/policy/test_chart.py::test_other_roles_cannot_prepare[cfo] PASSED  [ 43%]
+tests/policy/test_chart.py::test_other_roles_cannot_prepare[director] PASSED [ 43%]
+tests/policy/test_chart.py::test_other_roles_cannot_prepare[auditor] PASSED [ 44%]
+tests/policy/test_chart.py::test_other_roles_cannot_prepare[sales] PASSED [ 44%]
+tests/policy/test_chart.py::test_other_roles_cannot_prepare[wm] PASSED   [ 44%]
+tests/policy/test_chart.py::test_other_roles_cannot_prepare[hrm] PASSED  [ 45%]
+tests/policy/test_chart.py::test_other_roles_cannot_prepare[api] PASSED  [ 45%]
+tests/policy/test_chart.py::test_company_isolation PASSED                [ 45%]
+tests/policy/test_chart.py::test_company_with_entries_is_refused PASSED  [ 46%]
+tests/policy/test_chart.py::test_activation_cannot_be_bypassed PASSED    [ 46%]
+tests/policy/test_chart.py::test_active_chart_and_its_accounts_are_protected PASSED [ 46%]
+tests/policy/test_chart.py::test_simultaneous_activation_installs_once PASSED [ 47%]
+tests/policy/test_chart.py::test_nothing_real_is_active_or_assigned PASSED [ 47%]
+tests/policy/test_chart.py::test_desk PASSED                             [ 47%]
+tests/policy/test_company_isolation.py::test_audit_rows_follow_the_company[auditor-2B Test Co-2B Second Co-TwoB Approval Log-log-reference_name-log_doc] PASSED [ 47%]
+tests/policy/test_company_isolation.py::test_audit_rows_follow_the_company[auditor-2B Test Co-2B Second Co-Version-version-docname-version_doc] PASSED [ 48%]
+tests/policy/test_company_isolation.py::test_audit_rows_follow_the_company[auditor_tb2-2B Second Co-2B Test Co-TwoB Approval Log-log-reference_name-log_doc] PASSED [ 48%]
+tests/policy/test_company_isolation.py::test_audit_rows_follow_the_company[auditor_tb2-2B Second Co-2B Test Co-Version-version-docname-version_doc] PASSED [ 48%]
+tests/policy/test_company_isolation.py::test_business_roles_see_only_their_own_log[accountant-2B Test Co-2B Second Co] PASSED [ 49%]
+tests/policy/test_company_isolation.py::test_business_roles_see_only_their_own_log[accountant_tb2-2B Second Co-2B Test Co] PASSED [ 49%]
+tests/policy/test_company_isolation.py::test_business_roles_see_only_their_own_log[director-2B Test Co-2B Second Co] PASSED [ 49%]
+tests/policy/test_company_isolation.py::test_business_roles_see_only_their_own_log[director_tb2-2B Second Co-2B Test Co] PASSED [ 50%]
+tests/policy/test_company_isolation.py::test_group_counts_and_dashboard_numbers_do_not_count_other_companies PASSED [ 50%]
+tests/policy/test_company_isolation.py::test_document_panel_still_shows_the_history_of_a_readable_document PASSED [ 50%]
+tests/policy/test_company_isolation.py::test_administrators_without_a_company_limit_still_see_every_change PASSED [ 51%]
+tests/policy/test_company_isolation.py::test_access_changes_and_user_permissions_follow_the_company PASSED [ 51%]
+tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[Accounts User] PASSED [ 51%]
+tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[Accounts Manager] PASSED [ 52%]
+tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[Stock Manager] PASSED [ 52%]
+tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[HR Manager] PASSED [ 52%]
+tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[System Manager] PASSED [ 52%]
+tests/policy/test_company_isolation.py::test_standard_roles_are_refused_for_a_user_without_2b_roles[system manager] PASSED [ 53%]
+tests/policy/test_company_isolation.py::test_2b_and_technical_roles_are_still_granted PASSED [ 53%]
+tests/policy/test_company_isolation.py::test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B system administrator] PASSED [ 53%]
+tests/policy/test_company_isolation.py::test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B SYSTEM ADMINISTRATOR] PASSED [ 54%]
+tests/policy/test_company_isolation.py::test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B Company administrator] PASSED [ 54%]
+tests/policy/test_company_isolation.py::test_spelling_of_a_role_does_not_avoid_the_administrator_check[2B System Administrator ] PASSED [ 54%]
+tests/policy/test_company_isolation.py::test_roles_cannot_be_written_next_to_the_user_document PASSED [ 55%]
+tests/policy/test_company_isolation.py::test_two_company_administrators_manage_their_own_company PASSED [ 55%]
+tests/policy/test_company_isolation.py::test_company_administrator_cannot_request_for_another_company PASSED [ 55%]
+tests/policy/test_company_isolation.py::test_warehouse_limits_must_belong_to_the_own_company PASSED [ 56%]
+tests/policy/test_company_isolation.py::test_company_administrator_cannot_decide_for_another_company PASSED [ 56%]
+tests/policy/test_company_isolation.py::test_the_limit_is_checked_again_when_the_change_is_approved PASSED [ 56%]
+tests/policy/test_company_isolation.py::test_self_request_is_refused_also_with_other_spelling PASSED [ 57%]
+tests/policy/test_company_isolation.py::test_system_administrators_work_across_companies PASSED [ 57%]
+tests/policy/test_company_isolation.py::test_unknown_values_are_refused PASSED [ 57%]
+tests/policy/test_framework_registry.py::test_assignment_is_in_force_only_after_a_second_person_activates_it PASSED [ 57%]
+tests/policy/test_framework_registry.py::test_rule_version_flow_and_parallel_ifrs_through_the_api PASSED [ 58%]
+tests/policy/test_framework_registry.py::test_other_roles_cannot_prepare_configuration[director] PASSED [ 58%]
+tests/policy/test_framework_registry.py::test_other_roles_cannot_prepare_configuration[cfo] PASSED [ 58%]
+tests/policy/test_framework_registry.py::test_other_roles_cannot_prepare_configuration[accountant] PASSED [ 59%]
+tests/policy/test_framework_registry.py::test_other_roles_cannot_prepare_configuration[procurement] PASSED [ 59%]
+tests/policy/test_framework_registry.py::test_other_roles_cannot_prepare_configuration[sales] PASSED [ 59%]
+tests/policy/test_framework_registry.py::test_other_roles_cannot_prepare_configuration[wm] PASSED [ 60%]
+tests/policy/test_framework_registry.py::test_other_roles_cannot_prepare_configuration[ws] PASSED [ 60%]
+tests/policy/test_framework_registry.py::test_other_roles_cannot_prepare_configuration[hrm] PASSED [ 60%]
+tests/policy/test_framework_registry.py::test_other_roles_cannot_prepare_configuration[auditor] PASSED [ 61%]
+tests/policy/test_framework_registry.py::test_other_roles_cannot_prepare_configuration[api] PASSED [ 61%]
+tests/policy/test_framework_registry.py::test_roles_without_read_right_get_no_context[sales] PASSED [ 61%]
+tests/policy/test_framework_registry.py::test_roles_without_read_right_get_no_context[ws] PASSED [ 61%]
+tests/policy/test_framework_registry.py::test_roles_without_read_right_get_no_context[hrm] PASSED [ 62%]
+tests/policy/test_framework_registry.py::test_roles_without_read_right_get_no_context[api] PASSED [ 62%]
+tests/policy/test_framework_registry.py::test_chief_accountant_prepares_and_another_person_activates PASSED [ 62%]
+tests/policy/test_framework_registry.py::test_chief_accountant_who_is_also_cfo_cannot_activate_own_draft PASSED [ 63%]
+tests/policy/test_framework_registry.py::test_chief_accountant_is_limited_to_own_company_and_cannot_delete PASSED [ 63%]
+tests/policy/test_framework_registry.py::test_chief_accountant_cannot_bypass_activation_on_any_path PASSED [ 63%]
+tests/policy/test_framework_registry.py::test_activation_fields_cannot_be_forged PASSED [ 64%]
+tests/policy/test_framework_registry.py::test_activated_record_cannot_be_rewritten_renamed_or_deleted PASSED [ 64%]
+tests/policy/test_framework_registry.py::test_end_date_change_is_a_new_draft_and_keeps_the_active_state PASSED [ 64%]
+tests/policy/test_framework_registry.py::test_company_isolation PASSED   [ 65%]
+tests/policy/test_framework_registry.py::test_unverified_source_is_refused_at_activation PASSED [ 65%]
+tests/policy/test_framework_registry.py::test_concurrent_activation_of_overlapping_drafts_leaves_one_active[assignment] PASSED [ 65%]
+tests/policy/test_framework_registry.py::test_concurrent_activation_of_overlapping_drafts_leaves_one_active[version] PASSED [ 66%]
+tests/policy/test_framework_registry.py::test_company_default_finance_book_cannot_be_the_parallel_book PASSED [ 66%]
+tests/policy/test_framework_registry.py::test_context_requires_a_date PASSED [ 66%]
+tests/policy/test_framework_registry.py::test_second_person_activates_in_the_browser PASSED [ 66%]
+tests/policy/test_matrix.py::test_2b_roles_exist PASSED                  [ 67%]
+tests/policy/test_matrix.py::test_matrix_in_force_equals_policy PASSED   [ 67%]
+tests/policy/test_matrix.py::test_users_with_2b_roles_cannot_hold_standard_roles PASSED [ 67%]
+tests/policy/test_matrix.py::test_every_test_user_holds_only_2b_roles PASSED [ 68%]
+tests/policy/test_matrix.py::test_auditor_is_read_only PASSED            [ 68%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[accountant-Journal Entry-True] PASSED [ 68%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[chief-Journal Entry-True] PASSED [ 69%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[cfo-Journal Entry-True] PASSED [ 69%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[director-Journal Entry-False] PASSED [ 69%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[sales-Journal Entry-False] PASSED [ 70%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[procurement-Journal Entry-False] PASSED [ 70%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[wm-Journal Entry-False] PASSED [ 70%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[ws-Journal Entry-False] PASSED [ 71%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[hrm-Journal Entry-False] PASSED [ 71%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[auditor-Journal Entry-False] PASSED [ 71%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[api-Journal Entry-False] PASSED [ 71%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[sysadmin-Journal Entry-False] PASSED [ 72%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[coadmin-Journal Entry-False] PASSED [ 72%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[accountant-Payment Entry-True] PASSED [ 72%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[api-Payment Entry-True] PASSED [ 73%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[sales-Payment Entry-False] PASSED [ 73%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[procurement-Payment Entry-False] PASSED [ 73%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[wm-Payment Entry-False] PASSED [ 74%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[director-Payment Entry-False] PASSED [ 74%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[procurement-Purchase Invoice-True] PASSED [ 74%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[sales-Purchase Invoice-False] PASSED [ 75%]
+tests/policy/test_matrix.py::test_create_rights_match_matrix[ws-Purchase Invoice-False] PASSED [ 75%]
+tests/policy/test_matrix.py::test_non_finance_roles_cannot_read_ledger[sysadmin] PASSED [ 75%]
+tests/policy/test_matrix.py::test_non_finance_roles_cannot_read_ledger[coadmin] PASSED [ 76%]
+tests/policy/test_matrix.py::test_non_finance_roles_cannot_read_ledger[hrm] PASSED [ 76%]
+tests/policy/test_matrix.py::test_non_finance_roles_cannot_read_ledger[sales] PASSED [ 76%]
+tests/policy/test_matrix.py::test_non_finance_roles_cannot_read_ledger[ws] PASSED [ 76%]
+tests/policy/test_matrix.py::test_rule_configuration_is_admin_only PASSED [ 77%]
+tests/policy/test_payroll.py::test_payroll_entry_needs_approval_and_creates_draft_slips_only PASSED [ 77%]
+tests/policy/test_payroll.py::test_full_payroll_to_ledger_after_post_payroll_approval PASSED [ 77%]
+tests/policy/test_payroll.py::test_salary_slip_cannot_be_posted_directly PASSED [ 78%]
+tests/policy/test_payroll.py::test_administrator_cannot_post_payroll PASSED [ 78%]
+tests/policy/test_payroll.py::test_recalculation_after_approval_request_invalidates_it PASSED [ 78%]
+tests/policy/test_payroll.py::test_payroll_permissions_are_separated PASSED [ 79%]
+tests/policy/test_payroll.py::test_payroll_cancellation_needs_approval PASSED [ 79%]
+tests/policy/test_payroll.py::test_frappe_hr_bulk_submission_is_refused_on_every_path PASSED [ 79%]
+tests/policy/test_payroll.py::test_atomic_posting_posts_every_slip_and_the_accrual_together PASSED [ 80%]
+tests/policy/test_payroll.py::test_accrual_failure_rolls_back_every_slip PASSED [ 80%]
+tests/policy/test_payroll_cancellation.py::test_approved_cancellation_reverses_the_whole_payroll_and_keeps_the_originals PASSED [ 80%]
+tests/policy/test_payroll_cancellation.py::test_slip_and_accrual_entry_of_a_posted_payroll_cannot_be_cancelled_alone PASSED [ 80%]
+tests/policy/test_payroll_cancellation.py::test_cancellation_failure_leaves_the_payroll_fully_posted[payroll_cancel.after_slip-second slip] PASSED [ 81%]
+tests/policy/test_payroll_cancellation.py::test_cancellation_failure_leaves_the_payroll_fully_posted[payroll_cancel.journal_on_cancel-payroll] PASSED [ 81%]
+tests/policy/test_payroll_cancellation.py::test_cancellation_failure_leaves_the_payroll_fully_posted[payroll_cancel.before_log-payroll] PASSED [ 81%]
+tests/policy/test_payroll_cancellation.py::test_manual_cancellation_uses_the_standard_cancel_under_the_approval PASSED [ 82%]
+tests/policy/test_payroll_cancellation.py::test_posting_and_cancelling_are_limited_to_the_company PASSED [ 82%]
+tests/policy/test_payroll_failures.py::test_fault_injection_is_refused_from_web_requests PASSED [ 82%]
+tests/policy/test_payroll_failures.py::test_negative_net_pay_on_one_slip_posts_nothing PASSED [ 83%]
+tests/policy/test_payroll_failures.py::test_slip_failure_mid_posting_rolls_back_the_slips_already_submitted PASSED [ 83%]
+tests/policy/test_payroll_failures.py::test_accrual_failure_after_ledger_rows_were_written_leaves_no_ledger_rows PASSED [ 83%]
+tests/policy/test_payroll_failures.py::test_failure_after_everything_was_posted_does_not_consume_the_approval PASSED [ 84%]
+tests/policy/test_payroll_failures.py::test_fault_on_another_payroll_does_not_affect_this_one PASSED [ 84%]
+tests/policy/test_payroll_failures.py::test_manual_posting_failure_keeps_the_approval_and_retry_posts_once PASSED [ 84%]
+tests/policy/test_payroll_scale.py::test_payroll_scale[n0] SKIPPED (...) [ 85%]
+tests/policy/test_security_controls.py::test_rule_change_takes_effect_only_after_a_second_person_activates_it PASSED [ 85%]
+tests/policy/test_security_controls.py::test_engine_owned_activation_fields_cannot_be_forged PASSED [ 85%]
+tests/policy/test_security_controls.py::test_active_rule_cannot_be_deleted PASSED [ 85%]
+tests/policy/test_security_controls.py::test_security_settings_change_needs_second_person PASSED [ 86%]
+tests/policy/test_security_controls.py::test_direct_role_and_user_permission_changes_are_refused_for_everyone PASSED [ 86%]
+tests/policy/test_security_controls.py::test_access_change_is_requested_and_approved_by_two_different_administrators PASSED [ 86%]
+tests/policy/test_security_controls.py::test_requester_target_and_self_cannot_decide PASSED [ 87%]
+tests/policy/test_security_controls.py::test_company_administrator_cannot_grant_administrator_roles PASSED [ 87%]
+tests/policy/test_security_controls.py::test_2b_users_get_no_standard_business_roles_but_technical_roles_are_allowed PASSED [ 87%]
+tests/policy/test_security_controls.py::test_rights_of_2b_roles_cannot_be_changed_at_runtime PASSED [ 88%]
+tests/policy/test_security_controls.py::test_administrator_web_sessions_are_logged_and_can_be_disabled PASSED [ 88%]
+tests/policy/test_security_controls.py::test_audit_trail_hash_chain_verifies PASSED [ 88%]
+tests/policy/test_security_controls.py::test_audit_log_is_immutable_through_the_api PASSED [ 89%]
+tests/policy/test_security_controls.py::test_direct_database_access_is_written_to_the_db_audit_log PASSED [ 89%]
+tests/policy/test_security_controls.py::test_application_db_user_changes_are_audited_but_selects_are_not PASSED [ 89%]
+tests/policy/test_security_controls.py::test_application_db_user_cannot_change_evade_or_read_the_audit PASSED [ 90%]
+tests/policy/test_security_controls.py::test_audit_plugin_cannot_be_uninstalled_even_by_root PASSED [ 90%]
+tests/policy/test_security_controls.py::test_db_audit_configuration_monitor_reports_no_drift PASSED [ 90%]
+tests/policy/test_stock_assets_accounts.py::test_warehouse_staff_posts_normal_receipt_and_perpetual_gl_is_created PASSED [ 90%]
+tests/policy/test_stock_assets_accounts.py::test_warehouse_staff_transfer_within_assigned_warehouses PASSED [ 91%]
+tests/policy/test_stock_assets_accounts.py::test_warehouse_staff_blocked_outside_assigned_warehouses PASSED [ 91%]
+tests/policy/test_stock_assets_accounts.py::test_warehouse_staff_blocked_from_write_off_operation PASSED [ 91%]
+tests/policy/test_stock_assets_accounts.py::test_warehouse_staff_has_no_gl_rights_and_cannot_cancel PASSED [ 92%]
+tests/policy/test_stock_assets_accounts.py::test_stock_write_off_requires_another_managers_approval PASSED [ 92%]
+tests/policy/test_stock_assets_accounts.py::test_inventory_difference_requires_warehouse_manager_then_chief PASSED [ 92%]
+tests/policy/test_stock_assets_accounts.py::test_asset_acquisition_requires_director_approval PASSED [ 93%]
+tests/policy/test_stock_assets_accounts.py::test_manager_can_initiate_but_not_touch_ledger PASSED [ 93%]
+tests/policy/test_stock_assets_accounts.py::test_asset_disposal_requires_approval_at_every_entry_point PASSED [ 93%]
+tests/policy/test_stock_assets_accounts.py::test_accountant_creates_and_edits_leaf_accounts PASSED [ 94%]
+tests/policy/test_stock_assets_accounts.py::test_structure_changes_need_chief_accountant PASSED [ 94%]
+tests/policy/test_stock_assets_accounts.py::test_used_account_cannot_be_deleted_or_deactivated_with_balance PASSED [ 94%]
+tests/policy/test_stock_assets_accounts.py::test_company_default_account_cannot_be_deactivated PASSED [ 95%]
+tests/policy/test_ui_approval_panel.py::test_request_and_approve_in_the_browser PASSED [ 95%]
+tests/policy/test_ui_approval_panel.py::test_reject_and_corrected_copy_in_the_browser PASSED [ 95%]
+tests/policy/test_vat.py::test_only_the_approved_roles_prepare_and_nobody_activates_alone PASSED [ 95%]
+tests/policy/test_vat.py::test_other_companies_are_out_of_reach PASSED   [ 96%]
+tests/policy/test_vat.py::test_configuration_in_force_is_locked_on_every_path PASSED [ 96%]
+tests/policy/test_vat.py::test_sale_and_purchase_post_vat_to_the_right_accounts PASSED [ 96%]
+tests/policy/test_vat.py::test_partial_credit_note_and_debit_note_reverse_their_share PASSED [ 97%]
+tests/policy/test_vat.py::test_credit_note_must_carry_the_vat_of_the_original PASSED [ 97%]
+tests/policy/test_vat.py::test_cancellation_needs_approval_and_the_correction_is_a_new_invoice PASSED [ 97%]
+tests/policy/test_vat.py::test_a_change_of_the_rate_never_touches_posted_invoices PASSED [ 98%]
+tests/policy/test_vat.py::test_wrong_vat_is_refused_on_every_path PASSED [ 98%]
+tests/policy/test_vat.py::test_vat_in_the_desk_form PASSED               [ 98%]
+tests/v5/test_uzs_api.py::test_in_words_per_language[uz] PASSED          [ 99%]
+tests/v5/test_uzs_api.py::test_in_words_per_language[ru] PASSED          [ 99%]
+tests/v5/test_uzs_api.py::test_in_words_per_language[en] PASSED          [ 99%]
+tests/v5/test_uzs_api.py::test_currency_symbol_not_lev PASSED            [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:16: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:45: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:49: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:53: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:57: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:61: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_heartbeat.py:73: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:23: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:50: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:64: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:74: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:88: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:101: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_pipeline.py:114: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:19: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:29: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:48: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:59: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:110: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:121: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:146: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/a6/test_a6_vault.py:170: set TWOB_A6=1 (A6 tests change the dev DB audit briefly)
+SKIPPED [1] tests/policy/test_payroll_scale.py:57: set TWOB_PERF_SLIPS to run the payroll measurement
+================= 298 passed, 23 skipped in 192.37s (0:03:12) ==================
+exit 0
+Tue Dec 15 11:45:14 +05 2026
+audit chain:
+{"ok": true, "entries": 5800, "problems": []}

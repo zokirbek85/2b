@@ -53,12 +53,23 @@ Earlier runs failed. Their logs are kept with the suffix `-FAILED`.
 
 - **The audit chain reported damage after parallel refused attempts (G48).** The order of the entries was a time taken before the lock. This was older than G45, but G45 logs every refusal, so an attacker could have caused false alarms on purpose. The order is now set under the lock and always moves forward. No old entry and no check was changed. Proof on the old code: `g45-chain-order-before-fix-FAILED.log`.
 - **Tests that depended on old data of the dev site**: test administrators left behind (the new bootstrap rule then refused a third one), users created with roles directly, and the hourly limit for reset links. The test setup was corrected; no rule was relaxed.
-- **One recovery test failed now and then.** Its search pattern cut off the first character of a link key that starts with `3`. Corrected after the two full runs; then 60 of 60 repetitions passed on dev. The link itself was always valid.
+- **One recovery test failed now and then.** Its search pattern cut off the first character of a link key that starts with `3`. Corrected after the first two full runs; then 60 of 60 repetitions passed on dev, and the acceptance runs below include the correction. The link itself was always valid.
 - **G47 and G49** are gaps of a new installation. They are registered, not changed.
+
+### Acceptance runs
+
+Requested by the Product Owner on 2026-12-15, after the last correction of a test. Commit `9775c94` (the code and tests are those of `62e04db`), a new site, no uncommitted code.
+
+| Check | Result | Evidence (`evidence/sprint-1.3/`) |
+|---|---|---|
+| Full regression, run 1 and run 2 | both green: 56 + 95 in the bench, 298 passed and 23 skipped over HTTP | `g45-acceptance-run1.log`, `g45-acceptance-run2.log` |
+| The 55 attack tests once more on their own | 55 passed | `g45-acceptance-attack-tests.log` |
+| Audit chain of the new site after each of the three | intact | end of each log |
+| Audit trail of `dev.localhost` before and after | identical (44,980 entries, same SHA-256) | `g45-acceptance-dev-audit-log.txt` |
 
 ## 4. Incident on the dev site
 
-The attack tests were first run against the **old** code on `dev.localhost`. The merge attack succeeded and Frappe rewrote the name of the test administrator `g45.admin@policy.test` to `sysadmin@policy.test` in existing log entries. `verify_chain` reports these entries as changed, as designed. The entries were **not** repaired: that would be a direct change of the audit trail and needs a decision of the Product Owner. The chain checks in the regression therefore fail on the dev site (`g45-dev-run-FAILED.log`: 2 tests in the bench and 19 over HTTP; one more failed on the hourly limit). The full regression was run on a separate new site.
+The attack tests were first run against the **old** code on `dev.localhost`. The merge attack succeeded and Frappe rewrote the name of the test administrator `g45.admin@policy.test` to `sysadmin@policy.test` in existing log entries. `verify_chain` reports these entries as changed, as designed. The entries were **not** repaired: the Product Owner decided on 2026-12-15 that the trail is neither changed nor restored by hand. The chain checks in the regression therefore fail on the dev site (`g45-dev-run-FAILED.log`: 2 tests in the bench and 19 over HTTP; one more failed on the hourly limit). The full regression was run on a separate new site.
 
 The attacks also changed the passwords of three test approvers and gave one test user the Auditor role; both were put back.
 

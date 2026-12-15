@@ -1,0 +1,67 @@
+commit 9775c949ffebf0117ce68b99b4b71b07e26ebb15
+Tue Dec 15 11:45:15 +05 2026
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-8.3.4, pluggy-1.7.0 -- /Users/zokir/Documents/Projects/2B/.venv/bin/python
+rootdir: /Users/zokir/Documents/Projects/2B
+collecting ... collected 55 items
+
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-REST] PASSED [  1%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-REST v2] PASSED [  3%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-client.set_value] PASSED [  5%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-client.save] PASSED [  7%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-client.bulk_update] PASSED [  9%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-Desk form] PASSED [ 10%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-Desk bulk edit] PASSED [ 12%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-change_password] PASSED [ 14%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-change_password v2] PASSED [ 16%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-REST] PASSED [ 18%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-REST v2] PASSED [ 20%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-client.set_value] PASSED [ 21%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-client.save] PASSED [ 23%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-client.bulk_update] PASSED [ 25%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-Desk form] PASSED [ 27%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-Desk bulk edit] PASSED [ 29%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-change_password] PASSED [ 30%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[coadmin-change_password v2] PASSED [ 32%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-REST] PASSED [ 34%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-REST v2] PASSED [ 36%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-client.set_value] PASSED [ 38%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-client.save] PASSED [ 40%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-client.bulk_update] PASSED [ 41%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-Desk form] PASSED [ 43%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-Desk bulk edit] PASSED [ 45%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-change_password] PASSED [ 47%]
+tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-change_password v2] PASSED [ 49%]
+tests/policy/test_account_takeover.py::test_the_whole_attack_one_person_two_approvals PASSED [ 50%]
+tests/policy/test_account_takeover.py::test_passwords_of_business_approvers_are_protected_too[chief] PASSED [ 52%]
+tests/policy/test_account_takeover.py::test_passwords_of_business_approvers_are_protected_too[cfo] PASSED [ 54%]
+tests/policy/test_account_takeover.py::test_passwords_of_business_approvers_are_protected_too[director] PASSED [ 56%]
+tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[sysadmin-values0] PASSED [ 58%]
+tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[sysadmin-values1] PASSED [ 60%]
+tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values2] PASSED [ 61%]
+tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values3] PASSED [ 63%]
+tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values4] PASSED [ 65%]
+tests/policy/test_account_takeover.py::test_api_keys_for_another_administrator_are_refused PASSED [ 67%]
+tests/policy/test_account_takeover.py::test_accounts_are_not_renamed_or_merged PASSED [ 69%]
+tests/policy/test_account_takeover.py::test_nobody_works_under_another_name[/api/method/frappe.core.doctype.user.user.impersonate] PASSED [ 70%]
+tests/policy/test_account_takeover.py::test_nobody_works_under_another_name[/api/v2/method/User/impersonate] PASSED [ 72%]
+tests/policy/test_account_takeover.py::test_the_owner_changes_the_own_password PASSED [ 74%]
+tests/policy/test_account_takeover.py::test_the_user_card_stays_editable PASSED [ 76%]
+tests/policy/test_account_takeover.py::test_requester_cannot_approve_from_any_session_or_interface PASSED [ 78%]
+tests/policy/test_account_takeover.py::test_parallel_refusals_do_not_damage_the_audit_chain PASSED [ 80%]
+tests/policy/test_account_takeover.py::test_parallel_and_repeated_decisions PASSED [ 81%]
+tests/policy/test_account_takeover.py::test_password_of_the_creator_ends_with_the_first_role[2B System Administrator] PASSED [ 83%]
+tests/policy/test_account_takeover.py::test_password_of_the_creator_ends_with_the_first_role[2B Chief Accountant] PASSED [ 85%]
+tests/policy/test_account_takeover.py::test_administrator_role_for_an_existing_user_needs_a_new_password PASSED [ 87%]
+tests/policy/test_account_takeover.py::test_recovery_needs_two_other_persons_and_only_the_owner_gets_the_link PASSED [ 89%]
+tests/policy/test_account_takeover.py::test_without_mail_the_recovery_changes_nothing PASSED [ 90%]
+tests/policy/test_account_takeover.py::test_who_may_request_a_recovery PASSED [ 92%]
+tests/policy/test_account_takeover.py::test_company_administrator_does_not_recover_an_administrator_of_the_same_company PASSED [ 94%]
+tests/policy/test_account_takeover.py::test_attempt_without_any_right_is_logged PASSED [ 96%]
+tests/policy/test_account_takeover.py::test_parallel_recovery_requests_give_one_request PASSED [ 98%]
+tests/policy/test_account_takeover.py::test_forgotten_password_link PASSED [100%]
+
+============================= 55 passed in 33.71s ==============================
+exit 0
+audit chain:
+{"ok": true, "entries": 6036, "problems": []}
