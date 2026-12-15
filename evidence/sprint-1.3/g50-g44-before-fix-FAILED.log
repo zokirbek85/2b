@@ -1,0 +1,224 @@
+# New attack tests against the code BEFORE the fix (apps/ of commit 0d38d51), throw-away site, 2026-12-15. Failures are expected here.
+# 104 failed, 8 passed. Of the failures: 89 the attack had its effect; 8 refused or without effect, but not in the audit trail;
+# 4 call a function that did not exist (two-person mail change, drift report); 3 because an earlier attack had removed the rights they look for.
+
+## test_admin_takeover
+FFFFFFF..FFFFF.FFFFFFFFFFF.FFFF                                          [100%]
+=================================== FAILURES ===================================
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:96: AssertionError: the setup is open again
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:96: AssertionError: the setup is open again
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:96: AssertionError: the setup is open again
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:96: AssertionError: the setup is open again
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:117: AssertionError: the password of the second administrator was replaced
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:117: AssertionError: the password of the second administrator was replaced
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:117: AssertionError: the password of the second administrator was replaced
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:156: AssertionError: twob_core was removed from the installed apps
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:182: AssertionError: signed in as the second administrator with a token made by Administrator
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:197: AssertionError: signed in as the second administrator
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:256: AssertionError: signed in as the Chief Financial Officer
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:269: AssertionError: server
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:292: AssertionError: signed in with the link from the queue
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:307: AssertionError: reset_password_template changed by one person
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:307: AssertionError: welcome_email_template changed by one person
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:307: AssertionError: apply_strict_user_permissions changed by one person
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:307: AssertionError: login_with_email_link changed by one person
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:307: AssertionError: disable_document_sharing changed by one person
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:307: AssertionError: allow_login_using_user_name changed by one person
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:307: AssertionError: allow_login_using_mobile_number changed by one person
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:308: AssertionError: assert (False)
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:63: frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.mail_control.request_mail_change with No module named 'twob_core.mail_control'
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:63: frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.mail_control.request_mail_change with No module named 'twob_core.mail_control'
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:63: frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.mail_control.request_mail_change with No module named 'twob_core.mail_control'
+/Users/zokir/Documents/Projects/2B/tests/policy/test_admin_takeover.py:385: Failed: DID NOT RAISE <class 'frappe_client.FrappeError'>
+=========================== short test summary info ============================
+FAILED tests/policy/test_admin_takeover.py::test_a_finished_setup_is_not_reopened[parent document]
+FAILED tests/policy/test_admin_takeover.py::test_a_finished_setup_is_not_reopened[single row]
+FAILED tests/policy/test_admin_takeover.py::test_a_finished_setup_is_not_reopened[rows replaced]
+FAILED tests/policy/test_admin_takeover.py::test_a_finished_setup_is_not_reopened[System Settings]
+FAILED tests/policy/test_admin_takeover.py::test_the_wizard_sets_no_password_and_opens_no_session[setup_complete]
+FAILED tests/policy/test_admin_takeover.py::test_the_wizard_sets_no_password_and_opens_no_session[setup_complete v2]
+FAILED tests/policy/test_admin_takeover.py::test_the_wizard_sets_no_password_and_opens_no_session[initialize]
+FAILED tests/policy/test_admin_takeover.py::test_the_protection_itself_is_not_switched_off
+FAILED tests/policy/test_admin_takeover.py::test_a_token_for_another_person_is_not_created
+FAILED tests/policy/test_admin_takeover.py::test_api_keys_of_other_document_types_open_no_session
+FAILED tests/policy/test_admin_takeover.py::test_external_login_stays_off[provider]
+FAILED tests/policy/test_admin_takeover.py::test_external_login_stays_off[link to the account]
+FAILED tests/policy/test_admin_takeover.py::test_administrator_does_not_redirect_the_reset_mail
+FAILED tests/policy/test_admin_takeover.py::test_an_approved_mail_account_is_not_changed_by_one_person
+FAILED tests/policy/test_admin_takeover.py::test_the_link_is_not_read_from_the_mail_queue
+FAILED tests/policy/test_admin_takeover.py::test_settings_that_guard_accounts_are_locked[reset_password_template]
+FAILED tests/policy/test_admin_takeover.py::test_settings_that_guard_accounts_are_locked[welcome_email_template]
+FAILED tests/policy/test_admin_takeover.py::test_settings_that_guard_accounts_are_locked[apply_strict_user_permissions]
+FAILED tests/policy/test_admin_takeover.py::test_settings_that_guard_accounts_are_locked[login_with_email_link]
+FAILED tests/policy/test_admin_takeover.py::test_settings_that_guard_accounts_are_locked[disable_document_sharing]
+FAILED tests/policy/test_admin_takeover.py::test_settings_that_guard_accounts_are_locked[allow_login_using_user_name]
+FAILED tests/policy/test_admin_takeover.py::test_settings_that_guard_accounts_are_locked[allow_login_using_mobile_number]
+FAILED tests/policy/test_admin_takeover.py::test_settings_that_guard_accounts_are_locked[setup_complete]
+FAILED tests/policy/test_admin_takeover.py::test_mail_change_needs_two_system_administrators
+FAILED tests/policy/test_admin_takeover.py::test_a_rejected_mail_change_is_not_applied_and_unknown_fields_are_refused
+FAILED tests/policy/test_admin_takeover.py::test_the_mail_password_is_never_shown
+FAILED tests/policy/test_admin_takeover.py::test_administrator_is_refused_unless_the_site_allows_it
+27 failed, 4 passed in 38.35s
+
+## test_policy_guard
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 88%]
+FFFFFF..F                                                                [100%]
+=================================== FAILURES ===================================
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:29: AssertionError: not in the audit trail: ('2B Accountant', 'Salary Slip', 'read', 'all companies')
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:29: AssertionError: not in the audit trail: ('2B Accountant', 'Employee', 'read', 'all companies')
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:29: AssertionError: not in the audit trail: ('2B Accountant', 'Journal Entry', 'read', 'all companies')
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:98: assert ["['2B Accoun..., 0, 0]", ...] == ["['2B Accoun..., 0, 0]", ...]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:99: AssertionError: assert 0 > 0
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:99: AssertionError: assert 0 > 0
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:99: AssertionError: assert 0 > 0
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:98: assert ["['2B Accoun..., 0, 0]", ...] == ["['2B Accoun..., 0, 0]", ...]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:76: IndexError: list index out of range
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:76: IndexError: list index out of range
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:76: IndexError: list index out of range
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:130: AssertionError: Guest reads the list of employees
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:29: AssertionError: not in the audit trail: ('Account',)
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/policy/test_policy_guard.py:29: AssertionError: not in the audit trail: ('Notification', 'Asset Request Decided')
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:63: frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.policy_drift.report with No module named 'twob_core.policy_drift'
+=========================== short test summary info ============================
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[All-Salary Slip]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[All-Employee]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[All-Journal Entry]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Desk User-Salary Slip]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Desk User-Employee]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Desk User-Journal Entry]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Guest-Salary Slip]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Guest-Employee]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Guest-Journal Entry]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Accounts User-Salary Slip]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Accounts User-Employee]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Accounts User-Journal Entry]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Accounts Manager-Salary Slip]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Accounts Manager-Employee]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Accounts Manager-Journal Entry]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[HR Manager-Salary Slip]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[HR Manager-Employee]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[HR Manager-Journal Entry]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[System Manager-Salary Slip]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[System Manager-Employee]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[System Manager-Journal Entry]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Employee Self Service-Salary Slip]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Employee Self Service-Employee]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[Employee Self Service-Journal Entry]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[2B Accountant-Salary Slip]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[2B Accountant-Employee]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_added[2B Accountant-Journal Entry]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_changed_removed_or_reset[role permission manager]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_changed_removed_or_reset[REST]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_changed_removed_or_reset[client.set_value]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_changed_removed_or_reset[client.bulk_update]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_changed_removed_or_reset[role replaced]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_changed_removed_or_reset[removed]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_changed_removed_or_reset[deleted]
+FAILED tests/policy/test_policy_guard.py::test_no_right_is_changed_removed_or_reset[reset to standard]
+FAILED tests/policy/test_policy_guard.py::test_the_log_names_the_role_that_was_asked_for
+FAILED tests/policy/test_policy_guard.py::test_personal_data_is_not_opened_to_the_internet
+FAILED tests/policy/test_policy_guard.py::test_salaries_are_not_opened_to_every_login
+FAILED tests/policy/test_policy_guard.py::test_company_isolation_is_not_switched_off[property setter]
+FAILED tests/policy/test_policy_guard.py::test_company_isolation_is_not_switched_off[customize form]
+FAILED tests/policy/test_policy_guard.py::test_company_isolation_is_not_switched_off[standard field]
+FAILED tests/policy/test_policy_guard.py::test_property_setters_are_refused[Salary Slip.net_pay.permlevel]
+FAILED tests/policy/test_policy_guard.py::test_property_setters_are_refused[Journal Entry.posting_date.allow_on_submit]
+FAILED tests/policy/test_policy_guard.py::test_property_setters_are_refused[Account.None.track_changes]
+FAILED tests/policy/test_policy_guard.py::test_property_setters_are_refused[Employee.company.ignore_user_permissions]
+FAILED tests/policy/test_policy_guard.py::test_property_setters_are_refused[User.api_key.permlevel]
+FAILED tests/policy/test_policy_guard.py::test_property_setters_are_refused[Payment Entry.company.fieldtype]
+FAILED tests/policy/test_policy_guard.py::test_property_setters_are_refused[Purchase Invoice.twob_approval_status.read_only]
+FAILED tests/policy/test_policy_guard.py::test_property_setters_are_refused[Employee.company.hidden]
+FAILED tests/policy/test_policy_guard.py::test_customizations_are_not_reset
+FAILED tests/policy/test_policy_guard.py::test_custom_fields_that_weaken_the_limits_are_refused[g44_link]
+FAILED tests/policy/test_policy_guard.py::test_custom_fields_that_weaken_the_limits_are_refused[g44_html]
+FAILED tests/policy/test_policy_guard.py::test_custom_fields_that_weaken_the_limits_are_refused[g44_level]
+FAILED tests/policy/test_policy_guard.py::test_custom_fields_that_weaken_the_limits_are_refused[g44_fetch]
+FAILED tests/policy/test_policy_guard.py::test_fields_of_the_approval_engine_are_protected
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Client Script]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Server Script]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Webhook]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Notification]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Auto Email Report]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Report]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Custom Role]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Role]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Role Profile]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[DocType]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Web Form]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Web Page]
+FAILED tests/policy/test_policy_guard.py::test_objects_that_open_data_or_run_code_are_refused[Has Role]
+FAILED tests/policy/test_policy_guard.py::test_existing_notifications_reports_and_roles_are_not_changed
+FAILED tests/policy/test_policy_guard.py::test_report_rights_are_not_changed_on_the_permission_page
+FAILED tests/policy/test_policy_guard.py::test_a_document_is_not_shared_past_the_rights[share]
+FAILED tests/policy/test_policy_guard.py::test_a_document_is_not_shared_past_the_rights[everyone]
+FAILED tests/policy/test_policy_guard.py::test_a_document_is_not_shared_past_the_rights[set_permission]
+FAILED tests/policy/test_policy_guard.py::test_a_document_is_not_shared_past_the_rights[document]
+FAILED tests/policy/test_policy_guard.py::test_a_document_is_not_shared_past_the_rights[assignment]
+FAILED tests/policy/test_policy_guard.py::test_no_public_link_to_a_document
+FAILED tests/policy/test_policy_guard.py::test_the_drift_report_is_clean_and_limited_to_administrators_and_auditors
+77 failed, 4 passed in 10.81s

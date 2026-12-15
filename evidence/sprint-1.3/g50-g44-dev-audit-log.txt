@@ -1,0 +1,10 @@
+# Historic entries of the dev audit log before and after G50/G44, 2026-12-15. The chain was already damaged before (known since G45) and was not repaired.
+## before
+entries up to APL-2026-052544 : 44980 | sha256 e3dd25b03e6af293e02f1910d79244fc7979e80e0f73800bbedc556647081cb0
+last entry now APL-2026-052544 | chain ok False | problems listed 18 | first [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}]
+## after migrate
+entries up to APL-2026-052544 : 44980 | sha256 e3dd25b03e6af293e02f1910d79244fc7979e80e0f73800bbedc556647081cb0
+last entry now APL-2026-052546 | chain ok False | problems listed 18 | first [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}]
+## rights on dev.localhost, compared row by row with a copy taken just before migrate
+Only added: read rights on the new document type TwoB Mail Change (2B Auditor, 2B System Administrator, System Manager). Has Role, Property Setter: same content.
+Singles: only the time stamps that every migrate renews. Drift report: no findings; two notes (Administrator web access allowed; dev.admin@example.com holds System Manager).

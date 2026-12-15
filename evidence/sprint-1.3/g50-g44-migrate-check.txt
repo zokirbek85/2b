@@ -1,0 +1,45 @@
+# Does the policy survive migrate? Throw-away site, 2026-12-15
+
+## 1 start
+Guest rights on Employee: [] | 2B Accountant delete on Journal Entry: 0 | isolation off on Payment Entry.company: 0
+drift findings: []
+ log APL-2026-000061 Policy Applied | permission policy 1.6: role 2B System Administrator, document type TwoB VAT Setup, given: create delete print read report write, removed: -; company: all companies
+ log APL-2026-000060 Policy Applied | permission policy 1.6: role 2B Director, document type TwoB VAT Setup, given: print read report, removed: -; company: all companies
+ log APL-2026-000059 Policy Applied | permission policy 1.6: role 2B Company Administrator, document type TwoB VAT Setup, given: create print read report write, removed: -; company: all companies
+checksum of all rights c8c65f4b32cf28f31a673179b3db0acc
+
+## 2 after migrate on an untouched site (checksum must be equal)
+migrate exit 0
+Guest rights on Employee: [] | 2B Accountant delete on Journal Entry: 0 | isolation off on Payment Entry.company: 0
+drift findings: []
+ log APL-2026-000061 Policy Applied | permission policy 1.6: role 2B System Administrator, document type TwoB VAT Setup, given: create delete print read report write, removed: -; company: all companies
+ log APL-2026-000060 Policy Applied | permission policy 1.6: role 2B Director, document type TwoB VAT Setup, given: print read report, removed: -; company: all companies
+ log APL-2026-000059 Policy Applied | permission policy 1.6: role 2B Company Administrator, document type TwoB VAT Setup, given: create print read report write, removed: -; company: all companies
+checksum of all rights c8c65f4b32cf28f31a673179b3db0acc
+
+## 3 rights changed past the application, directly in the database: Guest reads Employee; 2B Accountant deletes journal entries
+Guest rights on Employee: [{'role': 'Guest', 'read': 1}] | 2B Accountant delete on Journal Entry: 1 | isolation off on Payment Entry.company: 0
+drift findings: [{"kind": "right", "document_type": "Employee", "role": "Guest", "level": 0, "company": "all companies", "detail": "more than reviewed: export read; less: -"}, {"kind": "right", "document_type": "Journal Entry", "role": "2B Accountant", "level": 0, "company": "all companies", "detail": "more than reviewed: delete; less: -"}]
+ log APL-2026-000061 Policy Applied | permission policy 1.6: role 2B System Administrator, document type TwoB VAT Setup, given: create delete print read report write, removed: -; company: all companies
+ log APL-2026-000060 Policy Applied | permission policy 1.6: role 2B Director, document type TwoB VAT Setup, given: print read report, removed: -; company: all companies
+ log APL-2026-000059 Policy Applied | permission policy 1.6: role 2B Company Administrator, document type TwoB VAT Setup, given: create print read report write, removed: -; company: all companies
+checksum of all rights 2bee7d80514e8ae00701aa32d8c64d84
+
+## 4 after migrate: the 2B role is restored and logged; the Guest right is reported, not removed
+migrate exit 0
+Guest rights on Employee: [{'role': 'Guest', 'read': 1}] | 2B Accountant delete on Journal Entry: 0 | isolation off on Payment Entry.company: 0
+drift findings: [{"kind": "right", "document_type": "Employee", "role": "Guest", "level": 0, "company": "all companies", "detail": "more than reviewed: export read; less: -"}]
+ log APL-2026-001264 Policy Drift | [c4b49aa91c56] 1 differences from the reviewed policy; company: all companies; right: Employee, role Guest: more than reviewed: export read; less: -
+ log APL-2026-001263 Policy Applied | permission policy 1.6: role 2B Accountant, document type Journal Entry, given: -, removed: delete; company: all companies
+ log APL-2026-000061 Policy Applied | permission policy 1.6: role 2B System Administrator, document type TwoB VAT Setup, given: create delete print read report write, removed: -; company: all companies
+checksum of all rights a2ae2d5efb8e23fb0bf230b27bf4b997
+
+## 5 attacks over HTTP after migrate, on a clean snapshot that was migrated
+migrate exit 0
+39 passed, 42 deselected in 25.98s
+Guest rights on Employee: [] | 2B Accountant delete on Journal Entry: 0 | isolation off on Payment Entry.company: 0
+drift findings: []
+ log APL-2026-000061 Policy Applied | permission policy 1.6: role 2B System Administrator, document type TwoB VAT Setup, given: create delete print read report write, removed: -; company: all companies
+ log APL-2026-000060 Policy Applied | permission policy 1.6: role 2B Director, document type TwoB VAT Setup, given: print read report, removed: -; company: all companies
+ log APL-2026-000059 Policy Applied | permission policy 1.6: role 2B Company Administrator, document type TwoB VAT Setup, given: create print read report write, removed: -; company: all companies
+checksum of all rights c8c65f4b32cf28f31a673179b3db0acc
