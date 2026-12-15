@@ -1,0 +1,139 @@
+Tue Dec 15 09:40:27 +05 2026
+== in-bench tests (g45-test.localhost)
+Starting test run with parameters: site=g45-test.localhost, app=twob_core, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 55 integration tests for twob_core
+
+twob_core.tests.test_security.TestAdministratorCannotApprove
+   [32m ✔ [0m test_administrator_cannot_activate_configuration
+   [32m ✔ [0m test_administrator_cannot_approve_from_background_job
+   [32m ✔ [0m test_administrator_cannot_approve_in_process
+   [32m ✔ [0m test_administrator_cannot_decide_access_changes
+
+twob_core.tests.test_security.TestAuditTrailTamperEvidence
+   [31m ✖ [0m test_chain_is_intact
+   [32m ✔ [0m test_direct_sql_delete_is_detected
+   [32m ✔ [0m test_direct_sql_update_is_detected
+   [32m ✔ [0m test_log_cannot_be_edited_or_deleted_through_the_application
+
+twob_core.tests.test_db_audit.TestDbAuditMonitor
+   [32m ✔ [0m test_each_drift_is_reported
+   [32m ✔ [0m test_events_with_select_are_drift
+   [32m ✔ [0m test_hourly_job_is_registered
+   [32m ✔ [0m test_hourly_job_logs_drift
+   [32m ✔ [0m test_live_configuration_passes
+
+twob_core.tests.test_company_scope.TestAccessChangeLimits
+   [32m ✔ [0m test_background_job_has_the_same_limit
+   [32m ✔ [0m test_company_administrator_stays_inside_the_company
+   [32m ✔ [0m test_company_administrator_without_a_company_handles_nobody
+   [32m ✔ [0m test_old_request_with_a_standard_role_or_other_spelling_is_not_applied
+   [32m ✔ [0m test_role_profile_does_not_bring_roles
+
+twob_core.tests.test_company_scope.TestCompanyScope
+   [32m ✔ [0m test_a_sent_document_does_not_change_the_answer
+   [32m ✔ [0m test_company_names_with_special_characters
+   [32m ✔ [0m test_no_user_sees_an_audit_row_of_another_company
+       ▹  
+       ▹  G40 sweep: 40 limited users, readers {'TwoB Approval Log': 38, 'Version': 16}, foreign rows checked [('TwoB Approval Log', '2B Second Co', 976), ('TwoB Approval Log', '2B Second Co', 2002), ('TwoB Approval Log', '2B Test Co', 1110), ('TwoB Approval Log', 'A2 NAS Test Co', 1160), ('Version', '2B Second Co', 479), ('Version', '2B Second Co', 1097), ('Version', '2B Test Co', 491), ('Version', 'A2 NAS Test Co', 630)]
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/model/qb_query.py:163: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2024-01-01) deprecated for removal (from v17 onwards); note:
+       ▸   The 'limit_page_length' parameter is deprecated. Use 'limit' instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_own_rows_stay_visible_and_list_agrees_with_single_row_check
+   [32m ✔ [0m test_rows_about_deleted_and_unknown_documents_are_hidden
+   [32m ✔ [0m test_worker_list_and_background_export_keep_the_limit [31m (2.03s)[0m
+
+twob_core.tests.test_admin_policy.TestAdministratorBusinessBan
+   [32m ✔ [0m test_administrator_has_no_chart_of_accounts_authority
+   [32m ✔ [0m test_background_job_as_administrator_is_refused
+   [32m ✔ [0m test_every_business_document_type_is_refused
+   [32m ✔ [0m test_hooks_are_registered_for_every_doctype
+   [32m ✔ [0m test_named_user_job_still_posts
+   [32m ✔ [0m test_real_submit_cancel_and_change_are_refused_in_process
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/utils/redis_wrapper.py:53: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2026-11-20) deprecated for removal (from v17 onwards); note:
+       ▸   `frappe.cache()` is deprecated, use `frappe.cache` instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_refusal_is_recorded_after_rollback
+   [32m ✔ [0m test_system_posting_routines_are_exempt
+   [32m ✔ [0m test_technical_scheduler_documents_are_not_business
+
+twob_core.tests.test_admin_policy.TestEmergencyAccess
+   [32m ✔ [0m test_outside_a_window_administrator_writes_are_recorded
+   [32m ✔ [0m test_window_is_console_only
+   [32m ✔ [0m test_window_needs_operator_reason_and_ticket
+   [31m ✖ [0m test_window_records_everything_and_bypasses_nothing
+       ▹  EMG-20261215094036-e6397a
+       ▹  EMG-20261215094036-e6397a closed
+
+twob_core.tests.test_credentials.TestCredentials
+   [32m ✔ [0m test_background_job_is_refused
+   [32m ✔ [0m test_bootstrap_password_only_on_a_test_site
+   [32m ✔ [0m test_bootstrap_stops_when_two_system_administrators_exist
+   [32m ✔ [0m test_code_that_skips_permissions_or_validation_is_refused
+   [32m ✔ [0m test_emailed_login_link_is_refused_for_administrators
+   [32m ✔ [0m test_emergency_recovery
+       ▹  EMG-20261215094037-c0146b
+       ▹  EMG-20261215094037-c0146b closed
+   [32m ✔ [0m test_emergency_recovery_not_from_web_or_job
+       ▹  EMG-20261215094037-0d1b70
+       ▹  EMG-20261215094037-0d1b70 closed
+   [32m ✔ [0m test_recovery_rights_are_checked_again_when_approved
+   [32m ✔ [0m test_rename_and_merge_are_refused_everywhere
+   [32m ✔ [0m test_requester_cannot_approve_in_a_background_job
+   [32m ✔ [0m test_reset_link_is_never_handed_to_someone_else
+
+twob_core.tests.test_fault_injection.TestFaultInjectionIsInertWithoutAllowTests
+   [32m ✔ [0m test_armed_fault_fires_on_a_test_site
+   [32m ✔ [0m test_armed_fault_is_ignored_without_allow_tests
+   [32m ✔ [0m test_faults_cannot_be_armed_without_allow_tests
+
+twob_core.tests.test_bypass.TestServerSideBypass
+   [32m ✔ [0m test_background_job_cannot_post_governed_document
+   [32m ✔ [0m test_background_job_positive_control
+   [32m ✔ [0m test_direct_python_submit_by_privileged_user_is_blocked
+   [32m ✔ [0m test_ignore_permissions_and_administrator_do_not_bypass
+
+
+======================================================================
+ FAIL  test_chain_is_intact (twob_core.tests.test_security.TestAuditTrailTamperEvidence.test_chain_is_intact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_security.py", line 79, in test_chain_is_intact
+    self.assertTrue(res["ok"], res["problems"][:5])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    res = {'ok': False, 'entries': 3528, 'problems': [{'entry': 'APL-2026-001691', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-001690', 'problem': 'chain broken before this entry (entry deleted or reordered)'}]}
+    self = <twob_core.tests.test_security.TestAuditTrailTamperEvidence testMethod=test_chain_is_intact>
+AssertionError: False is not true : [{'entry': 'APL-2026-001691', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-001690', 'problem': 'chain broken before this entry (entry deleted or reordered)'}]
+
+======================================================================
+ FAIL  test_window_records_everything_and_bypasses_nothing (twob_core.tests.test_admin_policy.TestEmergencyAccess.test_window_records_everything_and_bypasses_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_admin_policy.py", line 198, in test_window_records_everything_and_bypasses_nothing
+    self.assertTrue(frappe.call("twob_core.audit.verify_chain")["ok"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    acts = [{'name': 'APL-2026-003765', 'comment': 'EMG-20261215094036-e6397a: on_update', 'user': 'Administrator', 'reference_doctype': 'Note'}]
+    assert_can_act = <function assert_can_act at 0xffff8b07ef00>
+    fin = [{'id': 'EMG-20261215094036-e6397a', 'operator': 'D18 test operator', 'actions': 2, 'summary': 'print setting repaired'}]
+    note = <Note: doctype=Note bt9v3o0fes>
+    pe = <EmployeePaymentEntry: doctype=Payment Entry ACC-PAY-2026-00049>
+    self = <twob_core.tests.test_admin_policy.TestEmergencyAccess testMethod=test_window_records_everything_and_bypasses_nothing>
+    started = [{'name': 'APL-2026-003764', 'comment': '{"id": "EMG-20261215094036-e6397a", "operator": "D18 test operator", "ticket": "INC-D18", "reason": "repair a broken print setting (test)"}', 'user': 'Administrator', 'reference_doctype': 'User'}]
+    w = {'id': 'EMG-20261215094036-e6397a', 'operator': 'D18 test operator', 'reason': 'repair a broken print setting (test)', 'ticket': 'INC-D18', 'started': '2026-12-15 09:40:36.142469', 'actions': 2}
+AssertionError: False is not true
+
+Stdout:
+EMG-20261215094036-e6397a
+EMG-20261215094036-e6397a closed
+
+----------------------------------------------------------------------
+Ran 55 tests in 11.528s
+
+FAILED (failures=2)
+exit 1
+Tue Dec 15 09:40:39 +05 2026
+audit chain:
+{"ok": false, "entries": 3582, "problems": [{"entry": "APL-2026-001691", "problem": "chain broken before this entry (entry deleted or reordered)"}, {"entry": "APL-2026-001690", "problem": "chain broken before this entry (entry deleted or reordered)"}]}

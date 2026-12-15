@@ -1,0 +1,6 @@
+unchanged code: OK [] 55 passed in 36.12s
+refusal without right not logged | CAUGHT  | ['test_attempt_without_any_right_is_logged']
+creator password survives first role | CAUGHT  | ['test_password_of_the_creator_ends_with_the_first_role', 'test_recovery_needs_two_other_persons_and_only_the_owner_gets_the_link']
+recovery without the right for the target's roles | CAUGHT  | ['test_company_administrator_does_not_recover_an_administrator_of_the_same_company']
+recovery request without that right | CAUGHT  | ['test_company_administrator_does_not_recover_an_administrator_of_the_same_company']
+restored code: OK [] 55 passed in 36.50s

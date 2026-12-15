@@ -1,0 +1,284 @@
+== in-bench tests (g45-test.localhost)
+Starting test run with parameters: site=g45-test.localhost, app=twob_core, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 55 integration tests for twob_core
+
+twob_core.tests.test_security.TestAdministratorCannotApprove
+   [32m ✔ [0m test_administrator_cannot_activate_configuration
+   [32m ✔ [0m test_administrator_cannot_approve_from_background_job
+   [32m ✔ [0m test_administrator_cannot_approve_in_process
+   [32m ✔ [0m test_administrator_cannot_decide_access_changes
+
+twob_core.tests.test_security.TestAuditTrailTamperEvidence
+   [31m ✖ [0m test_chain_is_intact
+   [32m ✔ [0m test_direct_sql_delete_is_detected
+   [32m ✔ [0m test_direct_sql_update_is_detected
+   [32m ✔ [0m test_log_cannot_be_edited_or_deleted_through_the_application
+
+twob_core.tests.test_db_audit.TestDbAuditMonitor
+FFFFFFFFFF   [32m ✔ [0m test_events_with_select_are_drift
+   [32m ✔ [0m test_hourly_job_is_registered
+   [32m ✔ [0m test_hourly_job_logs_drift
+   [31m ✖ [0m test_live_configuration_passes
+
+twob_core.tests.test_company_scope.TestAccessChangeLimits
+   [32m ✔ [0m test_background_job_has_the_same_limit
+   [32m ✔ [0m test_company_administrator_stays_inside_the_company
+   [32m ✔ [0m test_company_administrator_without_a_company_handles_nobody
+   [32m ✔ [0m test_old_request_with_a_standard_role_or_other_spelling_is_not_applied
+   [32m ✔ [0m test_role_profile_does_not_bring_roles
+
+twob_core.tests.test_company_scope.TestCompanyScope
+   [32m ✔ [0m test_a_sent_document_does_not_change_the_answer
+   [32m ✔ [0m test_company_names_with_special_characters
+   [32m ✔ [0m test_no_user_sees_an_audit_row_of_another_company
+       ▹  
+       ▹  G40 sweep: 34 limited users, readers {'TwoB Approval Log': 32, 'Version': 11}, foreign rows checked [('TwoB Approval Log', '2B Second Co', 462), ('TwoB Approval Log', '2B Test Co', 246), ('TwoB Approval Log', 'A2 NAS Test Co', 464), ('Version', '2B Second Co', 65), ('Version', '2B Test Co', 7), ('Version', 'A2 NAS Test Co', 66)]
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/model/qb_query.py:163: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2024-01-01) deprecated for removal (from v17 onwards); note:
+       ▸   The 'limit_page_length' parameter is deprecated. Use 'limit' instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_own_rows_stay_visible_and_list_agrees_with_single_row_check
+   [32m ✔ [0m test_rows_about_deleted_and_unknown_documents_are_hidden
+   [32m ✔ [0m test_worker_list_and_background_export_keep_the_limit [31m (2.07s)[0m
+
+twob_core.tests.test_admin_policy.TestAdministratorBusinessBan
+   [32m ✔ [0m test_administrator_has_no_chart_of_accounts_authority
+   [32m ✔ [0m test_background_job_as_administrator_is_refused
+   [32m ✔ [0m test_every_business_document_type_is_refused
+   [32m ✔ [0m test_hooks_are_registered_for_every_doctype
+   [32m ✔ [0m test_named_user_job_still_posts
+   [32m ✔ [0m test_real_submit_cancel_and_change_are_refused_in_process
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/utils/redis_wrapper.py:53: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2026-11-20) deprecated for removal (from v17 onwards); note:
+       ▸   `frappe.cache()` is deprecated, use `frappe.cache` instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_refusal_is_recorded_after_rollback
+   [32m ✔ [0m test_system_posting_routines_are_exempt
+   [32m ✔ [0m test_technical_scheduler_documents_are_not_business
+
+twob_core.tests.test_admin_policy.TestEmergencyAccess
+   [32m ✔ [0m test_outside_a_window_administrator_writes_are_recorded
+   [32m ✔ [0m test_window_is_console_only
+   [32m ✔ [0m test_window_needs_operator_reason_and_ticket
+   [31m ✖ [0m test_window_records_everything_and_bypasses_nothing
+       ▹  EMG-20261215092034-e84efd
+       ▹  EMG-20261215092034-e84efd closed
+
+twob_core.tests.test_credentials.TestCredentials
+   [32m ✔ [0m test_background_job_is_refused
+   [32m ✔ [0m test_bootstrap_password_only_on_a_test_site
+   [32m ✔ [0m test_bootstrap_stops_when_two_system_administrators_exist
+   [32m ✔ [0m test_code_that_skips_permissions_or_validation_is_refused
+   [32m ✔ [0m test_emailed_login_link_is_refused_for_administrators
+   [32m ✔ [0m test_emergency_recovery
+       ▹  EMG-20261215092035-245757
+       ▹  EMG-20261215092035-245757 closed
+   [32m ✔ [0m test_emergency_recovery_not_from_web_or_job
+       ▹  EMG-20261215092035-60bba5
+       ▹  EMG-20261215092035-60bba5 closed
+   [32m ✔ [0m test_recovery_rights_are_checked_again_when_approved
+   [32m ✔ [0m test_rename_and_merge_are_refused_everywhere
+   [32m ✔ [0m test_requester_cannot_approve_in_a_background_job
+   [32m ✔ [0m test_reset_link_is_never_handed_to_someone_else
+
+twob_core.tests.test_fault_injection.TestFaultInjectionIsInertWithoutAllowTests
+   [32m ✔ [0m test_armed_fault_fires_on_a_test_site
+   [32m ✔ [0m test_armed_fault_is_ignored_without_allow_tests
+   [32m ✔ [0m test_faults_cannot_be_armed_without_allow_tests
+
+twob_core.tests.test_bypass.TestServerSideBypass
+   [32m ✔ [0m test_background_job_cannot_post_governed_document
+   [32m ✔ [0m test_background_job_positive_control
+   [32m ✔ [0m test_direct_python_submit_by_privileged_user_is_blocked
+   [32m ✔ [0m test_ignore_permissions_and_administrator_do_not_bypass
+
+
+======================================================================
+ FAIL  test_chain_is_intact (twob_core.tests.test_security.TestAuditTrailTamperEvidence.test_chain_is_intact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_security.py", line 79, in test_chain_is_intact
+    self.assertTrue(res["ok"], res["problems"][:5])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    res = {'ok': False, 'entries': 1602, 'problems': [{'entry': 'APL-2026-000023', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000024', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000025', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000026', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000027', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000028', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000029', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000030', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000031', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000032', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000033', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000034', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000035', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000036', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000037', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000038', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000039', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000040', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000041', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000042', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000043', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000044', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000045', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000046', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000047', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000048', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000049', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000050', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000051', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000052', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000053', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000054', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000055', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000056', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000057', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000058', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000059', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000060', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000061', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000062', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000063', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000064', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000065', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000066', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000067', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000068', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000069', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000070', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000071', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000072', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000073', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000074', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000075', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000076', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000077', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000078', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000079', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000080', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000081', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000082', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000083', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000084', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000085', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000086', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000087', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000088', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000089', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000090', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000091', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000092', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000093', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000094', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000095', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000096', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000097', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000098', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000099', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000100', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000101', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000102', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000103', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000104', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000105', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000106', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000107', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000108', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000109', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000110', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000111', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000112', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000113', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000114', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000115', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000116', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000117', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000118', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000119', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000120', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000121', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000122', 'problem': 'chain broken before this entry (entry deleted or reordered)'}]}
+    self = <twob_core.tests.test_security.TestAuditTrailTamperEvidence testMethod=test_chain_is_intact>
+AssertionError: False is not true : [{'entry': 'APL-2026-000023', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000024', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000025', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000026', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'APL-2026-000027', 'problem': 'chain broken before this entry (entry deleted or reordered)'}]
+
+======================================================================
+ FAIL  test_each_drift_is_reported (twob_core.tests.test_db_audit.TestDbAuditMonitor.test_each_drift_is_reported) (key='server_audit_logging')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_db_audit.py", line 52, in test_each_drift_is_reported
+    self.assertEqual(len(res["problems"]), 1, res["problems"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    cases = {'server_audit_logging': 'OFF', 'server_audit_events': 'CONNECT', 'server_audit_excl_users': 'root', 'server_audit_query_log_limit': '1024', 'event_scheduler': 'ON', 'server_audit_file_path': '/tmp/elsewhere.log', 'general_log': 'ON', 'plugin_load_option': 'ON', 'plugin_status': None, 'app_user_has_event_privilege': True, 'events_in_schema': ['a5_probe']}
+    key = 'server_audit_logging'
+    res = {'ok': False, 'problems': ["server_audit_logging is 'OFF', expected 'ON'", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)'], 'state': {'variables': {'event_scheduler': 'OFF', 'general_log': 'OFF', 'server_audit_events': 'CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT', 'server_audit_excl_users': '', 'server_audit_file_path': '/var/log/mysql/server_audit.log', 'server_audit_logging': 'OFF', 'server_audit_query_log_limit': '65535'}, 'plugin_status': 'ACTIVE', 'plugin_load_option': 'FORCE_PLUS_PERMANENT', 'app_user_has_event_privilege': True, 'events_in_schema': []}}
+    self = <twob_core.tests.test_db_audit.TestDbAuditMonitor testMethod=test_each_drift_is_reported>
+    value = 'OFF'
+AssertionError: 2 != 1 : ["server_audit_logging is 'OFF', expected 'ON'", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)']
+
+======================================================================
+ FAIL  test_each_drift_is_reported (twob_core.tests.test_db_audit.TestDbAuditMonitor.test_each_drift_is_reported) (key='server_audit_events')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_db_audit.py", line 52, in test_each_drift_is_reported
+    self.assertEqual(len(res["problems"]), 1, res["problems"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    cases = {'server_audit_logging': 'OFF', 'server_audit_events': 'CONNECT', 'server_audit_excl_users': 'root', 'server_audit_query_log_limit': '1024', 'event_scheduler': 'ON', 'server_audit_file_path': '/tmp/elsewhere.log', 'general_log': 'ON', 'plugin_load_option': 'ON', 'plugin_status': None, 'app_user_has_event_privilege': True, 'events_in_schema': ['a5_probe']}
+    key = 'server_audit_events'
+    res = {'ok': False, 'problems': ["server_audit_events is ['CONNECT'], expected ['CONNECT', 'QUERY_DCL', 'QUERY_DDL', 'QUERY_DML_NO_SELECT']", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)'], 'state': {'variables': {'event_scheduler': 'OFF', 'general_log': 'OFF', 'server_audit_events': 'CONNECT', 'server_audit_excl_users': '', 'server_audit_file_path': '/var/log/mysql/server_audit.log', 'server_audit_logging': 'ON', 'server_audit_query_log_limit': '65535'}, 'plugin_status': 'ACTIVE', 'plugin_load_option': 'FORCE_PLUS_PERMANENT', 'app_user_has_event_privilege': True, 'events_in_schema': []}}
+    self = <twob_core.tests.test_db_audit.TestDbAuditMonitor testMethod=test_each_drift_is_reported>
+    value = 'CONNECT'
+AssertionError: 2 != 1 : ["server_audit_events is ['CONNECT'], expected ['CONNECT', 'QUERY_DCL', 'QUERY_DDL', 'QUERY_DML_NO_SELECT']", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)']
+
+======================================================================
+ FAIL  test_each_drift_is_reported (twob_core.tests.test_db_audit.TestDbAuditMonitor.test_each_drift_is_reported) (key='server_audit_excl_users')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_db_audit.py", line 52, in test_each_drift_is_reported
+    self.assertEqual(len(res["problems"]), 1, res["problems"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    cases = {'server_audit_logging': 'OFF', 'server_audit_events': 'CONNECT', 'server_audit_excl_users': 'root', 'server_audit_query_log_limit': '1024', 'event_scheduler': 'ON', 'server_audit_file_path': '/tmp/elsewhere.log', 'general_log': 'ON', 'plugin_load_option': 'ON', 'plugin_status': None, 'app_user_has_event_privilege': True, 'events_in_schema': ['a5_probe']}
+    key = 'server_audit_excl_users'
+    res = {'ok': False, 'problems': ["server_audit_excl_users is 'root', expected ''", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)'], 'state': {'variables': {'event_scheduler': 'OFF', 'general_log': 'OFF', 'server_audit_events': 'CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT', 'server_audit_excl_users': 'root', 'server_audit_file_path': '/var/log/mysql/server_audit.log', 'server_audit_logging': 'ON', 'server_audit_query_log_limit': '65535'}, 'plugin_status': 'ACTIVE', 'plugin_load_option': 'FORCE_PLUS_PERMANENT', 'app_user_has_event_privilege': True, 'events_in_schema': []}}
+    self = <twob_core.tests.test_db_audit.TestDbAuditMonitor testMethod=test_each_drift_is_reported>
+    value = 'root'
+AssertionError: 2 != 1 : ["server_audit_excl_users is 'root', expected ''", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)']
+
+======================================================================
+ FAIL  test_each_drift_is_reported (twob_core.tests.test_db_audit.TestDbAuditMonitor.test_each_drift_is_reported) (key='server_audit_query_log_limit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_db_audit.py", line 52, in test_each_drift_is_reported
+    self.assertEqual(len(res["problems"]), 1, res["problems"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    cases = {'server_audit_logging': 'OFF', 'server_audit_events': 'CONNECT', 'server_audit_excl_users': 'root', 'server_audit_query_log_limit': '1024', 'event_scheduler': 'ON', 'server_audit_file_path': '/tmp/elsewhere.log', 'general_log': 'ON', 'plugin_load_option': 'ON', 'plugin_status': None, 'app_user_has_event_privilege': True, 'events_in_schema': ['a5_probe']}
+    key = 'server_audit_query_log_limit'
+    res = {'ok': False, 'problems': ["server_audit_query_log_limit is '1024', expected '65535'", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)'], 'state': {'variables': {'event_scheduler': 'OFF', 'general_log': 'OFF', 'server_audit_events': 'CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT', 'server_audit_excl_users': '', 'server_audit_file_path': '/var/log/mysql/server_audit.log', 'server_audit_logging': 'ON', 'server_audit_query_log_limit': '1024'}, 'plugin_status': 'ACTIVE', 'plugin_load_option': 'FORCE_PLUS_PERMANENT', 'app_user_has_event_privilege': True, 'events_in_schema': []}}
+    self = <twob_core.tests.test_db_audit.TestDbAuditMonitor testMethod=test_each_drift_is_reported>
+    value = '1024'
+AssertionError: 2 != 1 : ["server_audit_query_log_limit is '1024', expected '65535'", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)']
+
+======================================================================
+ FAIL  test_each_drift_is_reported (twob_core.tests.test_db_audit.TestDbAuditMonitor.test_each_drift_is_reported) (key='event_scheduler')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_db_audit.py", line 52, in test_each_drift_is_reported
+    self.assertEqual(len(res["problems"]), 1, res["problems"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    cases = {'server_audit_logging': 'OFF', 'server_audit_events': 'CONNECT', 'server_audit_excl_users': 'root', 'server_audit_query_log_limit': '1024', 'event_scheduler': 'ON', 'server_audit_file_path': '/tmp/elsewhere.log', 'general_log': 'ON', 'plugin_load_option': 'ON', 'plugin_status': None, 'app_user_has_event_privilege': True, 'events_in_schema': ['a5_probe']}
+    key = 'event_scheduler'
+    res = {'ok': False, 'problems': ["event_scheduler is 'ON', expected 'OFF'", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)'], 'state': {'variables': {'event_scheduler': 'ON', 'general_log': 'OFF', 'server_audit_events': 'CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT', 'server_audit_excl_users': '', 'server_audit_file_path': '/var/log/mysql/server_audit.log', 'server_audit_logging': 'ON', 'server_audit_query_log_limit': '65535'}, 'plugin_status': 'ACTIVE', 'plugin_load_option': 'FORCE_PLUS_PERMANENT', 'app_user_has_event_privilege': True, 'events_in_schema': []}}
+    self = <twob_core.tests.test_db_audit.TestDbAuditMonitor testMethod=test_each_drift_is_reported>
+    value = 'ON'
+AssertionError: 2 != 1 : ["event_scheduler is 'ON', expected 'OFF'", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)']
+
+======================================================================
+ FAIL  test_each_drift_is_reported (twob_core.tests.test_db_audit.TestDbAuditMonitor.test_each_drift_is_reported) (key='server_audit_file_path')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_db_audit.py", line 52, in test_each_drift_is_reported
+    self.assertEqual(len(res["problems"]), 1, res["problems"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    cases = {'server_audit_logging': 'OFF', 'server_audit_events': 'CONNECT', 'server_audit_excl_users': 'root', 'server_audit_query_log_limit': '1024', 'event_scheduler': 'ON', 'server_audit_file_path': '/tmp/elsewhere.log', 'general_log': 'ON', 'plugin_load_option': 'ON', 'plugin_status': None, 'app_user_has_event_privilege': True, 'events_in_schema': ['a5_probe']}
+    key = 'server_audit_file_path'
+    res = {'ok': False, 'problems': ["server_audit_file_path is '/tmp/elsewhere.log', expected '/var/log/mysql/server_audit.log'", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)'], 'state': {'variables': {'event_scheduler': 'OFF', 'general_log': 'OFF', 'server_audit_events': 'CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT', 'server_audit_excl_users': '', 'server_audit_file_path': '/tmp/elsewhere.log', 'server_audit_logging': 'ON', 'server_audit_query_log_limit': '65535'}, 'plugin_status': 'ACTIVE', 'plugin_load_option': 'FORCE_PLUS_PERMANENT', 'app_user_has_event_privilege': True, 'events_in_schema': []}}
+    self = <twob_core.tests.test_db_audit.TestDbAuditMonitor testMethod=test_each_drift_is_reported>
+    value = '/tmp/elsewhere.log'
+AssertionError: 2 != 1 : ["server_audit_file_path is '/tmp/elsewhere.log', expected '/var/log/mysql/server_audit.log'", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)']
+
+======================================================================
+ FAIL  test_each_drift_is_reported (twob_core.tests.test_db_audit.TestDbAuditMonitor.test_each_drift_is_reported) (key='general_log')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_db_audit.py", line 52, in test_each_drift_is_reported
+    self.assertEqual(len(res["problems"]), 1, res["problems"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    cases = {'server_audit_logging': 'OFF', 'server_audit_events': 'CONNECT', 'server_audit_excl_users': 'root', 'server_audit_query_log_limit': '1024', 'event_scheduler': 'ON', 'server_audit_file_path': '/tmp/elsewhere.log', 'general_log': 'ON', 'plugin_load_option': 'ON', 'plugin_status': None, 'app_user_has_event_privilege': True, 'events_in_schema': ['a5_probe']}
+    key = 'general_log'
+    res = {'ok': False, 'problems': ["general_log is 'ON', expected 'OFF'", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)'], 'state': {'variables': {'event_scheduler': 'OFF', 'general_log': 'ON', 'server_audit_events': 'CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT', 'server_audit_excl_users': '', 'server_audit_file_path': '/var/log/mysql/server_audit.log', 'server_audit_logging': 'ON', 'server_audit_query_log_limit': '65535'}, 'plugin_status': 'ACTIVE', 'plugin_load_option': 'FORCE_PLUS_PERMANENT', 'app_user_has_event_privilege': True, 'events_in_schema': []}}
+    self = <twob_core.tests.test_db_audit.TestDbAuditMonitor testMethod=test_each_drift_is_reported>
+    value = 'ON'
+AssertionError: 2 != 1 : ["general_log is 'ON', expected 'OFF'", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)']
+
+======================================================================
+ FAIL  test_each_drift_is_reported (twob_core.tests.test_db_audit.TestDbAuditMonitor.test_each_drift_is_reported) (key='plugin_load_option')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_db_audit.py", line 52, in test_each_drift_is_reported
+    self.assertEqual(len(res["problems"]), 1, res["problems"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    cases = {'server_audit_logging': 'OFF', 'server_audit_events': 'CONNECT', 'server_audit_excl_users': 'root', 'server_audit_query_log_limit': '1024', 'event_scheduler': 'ON', 'server_audit_file_path': '/tmp/elsewhere.log', 'general_log': 'ON', 'plugin_load_option': 'ON', 'plugin_status': None, 'app_user_has_event_privilege': True, 'events_in_schema': ['a5_probe']}
+    key = 'plugin_load_option'
+    res = {'ok': False, 'problems': ["server_audit load option is 'ON', expected FORCE_PLUS_PERMANENT", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)'], 'state': {'variables': {'event_scheduler': 'OFF', 'general_log': 'OFF', 'server_audit_events': 'CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT', 'server_audit_excl_users': '', 'server_audit_file_path': '/var/log/mysql/server_audit.log', 'server_audit_logging': 'ON', 'server_audit_query_log_limit': '65535'}, 'plugin_status': 'ACTIVE', 'plugin_load_option': 'ON', 'app_user_has_event_privilege': True, 'events_in_schema': []}}
+    self = <twob_core.tests.test_db_audit.TestDbAuditMonitor testMethod=test_each_drift_is_reported>
+    value = 'ON'
+AssertionError: 2 != 1 : ["server_audit load option is 'ON', expected FORCE_PLUS_PERMANENT", 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)']
+
+======================================================================
+ FAIL  test_each_drift_is_reported (twob_core.tests.test_db_audit.TestDbAuditMonitor.test_each_drift_is_reported) (key='plugin_status')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_db_audit.py", line 52, in test_each_drift_is_reported
+    self.assertEqual(len(res["problems"]), 1, res["problems"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    cases = {'server_audit_logging': 'OFF', 'server_audit_events': 'CONNECT', 'server_audit_excl_users': 'root', 'server_audit_query_log_limit': '1024', 'event_scheduler': 'ON', 'server_audit_file_path': '/tmp/elsewhere.log', 'general_log': 'ON', 'plugin_load_option': 'ON', 'plugin_status': None, 'app_user_has_event_privilege': True, 'events_in_schema': ['a5_probe']}
+    key = 'plugin_status'
+    res = {'ok': False, 'problems': ['server_audit plugin is not active (status None)', 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)'], 'state': {'variables': {'event_scheduler': 'OFF', 'general_log': 'OFF', 'server_audit_events': 'CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT', 'server_audit_excl_users': '', 'server_audit_file_path': '/var/log/mysql/server_audit.log', 'server_audit_logging': 'ON', 'server_audit_query_log_limit': '65535'}, 'plugin_status': None, 'plugin_load_option': 'FORCE_PLUS_PERMANENT', 'app_user_has_event_privilege': True, 'events_in_schema': []}}
+    self = <twob_core.tests.test_db_audit.TestDbAuditMonitor testMethod=test_each_drift_is_reported>
+    value = None
+AssertionError: 2 != 1 : ['server_audit plugin is not active (status None)', 'the application DB user has the EVENT privilege again (EVENT DDL is not audited)']
+
+======================================================================
+ FAIL  test_each_drift_is_reported (twob_core.tests.test_db_audit.TestDbAuditMonitor.test_each_drift_is_reported) (key='events_in_schema')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_db_audit.py", line 52, in test_each_drift_is_reported
+    self.assertEqual(len(res["problems"]), 1, res["problems"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    cases = {'server_audit_logging': 'OFF', 'server_audit_events': 'CONNECT', 'server_audit_excl_users': 'root', 'server_audit_query_log_limit': '1024', 'event_scheduler': 'ON', 'server_audit_file_path': '/tmp/elsewhere.log', 'general_log': 'ON', 'plugin_load_option': 'ON', 'plugin_status': None, 'app_user_has_event_privilege': True, 'events_in_schema': ['a5_probe']}
+    key = 'events_in_schema'
+    res = {'ok': False, 'problems': ['the application DB user has the EVENT privilege again (EVENT DDL is not audited)', "MariaDB events exist in the site schema: ['a5_probe']"], 'state': {'variables': {'event_scheduler': 'OFF', 'general_log': 'OFF', 'server_audit_events': 'CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT', 'server_audit_excl_users': '', 'server_audit_file_path': '/var/log/mysql/server_audit.log', 'server_audit_logging': 'ON', 'server_audit_query_log_limit': '65535'}, 'plugin_status': 'ACTIVE', 'plugin_load_option': 'FORCE_PLUS_PERMANENT', 'app_user_has_event_privilege': True, 'events_in_schema': ['a5_probe']}}
+    self = <twob_core.tests.test_db_audit.TestDbAuditMonitor testMethod=test_each_drift_is_reported>
+    value = ['a5_probe']
+AssertionError: 2 != 1 : ['the application DB user has the EVENT privilege again (EVENT DDL is not audited)', "MariaDB events exist in the site schema: ['a5_probe']"]
+
+======================================================================
+ FAIL  test_live_configuration_passes (twob_core.tests.test_db_audit.TestDbAuditMonitor.test_live_configuration_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_db_audit.py", line 21, in test_live_configuration_passes
+    self.assertTrue(res["ok"], res["problems"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    res = {'ok': False, 'problems': ['the application DB user has the EVENT privilege again (EVENT DDL is not audited)'], 'state': {'variables': {'event_scheduler': 'OFF', 'general_log': 'OFF', 'server_audit_events': 'CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT', 'server_audit_excl_users': '', 'server_audit_file_path': '/var/log/mysql/server_audit.log', 'server_audit_logging': 'ON', 'server_audit_query_log_limit': '65535'}, 'plugin_status': 'ACTIVE', 'plugin_load_option': 'FORCE_PLUS_PERMANENT', 'app_user_has_event_privilege': True, 'events_in_schema': []}}
+    self = <twob_core.tests.test_db_audit.TestDbAuditMonitor testMethod=test_live_configuration_passes>
+AssertionError: False is not true : ['the application DB user has the EVENT privilege again (EVENT DDL is not audited)']
+
+======================================================================
+ FAIL  test_window_records_everything_and_bypasses_nothing (twob_core.tests.test_admin_policy.TestEmergencyAccess.test_window_records_everything_and_bypasses_nothing)
+----------------------------------------------------------------------
+----------------------------------------------------------------------
+Ran 55 tests in 10.511s
+
+FAILED (failures=13)
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_admin_policy.py", line 198, in test_window_records_everything_and_bypasses_nothing
+    self.assertTrue(frappe.call("twob_core.audit.verify_chain")["ok"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    acts = [{'name': 'APL-2026-001698', 'comment': 'EMG-20261215092034-e84efd: on_update', 'user': 'Administrator', 'reference_doctype': 'Note'}]
+    assert_can_act = <function assert_can_act at 0xffff9e08ef00>
+    fin = [{'id': 'EMG-20261215092034-e84efd', 'operator': 'D18 test operator', 'actions': 2, 'summary': 'print setting repaired'}]
+    note = <Note: doctype=Note 05kcehb4u8>
+    pe = <EmployeePaymentEntry: doctype=Payment Entry ACC-PAY-2026-00011>
+    self = <twob_core.tests.test_admin_policy.TestEmergencyAccess testMethod=test_window_records_everything_and_bypasses_nothing>
+    started = [{'name': 'APL-2026-001697', 'comment': '{"id": "EMG-20261215092034-e84efd", "operator": "D18 test operator", "ticket": "INC-D18", "reason": "repair a broken print setting (test)"}', 'user': 'Administrator', 'reference_doctype': 'User'}]
+    w = {'id': 'EMG-20261215092034-e84efd', 'operator': 'D18 test operator', 'reason': 'repair a broken print setting (test)', 'ticket': 'INC-D18', 'started': '2026-12-15 09:20:34.034422', 'actions': 2}
+AssertionError: False is not true
+
+Stdout:
+EMG-20261215092034-e84efd
+EMG-20261215092034-e84efd closed
+

@@ -1,0 +1,1012 @@
+Starting test run with parameters: site=dev.localhost, app=twob_core, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 55 integration tests for twob_core
+
+twob_core.tests.test_security.TestAdministratorCannotApprove
+   [32m ✔ [0m test_administrator_cannot_activate_configuration
+   [32m ✔ [0m test_administrator_cannot_approve_from_background_job
+   [32m ✔ [0m test_administrator_cannot_approve_in_process
+   [32m ✔ [0m test_administrator_cannot_decide_access_changes
+
+twob_core.tests.test_security.TestAuditTrailTamperEvidence
+   [31m ✖ [0m test_chain_is_intact
+   [32m ✔ [0m test_direct_sql_delete_is_detected
+   [32m ✔ [0m test_direct_sql_update_is_detected
+   [32m ✔ [0m test_log_cannot_be_edited_or_deleted_through_the_application
+
+twob_core.tests.test_db_audit.TestDbAuditMonitor
+   [32m ✔ [0m test_each_drift_is_reported
+   [32m ✔ [0m test_events_with_select_are_drift
+   [32m ✔ [0m test_hourly_job_is_registered
+   [32m ✔ [0m test_hourly_job_logs_drift
+   [32m ✔ [0m test_live_configuration_passes
+
+twob_core.tests.test_company_scope.TestAccessChangeLimits
+   [32m ✔ [0m test_background_job_has_the_same_limit
+   [32m ✔ [0m test_company_administrator_stays_inside_the_company
+   [32m ✔ [0m test_company_administrator_without_a_company_handles_nobody
+   [32m ✔ [0m test_old_request_with_a_standard_role_or_other_spelling_is_not_applied
+   [32m ✔ [0m test_role_profile_does_not_bring_roles
+
+twob_core.tests.test_company_scope.TestCompanyScope
+   [32m ✔ [0m test_a_sent_document_does_not_change_the_answer
+   [32m ✔ [0m test_company_names_with_special_characters
+   [32m ✔ [0m test_no_user_sees_an_audit_row_of_another_company [31m (14.8s)[0m
+       ▹  
+       ▹  G40 sweep: 83 limited users, readers {'TwoB Approval Log': 81, 'Version': 45}, foreign rows checked [('TwoB Approval Log', '2B Second Co', 5368), ('TwoB Approval Log', '2B Second Co', 36393), ('TwoB Approval Log', '2B Test Co', 5587), ('TwoB Approval Log', 'A2 NAS Test Co', 31244), ('Version', '2B Second Co', 2862), ('Version', '2B Second Co', 26341), ('Version', '2B Test Co', 3059), ('Version', 'A2 NAS Test Co', 23676)]
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/model/qb_query.py:163: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2024-01-01) deprecated for removal (from v17 onwards); note:
+       ▸   The 'limit_page_length' parameter is deprecated. Use 'limit' instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_own_rows_stay_visible_and_list_agrees_with_single_row_check
+   [32m ✔ [0m test_rows_about_deleted_and_unknown_documents_are_hidden
+   [32m ✔ [0m test_worker_list_and_background_export_keep_the_limit [31m (2.03s)[0m
+
+twob_core.tests.test_admin_policy.TestAdministratorBusinessBan
+   [32m ✔ [0m test_administrator_has_no_chart_of_accounts_authority
+   [32m ✔ [0m test_background_job_as_administrator_is_refused
+   [32m ✔ [0m test_every_business_document_type_is_refused
+   [32m ✔ [0m test_hooks_are_registered_for_every_doctype
+   [32m ✔ [0m test_named_user_job_still_posts
+   [32m ✔ [0m test_real_submit_cancel_and_change_are_refused_in_process
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/utils/redis_wrapper.py:53: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2026-11-20) deprecated for removal (from v17 onwards); note:
+       ▸   `frappe.cache()` is deprecated, use `frappe.cache` instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_refusal_is_recorded_after_rollback
+   [32m ✔ [0m test_system_posting_routines_are_exempt
+   [32m ✔ [0m test_technical_scheduler_documents_are_not_business
+
+twob_core.tests.test_admin_policy.TestEmergencyAccess
+   [32m ✔ [0m test_outside_a_window_administrator_writes_are_recorded
+   [32m ✔ [0m test_window_is_console_only
+   [32m ✔ [0m test_window_needs_operator_reason_and_ticket
+   [31m ✖ [0m test_window_records_everything_and_bypasses_nothing
+       ▹  EMG-20261215092111-7a033a
+       ▹  EMG-20261215092111-7a033a closed
+
+twob_core.tests.test_credentials.TestCredentials
+   [32m ✔ [0m test_background_job_is_refused
+   [32m ✔ [0m test_bootstrap_password_only_on_a_test_site
+   [32m ✔ [0m test_bootstrap_stops_when_two_system_administrators_exist
+   [32m ✔ [0m test_code_that_skips_permissions_or_validation_is_refused
+   [32m ✔ [0m test_emailed_login_link_is_refused_for_administrators
+   [32m ✔ [0m test_emergency_recovery
+       ▹  EMG-20261215092113-0bbcc6
+       ▹  EMG-20261215092113-0bbcc6 closed
+   [32m ✔ [0m test_emergency_recovery_not_from_web_or_job
+       ▹  EMG-20261215092113-bae65c
+       ▹  EMG-20261215092113-bae65c closed
+   [32m ✔ [0m test_recovery_rights_are_checked_again_when_approved
+   [32m ✔ [0m test_rename_and_merge_are_refused_everywhere
+   [32m ✔ [0m test_requester_cannot_approve_in_a_background_job
+   [32m ✔ [0m test_reset_link_is_never_handed_to_someone_else
+
+twob_core.tests.test_fault_injection.TestFaultInjectionIsInertWithoutAllowTests
+   [32m ✔ [0m test_armed_fault_fires_on_a_test_site
+   [32m ✔ [0m test_armed_fault_is_ignored_without_allow_tests
+   [32m ✔ [0m test_faults_cannot_be_armed_without_allow_tests
+
+twob_core.tests.test_bypass.TestServerSideBypass
+   [32m ✔ [0m test_background_job_cannot_post_governed_document
+   [32m ✔ [0m test_background_job_positive_control
+   [32m ✔ [0m test_direct_python_submit_by_privileged_user_is_blocked
+   [32m ✔ [0m test_ignore_permissions_and_administrator_do_not_bypass
+
+
+======================================================================
+ FAIL  test_chain_is_intact (twob_core.tests.test_security.TestAuditTrailTamperEvidence.test_chain_is_intact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_security.py", line 79, in test_chain_is_intact
+    self.assertTrue(res["ok"], res["problems"][:5])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    res = {'ok': False, 'entries': 41217, 'problems': [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048020', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048022', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048026', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048028', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048030', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048032', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048034', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048036', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048038', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048041', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048042', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048044', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048046', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048048', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048050', 'problem': 'entry content changed after it was written'}]}
+    self = <twob_core.tests.test_security.TestAuditTrailTamperEvidence testMethod=test_chain_is_intact>
+AssertionError: False is not true : [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048020', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048022', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+
+======================================================================
+ FAIL  test_window_records_everything_and_bypasses_nothing (twob_core.tests.test_admin_policy.TestEmergencyAccess.test_window_records_everything_and_bypasses_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_admin_policy.py", line 198, in test_window_records_everything_and_bypasses_nothing
+    self.assertTrue(frappe.call("twob_core.audit.verify_chain")["ok"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    acts = [{'name': 'APL-2026-048484', 'comment': 'EMG-20261215092111-7a033a: on_update', 'user': 'Administrator', 'reference_doctype': 'Note'}]
+    assert_can_act = <function assert_can_act at 0xffff9107af00>
+    fin = [{'id': 'EMG-20261215092111-7a033a', 'operator': 'D18 test operator', 'actions': 2, 'summary': 'print setting repaired'}]
+    note = <Note: doctype=Note 0heqeivjp4>
+    pe = <EmployeePaymentEntry: doctype=Payment Entry ACC-PAY-2026-01305>
+    self = <twob_core.tests.test_admin_policy.TestEmergencyAccess testMethod=test_window_records_everything_and_bypasses_nothing>
+    started = [{'name': 'APL-2026-048483', 'comment': '{"id": "EMG-20261215092111-7a033a", "operator": "D18 test operator", "ticket": "INC-D18", "reason": "repair a broken print setting (test)"}', 'user': 'Administrator', 'reference_doctype': 'User'}]
+    w = {'id': 'EMG-20261215092111-7a033a', 'operator': 'D18 test operator', 'reason': 'repair a broken print setting (test)', 'ticket': 'INC-D18', 'started': '2026-12-15 09:21:11.858942', 'actions': 2}
+AssertionError: False is not true
+
+Stdout:
+EMG-20261215092111-7a033a
+EMG-20261215092111-7a033a closed
+
+----------------------------------------------------------------------
+Ran 55 tests in 26.497s
+
+FAILED (failures=2)
+Starting test run with parameters: site=dev.localhost, app=twob_uz, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 95 integration tests for twob_uz
+
+twob_uz.tests.test_vat.TestVatCalculation
+   [32m ✔ [0m test_discount_reduces_the_base
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/utils/redis_wrapper.py:53: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2026-11-20) deprecated for removal (from v17 onwards); note:
+       ▸   `frappe.cache()` is deprecated, use `frappe.cache` instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_exclusive_and_inclusive_prices
+   [32m ✔ [0m test_foreign_currency
+   [32m ✔ [0m test_large_and_smallest_amounts
+   [32m ✔ [0m test_mixed_standard_zero_and_exempt_items
+   [32m ✔ [0m test_rounding_per_document_and_per_row
+
+twob_uz.tests.test_vat.TestVatGuard
+   [32m ✔ [0m test_a_company_without_setup_is_not_checked
+   [32m ✔ [0m test_a_correction_after_a_rate_change_uses_the_original_rate
+   [32m ✔ [0m test_a_forged_item_rate_is_rebuilt
+   [32m ✔ [0m test_a_taxable_item_without_a_vat_row_is_refused
+   [32m ✔ [0m test_amounts_cannot_be_entered_by_hand
+   [32m ✔ [0m test_no_rate_for_the_date_is_an_error_not_a_guess
+   [32m ✔ [0m test_purchase_uses_the_suppliers_invoice_date
+   [32m ✔ [0m test_wrong_rates_and_accounts_are_refused
+
+twob_uz.tests.test_vat.TestVatRate
+   [32m ✔ [0m test_a_draft_rate_is_not_in_force
+   [32m ✔ [0m test_parameters_are_checked
+   [32m ✔ [0m test_rate_follows_the_date_inclusive_on_both_ends
+   [32m ✔ [0m test_the_seeded_rate_waits_for_a_person
+
+twob_uz.tests.test_vat.TestVatSetup
+   [32m ✔ [0m test_a_changed_template_stops_the_installation
+   [32m ✔ [0m test_a_new_rate_adds_templates_and_keeps_the_old_ones
+   [32m ✔ [0m test_accounts_are_checked_and_locked
+   [32m ✔ [0m test_activation_creates_the_templates_and_repeating_changes_nothing
+   [32m ✔ [0m test_disabling_and_enabling_the_setup
+   [32m ✔ [0m test_nothing_is_created_without_a_rate_or_when_a_step_fails
+   [32m ✔ [0m test_outdated_20_percent_templates_are_disabled_for_a_new_company
+   [32m ✔ [0m test_renaming_an_account_keeps_the_checks
+
+twob_uz.tests.test_frameworks.TestAssignmentRules
+   [32m ✔ [0m test_default_finance_book_cannot_be_a_parallel_book
+   [32m ✔ [0m test_finance_book_requirements
+   [32m ✔ [0m test_one_finance_book_never_serves_two_frameworks
+   [32m ✔ [0m test_same_framework_cannot_be_primary_and_parallel
+
+twob_uz.tests.test_frameworks.TestDualControlIntegration
+   [32m ✔ [0m test_administrator_cannot_activate
+   [32m ✔ [0m test_failure_while_logging_the_activation_leaves_the_draft_pending
+   [32m ✔ [0m test_only_registered_document_types_are_dual_controlled
+
+twob_uz.tests.test_frameworks.TestLockAndSource
+   [32m ✔ [0m test_activated_record_is_locked_except_end_date_and_enabled
+   [32m ✔ [0m test_circular_continuation_is_refused
+   [32m ✔ [0m test_draft_changes_are_not_in_force_until_activated
+   [32m ✔ [0m test_framework_in_use_cannot_be_disabled_or_deleted
+   [32m ✔ [0m test_nothing_is_activated_on_a_pending_framework
+   [32m ✔ [0m test_records_cannot_be_deleted
+   [32m ✔ [0m test_rule_parameters_must_be_a_json_object
+   [32m ✔ [0m test_unverified_source_cannot_be_activated
+
+twob_uz.tests.test_frameworks.TestPeriods
+   [32m ✔ [0m test_disabled_record_frees_the_period_and_cannot_return_over_a_new_one
+   [32m ✔ [0m test_end_date_before_start_is_refused
+   [32m ✔ [0m test_extending_the_end_date_into_the_next_period_is_refused
+   [32m ✔ [0m test_overlap_is_inclusive_on_both_ends
+   [32m ✔ [0m test_rule_versions_overlap_by_subject_or_standard
+   [32m ✔ [0m test_second_primary_framework_in_the_same_period_is_refused
+   [32m ✔ [0m test_two_overlapping_drafts_cannot_both_be_activated
+
+twob_uz.tests.test_frameworks.TestResolver
+   [32m ✔ [0m test_it_never_guesses
+   [32m ✔ [0m test_later_nfrs_version_takes_over_one_subject_only
+   [32m ✔ [0m test_parallel_framework_has_its_own_book_and_no_nas_fallback
+   [32m ✔ [0m test_subject_not_yet_replaced_continues_under_nas
+   [32m ✔ [0m test_transition_from_nas_to_nfrs_on_the_exact_day
+   [32m ✔ [0m test_two_records_in_force_through_direct_sql_are_refused_not_chosen
+
+twob_uz.tests.test_frameworks.TestSeedAndTranslations
+   [32m ✔ [0m test_every_label_and_message_is_translated
+   [32m ✔ [0m test_seed_is_idempotent_and_rule_versions_wait_for_a_person
+   [32m ✔ [0m test_seeded_rule_versions_cannot_be_activated_before_the_official_text_is_checked
+
+twob_uz.tests.test_charts.TestAccounts
+   [32m ✔ [0m test_a_chart_account_may_be_disabled_and_enabled [31m (4.43s)[0m
+   [32m ✔ [0m test_a_chart_account_may_be_divided [31m (4.48s)[0m
+   [32m ✔ [0m test_chart_accounts_do_not_change [31m (4.61s)[0m
+   [32m ✔ [0m test_other_companies_keep_the_erpnext_rules [31m (4.72s)[0m
+   [32m ✔ [0m test_renaming_paths_that_skip_validation [31m (6.17s)[0m
+   [32m ✔ [0m test_the_chart_is_not_copied_to_another_company [31m (4.76s)[0m
+   [32m ✔ [0m test_vat_setup_uses_accounts_of_the_chart [31m (5.29s)[0m
+   [32m ✔ [0m test_working_accounts [31m (5.46s)[0m
+
+twob_uz.tests.test_charts.TestInstallation
+   [32m ✔ [0m test_account_names_in_other_languages [31m (5.32s)[0m
+   [32m ✔ [0m test_chart_authority_is_needed
+   [32m ✔ [0m test_installation [31m (4.98s)[0m
+   [32m ✔ [0m test_nfrs_company_uses_the_nas_chart_until_nfrs_has_its_own [31m (4.68s)[0m
+   [32m ✔ [0m test_no_chart_without_a_framework_assignment
+   [32m ✔ [0m test_nothing_is_left_after_a_failure [31m (4.6s)[0m
+   [32m ✔ [0m test_posting_and_closing_on_the_installed_chart [31m (4.74s)[0m
+   [32m ✔ [0m test_refused_for_a_company_with_entries
+   [32m ✔ [0m test_refused_for_another_company_currency
+   [32m ✔ [0m test_refused_when_another_version_is_in_force_on_the_start_date
+   [32m ✔ [0m test_refused_when_existing_accounts_are_in_use
+
+twob_uz.tests.test_charts.TestNewVersion
+   [32m ✔ [0m test_added_account_and_unchanged_history [31m (4.95s)[0m
+   [32m ✔ [0m test_code_with_another_meaning_is_refused [31m (4.95s)[0m
+   [32m ✔ [0m test_company_language_and_dates_are_locked [31m (4.71s)[0m
+   [32m ✔ [0m test_confirmed_wording_change_keeps_the_existing_name [31m (5.29s)[0m
+   [32m ✔ [0m test_dropped_account [31m (5.53s)[0m
+   [32m ✔ [0m test_dropped_account_with_working_accounts_is_refused [31m (5.16s)[0m
+
+twob_uz.tests.test_charts.TestOfficialChart
+   [32m ✔ [0m test_every_account_has_names_in_three_languages
+   [32m ✔ [0m test_known_accounts
+   [32m ✔ [0m test_size_and_structure
+   [32m ✔ [0m test_the_seeded_chart_waits_for_persons_and_nothing_is_assigned
+
+twob_uz.tests.test_charts.TestTemplate
+   [32m ✔ [0m test_a_chart_needs_its_verified_rule_version
+   [32m ✔ [0m test_a_draft_can_be_edited_and_only_the_active_state_counts
+   [32m ✔ [0m test_invalid_charts_are_refused
+   [32m ✔ [0m test_one_active_chart_per_rule_version_and_history_is_locked
+   [32m ✔ [0m test_rule_parameters_are_checked
+
+twob_uz.tests.test_uzs.TestUZSCurrency
+   [32m ✔ [0m test_currency_record
+   [32m ✔ [0m test_fmt_money
+
+twob_uz.tests.test_uzs.TestUzbekWords
+   [32m ✔ [0m test_cardinals
+   [32m ✔ [0m test_money_in_words_three_languages
+----------------------------------------------------------------------
+Ran 95 tests in 127.904s
+
+
+
+OK
+ssssssssssssssssssssss.................................................. [ 22%]
+..........F.................................................F........... [ 45%]
+..F..................................F...............F........FF........ [ 68%]
+......................................F.FFFF..FFFF.Fs...........F....... [ 90%]
+...............F.....F.......                                            [100%]
+=================================== FAILURES ===================================
+_________________________ test_forgotten_password_link _________________________
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...0>, 'coadmin_tb2': <frappe_client.Frappe object at 0x10b3d4810>, 'sales': <frappe_client.Frappe object at 0x10b3d16d0>}
+victim = 'g45.admin@policy.test'
+mailbox = <mailbox.Mailbox object at 0x10b46af50>
+
+    def test_forgotten_password_link(admin, s, victim, mailbox):
+    	"""Self service by e-mail stays for business users; an administrator needs a recovery by two persons."""
+    	n = _refused(admin, victim)
+    	for user in (victim, s["sales"].user):
+>   		Frappe(user=None).call(USER + "reset_password", user=user)
+
+tests/policy/test_account_takeover.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/lib/frappe_client.py:68: in call
+    return self._check(self.s.post(f"{self.base}/api/method/{method}", json=data)).get("message")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10b495810>, r = <Response [429]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 429 RateLimitExceededError: You hit the rate limit because of too many requests. Please try after sometime.
+
+tests/lib/frappe_client.py:63: FrappeError
+_______ test_two_persons_install_the_chart_and_no_other_company_changes ________
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...cfo_nas': <frappe_client.Frappe object at 0x10b52f490>, 'accountant_nas': <frappe_client.Frappe object at 0x10b53a7d0>}
+tpl = 'CHART-0009', company = 'A2 NAS Test Co'
+
+    def test_two_persons_install_the_chart_and_no_other_company_changes(admin, s, tpl, company):
+    	others = {c: accounts(admin, c) for c in (COMPANY, COMPANY2)}
+    	chief, cfo = s["chief_nas"], s["cfo_nas"]
+    	name = draft(chief, tpl)
+    	assert admin.get(CC, name)["pending_changed_by"] == chief.user and not numbered(admin)
+    	refused(activate, cfo, CC, name, text="no primary accounting framework")  # D4: nothing without an assignment
+    	assert "no primary accounting framework" in chief.call("twob_uz.charts.company_chart.preview", name=name)["problems"][0]
+    	assert not numbered(admin) and admin.get(CC, name)["activation_status"] == "Pending activation"
+    	assign(s)
+    	assert chief.call("twob_uz.charts.company_chart.preview", name=name)["problems"] == []
+    	for who in (chief, s["accountant_nas"], s["chief"], s["cfo"], s["coadmin"], s["director"], admin):
+    		denied(activate, who, CC, name, exc="PermissionError")
+    	assert not numbered(admin)
+    	activate(cfo, CC, name)
+    	assert len(numbered(admin)) == LEDGER_ACCOUNTS
+    	assert admin.get("Company", COMPANY3)["default_payable_account"] == acc(admin, "6010")
+    	assert {c: accounts(admin, c) for c in others} == others
+    	log = admin.get_list("TwoB Approval Log", [["reference_doctype", "=", CC], ["reference_name", "=", name]], ["action", "user"], limit=0)
+    	assert ("Config Changed", chief.user) in {(r["action"], r["user"]) for r in log}
+    	assert ("Config Activated", cfo.user) in {(r["action"], r["user"]) for r in log}
+>   	assert admin.call("twob_core.audit.verify_chain")["ok"]
+E    assert False
+
+tests/policy/test_chart.py:110: AssertionError
+__________________ test_simultaneous_activation_installs_once __________________
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...>, 'accountant_nas': <frappe_client.Frappe object at 0x10b53a7d0>, 'hrm': <frappe_client.Frappe object at 0x10b45b750>}
+users = {'accountant': 'accountant@policy.test', 'accountant2': 'accountant2@policy.test', 'accountant_nas': 'accountant_nas@policy.test', 'accountant_tb2': 'accountant_tb2@policy.test', ...}
+tpl = 'CHART-0009', company = 'A2 NAS Test Co'
+
+    def test_simultaneous_activation_installs_once(admin, s, users, tpl, company):
+    	assign(s)
+    	name = draft(s["chief_nas"], tpl)
+    	sessions = [Frappe(user=users["cfo_nas"], pwd=PWD), Frappe(user=users["sysadmin"], pwd=PWD)]
+    	barrier, errors = threading.Barrier(2), []
+    
+    	def run(sess):
+    		barrier.wait()
+    		try:
+    			activate(sess, CC, name)
+    		except FrappeError as e:
+    			errors.append(e)
+    
+    	threads = [threading.Thread(target=run, args=(x,)) for x in sessions]
+    	[t.start() for t in threads]
+    	[t.join() for t in threads]
+    	assert len(errors) == 1, errors
+    	numbers = [a["account_number"] for a in numbered(admin)]
+    	assert len(numbers) == len(set(numbers)) == LEDGER_ACCOUNTS
+>   	assert admin.get(CC, name)["activation_status"] == "Active" and admin.call("twob_core.audit.verify_chain")["ok"]
+E    AssertionError: assert ('Active' == 'Active'
+E      
+E        Active and False)
+
+tests/policy/test_chart.py:234: AssertionError
+_____ test_assignment_is_in_force_only_after_a_second_person_activates_it ______
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ... 'auditor_tb2': <frappe_client.Frappe object at 0x10b521e90>, 'coadmin2': <frappe_client.Frappe object at 0x1108fbbd0>}
+
+    def test_assignment_is_in_force_only_after_a_second_person_activates_it(admin, s):
+    	name = assignment(s["coadmin"])
+    	assert admin.get(FWA, name)["pending_changed_by"] == s["coadmin"].user
+    	assert context(s["chief"])["primary"] is None
+    	denied(activate, s["coadmin"], FWA, name)  # the editor
+    	denied(activate, admin, FWA, name)  # Administrator
+    	for who in ("chief", "accountant", "director", "auditor", "api"):
+    		denied(activate, s[who], FWA, name)  # not an activator role
+    	assert context(s["chief"])["primary"] is None
+    	activate(s["cfo"], FWA, name)
+    	doc = admin.get(FWA, name)
+    	assert doc["activation_status"] == "Active" and doc["activated_by"] == s["cfo"].user
+    	assert context(s["chief"])["primary"]["framework"] == "NAS"
+    	trail = [r["action"] for r in admin.get_list("TwoB Approval Log", [["reference_doctype", "=", FWA], ["reference_name", "=", name]],
+    	                                              ["action"], limit=0)]
+    	assert sorted(trail) == ["Config Activated", "Config Changed"]
+>   	assert admin.call("twob_core.audit.verify_chain")["ok"]
+E    assert False
+
+tests/policy/test_framework_registry.py:70: AssertionError
+_________ test_chief_accountant_prepares_and_another_person_activates __________
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ... 'auditor_tb2': <frappe_client.Frappe object at 0x10b521e90>, 'coadmin2': <frappe_client.Frappe object at 0x1108fbbd0>}
+
+    def test_chief_accountant_prepares_and_another_person_activates(admin, s):
+    	for (dt, name), activator in zip(_drafts(s["chief"]), ("cfo", "coadmin", "sysadmin")):
+    		s["chief"].update(dt, name, {"title": "A1 test edited"} if dt != FWA else {"description": "edited by the chief"})
+    		doc = admin.get(dt, name)  # a saved draft waits for approval; there is no separate send step
+    		assert doc["activation_status"] == "Pending activation" and doc["pending_changed_by"] == s["chief"].user
+    		denied(activate, s["chief"], dt, name)  # own draft
+    		denied(activate, s["chief2"], dt, name)  # another Chief Accountant is not an activator either
+    		denied(activate, admin, dt, name)
+    		assert admin.get(dt, name)["activation_status"] == "Pending activation"
+    		activate(s[activator], dt, name)
+    		doc = admin.get(dt, name)
+    		assert doc["activation_status"] == "Active" and doc["activated_by"] == s[activator].user
+    		log = admin.get_list("TwoB Approval Log", [["reference_doctype", "=", dt], ["reference_name", "=", name]], ["action", "user"], limit=0)
+    		assert {(r["action"], r["user"]) for r in log} == {("Config Changed", s["chief"].user), ("Config Activated", s[activator].user)}
+    		if dt == FW:  # leave no enabled test framework behind
+    			s["chief"].update(FW, name, {"enabled": 0})
+    			activate(s["cfo"], FW, name)
+>   	assert admin.call("twob_core.audit.verify_chain")["ok"]
+E    assert False
+
+tests/policy/test_framework_registry.py:128: AssertionError
+_ test_concurrent_activation_of_overlapping_drafts_leaves_one_active[assignment] _
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...0>, 'coadmin2': <frappe_client.Frappe object at 0x1108fbbd0>, 'chiefcfo': <frappe_client.Frappe object at 0x1108d1c90>}
+users = {'accountant': 'accountant@policy.test', 'accountant2': 'accountant2@policy.test', 'accountant_nas': 'accountant_nas@policy.test', 'accountant_tb2': 'accountant_tb2@policy.test', ...}
+kind = 'assignment'
+
+    @pytest.mark.parametrize("kind", ["assignment", "version"])
+    def test_concurrent_activation_of_overlapping_drafts_leaves_one_active(admin, s, users, kind):
+    	"""Three rounds of two simultaneous activations: the parent row lock lets exactly one through."""
+    	sessions = [Frappe(user=users["cfo"], pwd=PWD), Frappe(user=users["sysadmin"], pwd=PWD)]
+    	for i in range(3):
+    		start, end = f"199{i + 1}-01-01", f"199{i + 1}-12-31"
+    		if kind == "assignment":
+    			dt, names = FWA, [assignment(s["coadmin"], start, end, fw) for fw in ("NAS", "NFRS")]
+    		else:
+    			subject = uniq("tsubj").lower()
+    			dt, names = RSV, [version(s["coadmin"], subject, start, end, standard_code=f"{subject} {n}") for n in "ab"]
+    		barrier, errors = threading.Barrier(2), []
+    
+    		def run(sess, name, dt=dt, barrier=barrier, errors=errors):
+    			barrier.wait()
+    			try:
+    				activate(sess, dt, name)
+    			except FrappeError as e:
+    				errors.append(e)
+    
+    		threads = [threading.Thread(target=run, args=a) for a in zip(sessions, names)]
+    		[t.start() for t in threads]
+    		[t.join() for t in threads]
+    		active = [n for n in names if admin.get(dt, n)["activation_status"] == "Active"]
+    		assert len(active) == 1 and len(errors) == 1, (i, active, errors)
+>   	assert admin.call("twob_core.audit.verify_chain")["ok"]
+E    assert False
+
+tests/policy/test_framework_registry.py:260: AssertionError
+_ test_concurrent_activation_of_overlapping_drafts_leaves_one_active[version] __
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...0>, 'coadmin2': <frappe_client.Frappe object at 0x1108fbbd0>, 'chiefcfo': <frappe_client.Frappe object at 0x1108d1c90>}
+users = {'accountant': 'accountant@policy.test', 'accountant2': 'accountant2@policy.test', 'accountant_nas': 'accountant_nas@policy.test', 'accountant_tb2': 'accountant_tb2@policy.test', ...}
+kind = 'version'
+
+    @pytest.mark.parametrize("kind", ["assignment", "version"])
+    def test_concurrent_activation_of_overlapping_drafts_leaves_one_active(admin, s, users, kind):
+    	"""Three rounds of two simultaneous activations: the parent row lock lets exactly one through."""
+    	sessions = [Frappe(user=users["cfo"], pwd=PWD), Frappe(user=users["sysadmin"], pwd=PWD)]
+    	for i in range(3):
+    		start, end = f"199{i + 1}-01-01", f"199{i + 1}-12-31"
+    		if kind == "assignment":
+    			dt, names = FWA, [assignment(s["coadmin"], start, end, fw) for fw in ("NAS", "NFRS")]
+    		else:
+    			subject = uniq("tsubj").lower()
+    			dt, names = RSV, [version(s["coadmin"], subject, start, end, standard_code=f"{subject} {n}") for n in "ab"]
+    		barrier, errors = threading.Barrier(2), []
+    
+    		def run(sess, name, dt=dt, barrier=barrier, errors=errors):
+    			barrier.wait()
+    			try:
+    				activate(sess, dt, name)
+    			except FrappeError as e:
+    				errors.append(e)
+    
+    		threads = [threading.Thread(target=run, args=a) for a in zip(sessions, names)]
+    		[t.start() for t in threads]
+    		[t.join() for t in threads]
+    		active = [n for n in names if admin.get(dt, n)["activation_status"] == "Active"]
+    		assert len(active) == 1 and len(errors) == 1, (i, active, errors)
+>   	assert admin.call("twob_core.audit.verify_chain")["ok"]
+E    assert False
+
+tests/policy/test_framework_registry.py:260: AssertionError
+_ test_approved_cancellation_reverses_the_whole_payroll_and_keeps_the_originals _
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...x1108d1c90>, 'hrm2': <frappe_client.Frappe object at 0x1108eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>}
+masters = {'cost_center': 'Main - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'payable': 'Payroll Payable - TBT', 'structure': 'TB Standard Monthly TBT'}
+
+    def test_approved_cancellation_reverses_the_whole_payroll_and_keeps_the_originals(admin, s, masters):
+    	pe = posted_payroll(s, admin, masters, (5_100_000, 5_200_000, 5_300_000))
+    	slip_names = sorted(x["name"] for x in slips(admin, pe))
+    	jes = payroll_jes(admin, pe)
+    	original = ledger(admin, jes)
+    	assert original
+    	# nothing outside the approved 2B workflow can cancel it
+    	for sess in (s["hrm"], admin):
+    		denied(sess.call, "frappe.client.cancel", doctype="Payroll Entry", name=pe, exc=APPROVAL)
+    	denied(s["cfo"].call, "frappe.client.cancel", doctype="Payroll Entry", name=pe)  # no cancel right at all
+    	denied(s["hrm"].call, "run_doc_method", dt="Payroll Entry", dn=pe, method="_cancel")
+    	denied(request, s["hrs"], "Payroll Entry", pe, "Cancel", REASON)   # HR staff has no cancel right
+    	denied(request, admin, "Payroll Entry", pe, "Cancel", REASON)
+    	r = request(s["hrm"], "Payroll Entry", pe, "Cancel", REASON)
+    	assert r["levels"] == 2
+    	denied(approve, s["hrm"], r["request"], exc="SelfApprovalError")
+    	denied(approve, admin, r["request"])
+    	approve(s["hrm2"], r["request"])
+    	assert docstatus(admin, "Payroll Entry", pe) == 1  # first level only
+    	res = approve(s["cfo"], r["request"], "confirmed with HR")
+    	assert res["status"] == "Approved" and res["posted"] is True
+    
+    	# every slip cancelled and kept; payroll entry and journal entries cancelled
+    	assert docstatus(admin, "Payroll Entry", pe) == 2
+    	assert {x["name"]: x["docstatus"] for x in all_slips(admin, pe)} == {n: 2 for n in slip_names}
+    	assert all(docstatus(admin, "Journal Entry", j) == 2 for j in jes)
+    	# original ledger rows unchanged; reversal rows added that net every account to zero
+    	after = ledger(admin, jes)
+    	for name, row in original.items():
+    		assert after[name]["debit"] == row["debit"] and after[name]["credit"] == row["credit"], name
+    	reversals = [g for n, g in after.items() if n not in original]
+    	assert len(reversals) == len(original)
+    	for acc in {g["account"] for g in original.values()}:
+    		assert sum(g["debit"] - g["credit"] for g in after.values() if g["account"] == acc) == pytest.approx(0), acc
+    	# audit trail: request, both approvals, system cancellations of every slip and entry, one "Cancelled"
+    	actions = [x["action"] for x in logs(admin, pe) if x["request"] == r["request"]]
+    	assert actions.count("Requested") == 1 and actions.count("Approved") == 1 and actions.count("Final Approval") == 1
+    	cancelled = logs(admin, pe, "Cancelled")
+    	assert len(cancelled) == 1 and cancelled[0]["request"] == r["request"]
+    	c = cancelled[0]["comment"]
+    	assert REASON in c and "3 salary slips kept as cancelled" in c and all(j in c for j in jes)
+    	assert f"Requested by {s['hrm'].user}; approved by {s['hrm2'].user}, {s['cfo'].user}; executed by {s['cfo'].user}" in c
+    	for ref in slip_names + jes:
+    		assert logs(admin, ref, "System Cancellation"), f"no system cancellation logged for {ref}"
+    	assert admin.get("TwoB Approval Request", r["request"])["posted_on"]
+    	# used once: nothing left to cancel, no second request
+    	denied(request, s["hrm"], "Payroll Entry", pe, "Cancel", REASON, exc="ValidationError")
+>   	assert_chain_ok(s)
+
+tests/policy/test_payroll_cancellation.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...x1108d1c90>, 'hrm2': <frappe_client.Frappe object at 0x1108eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>}
+
+    def assert_chain_ok(s):
+    	res = s["auditor"].call("twob_core.audit.verify_chain")
+>   	assert res["ok"], res["problems"][:5]
+E    AssertionError: [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', '... changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+E    assert False
+
+tests/policy/test_payroll_failures.py:56: AssertionError
+_ test_cancellation_failure_leaves_the_payroll_fully_posted[payroll_cancel.after_slip-second slip] _
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...x1108d1c90>, 'hrm2': <frappe_client.Frappe object at 0x1108eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>}
+masters = {'cost_center': 'Main - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'payable': 'Payroll Payable - TBT', 'structure': 'TB Standard Monthly TBT'}
+point = 'payroll_cancel.after_slip', target = 'second slip'
+
+    @pytest.mark.parametrize("point,target", [
+    	("payroll_cancel.after_slip", "second slip"),
+    	("payroll_cancel.journal_on_cancel", "payroll"),
+    	("payroll_cancel.before_log", "payroll"),
+    ])
+    def test_cancellation_failure_leaves_the_payroll_fully_posted(admin, s, masters, point, target):
+    	pe = posted_payroll(s, admin, masters, (3_600_000, 3_700_000, 3_800_000))
+    	slip_names = sorted(x["name"] for x in slips(admin, pe))
+    	jes = payroll_jes(admin, pe)
+    	rows = ledger(admin, jes)
+    	r = request(s["hrm"], "Payroll Entry", pe, "Cancel", REASON)
+    	approve(s["hrm2"], r["request"])
+    	before = snapshot(admin)
+    	arm(point, slip_names[1] if target == "second slip" else pe)
+    	e = denied(approve, s["cfo"], r["request"], exc=FAULT)
+    	assert point in e.message
+    	assert_still_posted(admin, pe, slip_names, jes, rows, before)
+    	req = admin.get("TwoB Approval Request", r["request"])
+    	assert req["status"] == "Pending" and not req.get("posted_on"), "the cancellation approval was consumed"
+    	failed = logs(admin, pe, "Cancellation Failed")
+    	assert len(failed) == 1 and failed[0]["user"] == s["cfo"].user and failed[0]["request"] == r["request"]
+    	assert not logs(admin, pe, "Cancelled")
+>   	assert_chain_ok(s)
+
+tests/policy/test_payroll_cancellation.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...x1108d1c90>, 'hrm2': <frappe_client.Frappe object at 0x1108eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>}
+
+    def assert_chain_ok(s):
+    	res = s["auditor"].call("twob_core.audit.verify_chain")
+>   	assert res["ok"], res["problems"][:5]
+E    AssertionError: [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', '... changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+E    assert False
+
+tests/policy/test_payroll_failures.py:56: AssertionError
+_ test_cancellation_failure_leaves_the_payroll_fully_posted[payroll_cancel.journal_on_cancel-payroll] _
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...x1108d1c90>, 'hrm2': <frappe_client.Frappe object at 0x1108eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>}
+masters = {'cost_center': 'Main - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'payable': 'Payroll Payable - TBT', 'structure': 'TB Standard Monthly TBT'}
+point = 'payroll_cancel.journal_on_cancel', target = 'payroll'
+
+    @pytest.mark.parametrize("point,target", [
+    	("payroll_cancel.after_slip", "second slip"),
+    	("payroll_cancel.journal_on_cancel", "payroll"),
+    	("payroll_cancel.before_log", "payroll"),
+    ])
+    def test_cancellation_failure_leaves_the_payroll_fully_posted(admin, s, masters, point, target):
+    	pe = posted_payroll(s, admin, masters, (3_600_000, 3_700_000, 3_800_000))
+    	slip_names = sorted(x["name"] for x in slips(admin, pe))
+    	jes = payroll_jes(admin, pe)
+    	rows = ledger(admin, jes)
+    	r = request(s["hrm"], "Payroll Entry", pe, "Cancel", REASON)
+    	approve(s["hrm2"], r["request"])
+    	before = snapshot(admin)
+    	arm(point, slip_names[1] if target == "second slip" else pe)
+    	e = denied(approve, s["cfo"], r["request"], exc=FAULT)
+    	assert point in e.message
+    	assert_still_posted(admin, pe, slip_names, jes, rows, before)
+    	req = admin.get("TwoB Approval Request", r["request"])
+    	assert req["status"] == "Pending" and not req.get("posted_on"), "the cancellation approval was consumed"
+    	failed = logs(admin, pe, "Cancellation Failed")
+    	assert len(failed) == 1 and failed[0]["user"] == s["cfo"].user and failed[0]["request"] == r["request"]
+    	assert not logs(admin, pe, "Cancelled")
+>   	assert_chain_ok(s)
+
+tests/policy/test_payroll_cancellation.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...x1108d1c90>, 'hrm2': <frappe_client.Frappe object at 0x1108eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>}
+
+    def assert_chain_ok(s):
+    	res = s["auditor"].call("twob_core.audit.verify_chain")
+>   	assert res["ok"], res["problems"][:5]
+E    AssertionError: [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', '... changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+E    assert False
+
+tests/policy/test_payroll_failures.py:56: AssertionError
+_ test_cancellation_failure_leaves_the_payroll_fully_posted[payroll_cancel.before_log-payroll] _
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...x1108d1c90>, 'hrm2': <frappe_client.Frappe object at 0x1108eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>}
+masters = {'cost_center': 'Main - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'payable': 'Payroll Payable - TBT', 'structure': 'TB Standard Monthly TBT'}
+point = 'payroll_cancel.before_log', target = 'payroll'
+
+    @pytest.mark.parametrize("point,target", [
+    	("payroll_cancel.after_slip", "second slip"),
+    	("payroll_cancel.journal_on_cancel", "payroll"),
+    	("payroll_cancel.before_log", "payroll"),
+    ])
+    def test_cancellation_failure_leaves_the_payroll_fully_posted(admin, s, masters, point, target):
+    	pe = posted_payroll(s, admin, masters, (3_600_000, 3_700_000, 3_800_000))
+    	slip_names = sorted(x["name"] for x in slips(admin, pe))
+    	jes = payroll_jes(admin, pe)
+    	rows = ledger(admin, jes)
+    	r = request(s["hrm"], "Payroll Entry", pe, "Cancel", REASON)
+    	approve(s["hrm2"], r["request"])
+    	before = snapshot(admin)
+    	arm(point, slip_names[1] if target == "second slip" else pe)
+    	e = denied(approve, s["cfo"], r["request"], exc=FAULT)
+    	assert point in e.message
+    	assert_still_posted(admin, pe, slip_names, jes, rows, before)
+    	req = admin.get("TwoB Approval Request", r["request"])
+    	assert req["status"] == "Pending" and not req.get("posted_on"), "the cancellation approval was consumed"
+    	failed = logs(admin, pe, "Cancellation Failed")
+    	assert len(failed) == 1 and failed[0]["user"] == s["cfo"].user and failed[0]["request"] == r["request"]
+    	assert not logs(admin, pe, "Cancelled")
+>   	assert_chain_ok(s)
+
+tests/policy/test_payroll_cancellation.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...x1108d1c90>, 'hrm2': <frappe_client.Frappe object at 0x1108eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>}
+
+    def assert_chain_ok(s):
+    	res = s["auditor"].call("twob_core.audit.verify_chain")
+>   	assert res["ok"], res["problems"][:5]
+E    AssertionError: [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', '... changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+E    assert False
+
+tests/policy/test_payroll_failures.py:56: AssertionError
+_____ test_manual_cancellation_uses_the_standard_cancel_under_the_approval _____
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+masters = {'cost_center': 'Main - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'payable': 'Payroll Payable - TBT', 'structure': 'TB Standard Monthly TBT'}
+manual_cancel_rule = True
+
+    def test_manual_cancellation_uses_the_standard_cancel_under_the_approval(admin, s, masters, manual_cancel_rule):
+    	pe = posted_payroll(s, admin, masters, (3_300_000, 3_400_000), branch_prefix=MANUAL)
+    	slip_names = sorted(x["name"] for x in slips(admin, pe))
+    	jes = payroll_jes(admin, pe)
+    	rows = ledger(admin, jes)
+    	r = request(s["hrm"], "Payroll Entry", pe, "Cancel", REASON)
+    	approve(s["hrm2"], r["request"])
+    	res = approve(s["cfo"], r["request"])
+    	assert res["status"] == "Approved" and not res["posted"]
+    	cancel = lambda sess: sess.call("frappe.client.cancel", doctype="Payroll Entry", name=pe)  # noqa: E731
+    	for who in ("hrs", "accountant", "hrm_tb2"):
+    		denied(cancel, s[who])
+    	denied(cancel, admin)
+    	before = snapshot(admin)
+    	arm("payroll_cancel.after_slip", slip_names[0])
+    	denied(cancel, s["hrm2"], exc=FAULT)
+    	assert_still_posted(admin, pe, slip_names, jes, rows, before)
+    	assert admin.get("TwoB Approval Request", r["request"])["status"] == "Approved"
+    	# both refused attempts that reached the routine are in the trail: Administrator's and the injected fault
+    	assert sorted(x["user"] for x in logs(admin, pe, "Cancellation Failed")) == sorted(["Administrator", s["hrm2"].user])
+    	bench_execute(SITE, "twob_core.testing.clear_faults")
+    	cancel(s["hrm2"])  # any user with the cancel right on this company, here not the requester
+    	assert docstatus(admin, "Payroll Entry", pe) == 2
+    	assert all(docstatus(admin, "Journal Entry", j) == 2 for j in jes)
+    	c = logs(admin, pe, "Cancelled")[0]["comment"]
+    	assert f"executed by {s['hrm2'].user}" in c
+    	assert admin.get("TwoB Approval Request", r["request"])["posted_on"]
+>   	assert_chain_ok(s)
+
+tests/policy/test_payroll_cancellation.py:189: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+
+    def assert_chain_ok(s):
+    	res = s["auditor"].call("twob_core.audit.verify_chain")
+>   	assert res["ok"], res["problems"][:5]
+E    AssertionError: [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', '... changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+E    assert False
+
+tests/policy/test_payroll_failures.py:56: AssertionError
+_______________ test_negative_net_pay_on_one_slip_posts_nothing ________________
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+masters = {'cost_center': 'Main - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'payable': 'Payroll Payable - TBT', 'structure': 'TB Standard Monthly TBT'}
+
+    def test_negative_net_pay_on_one_slip_posts_nothing(admin, s, masters):
+    	pe, _e = run_payroll(s, admin, masters, bases=(4_000_000, 4_100_000, 4_200_000))
+    	bad = sorted(x["name"] for x in slips(admin, pe))[1]
+    	doc = s["hrm"].get("Salary Slip", bad)
+    	doc["deductions"].append({"salary_component": "TB Salary Advance", "amount": 9_000_000})
+    	s["hrm"].update("Salary Slip", bad, {"deductions": doc["deductions"]})
+    	assert next(x for x in slips(admin, pe) if x["name"] == bad)["net_pay"] < 0
+    	r = approve_posting(s, pe)
+    	before = snapshot(admin)
+    	e = denied(approve, s["cfo"], r["request"], exc="ValidationError")
+    	assert "net pay is negative" in e.message and bad in e.message
+    	assert_nothing_posted(admin, pe, r["request"], before)
+    	logs = failure_logs(admin, r["request"])
+    	assert len(logs) == 1 and bad in logs[0]["comment"] and logs[0]["user"] == s["cfo"].user
+    	assert logs[0]["reference_doctype"] == "Payroll Entry" and logs[0]["reference_name"] == pe
+>   	assert_chain_ok(s)
+
+tests/policy/test_payroll_failures.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+
+    def assert_chain_ok(s):
+    	res = s["auditor"].call("twob_core.audit.verify_chain")
+>   	assert res["ok"], res["problems"][:5]
+E    AssertionError: [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', '... changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+E    assert False
+
+tests/policy/test_payroll_failures.py:56: AssertionError
+_____ test_slip_failure_mid_posting_rolls_back_the_slips_already_submitted _____
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+masters = {'cost_center': 'Main - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'payable': 'Payroll Payable - TBT', 'structure': 'TB Standard Monthly TBT'}
+
+    def test_slip_failure_mid_posting_rolls_back_the_slips_already_submitted(admin, s, masters):
+    	"""The last of three slips fails while being submitted: the first two were already submitted in
+    	the same transaction and must be undone."""
+    	pe, _e = run_payroll(s, admin, masters, bases=(3_100_000, 3_200_000, 3_300_000))
+    	last = sorted(x["name"] for x in slips(admin, pe))[-1]
+    	r = approve_posting(s, pe)
+    	before = snapshot(admin)
+    	arm("salary_slip.before_submit", last)
+    	e = denied(approve, s["cfo"], r["request"], exc=FAULT)
+    	assert last in e.message
+    	assert_nothing_posted(admin, pe, r["request"], before)
+    	assert len(failure_logs(admin, r["request"])) == 1
+    	# fault cleared: the same approval completes and posts all three
+    	bench_execute(SITE, "twob_core.testing.clear_faults")
+    	assert approve(s["cfo"], r["request"])["posted"] is True
+    	assert len(slips(admin, pe)) == 3 and all(x["docstatus"] == 1 for x in slips(admin, pe))
+>   	assert_chain_ok(s)
+
+tests/policy/test_payroll_failures.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+
+    def assert_chain_ok(s):
+    	res = s["auditor"].call("twob_core.audit.verify_chain")
+>   	assert res["ok"], res["problems"][:5]
+E    AssertionError: [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', '... changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+E    assert False
+
+tests/policy/test_payroll_failures.py:56: AssertionError
+__ test_accrual_failure_after_ledger_rows_were_written_leaves_no_ledger_rows ___
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+masters = {'cost_center': 'Main - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'payable': 'Payroll Payable - TBT', 'structure': 'TB Standard Monthly TBT'}
+
+    def test_accrual_failure_after_ledger_rows_were_written_leaves_no_ledger_rows(admin, s, masters):
+    	"""The accrual Journal Entry fails in on_submit, after its GL and payment-ledger rows exist."""
+    	pe, _e = run_payroll(s, admin, masters, bases=(2_600_000, 2_700_000))
+    	r = approve_posting(s, pe)
+    	before = snapshot(admin)
+    	arm("payroll.accrual_on_submit", pe)
+    	e = denied(approve, s["cfo"], r["request"], exc=FAULT)
+    	assert "payroll.accrual_on_submit" in e.message
+    	assert_nothing_posted(admin, pe, r["request"], before)
+    	assert len(failure_logs(admin, r["request"])) == 1
+>   	assert_chain_ok(s)
+
+tests/policy/test_payroll_failures.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+
+    def assert_chain_ok(s):
+    	res = s["auditor"].call("twob_core.audit.verify_chain")
+>   	assert res["ok"], res["problems"][:5]
+E    AssertionError: [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', '... changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+E    assert False
+
+tests/policy/test_payroll_failures.py:56: AssertionError
+____ test_failure_after_everything_was_posted_does_not_consume_the_approval ____
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+masters = {'cost_center': 'Main - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'payable': 'Payroll Payable - TBT', 'structure': 'TB Standard Monthly TBT'}
+
+    def test_failure_after_everything_was_posted_does_not_consume_the_approval(admin, s, masters):
+    	"""All slips and the accrual entry were posted and verified; the request fails before it is marked used."""
+    	pe, _e = run_payroll(s, admin, masters, bases=(2_100_000, 2_200_000))
+    	r = approve_posting(s, pe)
+    	before = snapshot(admin)
+    	arm("payroll.before_mark_used", pe)
+    	denied(approve, s["cfo"], r["request"], exc=FAULT)
+    	assert_nothing_posted(admin, pe, r["request"], before)
+    	assert not admin.get_list("TwoB Approval Log", [["request", "=", r["request"]], ["action", "=", "Posted"]], limit=0)
+    	bench_execute(SITE, "twob_core.testing.clear_faults")
+    	assert approve(s["cfo"], r["request"])["posted"] is True
+    	assert len(admin.get_list("TwoB Approval Log", [["request", "=", r["request"]], ["action", "=", "Posted"]],
+    	                          ["name"], limit=0)) == 1
+>   	assert_chain_ok(s)
+
+tests/policy/test_payroll_failures.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+
+    def assert_chain_ok(s):
+    	res = s["auditor"].call("twob_core.audit.verify_chain")
+>   	assert res["ok"], res["problems"][:5]
+E    AssertionError: [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', '... changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+E    assert False
+
+tests/policy/test_payroll_failures.py:56: AssertionError
+_____ test_manual_posting_failure_keeps_the_approval_and_retry_posts_once ______
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+masters = {'cost_center': 'Main - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'payable': 'Payroll Payable - TBT', 'structure': 'TB Standard Monthly TBT'}
+manual_rule = True
+
+    def test_manual_posting_failure_keeps_the_approval_and_retry_posts_once(admin, s, masters, manual_rule):
+    	pe, _e = payroll(s, admin, masters, bases=(1_500_000, 1_600_000), branch_prefix=MANUAL)
+    	r0 = request(s["hrm"], "Payroll Entry", pe)
+    	assert approve(s["hrm2"], r0["request"])["posted"] is True
+    	r = approve_posting(s, pe)
+    	res = approve(s["cfo"], r["request"])
+    	assert res["status"] == "Approved" and not res.get("posted"), "manual rule must not auto-post"
+    	assert all(x["docstatus"] == 0 for x in slips(admin, pe))
+    	before = snapshot(admin)
+    	post = lambda sess: sess.call("twob_core.approvals.payroll.post_approved_payroll", payroll_entry=pe)  # noqa: E731
+    	for who in ("hrs", "cfo", "accountant"):  # no posting rights (CFO approves payroll but cannot submit slips)
+    		denied(post, s[who])
+    	denied(post, admin)
+    	arm("payroll.before_mark_used", pe)
+    	denied(post, s["hrm"], exc=FAULT)
+    	assert_nothing_posted(admin, pe, r["request"], before, expected_status="Approved")
+    	logs = failure_logs(admin, r["request"])
+    	assert len(logs) == 1 and logs[0]["user"] == s["hrm"].user
+    	bench_execute(SITE, "twob_core.testing.clear_faults")
+    	out = post(s["hrm"])
+    	assert sorted(out["salary_slips"]) == sorted(x["name"] for x in slips(admin, pe))
+    	assert all(x["docstatus"] == 1 for x in slips(admin, pe)) and payroll_jes(admin, pe)
+    	denied(post, s["hrm"])  # used once
+    	assert admin.get("TwoB Approval Request", r["request"])["posted_on"]
+>   	assert_chain_ok(s)
+
+tests/policy/test_payroll_failures.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+
+    def assert_chain_ok(s):
+    	res = s["auditor"].call("twob_core.audit.verify_chain")
+>   	assert res["ok"], res["problems"][:5]
+E    AssertionError: [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', '... changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+E    assert False
+
+tests/policy/test_payroll_failures.py:56: AssertionError
+_____________________ test_audit_trail_hash_chain_verifies _____________________
+
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...08eb9d0>, 'hrs': <frappe_client.Frappe object at 0x10b454e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>}
+
+    def test_audit_trail_hash_chain_verifies(s):
+    	res = s["auditor"].call("twob_core.audit.verify_chain")
+>   	assert res["ok"], res["problems"][:5]
+E    AssertionError: [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', '... changed after it was written'}, {'entry': 'APL-2026-048024', 'problem': 'entry content changed after it was written'}]
+E    assert False
+
+tests/policy/test_security_controls.py:225: AssertionError
+_______ test_only_the_approved_roles_prepare_and_nobody_activates_alone ________
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>, 'ws_nowh': <frappe_client.Frappe object at 0x110908ad0>}
+vat = {'in': 'VAT recoverable - TBT', 'out': 'VAT payable - TBT', 'own': True, 'rate': 'RSV-00156'}
+
+    def test_only_the_approved_roles_prepare_and_nobody_activates_alone(admin, s, vat):
+    	for who in ("accountant", "cfo", "director", "auditor", "sales", "api"):
+    		denied(s[who].insert, {"doctype": SETUP, "company": COMPANY2, "output_account": vat["out"], "input_account": vat["in"]}, exc="PermissionError")
+    		denied(s[who].update, SETUP, COMPANY, {"description": "x"}, exc="PermissionError")
+    		denied(s[who].call, "twob_uz.vat.setup.create_accounts", company=COMPANY, exc="PermissionError")
+    	s["chief"].update(SETUP, COMPANY, {"enabled": 0})
+    	try:
+    		for who in ("chief", "chief2", "accountant", "director", "auditor"):
+    			denied(activate, s[who], SETUP, COMPANY, exc="PermissionError")
+    		denied(activate, admin, SETUP, COMPANY, exc="PermissionError")
+    		assert json.loads(admin.get(SETUP, COMPANY)["active_config"])["enabled"] == 1  # the draft is not in force
+    		refused(invoice, s["accountant"], vat, (1, 100, None), taxes=[tax(vat, rate=20)], text="not in force")
+    	finally:
+    		s["chief"].update(SETUP, COMPANY, {"enabled": 1})
+    	assert admin.get(SETUP, COMPANY)["activation_status"] == "Active"
+>   	assert admin.call("twob_core.audit.verify_chain")["ok"]
+E    assert False
+
+tests/policy/test_vat.py:111: AssertionError
+_____ test_cancellation_needs_approval_and_the_correction_is_a_new_invoice _____
+
+admin = <frappe_client.Frappe object at 0x10aeec950>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x10a0019d0>, 'sysadmin': <frappe_client.Frappe object at 0x10aea5210>, ...e50>, 'hrm_tb2': <frappe_client.Frappe object at 0x10b42b650>, 'ws_nowh': <frappe_client.Frappe object at 0x110908ad0>}
+vat = {'in': 'VAT recoverable - TBT', 'out': 'VAT payable - TBT', 'own': True, 'rate': 'RSV-00156'}
+
+    def test_cancellation_needs_approval_and_the_correction_is_a_new_invoice(admin, s, vat):
+    	acc = s["accountant"]
+    	name = invoice(acc, vat, (1, 2_000_000, "12%"))
+    	acc.submit(SI, name)
+    	denied(acc.call, "frappe.client.cancel", doctype=SI, name=name)
+    	posted = {r["name"] for r in snapshot(admin, name)[1]}
+    	req = request(acc, SI, name, purpose="Cancel", comment="wrong quantity")
+    	approve(s["chief"], req["request"] if isinstance(req, dict) else req)
+    	if admin.get(SI, name)["docstatus"] != 2:
+    		acc.call("frappe.client.cancel", doctype=SI, name=name)
+    	assert admin.get(SI, name)["docstatus"] == 2
+    	rows = snapshot(admin, name)[1]
+    	assert posted < {r["name"] for r in rows}  # nothing deleted, reversal rows added
+    	assert set(ledger(admin, name).values()) == {0}
+    	fixed = invoice(acc, vat, (1, 1_500_000, "12%"), amended_from=name)
+    	acc.submit(SI, fixed)
+    	assert ledger(admin, fixed)[vat["out"]] == -180_000
+>   	assert admin.call("twob_core.audit.verify_chain")["ok"]
+E    assert False
+
+tests/policy/test_vat.py:194: AssertionError
+=========================== short test summary info ============================
+FAILED tests/policy/test_account_takeover.py::test_forgotten_password_link - ...
+FAILED tests/policy/test_chart.py::test_two_persons_install_the_chart_and_no_other_company_changes
+FAILED tests/policy/test_chart.py::test_simultaneous_activation_installs_once
+FAILED tests/policy/test_framework_registry.py::test_assignment_is_in_force_only_after_a_second_person_activates_it
+FAILED tests/policy/test_framework_registry.py::test_chief_accountant_prepares_and_another_person_activates
+FAILED tests/policy/test_framework_registry.py::test_concurrent_activation_of_overlapping_drafts_leaves_one_active[assignment]
+FAILED tests/policy/test_framework_registry.py::test_concurrent_activation_of_overlapping_drafts_leaves_one_active[version]
+FAILED tests/policy/test_payroll_cancellation.py::test_approved_cancellation_reverses_the_whole_payroll_and_keeps_the_originals
+FAILED tests/policy/test_payroll_cancellation.py::test_cancellation_failure_leaves_the_payroll_fully_posted[payroll_cancel.after_slip-second slip]
+FAILED tests/policy/test_payroll_cancellation.py::test_cancellation_failure_leaves_the_payroll_fully_posted[payroll_cancel.journal_on_cancel-payroll]
+FAILED tests/policy/test_payroll_cancellation.py::test_cancellation_failure_leaves_the_payroll_fully_posted[payroll_cancel.before_log-payroll]
+FAILED tests/policy/test_payroll_cancellation.py::test_manual_cancellation_uses_the_standard_cancel_under_the_approval
+FAILED tests/policy/test_payroll_failures.py::test_negative_net_pay_on_one_slip_posts_nothing
+FAILED tests/policy/test_payroll_failures.py::test_slip_failure_mid_posting_rolls_back_the_slips_already_submitted
+FAILED tests/policy/test_payroll_failures.py::test_accrual_failure_after_ledger_rows_were_written_leaves_no_ledger_rows
+FAILED tests/policy/test_payroll_failures.py::test_failure_after_everything_was_posted_does_not_consume_the_approval
+FAILED tests/policy/test_payroll_failures.py::test_manual_posting_failure_keeps_the_approval_and_retry_posts_once
+FAILED tests/policy/test_security_controls.py::test_audit_trail_hash_chain_verifies
+FAILED tests/policy/test_vat.py::test_only_the_approved_roles_prepare_and_nobody_activates_alone
+FAILED tests/policy/test_vat.py::test_cancellation_needs_approval_and_the_correction_is_a_new_invoice
+20 failed, 274 passed, 23 skipped in 210.13s (0:03:30)

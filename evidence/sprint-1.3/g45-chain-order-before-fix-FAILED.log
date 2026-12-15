@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/frappe/frappe-bench/apps/twob_core/twob_core/tests/test_security.py", line 104, in test_chain_order_does_not_depend_on_the_clock
+    self.assertFalse({p["entry"] for p in verify_chain()["problems"]} - before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    before = {'APL-2026-001690', 'APL-2026-003812', 'APL-2026-001691', 'APL-2026-003813'}
+    clock = datetime.datetime(2026, 12, 15, 9, 41, 40, 217012)
+    names = ['APL-2026-003905', 'APL-2026-003906', 'APL-2026-003907', 'APL-2026-003908', 'APL-2026-003909']
+    now = datetime.datetime(2026, 12, 15, 9, 41, 40, 217012)
+    self = <twob_core.tests.test_security.TestAuditTrailTamperEvidence testMethod=test_chain_order_does_not_depend_on_the_clock>
+AssertionError: {'APL-2026-000001', 'APL-2026-003908', 'APL-2026-003906', 'APL-2026-003905', 'APL-2026-003907'} is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.204s
+
+FAILED (failures=1)
+E    AssertionError: [{'entry': 'APL-2026-001691', 'problem': 'chain broken before this entry (entry deleted or reordered)'}, {'entry': 'AP...r reordered)'}, {'entry': 'APL-2026-003912', 'problem': 'chain broken before this entry (entry deleted or reordered)'}]
+E    assert not ({'APL-2026-001690', 'APL-2026-001691', 'APL-2026-003812', 'APL-2026-003813', 'APL-2026-003911', 'APL-2026-003912'} - {'APL-2026-001690', 'APL-2026-001691', 'APL-2026-003812', 'APL-2026-003813'})
+FAILED tests/policy/test_account_takeover.py::test_parallel_refusals_do_not_damage_the_audit_chain
+1 failed, 2 passed, 49 deselected in 4.62s

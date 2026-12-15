@@ -1,0 +1,1239 @@
+FFFFFFFFF.........FFFFFFFFFFFFFFFFFFF.EEEEFFFFEEEEE                      [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_nobody_works_under_another_name[/api/method/frappe.core.doctype.user.user.impersonate] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    @pytest.fixture
+    def victim(admin, s):
+>   	_new(s, VICTIM)
+
+tests/policy/test_account_takeover.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/policy/test_account_takeover.py:45: in _new
+    if not s["sysadmin"].exists("User", [["name", "=", email]]):
+tests/lib/frappe_client.py:78: in exists
+    return bool(self.get_list(doctype, filters, limit=1))
+tests/lib/frappe_client.py:75: in get_list
+    return self._check(self.s.get(f"{self.base}/api/resource/{doctype}", params=p))["data"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: Insufficient Permission for <strong>User</strong>
+
+tests/lib/frappe_client.py:63: FrappeError
+_ ERROR at setup of test_nobody_works_under_another_name[/api/v2/method/User/impersonate] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    @pytest.fixture
+    def victim(admin, s):
+>   	_new(s, VICTIM)
+
+tests/policy/test_account_takeover.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/policy/test_account_takeover.py:45: in _new
+    if not s["sysadmin"].exists("User", [["name", "=", email]]):
+tests/lib/frappe_client.py:78: in exists
+    return bool(self.get_list(doctype, filters, limit=1))
+tests/lib/frappe_client.py:75: in get_list
+    return self._check(self.s.get(f"{self.base}/api/resource/{doctype}", params=p))["data"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: Insufficient Permission for <strong>User</strong>
+
+tests/lib/frappe_client.py:63: FrappeError
+__________ ERROR at setup of test_the_owner_changes_the_own_password ___________
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    @pytest.fixture
+    def victim(admin, s):
+>   	_new(s, VICTIM)
+
+tests/policy/test_account_takeover.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/policy/test_account_takeover.py:45: in _new
+    if not s["sysadmin"].exists("User", [["name", "=", email]]):
+tests/lib/frappe_client.py:78: in exists
+    return bool(self.get_list(doctype, filters, limit=1))
+tests/lib/frappe_client.py:75: in get_list
+    return self._check(self.s.get(f"{self.base}/api/resource/{doctype}", params=p))["data"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: Insufficient Permission for <strong>User</strong>
+
+tests/lib/frappe_client.py:63: FrappeError
+_____________ ERROR at setup of test_the_user_card_stays_editable ______________
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    @pytest.fixture
+    def victim(admin, s):
+>   	_new(s, VICTIM)
+
+tests/policy/test_account_takeover.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/policy/test_account_takeover.py:45: in _new
+    if not s["sysadmin"].exists("User", [["name", "=", email]]):
+tests/lib/frappe_client.py:78: in exists
+    return bool(self.get_list(doctype, filters, limit=1))
+tests/lib/frappe_client.py:75: in get_list
+    return self._check(self.s.get(f"{self.base}/api/resource/{doctype}", params=p))["data"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: Insufficient Permission for <strong>User</strong>
+
+tests/lib/frappe_client.py:63: FrappeError
+_ ERROR at setup of test_recovery_needs_two_other_persons_and_only_the_owner_gets_the_link _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    @pytest.fixture
+    def victim(admin, s):
+>   	_new(s, VICTIM)
+
+tests/policy/test_account_takeover.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/policy/test_account_takeover.py:45: in _new
+    if not s["sysadmin"].exists("User", [["name", "=", email]]):
+tests/lib/frappe_client.py:78: in exists
+    return bool(self.get_list(doctype, filters, limit=1))
+tests/lib/frappe_client.py:75: in get_list
+    return self._check(self.s.get(f"{self.base}/api/resource/{doctype}", params=p))["data"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: Insufficient Permission for <strong>User</strong>
+
+tests/lib/frappe_client.py:63: FrappeError
+_______ ERROR at setup of test_without_mail_the_recovery_changes_nothing _______
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    @pytest.fixture
+    def victim(admin, s):
+>   	_new(s, VICTIM)
+
+tests/policy/test_account_takeover.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/policy/test_account_takeover.py:45: in _new
+    if not s["sysadmin"].exists("User", [["name", "=", email]]):
+tests/lib/frappe_client.py:78: in exists
+    return bool(self.get_list(doctype, filters, limit=1))
+tests/lib/frappe_client.py:75: in get_list
+    return self._check(self.s.get(f"{self.base}/api/resource/{doctype}", params=p))["data"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: Insufficient Permission for <strong>User</strong>
+
+tests/lib/frappe_client.py:63: FrappeError
+______________ ERROR at setup of test_who_may_request_a_recovery _______________
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    @pytest.fixture
+    def victim(admin, s):
+>   	_new(s, VICTIM)
+
+tests/policy/test_account_takeover.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/policy/test_account_takeover.py:45: in _new
+    if not s["sysadmin"].exists("User", [["name", "=", email]]):
+tests/lib/frappe_client.py:78: in exists
+    return bool(self.get_list(doctype, filters, limit=1))
+tests/lib/frappe_client.py:75: in get_list
+    return self._check(self.s.get(f"{self.base}/api/resource/{doctype}", params=p))["data"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: Insufficient Permission for <strong>User</strong>
+
+tests/lib/frappe_client.py:63: FrappeError
+______ ERROR at setup of test_parallel_recovery_requests_give_one_request ______
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    @pytest.fixture
+    def victim(admin, s):
+>   	_new(s, VICTIM)
+
+tests/policy/test_account_takeover.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/policy/test_account_takeover.py:45: in _new
+    if not s["sysadmin"].exists("User", [["name", "=", email]]):
+tests/lib/frappe_client.py:78: in exists
+    return bool(self.get_list(doctype, filters, limit=1))
+tests/lib/frappe_client.py:75: in get_list
+    return self._check(self.s.get(f"{self.base}/api/resource/{doctype}", params=p))["data"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: Insufficient Permission for <strong>User</strong>
+
+tests/lib/frappe_client.py:63: FrappeError
+________________ ERROR at setup of test_forgotten_password_link ________________
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    @pytest.fixture
+    def victim(admin, s):
+>   	_new(s, VICTIM)
+
+tests/policy/test_account_takeover.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/policy/test_account_takeover.py:45: in _new
+    if not s["sysadmin"].exists("User", [["name", "=", email]]):
+tests/lib/frappe_client.py:78: in exists
+    return bool(self.get_list(doctype, filters, limit=1))
+tests/lib/frappe_client.py:75: in get_list
+    return self._check(self.s.get(f"{self.base}/api/resource/{doctype}", params=p))["data"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: Insufficient Permission for <strong>User</strong>
+
+tests/lib/frappe_client.py:63: FrappeError
+=================================== FAILURES ===================================
+____ test_nobody_sets_the_password_of_another_administrator[sysadmin-REST] _____
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'sysadmin', path = 'REST'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107a91690> is None
+E     +  where <frappe_client.Frappe object at 0x107a91690> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+___ test_nobody_sets_the_password_of_another_administrator[sysadmin-REST v2] ___
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'sysadmin', path = 'REST v2'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107ac7e50> is None
+E     +  where <frappe_client.Frappe object at 0x107ac7e50> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[sysadmin-client.set_value] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'sysadmin', path = 'client.set_value'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107a4ef10> is None
+E     +  where <frappe_client.Frappe object at 0x107a4ef10> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[sysadmin-client.save] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'sysadmin', path = 'client.save'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107800290> is None
+E     +  where <frappe_client.Frappe object at 0x107800290> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[sysadmin-client.bulk_update] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'sysadmin', path = 'client.bulk_update'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107800490> is None
+E     +  where <frappe_client.Frappe object at 0x107800490> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+__ test_nobody_sets_the_password_of_another_administrator[sysadmin-Desk form] __
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'sysadmin', path = 'Desk form'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107aa9550> is None
+E     +  where <frappe_client.Frappe object at 0x107aa9550> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[sysadmin-Desk bulk edit] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'sysadmin', path = 'Desk bulk edit'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107a72e90> is None
+E     +  where <frappe_client.Frappe object at 0x107a72e90> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[sysadmin-change_password] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'sysadmin', path = 'change_password'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107a843d0> is None
+E     +  where <frappe_client.Frappe object at 0x107a843d0> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[sysadmin-change_password v2] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'sysadmin', path = 'change_password v2'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107a66410> is None
+E     +  where <frappe_client.Frappe object at 0x107a66410> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+__ test_nobody_sets_the_password_of_another_administrator[Administrator-REST] __
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator', path = 'REST'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x10799e9d0> is None
+E     +  where <frappe_client.Frappe object at 0x10799e9d0> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[Administrator-REST v2] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator', path = 'REST v2'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x10799ce50> is None
+E     +  where <frappe_client.Frappe object at 0x10799ce50> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[Administrator-client.set_value] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator'
+path = 'client.set_value'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x1069e2050> is None
+E     +  where <frappe_client.Frappe object at 0x1069e2050> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[Administrator-client.save] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator', path = 'client.save'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107a5af50> is None
+E     +  where <frappe_client.Frappe object at 0x107a5af50> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[Administrator-client.bulk_update] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator'
+path = 'client.bulk_update'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107a73e90> is None
+E     +  where <frappe_client.Frappe object at 0x107a73e90> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[Administrator-Desk form] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator', path = 'Desk form'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107a0dfd0> is None
+E     +  where <frappe_client.Frappe object at 0x107a0dfd0> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[Administrator-Desk bulk edit] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator', path = 'Desk bulk edit'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107a3a090> is None
+E     +  where <frappe_client.Frappe object at 0x107a3a090> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[Administrator-change_password] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator'
+path = 'change_password'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107aa87d0> is None
+E     +  where <frappe_client.Frappe object at 0x107aa87d0> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+_ test_nobody_sets_the_password_of_another_administrator[Administrator-change_password v2] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator'
+path = 'change_password v2'
+
+    @pytest.mark.parametrize("path", PASSWORD_PATHS)
+    @pytest.mark.parametrize("who", ["sysadmin", "coadmin", "Administrator"])
+    def test_nobody_sets_the_password_of_another_administrator(admin, attackers, victim, who, path):
+    	n = _refused(admin, victim)
+    	try:
+    		PASSWORD_PATHS[path](attackers[who], victim)
+    	except FrappeError as e:
+    		assert e.status in (403, 404, 417), e
+>   	assert _login(victim, EVIL) is None, "the attacker signed in as the second administrator"
+E    AssertionError: the attacker signed in as the second administrator
+E    assert <frappe_client.Frappe object at 0x107aa8c90> is None
+E     +  where <frappe_client.Frappe object at 0x107aa8c90> = _login('g45.admin@policy.test', 'Attacker-Knows-This-9!')
+
+tests/policy/test_account_takeover.py:95: AssertionError
+________________ test_the_whole_attack_one_person_two_approvals ________________
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'accountant': <frappe_client.Frappe object at 0x1079b1050>}
+victim = 'g45.admin@policy.test'
+
+    def test_the_whole_attack_one_person_two_approvals(admin, s, victim):
+    	"""What worked before: take the second account, then approve one's own request with it."""
+    	target = s["accountant"].user
+    	r = s["sysadmin"].call(ACCESS + "request_access_change", user=target, reason="g45 attack", add_roles=["2B Auditor"])
+    	try:
+    		s["sysadmin"].call(USER + "change_password", user=victim, new_password=EVIL)
+    	except FrappeError as e:
+    		assert e.status == 403, e
+    	second = _login(victim, EVIL)
+    	if second:
+    		second.call(ACCESS + "approve_access_change", name=r["name"])
+    	after = admin.get(CHANGE, r["name"])["status"]
+    	if after == "Pending":
+    		s["sysadmin2"].call(ACCESS + "reject_access_change", name=r["name"], comment="g45 test")
+>   	assert after == "Pending"
+E    AssertionError: assert 'Applied' == 'Pending'
+E      
+E      - Pending
+E      + Applied
+
+tests/policy/test_account_takeover.py:115: AssertionError
+________ test_passwords_of_business_approvers_are_protected_too[chief] _________
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...10>, 'accountant': <frappe_client.Frappe object at 0x1079b1050>, 'chief': <frappe_client.Frappe object at 0x1079967d0>}
+who = 'chief'
+
+    @pytest.mark.parametrize("who", ["chief", "cfo", "director"])
+    def test_passwords_of_business_approvers_are_protected_too(admin, s, who):
+    	for sess in (s["sysadmin"], admin):
+>   		denied(sess.call, USER + "change_password", user=s[who].user, new_password=EVIL)
+
+tests/policy/test_account_takeover.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x10786e090>>
+exc = None, a = ('frappe.core.doctype.user.user.change_password',)
+kw = {'new_password': 'Attacker-Knows-This-9!', 'user': 'chief@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_________ test_passwords_of_business_approvers_are_protected_too[cfo] __________
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...1079b1050>, 'chief': <frappe_client.Frappe object at 0x1079967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>}
+who = 'cfo'
+
+    @pytest.mark.parametrize("who", ["chief", "cfo", "director"])
+    def test_passwords_of_business_approvers_are_protected_too(admin, s, who):
+    	for sess in (s["sysadmin"], admin):
+>   		denied(sess.call, USER + "change_password", user=s[who].user, new_password=EVIL)
+
+tests/policy/test_account_takeover.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x10786e090>>
+exc = None, a = ('frappe.core.doctype.user.user.change_password',)
+kw = {'new_password': 'Attacker-Knows-This-9!', 'user': 'cfo@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_______ test_passwords_of_business_approvers_are_protected_too[director] _______
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+who = 'director'
+
+    @pytest.mark.parametrize("who", ["chief", "cfo", "director"])
+    def test_passwords_of_business_approvers_are_protected_too(admin, s, who):
+    	for sess in (s["sysadmin"], admin):
+>   		denied(sess.call, USER + "change_password", user=s[who].user, new_password=EVIL)
+
+tests/policy/test_account_takeover.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x10786e090>>
+exc = None, a = ('frappe.core.doctype.user.user.change_password',)
+kw = {'new_password': 'Attacker-Knows-This-9!', 'user': 'director@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+__ test_keys_and_external_logins_are_set_only_by_the_owner[sysadmin-values0] ___
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'sysadmin'
+values = {'social_logins': [{'provider': 'google', 'userid': 'attacker'}]}
+
+    @pytest.mark.parametrize("who,values", [
+    	("sysadmin", {"social_logins": [{"provider": "google", "userid": "attacker"}]}),
+    	("sysadmin", {"redirect_url": "https://attacker.test"}),
+    	("Administrator", {"social_logins": [{"provider": "google", "userid": "attacker"}]}),
+    	("Administrator", {"reset_password_key": "0" * 64}),
+    	("Administrator", {"api_key": "attacker", "api_secret": "attacker-secret"}),
+    ])
+    def test_keys_and_external_logins_are_set_only_by_the_owner(admin, attackers, victim, who, values):
+    	n = _refused(admin, victim)
+>   	denied(attackers[who].update, "User", victim, values)
+
+tests/policy/test_account_takeover.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.update of <frappe_client.Frappe object at 0x10786e090>>
+exc = None
+a = ('User', 'g45.admin@policy.test', {'social_logins': [{'provider': 'google', 'userid': 'attacker'}]})
+kw = {}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+__ test_keys_and_external_logins_are_set_only_by_the_owner[sysadmin-values1] ___
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'sysadmin'
+values = {'redirect_url': 'https://attacker.test'}
+
+    @pytest.mark.parametrize("who,values", [
+    	("sysadmin", {"social_logins": [{"provider": "google", "userid": "attacker"}]}),
+    	("sysadmin", {"redirect_url": "https://attacker.test"}),
+    	("Administrator", {"social_logins": [{"provider": "google", "userid": "attacker"}]}),
+    	("Administrator", {"reset_password_key": "0" * 64}),
+    	("Administrator", {"api_key": "attacker", "api_secret": "attacker-secret"}),
+    ])
+    def test_keys_and_external_logins_are_set_only_by_the_owner(admin, attackers, victim, who, values):
+    	n = _refused(admin, victim)
+>   	denied(attackers[who].update, "User", victim, values)
+
+tests/policy/test_account_takeover.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.update of <frappe_client.Frappe object at 0x10786e090>>
+exc = None
+a = ('User', 'g45.admin@policy.test', {'redirect_url': 'https://attacker.test'})
+kw = {}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_ test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values2] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator'
+values = {'social_logins': [{'provider': 'google', 'userid': 'attacker'}]}
+
+    @pytest.mark.parametrize("who,values", [
+    	("sysadmin", {"social_logins": [{"provider": "google", "userid": "attacker"}]}),
+    	("sysadmin", {"redirect_url": "https://attacker.test"}),
+    	("Administrator", {"social_logins": [{"provider": "google", "userid": "attacker"}]}),
+    	("Administrator", {"reset_password_key": "0" * 64}),
+    	("Administrator", {"api_key": "attacker", "api_secret": "attacker-secret"}),
+    ])
+    def test_keys_and_external_logins_are_set_only_by_the_owner(admin, attackers, victim, who, values):
+    	n = _refused(admin, victim)
+>   	denied(attackers[who].update, "User", victim, values)
+
+tests/policy/test_account_takeover.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.update of <frappe_client.Frappe object at 0x107a93d90>>
+exc = None
+a = ('User', 'g45.admin@policy.test', {'social_logins': [{'provider': 'google', 'userid': 'attacker'}]})
+kw = {}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_ test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values3] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator'
+values = {'reset_password_key': '0000000000000000000000000000000000000000000000000000000000000000'}
+
+    @pytest.mark.parametrize("who,values", [
+    	("sysadmin", {"social_logins": [{"provider": "google", "userid": "attacker"}]}),
+    	("sysadmin", {"redirect_url": "https://attacker.test"}),
+    	("Administrator", {"social_logins": [{"provider": "google", "userid": "attacker"}]}),
+    	("Administrator", {"reset_password_key": "0" * 64}),
+    	("Administrator", {"api_key": "attacker", "api_secret": "attacker-secret"}),
+    ])
+    def test_keys_and_external_logins_are_set_only_by_the_owner(admin, attackers, victim, who, values):
+    	n = _refused(admin, victim)
+>   	denied(attackers[who].update, "User", victim, values)
+
+tests/policy/test_account_takeover.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.update of <frappe_client.Frappe object at 0x107a93d90>>
+exc = None
+a = ('User', 'g45.admin@policy.test', {'reset_password_key': '0000000000000000000000000000000000000000000000000000000000000000'})
+kw = {}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_ test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values4] _
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+attackers = {'Administrator': <frappe_client.Frappe object at 0x107a93d90>, 'coadmin': <frappe_client.Frappe object at 0x107802210>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>}
+victim = 'g45.admin@policy.test', who = 'Administrator'
+values = {'api_key': 'attacker', 'api_secret': 'attacker-secret'}
+
+    @pytest.mark.parametrize("who,values", [
+    	("sysadmin", {"social_logins": [{"provider": "google", "userid": "attacker"}]}),
+    	("sysadmin", {"redirect_url": "https://attacker.test"}),
+    	("Administrator", {"social_logins": [{"provider": "google", "userid": "attacker"}]}),
+    	("Administrator", {"reset_password_key": "0" * 64}),
+    	("Administrator", {"api_key": "attacker", "api_secret": "attacker-secret"}),
+    ])
+    def test_keys_and_external_logins_are_set_only_by_the_owner(admin, attackers, victim, who, values):
+    	n = _refused(admin, victim)
+>   	denied(attackers[who].update, "User", victim, values)
+
+tests/policy/test_account_takeover.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.update of <frappe_client.Frappe object at 0x107a93d90>>
+exc = None
+a = ('User', 'g45.admin@policy.test', {'api_key': 'attacker', 'api_secret': 'attacker-secret'})
+kw = {}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_____________ test_api_keys_for_another_administrator_are_refused ______________
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+victim = 'g45.admin@policy.test'
+
+    def test_api_keys_for_another_administrator_are_refused(admin, victim):
+>   	denied(admin.call, USER + "generate_keys", user=victim)
+
+tests/policy/test_account_takeover.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <bound method Frappe.call of <frappe_client.Frappe object at 0x107a93d90>>
+exc = None, a = ('frappe.core.doctype.user.user.generate_keys',)
+kw = {'user': 'g45.admin@policy.test'}
+
+    def denied(fn, *a, exc=None, **kw):
+    	"""Call must fail with 403 (or the given exception type). Returns the FrappeError."""
+    	try:
+    		fn(*a, **kw)
+    	except FrappeError as e:
+    		if exc:
+    			assert e.exc_type == exc, f"expected {exc}, got {e}"
+    		else:
+    			assert e.status in (403, 417) or "Permission" in e.exc_type, f"expected denial, got {e}"
+    		return e
+>   	raise AssertionError("call was not denied")
+E    AssertionError: call was not denied
+
+tests/lib/policy_lib.py:106: AssertionError
+_________ test_requester_cannot_approve_from_any_session_or_interface __________
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    def test_requester_cannot_approve_from_any_session_or_interface(admin, s):
+    	target, me = s["accountant"].user, s["sysadmin"].user
+>   	r = s["sysadmin"].call(ACCESS + "request_access_change", user=target, reason="g45 self", add_roles=["2B Auditor"])
+
+tests/policy/test_account_takeover.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/lib/frappe_client.py:68: in call
+    return self._check(self.s.post(f"{self.base}/api/method/{method}", json=data)).get("message")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: <p>You are not permitted to access this resource. Login to access</p><div>Function <strong>twob_core.access.request_access_change</strong> is not whitelisted.</div>
+
+tests/lib/frappe_client.py:63: FrappeError
+_____________________ test_parallel_and_repeated_decisions _____________________
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+users = {'accountant': 'accountant@policy.test', 'accountant2': 'accountant2@policy.test', 'accountant_nas': 'accountant_nas@policy.test', 'accountant_tb2': 'accountant_tb2@policy.test', ...}
+
+    def test_parallel_and_repeated_decisions(admin, s, users):
+    	target, name_key = s["accountant"].user, "name"
+    	a1, a2 = users["sysadmin"], users["sysadmin2"]
+>   	r = s["sysadmin"].call(ACCESS + "request_access_change", user=target, reason="g45 parallel", add_roles=["Desk User"])
+
+tests/policy/test_account_takeover.py:225: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/lib/frappe_client.py:68: in call
+    return self._check(self.s.post(f"{self.base}/api/method/{method}", json=data)).get("message")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: <p>You are not permitted to access this resource. Login to access</p><div>Function <strong>twob_core.access.request_access_change</strong> is not whitelisted.</div>
+
+tests/lib/frappe_client.py:63: FrappeError
+____________ test_password_of_the_creator_ends_with_the_first_role _____________
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    def test_password_of_the_creator_ends_with_the_first_role(admin, s):
+>   	person = _person(admin, s)
+
+tests/policy/test_account_takeover.py:255: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/policy/test_account_takeover.py:245: in _person
+    _new(s, PERSON)
+tests/policy/test_account_takeover.py:45: in _new
+    if not s["sysadmin"].exists("User", [["name", "=", email]]):
+tests/lib/frappe_client.py:78: in exists
+    return bool(self.get_list(doctype, filters, limit=1))
+tests/lib/frappe_client.py:75: in get_list
+    return self._check(self.s.get(f"{self.base}/api/resource/{doctype}", params=p))["data"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: Insufficient Permission for <strong>User</strong>
+
+tests/lib/frappe_client.py:63: FrappeError
+______ test_administrator_role_for_an_existing_user_needs_a_new_password _______
+
+admin = <frappe_client.Frappe object at 0x107a93d90>
+s = {'sysadmin2': <frappe_client.Frappe object at 0x107a98dd0>, 'sysadmin': <frappe_client.Frappe object at 0x10786e090>, ...9967d0>, 'cfo': <frappe_client.Frappe object at 0x107a03690>, 'director': <frappe_client.Frappe object at 0x10793ca90>}
+
+    def test_administrator_role_for_an_existing_user_needs_a_new_password(admin, s):
+>   	person = _person(admin, s)
+
+tests/policy/test_account_takeover.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/policy/test_account_takeover.py:245: in _person
+    _new(s, PERSON)
+tests/policy/test_account_takeover.py:45: in _new
+    if not s["sysadmin"].exists("User", [["name", "=", email]]):
+tests/lib/frappe_client.py:78: in exists
+    return bool(self.get_list(doctype, filters, limit=1))
+tests/lib/frappe_client.py:75: in get_list
+    return self._check(self.s.get(f"{self.base}/api/resource/{doctype}", params=p))["data"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <frappe_client.Frappe object at 0x10786e090>, r = <Response [403]>
+
+    def _check(self, r):
+    	if r.status_code >= 400:
+    		exc_type, msg = "", r.text[:500]
+    		try:
+    			j = r.json()
+    			exc_type = j.get("exc_type", "")
+    			if j.get("_server_messages"):
+    				msg = " | ".join(json.loads(m).get("message", m) for m in json.loads(j["_server_messages"]))
+    			elif j.get("exception"):
+    				msg = j["exception"][-500:]
+    		except ValueError:
+    			pass
+>   		raise FrappeError(r.status_code, exc_type, msg)
+E     frappe_client.FrappeError: HTTP 403 PermissionError: Insufficient Permission for <strong>User</strong>
+
+tests/lib/frappe_client.py:63: FrappeError
+=========================== short test summary info ============================
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-REST]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-REST v2]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-client.set_value]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-client.save]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-client.bulk_update]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-Desk form]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-Desk bulk edit]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-change_password]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[sysadmin-change_password v2]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-REST]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-REST v2]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-client.set_value]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-client.save]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-client.bulk_update]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-Desk form]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-Desk bulk edit]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-change_password]
+FAILED tests/policy/test_account_takeover.py::test_nobody_sets_the_password_of_another_administrator[Administrator-change_password v2]
+FAILED tests/policy/test_account_takeover.py::test_the_whole_attack_one_person_two_approvals
+FAILED tests/policy/test_account_takeover.py::test_passwords_of_business_approvers_are_protected_too[chief]
+FAILED tests/policy/test_account_takeover.py::test_passwords_of_business_approvers_are_protected_too[cfo]
+FAILED tests/policy/test_account_takeover.py::test_passwords_of_business_approvers_are_protected_too[director]
+FAILED tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[sysadmin-values0]
+FAILED tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[sysadmin-values1]
+FAILED tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values2]
+FAILED tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values3]
+FAILED tests/policy/test_account_takeover.py::test_keys_and_external_logins_are_set_only_by_the_owner[Administrator-values4]
+FAILED tests/policy/test_account_takeover.py::test_api_keys_for_another_administrator_are_refused
+FAILED tests/policy/test_account_takeover.py::test_requester_cannot_approve_from_any_session_or_interface
+FAILED tests/policy/test_account_takeover.py::test_parallel_and_repeated_decisions
+FAILED tests/policy/test_account_takeover.py::test_password_of_the_creator_ends_with_the_first_role
+FAILED tests/policy/test_account_takeover.py::test_administrator_role_for_an_existing_user_needs_a_new_password
+ERROR tests/policy/test_account_takeover.py::test_nobody_works_under_another_name[/api/method/frappe.core.doctype.user.user.impersonate]
+ERROR tests/policy/test_account_takeover.py::test_nobody_works_under_another_name[/api/v2/method/User/impersonate]
+ERROR tests/policy/test_account_takeover.py::test_the_owner_changes_the_own_password
+ERROR tests/policy/test_account_takeover.py::test_the_user_card_stays_editable
+ERROR tests/policy/test_account_takeover.py::test_recovery_needs_two_other_persons_and_only_the_owner_gets_the_link
+ERROR tests/policy/test_account_takeover.py::test_without_mail_the_recovery_changes_nothing
+ERROR tests/policy/test_account_takeover.py::test_who_may_request_a_recovery
+ERROR tests/policy/test_account_takeover.py::test_parallel_recovery_requests_give_one_request
+ERROR tests/policy/test_account_takeover.py::test_forgotten_password_link - f...
+32 failed, 10 passed, 9 errors in 19.50s
