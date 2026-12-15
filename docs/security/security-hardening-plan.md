@@ -2,6 +2,8 @@
 
 Date: 2026-12-15. Status: **audit and plan only, waits for the Product Owner.** No application code, right, setting or migration was changed. Code examined: commit `70e89dc`.
 
+> **Update, 2026-12-15:** the Product Owner approved step 1 and the eight decisions of section 8. G50 and G44 are implemented in dev, see [g50-g44-fix.md](g50-g44-fix.md). The other steps are not started. The text below is the plan as it was approved.
+
 ## 1. Summary
 
 | Gap | What is proven | Risk before | Risk now | Pilot blocker |

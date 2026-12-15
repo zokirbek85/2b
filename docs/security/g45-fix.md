@@ -4,6 +4,8 @@ Date: 2026-12-15. Scope: local development only. No A4 right was granted. Author
 
 Code: [credentials.py](../../apps/twob_core/twob_core/credentials.py) (new), [access.py](../../apps/twob_core/twob_core/access.py), [emergency.py](../../apps/twob_core/twob_core/emergency.py), [audit.py](../../apps/twob_core/twob_core/audit.py), [admin_policy.py](../../apps/twob_core/twob_core/admin_policy.py), [hooks.py](../../apps/twob_core/twob_core/hooks.py). Database: one new field (`account_recovery` on TwoB Access Change) and three new log actions. No data is changed or removed by the migration. No Frappe or ERPNext core change.
 
+> **Clarification added on 2026-12-15 (G50).** The conclusion of this document, that only the owner sets the sign-in data of an account, held for changes of the *User document*, for system administrators and for the ways listed in section 1. The later audit showed that it did **not** hold for `Administrator` on a site where web access is allowed: through the Setup Wizard, the outgoing mail account, OAuth tokens, API keys of other document types, the mail queue and the list of installed apps. These ways are closed in [g50-g44-fix.md](g50-g44-fix.md). The text, the tests and the acceptance evidence below describe the state of G45 at its acceptance and are unchanged.
+
 ## 1. Cause
 
 Every maker-checker rule of 2B compares user names: the approver must be another user than the requester. Nothing protected the accounts themselves. Whoever could sign in under a second name could approve their own request. All of the following worked on dev before the fix:

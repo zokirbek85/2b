@@ -161,13 +161,15 @@ Rejected documents (Submit purpose) stay permanently blocked, also after edits. 
 
 **Account protection, 2026-12-15** ([g45-fix.md](../security/g45-fix.md)): sign-in data of an account with roles is set only by its owner; `request_account_recovery` + `approve_access_change` by two administrators mails a link to the owner; accounts are not renamed, merged or impersonated; the first 2B role and any administrator role remove earlier sign-in data.
 
+**Policy protection, 2026-12-15** ([g50-g44-fix.md](../security/g50-g44-fix.md)): rights of *every* role, property setters, scripts, webhooks, notifications, shares and report roles change only through reviewed code (`policy_guard.py`); `policy_drift.py` reports differences and removes nothing. The outgoing mail account changes by request and approval of two System Administrators (`mail_control.py`).
+
 ## 13. Tamper-evident audit trail and DB access (gap 4)
 
 `twob_core/audit.py`. Each TwoB Approval Log entry stores `prev_hash` and `entry_hash = SHA-256(prev_hash + canonical entry)`; the last entry is read `FOR UPDATE`, so concurrent writers are serialized. `verify_chain()` (whitelisted, needs read on the log) recomputes the chain and reports changed and missing entries; a daily scheduler job logs an Error Log entry on failure. Tests prove that a direct SQL `UPDATE` or `DELETE` is detected. A database superuser could rewrite the whole chain consistently; anchoring the chain head outside the database is a production item (gap G24). At the DB layer the dev stack loads MariaDB `server_audit` (CONNECT, DDL, DML, DCL) for every DB user except the application users; root access is logged (tested).
 
 ## 14. Administrator hardening (gap 3)
 
-Administrator cannot request or decide approvals, activate configuration or decide access changes, in a web request, in-process or in a background job (tested in the RQ worker). Every Administrator web session is logged (`Administrator Session`). With site config `twob_admin_web_access = "deny"` (production setting) login and every web/API request as Administrator are refused (`Administrator Session Refused` is logged). Site config is cached by the web workers: the setting takes effect after a backend restart. Console (`bench`) access remains the break-glass path and is outside the application (gap G4).
+Administrator cannot request or decide approvals, activate configuration or decide access changes, in a web request, in-process or in a background job (tested in the RQ worker). Every Administrator web session is logged (`Administrator Session`). Unless the site config contains `twob_admin_web_access = "allow"` (development and test sites only; since 2026-12-15 refusal is the default, G50), login and every web/API request as Administrator are refused (`Administrator Session Refused` is logged). Site config is cached by the web workers: the setting takes effect after a backend restart. Console (`bench`) access remains the break-glass path and is outside the application (gap G4).
 
 ## 14a. Administrator never performs business actions; emergency access (D18, 2026-12-12)
 
