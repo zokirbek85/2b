@@ -21,6 +21,40 @@ from twob_core.tests.test_company_scope import make_user, retire
 OTHER = "2B Second Co"
 A, A2, B, AB, FREE, SYS, SYS_A = (f"g46t.{k}@policy.test" for k in ("a", "a2", "b", "ab", "free", "sys", "sysa"))
 
+# every function of the framework that reads accounts without a check of its own
+LIMITED = """
+frappe.desk.search.get_names_for_mentions
+frappe.desk.form.load.get_user_info_for_viewers
+frappe.desk.form.load.getdoc
+frappe.desk.form.load.get_docinfo
+frappe.desk.form.load.get_communications
+frappe.desk.form.save.savedocs
+frappe.desk.form.save.cancel
+frappe.desk.form.save.discard
+frappe.desk.form.activity.get_activity_timeline
+frappe.desk.form.activity.get_more_email_activities
+frappe.desk.form.activity.get_more_milestone_activities
+frappe.desk.form.assign_to.add
+frappe.desk.form.assign_to.add_multiple
+frappe.desk.doctype.notification_log.notification_log.get_notification_logs
+frappe.desk.listview.get_group_by_count
+frappe.desk.reportview.get
+frappe.email.get_recipient_avatars
+frappe.share.add
+frappe.share.get_users
+frappe.flow.api.api.find_users
+frappe.flow.api.api.share_session
+erpnext.stock.doctype.shipment.shipment.get_company_contact
+erpnext.assets.doctype.asset_maintenance.asset_maintenance.get_team_members
+hrms.hr.doctype.department_approver.department_approver.get_approvers
+hrms.hr.doctype.interview.interview.get_interviewer_list
+hrms.hr.doctype.leave_application.leave_application.get_leave_approver
+hrms.hr.doctype.leave_application.leave_application.get_leave_approver_and_mandatory
+hrms.api.get_shift_request_approvers
+hrms.api.get_leave_approval_details
+hrms.api.get_expense_approval_details
+""".split()
+
 
 def permission(user, company, **kw):
 	doc = frappe.get_doc({"doctype": "User Permission", "user": user, "allow": "Company", "for_value": company, "apply_to_all_doctypes": 1, **kw})
@@ -89,8 +123,11 @@ class TestPeopleVisibility(IntegrationTestCase):
 				continue
 			expected = {reader} | {y for x, y in pairs if x == reader}
 			self.assertEqual(visible_users(reader), expected, reader)
-			self.assertEqual(set(self.as_user(reader, frappe.get_list, "User", pluck="name", limit=0)) if frappe.has_permission("User", "select", user=reader)
-			                 else expected, expected, reader)
+			if frappe.has_permission("User", "select", user=reader):
+				listed = set(self.as_user(reader, frappe.get_list, "User", pluck="name", limit=0))
+				self.assertFalse(listed - expected, reader)
+				if frappe.db.get_value("User", reader, "user_type") == "System User":  # Frappe limits website users further
+					self.assertEqual(listed, expected, reader)
 			checked += len(everybody)
 		self.assertGreater(checked, 200)
 		print(f"people: {checked} pairs")
@@ -229,6 +266,65 @@ class TestPeopleVisibility(IntegrationTestCase):
 		self.assertIsNone(self.as_user(hr, people.get_leave_approver, employee))
 		self.assertIsNone(self.as_user(hr, people.get_leave_approver_and_mandatory, employee)["leave_approver"])
 
+	def test_functions_that_no_role_may_call_yet_are_limited_too(self):
+		"""Chats, shipments, interviews and maintenance teams are closed today; a later right must not open the people."""
+		shown = lambda out: {u for u in (A, A2, B, AB) if u in frappe.as_json(out)}  # noqa: E731
+		rows = [{"name": u, "full_name": u} for u in (A2, B)]
+		pairs = [(A2,), (B,)]
+		info = lambda: {u: {"fullname": u} for u in (A2, B)}  # noqa: E731
+		for original, ours, answer, args in (
+			("frappe.flow.api.api.find_users", people.flow_find_users, rows, ["x"]),
+			("hrms.hr.doctype.interview.interview.get_interviewer_list", people.get_interviewer_list, pairs, ["User", "", "name", 0, 20, {}]),
+			("erpnext.assets.doctype.asset_maintenance.asset_maintenance.get_team_members", people.get_team_members, pairs, ["User", "", "name", 0, 20, {}]),
+			("hrms.api.get_shift_request_approvers", people.get_shift_request_approvers, rows, ["EMP"]),
+			("hrms.api.get_expense_approval_details", people.get_expense_approval_details,
+			 {"expense_approver": B, "expense_approver_name": B, "department_approvers": rows}, ["EMP"]),
+			("frappe.share.get_users", people.get_shares, [{"user": u, "owner": u} for u in (A2, B)], ["Customer", "x"]),
+			("frappe.desk.form.load.get_communications", people.get_communications, [{"owner": u, "sender": u} for u in (A2, B)], ["Customer", "x"]),
+			("frappe.desk.form.activity.get_more_email_activities", people.get_more_email_activities, {"activities": rows}, ["Customer", "x", 0]),
+			("frappe.desk.form.activity.get_more_milestone_activities", people.get_more_milestone_activities, {"activities": rows}, ["Customer", "x", 0]),
+			("frappe.desk.reportview.get", people.get_report_view, {"user_info": info()}, []),
+			("frappe.email.get_recipient_avatars", people.get_recipient_avatars, {"user_info": info()}, ["[]"]),
+			("frappe.desk.doctype.notification_log.notification_log.get_notification_logs", people.get_notification_logs,
+			 {"notification_logs": [{"from_user": B, "subject": f"{B} wrote"}], "user_info": info()}, []),
+		):
+			if original.startswith("hrms.") and "hrms" not in frappe.get_installed_apps():
+				continue
+			with patch(original, lambda *a, _answer=answer, **k: frappe.parse_json(frappe.as_json(_answer))):
+				self.assertEqual(shown(self.as_user(A, ours, *args)), {A2}, original)
+				self.assertIn(B, shown(self.as_user(AB, ours, *args)), original)
+		for original, ours, args in (
+			("frappe.flow.api.api.share_session", people.flow_share_session, lambda u: ["S", u]),
+			("erpnext.stock.doctype.shipment.shipment.get_company_contact", people.get_company_contact, lambda u: [u]),
+			("frappe.share.add", people.share, lambda u: ["Customer", "x", u]),
+			("frappe.desk.form.assign_to.add", people.assign, lambda u: [{"assign_to": [u]}]),
+			("frappe.desk.form.assign_to.add_multiple", people.assign_multiple, lambda u: [{"assign_to": frappe.as_json([u])}]),
+		):
+			with patch(original, lambda *a, **k: "called"):
+				self.assertEqual(self.as_user(A, ours, *args(A2)), "called", original)
+				with self.assertRaises(frappe.LinkValidationError):
+					self.as_user(A, ours, *args(B))
+
+	def test_every_form_action_returns_neutral_authors(self):
+		answer = {"doctype": "Customer", "name": "x", "user_info": {}, "comments": [{"owner": B, "comment_type": "Comment", "content": "t"}]}
+
+		def original(*args, **kwargs):
+			frappe.response["docinfo"] = frappe._dict(answer)
+
+		self.addCleanup(frappe.response.pop, "docinfo", None)
+		for path, ours, args in (
+			("frappe.desk.form.load.getdoc", people.getdoc, ["Customer", "x"]),
+			("frappe.desk.form.load.get_docinfo", people.get_docinfo, [None, "Customer", "x"]),
+			("frappe.desk.form.save.savedocs", people.savedocs, ["{}", "Save"]),
+			("frappe.desk.form.save.cancel", people.cancel, ["Customer", "x"]),
+			("frappe.desk.form.save.discard", people.discard, ["Customer", "x"]),
+		):
+			with patch(path, original):
+				self.as_user(A, ours, *args)
+				self.assertEqual(frappe.response["docinfo"]["comments"][0]["owner"], "Another user", path)
+				self.as_user(AB, ours, *args)
+				self.assertEqual(frappe.response["docinfo"]["comments"][0]["owner"], B, path)
+
 	def test_documents_of_the_server_itself_are_not_concerned(self):
 		todo = lambda **flags: frappe.get_doc({"doctype": "ToDo", "description": "x", "allocated_to": B})  # noqa: E731
 		self.as_user(A, lambda: todo().insert(ignore_permissions=True))
@@ -248,6 +344,9 @@ class TestPeopleVisibility(IntegrationTestCase):
 		for doctype in PEOPLE:
 			self.assertIn("twob_core.company_scope.query_condition", frappe.get_hooks("permission_query_conditions")[doctype])
 			self.assertIn("twob_core.company_scope.has_permission", frappe.get_hooks("has_permission")[doctype])
+		for original in LIMITED:
+			self.assertTrue(frappe.override_whitelisted_method(original).startswith("twob_core.overrides.people."), original)
+		self.assertEqual(len(LIMITED), sum(f.startswith("twob_core.overrides.people.") for f in hooks.override_whitelisted_methods.values()))
 		for original, ours in hooks.override_whitelisted_methods.items():
 			self.assertEqual(frappe.override_whitelisted_method(original), ours)
 			if original.startswith("hrms.") and "hrms" not in frappe.get_installed_apps():
