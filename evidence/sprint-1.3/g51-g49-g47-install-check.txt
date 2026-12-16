@@ -1,0 +1,60 @@
+# Both orders of installation, throw-away site, apps of dd9293a, after the fix, 2026-12-16
+
+## A. 2B first, then the setup (in Russian), no approval rules
+- after the installation
+  installed apps: frappe, erpnext, twob_core, twob_uz
+  2B roles on the site: 14
+  stock operations in force: 10 | status Active
+  stock entry types: -
+  wizard: {'status': 'ok'}
+- after the setup, before migrate
+  installed apps: frappe, erpnext, twob_core, twob_uz
+  2B roles on the site: 14
+  stock operations in force: 10 | status Active
+  stock entry types: Material Issue, Material Receipt, Material Transfer, Manufacture
+  payment of 900 million: draft accepted;   payment of 900 million: REFUSED: ApprovalRequiredError: Payment Entry ACC-PAY-2026-00001 cannot be posted: company Probe Co has no active approval rule for Payment Entry. An administrator prepares the rules (TwoB Approval Rule
+  write-off by warehouse staff (Material Issue): REFUSED: PermissionError: Stock operation Material Issue is not permitted for your role.
+- after migrate
+  installed apps: frappe, erpnext, twob_core, twob_uz
+  2B roles on the site: 14
+  account ws@probe.test enabled 1 roles 1
+  account acc@probe.test enabled 1 roles 1
+  stock operations in force: 10 | status Active
+  stock entry types: Material Issue, Material Receipt, Material Transfer, Manufacture
+  payment of 900 million: draft accepted;   payment of 900 million: REFUSED: ApprovalRequiredError: Payment Entry ACC-PAY-2026-00002 cannot be posted: company Probe Co has no active approval rule for Payment Entry. An administrator prepares the rules (TwoB Approval Rule
+  write-off by warehouse staff (Material Issue): REFUSED: PermissionError: Stock operation Material Issue is not permitted for your role.
+- with the reference rules
+  payment of 900 million: draft accepted;   payment of 900 million: REFUSED: ApprovalRequiredError: Payment Entry ACC-PAY-2026-00003 requires approval under rule PRC PE pay large before posting (approval status: Not requested).
+  write-off by warehouse staff (Material Issue): REFUSED: PermissionError: Stock operation Material Issue is not permitted for your role.
+  transfer by warehouse staff (Material Transfer): draft accepted; POSTED by one person, ledger rows 0 stock rows 2
+  write-off by warehouse manager (Material Issue): draft accepted;   write-off by warehouse manager (Material Issue): REFUSED: ApprovalRequiredError: Stock Entry MAT-STE-2026-00002 requires approval under rule PRC Stock write-off before posting (approval status: Not requested).
+{"ok": true, "entries": 1064, "problems": []}
+- final check before the last steps of the runbook
+{"ready": false, "problems": ["0 System Administrators; at least 2 are needed for every change of access", "no outgoing mail: accounts cannot be recovered"]}
+- final check after them
+{"ready": true, "problems": []}
+
+## B. ERPNext with a first user, then 2B
+  wizard: {'status': 'ok'}
+  installed apps: frappe, erpnext
+  2B roles on the site: 0
+  account first.user@probe.test enabled 1 roles 43
+  stock entry types: Material Issue, Material Receipt, Material Transfer, Manufacture
+- install 2B
+                 "\nDisable each account or take these roles away, then install again (docs/deployment/installation-runbook.md).",
+    frappe.throw("2B is not installed. These enabled accounts hold roles outside the 2B policy:\n" +
+- first.user@probe.test: 43 roles (Academics User, Accounts Manager, Accounts User, Analytics, Auditor, ...)
+An error occurred while installing twob_core: 2B is not installed. These enabled accounts hold roles outside the 2B policy:
+Disable each account or take these roles away, then install again (docs/deployment/installation-runbook.md).
+frappe.exceptions.PermissionError: 2B is not installed. These enabled accounts hold roles outside the 2B policy:
+  installed apps: frappe, erpnext
+  2B roles on the site: 0
+  account first.user@probe.test enabled 1 roles 43
+  stock entry types: Material Issue, Material Receipt, Material Transfer, Manufacture
+  operator disabled the account
+- install 2B again
+  installed apps: frappe, erpnext, twob_core
+  2B roles on the site: 14
+  account first.user@probe.test enabled 0 roles 43
+  stock operations in force: 10 | status Active
+  stock entry types: Material Issue, Material Receipt, Material Transfer, Manufacture

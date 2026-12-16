@@ -1,0 +1,66 @@
+# New tests against the code BEFORE the fix (apps/ of 771c10e), throw-away site, 2026-12-16. Failures are expected here.
+FFFFFFF.F.                                                               [100%]
+=================================== FAILURES ===================================
+/Users/zokir/Documents/Projects/2B/tests/policy/test_new_company.py:54: AssertionError: only the bulk action answers with a list of failures
+/Users/zokir/Documents/Projects/2B/tests/policy/test_new_company.py:54: AssertionError: only the bulk action answers with a list of failures
+/Users/zokir/Documents/Projects/2B/tests/policy/test_new_company.py:54: AssertionError: only the bulk action answers with a list of failures
+/Users/zokir/Documents/Projects/2B/tests/policy/test_new_company.py:55: AssertionError: one person posted 900 million
+/Users/zokir/Documents/Projects/2B/tests/policy/test_new_company.py:54: AssertionError: only the bulk action answers with a list of failures
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:63: frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.readiness.report with No module named 'twob_core.readiness'
+=========================== short test summary info ============================
+FAILED tests/policy/test_new_company.py::test_one_person_posts_no_payment_in_a_company_without_rules[client.submit]
+FAILED tests/policy/test_new_company.py::test_one_person_posts_no_payment_in_a_company_without_rules[REST docstatus]
+FAILED tests/policy/test_new_company.py::test_one_person_posts_no_payment_in_a_company_without_rules[run_doc_method]
+FAILED tests/policy/test_new_company.py::test_one_person_posts_no_payment_in_a_company_without_rules[bulk submit]
+FAILED tests/policy/test_new_company.py::test_one_person_posts_no_payment_in_a_company_without_rules[Desk form]
+FAILED tests/policy/test_new_company.py::test_customer_receipts_and_journal_entries_are_closed_too
+FAILED tests/policy/test_new_company.py::test_a_rule_opens_the_company_and_disabling_it_closes_it_again
+FAILED tests/policy/test_new_company.py::test_the_final_check_is_for_administrators
+8 failed, 2 passed in 21.76s
+
+# Both orders of installation, throw-away site, apps of 771c10e, BEFORE the fix, 2026-12-16
+
+## A. 2B first, then the setup (in Russian), no approval rules
+- after the installation
+  installed apps: frappe, erpnext, twob_core, twob_uz
+  2B roles on the site: 14
+  stock operations in force: 0 | status Active
+  stock entry types: -
+  wizard: {'status': 'ok'}
+- after the setup, before migrate
+  installed apps: frappe, erpnext, twob_core, twob_uz
+  2B roles on the site: 14
+  stock operations in force: 0 | status Active
+  stock entry types: Material Issue, Material Receipt, Material Transfer, Manufacture
+  payment of 900 million: draft accepted; POSTED by one person, ledger rows 2 stock rows 0
+  write-off by warehouse staff (Material Issue): draft accepted; POSTED by one person, ledger rows 2 stock rows 1
+- after migrate
+  installed apps: frappe, erpnext, twob_core, twob_uz
+  2B roles on the site: 14
+  account ws@probe.test enabled 1 roles 1
+  account acc@probe.test enabled 1 roles 1
+  stock operations in force: 0 | status Pending activation
+  stock entry types: Material Issue, Material Receipt, Material Transfer, Manufacture
+  payment of 900 million: draft accepted; POSTED by one person, ledger rows 2 stock rows 0
+  write-off by warehouse staff (Material Issue): draft accepted; POSTED by one person, ledger rows 2 stock rows 1
+- with the reference rules
+  payment of 900 million: draft accepted;   payment of 900 million: REFUSED: ApprovalRequiredError: Payment Entry ACC-PAY-2026-00003 requires approval under rule PRC PE pay large before posting (approval status: Not requested).
+  write-off by warehouse staff (Material Issue): draft accepted;   write-off by warehouse staff (Material Issue): REFUSED: ApprovalRequiredError: Stock Entry MAT-STE-2026-00003 requires approval under rule PRC Stock write-off before posting (approval status: Not requested).
+  transfer by warehouse staff (Material Transfer): draft accepted; POSTED by one person, ledger rows 0 stock rows 2
+  write-off by warehouse manager (Material Issue): draft accepted;   write-off by warehouse manager (Material Issue): REFUSED: ApprovalRequiredError: Stock Entry MAT-STE-2026-00005 requires approval under rule PRC Stock write-off before posting (approval status: Not requested).
+{"ok": true, "entries": 1065, "problems": []}
+
+## B. ERPNext with a first user, then 2B
+  wizard: {'status': 'ok'}
+  installed apps: frappe, erpnext
+  2B roles on the site: 0
+  account first.user@probe.test enabled 1 roles 43
+  stock entry types: Material Issue, Material Receipt, Material Transfer, Manufacture
+- install 2B
+  installed apps: frappe, erpnext, twob_core
+  2B roles on the site: 14
+  account first.user@probe.test enabled 1 roles 43
+  stock operations in force: 10 | status Active
+  stock entry types: Material Issue, Material Receipt, Material Transfer, Manufacture
