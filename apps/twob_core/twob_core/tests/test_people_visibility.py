@@ -182,6 +182,15 @@ class TestPeopleVisibility(IntegrationTestCase):
 		names = company_scope._readable_names("User", make_user("g46t.adm@policy.test", ["2B Company Administrator"], [COMPANY]), {COMPANY})
 		self.assertIn(A, names)
 		self.assertFalse({AB, B, FREE, SYS} & set(names))  # AB also works elsewhere, see users_within
+		frappe.db.set_value("User", A, "enabled", 0)
+		self.assertNotIn(A, company_scope._readable_names("User", "g46t.adm@policy.test", {COMPANY}))
+
+	def test_a_contact_without_an_address_follows_its_account(self):
+		contact = frappe.get_doc({"doctype": "Contact", "first_name": "G46 no address", "user": B}).insert(ignore_permissions=True).name
+		seen = lambda u: self.as_user(u, frappe.get_list, "Contact", {"name": contact}, pluck="name")  # noqa: E731
+		self.assertEqual(seen(A), [])
+		self.assertEqual(seen(AB), [contact])
+		self.assertFalse(company_scope.has_permission(frappe.get_doc("Contact", contact), "read", A))
 
 	# ----------------------------------------------------------------------- workers
 
@@ -238,6 +247,9 @@ class TestPeopleVisibility(IntegrationTestCase):
 		for who in (B, A2):
 			frappe.get_doc({"doctype": "ToDo", "allocated_to": who, "reference_type": "Customer", "reference_name": customer.name, "description": "do",
 			                "assigned_by": AB}).insert(ignore_permissions=True)
+		before = frappe.as_json(self.as_user(A, people.get_activity_timeline, "Customer", customer.name))
+		self.assertIn("Gaxbench Alpha", before)
+		self.assertNotIn("Gaxbench Bravo", before)  # the entry holds only the full name, no id
 		customer.add_comment("Comment", f"written text: Gaxbench Bravo, {B}")
 		timeline = frappe.as_json(self.as_user(A, people.get_activity_timeline, "Customer", customer.name))
 		self.assertIn("Gaxbench Alpha", timeline)
