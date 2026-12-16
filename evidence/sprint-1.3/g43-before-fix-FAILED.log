@@ -1,0 +1,247 @@
+# New tests against the code BEFORE the fix (company_scope, hooks, readiness of bd670d0), throw-away site, 2026-12-16. Failures are expected here.
+FFFFFFFFFFF................FFF............FFFFFFF...............F.FFFFFF [ 96%]
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_a_system_administrator_gets_no_history_of_business_documents[sysadmin-salary] _
+tests/policy/test_change_history.py:191: in test_a_system_administrator_gets_no_history_of_business_documents
+    assert open_ways(s[who], key, docs) == []  # ... and so is its history
+E   AssertionError: assert ['client get'...n fetch', ...] == []
+E     
+E     Left contains 20 more items, first extra item: 'client get'
+E     Use -v to get more diff
+_ test_a_system_administrator_gets_no_history_of_business_documents[sysadmin-payment] _
+tests/policy/test_change_history.py:191: in test_a_system_administrator_gets_no_history_of_business_documents
+    assert open_ways(s[who], key, docs) == []  # ... and so is its history
+E   AssertionError: assert ['client get'...n fetch', ...] == []
+E     
+E     Left contains 20 more items, first extra item: 'client get'
+E     Use -v to get more diff
+_ test_a_system_administrator_gets_no_history_of_business_documents[sysadmin-invoice] _
+tests/policy/test_change_history.py:191: in test_a_system_administrator_gets_no_history_of_business_documents
+    assert open_ways(s[who], key, docs) == []  # ... and so is its history
+E   AssertionError: assert ['client get'...n fetch', ...] == []
+E     
+E     Left contains 20 more items, first extra item: 'client get'
+E     Use -v to get more diff
+_ test_a_system_administrator_gets_no_history_of_business_documents[sysadmin-journal] _
+tests/policy/test_change_history.py:191: in test_a_system_administrator_gets_no_history_of_business_documents
+    assert open_ways(s[who], key, docs) == []  # ... and so is its history
+E   AssertionError: assert ['client get'...n fetch', ...] == []
+E     
+E     Left contains 20 more items, first extra item: 'client get'
+E     Use -v to get more diff
+_ test_a_system_administrator_gets_no_history_of_business_documents[sysadmin-request] _
+tests/policy/test_change_history.py:191: in test_a_system_administrator_gets_no_history_of_business_documents
+    assert open_ways(s[who], key, docs) == []  # ... and so is its history
+E   AssertionError: assert ['client get'...n fetch', ...] == []
+E     
+E     Left contains 20 more items, first extra item: 'client get'
+E     Use -v to get more diff
+_ test_a_system_administrator_gets_no_history_of_business_documents[sysadmin2-salary] _
+tests/policy/test_change_history.py:191: in test_a_system_administrator_gets_no_history_of_business_documents
+    assert open_ways(s[who], key, docs) == []  # ... and so is its history
+E   AssertionError: assert ['client get'...n fetch', ...] == []
+E     
+E     Left contains 20 more items, first extra item: 'client get'
+E     Use -v to get more diff
+_ test_a_system_administrator_gets_no_history_of_business_documents[sysadmin2-payment] _
+tests/policy/test_change_history.py:191: in test_a_system_administrator_gets_no_history_of_business_documents
+    assert open_ways(s[who], key, docs) == []  # ... and so is its history
+E   AssertionError: assert ['client get'...n fetch', ...] == []
+E     
+E     Left contains 20 more items, first extra item: 'client get'
+E     Use -v to get more diff
+_ test_a_system_administrator_gets_no_history_of_business_documents[sysadmin2-invoice] _
+tests/policy/test_change_history.py:191: in test_a_system_administrator_gets_no_history_of_business_documents
+    assert open_ways(s[who], key, docs) == []  # ... and so is its history
+E   AssertionError: assert ['client get'...n fetch', ...] == []
+E     
+E     Left contains 20 more items, first extra item: 'client get'
+E     Use -v to get more diff
+_ test_a_system_administrator_gets_no_history_of_business_documents[sysadmin2-journal] _
+tests/policy/test_change_history.py:191: in test_a_system_administrator_gets_no_history_of_business_documents
+    assert open_ways(s[who], key, docs) == []  # ... and so is its history
+E   AssertionError: assert ['client get'...n fetch', ...] == []
+E     
+E     Left contains 20 more items, first extra item: 'client get'
+E     Use -v to get more diff
+_ test_a_system_administrator_gets_no_history_of_business_documents[sysadmin2-request] _
+tests/policy/test_change_history.py:191: in test_a_system_administrator_gets_no_history_of_business_documents
+    assert open_ways(s[who], key, docs) == []  # ... and so is its history
+E   AssertionError: assert ['client get'...n fetch', ...] == []
+E     
+E     Left contains 20 more items, first extra item: 'client get'
+E     Use -v to get more diff
+_ test_unlimited_business_roles_get_only_the_history_of_their_documents[chief-salary] _
+tests/policy/test_change_history.py:197: in test_unlimited_business_roles_get_only_the_history_of_their_documents
+    assert open_ways(free[who], key, docs) == []
+E   AssertionError: assert ['client get'...n fetch', ...] == []
+E     
+E     Left contains 20 more items, first extra item: 'client get'
+E     Use -v to get more diff
+___________________ test_parameters_do_not_open_the_history ____________________
+tests/policy/test_change_history.py:230: in test_parameters_do_not_open_the_history
+    assert str(NEW) not in digits(r.text), (extra, r.text[:300])
+E   AssertionError: ({'ignore_permissions': 1}, '{"message":[{"name":"8f2kjrc5gd","data":"{\\"added\\":[],\\"changed\\":[[\\"base\\",\\"7 ...,[\\"ctc\\",\\"93 333 324,00 so\'m\\",\\"106 666 656,00 so\'m\\"]],\\"data_import\\":null,\\"removed\\":[],\\"row_cha')
+E   assert '8888888' not in '{"message":...\":null}"}]}'
+E     
+E     '8888888' is contained here:
+E       00so'm\"\"888888800so'm\"][\"annual_gross_earning\"\"9333332400so'm\"\"10666665600so'm\"][\"ctc\"\"9333332400so'm\"\"10666665600so'm\"]]\"data_import\":null\"removed\":[]\"row_changed\":[]\"updater_reference\":null}"}]}
+E     ?           +++++++
+_________________ test_amounts_cannot_be_guessed_with_a_filter _________________
+tests/policy/test_change_history.py:246: in test_amounts_cannot_be_guessed_with_a_filter
+    assert s["sysadmin"].call("frappe.client.get_count", doctype=VERSION, filters=f) == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = call('frappe.client.get_count', doctype='Version', filters=[['docname', '=', 'HR-SSA-26-12-00001'], ['data', 'like', '%base%']])
+E    +    where call = <frappe_client.Frappe object at 0x10b66b210>.call
+_________________ test_version_tools_dashboards_and_comparison _________________
+tests/policy/test_change_history.py:256: in test_version_tools_dashboards_and_comparison
+    assert r.json()["message"] == ["Values not available for diff"]
+E   AssertionError: assert [] == ['Values not ...ble for diff']
+E     
+E     Right contains one more item: 'Values not available for diff'
+E     Use -v to get more diff
+______ test_the_approval_log_follows_the_document_without_a_company_limit ______
+tests/policy/test_change_history.py:291: in test_the_approval_log_follows_the_document_without_a_company_limit
+    assert sess.get_list(LOG, [["reference_name", "=", invoice]]) == []
+E   AssertionError: assert [{'name': 'AP...2026-001537'}] == []
+E     
+E     Left contains 2 more items, first extra item: {'name': 'APL-2026-001536'}
+E     Use -v to get more diff
+__ test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[ws] __
+tests/policy/test_change_history.py:307: in test_an_approval_request_does_not_tell_the_amount_of_a_closed_document
+    assert sess.get_list(doctype, f) == [], (sess.user, doctype)
+E   AssertionError: ('ws@policy.test', 'TwoB Approval Request')
+E   assert [{'name': 'APR-2026-01554'}] == []
+E     
+E     Left contains one more item: {'name': 'APR-2026-01554'}
+E     Use -v to get more diff
+__ test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[wm] __
+tests/policy/test_change_history.py:307: in test_an_approval_request_does_not_tell_the_amount_of_a_closed_document
+    assert sess.get_list(doctype, f) == [], (sess.user, doctype)
+E   AssertionError: ('wm@policy.test', 'TwoB Approval Request')
+E   assert [{'name': 'APR-2026-01554'}] == []
+E     
+E     Left contains one more item: {'name': 'APR-2026-01554'}
+E     Use -v to get more diff
+_ test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[sales] _
+tests/policy/test_change_history.py:307: in test_an_approval_request_does_not_tell_the_amount_of_a_closed_document
+    assert sess.get_list(doctype, f) == [], (sess.user, doctype)
+E   AssertionError: ('sales@policy.test', 'TwoB Approval Request')
+E   assert [{'name': 'APR-2026-01554'}] == []
+E     
+E     Left contains one more item: {'name': 'APR-2026-01554'}
+E     Use -v to get more diff
+_ test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[api] __
+tests/policy/test_change_history.py:307: in test_an_approval_request_does_not_tell_the_amount_of_a_closed_document
+    assert sess.get_list(doctype, f) == [], (sess.user, doctype)
+E   AssertionError: ('api@policy.test', 'TwoB Approval Request')
+E   assert [{'name': 'APR-2026-01554'}] == []
+E     
+E     Left contains one more item: {'name': 'APR-2026-01554'}
+E     Use -v to get more diff
+_ test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[accountant] _
+tests/policy/test_change_history.py:307: in test_an_approval_request_does_not_tell_the_amount_of_a_closed_document
+    assert sess.get_list(doctype, f) == [], (sess.user, doctype)
+E   AssertionError: ('accountant@policy.test', 'TwoB Approval Request')
+E   assert [{'name': 'APR-2026-01554'}] == []
+E     
+E     Left contains one more item: {'name': 'APR-2026-01554'}
+E     Use -v to get more diff
+_ test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[coadmin] _
+tests/policy/test_change_history.py:307: in test_an_approval_request_does_not_tell_the_amount_of_a_closed_document
+    assert sess.get_list(doctype, f) == [], (sess.user, doctype)
+E   AssertionError: ('coadmin@policy.test', 'TwoB Approval Request')
+E   assert [{'name': 'APR-2026-01554'}] == []
+E     
+E     Left contains one more item: {'name': 'APR-2026-01554'}
+E     Use -v to get more diff
+_____ test_the_exception_holds_exactly_these_four_types[Accounts Settings] _____
+tests/policy/test_change_history.py:387: in test_the_exception_holds_exactly_these_four_types
+    assert bool(sess.get_list(VERSION, [["name", "=", row]])) is readable
+E   AssertionError: assert True is False
+E    +  where True = bool([{'name': '8k3nsipea6'}])
+E    +    where [{'name': '8k3nsipea6'}] = get_list('Version', [['name', '=', '8k3nsipea6']])
+E    +      where get_list = <frappe_client.Frappe object at 0x10b66b210>.get_list
+______ test_the_exception_holds_exactly_these_four_types[Print Settings] _______
+tests/policy/test_change_history.py:387: in test_the_exception_holds_exactly_these_four_types
+    assert bool(sess.get_list(VERSION, [["name", "=", row]])) is readable
+E   AssertionError: assert True is False
+E    +  where True = bool([{'name': '8k3u8r1d7b'}])
+E    +    where [{'name': '8k3u8r1d7b'}] = get_list('Version', [['name', '=', '8k3u8r1d7b']])
+E    +      where get_list = <frappe_client.Frappe object at 0x10b66b210>.get_list
+____ test_the_exception_is_for_system_administrators_only[System Settings] _____
+tests/policy/test_change_history.py:397: in test_the_exception_is_for_system_administrators_only
+    assert sess.get_list(VERSION, [["name", "=", row]]) == [], sess.user
+E   AssertionError: g43.chief@policy.test
+E   assert [{'name': '8k3lmj34a9'}] == []
+E     
+E     Left contains one more item: {'name': '8k3lmj34a9'}
+E     Use -v to get more diff
+________ test_the_exception_is_for_system_administrators_only[Workflow] ________
+tests/policy/test_change_history.py:397: in test_the_exception_is_for_system_administrators_only
+    assert sess.get_list(VERSION, [["name", "=", row]]) == [], sess.user
+E   AssertionError: g43.chief@policy.test
+E   assert [{'name': '8k39rl2pqu'}] == []
+E     
+E     Left contains one more item: {'name': '8k39rl2pqu'}
+E     Use -v to get more diff
+_____ test_the_exception_is_for_system_administrators_only[Email Account] ______
+tests/policy/test_change_history.py:397: in test_the_exception_is_for_system_administrators_only
+    assert sess.get_list(VERSION, [["name", "=", row]]) == [], sess.user
+E   AssertionError: g43.chief@policy.test
+E   assert [{'name': '8k3r2onf42'}] == []
+E     
+E     Left contains one more item: {'name': '8k3r2onf42'}
+E     Use -v to get more diff
+______ test_the_exception_is_for_system_administrators_only[Custom Field] ______
+tests/policy/test_change_history.py:397: in test_the_exception_is_for_system_administrators_only
+    assert sess.get_list(VERSION, [["name", "=", row]]) == [], sess.user
+E   AssertionError: g43.chief@policy.test
+E   assert [{'name': '8k3sbanadb'}] == []
+E     
+E     Left contains one more item: {'name': '8k3sbanadb'}
+E     Use -v to get more diff
+___________ test_the_exception_opens_no_document_and_no_second_type ____________
+tests/policy/test_change_history.py:405: in test_the_exception_opens_no_document_and_no_second_type
+    assert set(TECHNICAL) <= types and not types & {*DOCTYPE.values(), "Sales Invoice", "Salary Slip", "Payroll Entry", "Asset", "Stock Entry"}
+E   AssertionError: assert ({'Custom Field', 'Email Account', 'System Settings', 'Workflow'} <= {'Accounts Settings', 'Buying Settings', 'Company', 'Custom Field', 'Email Account', 'Global Search Settings', ...} and not ({'Accounts Settings', 'Buying Settings', 'Company', 'Custom Field', 'Email Account', 'Global Search Settings', ...} & {'Asset', 'Journal Entry', 'Payment Entry', 'Payroll Entry', 'Purchase Invoice', 'Salary Slip', ...}))
+E    +  where {'Custom Field', 'Email Account', 'System Settings', 'Workflow'} = set(('System Settings', 'Workflow', 'Email Account', 'Custom Field'))
+__________________ test_parallel_requests_do_not_mix_readers ___________________
+tests/policy/test_change_history.py:444: in test_parallel_requests_do_not_mix_readers
+    assert not wrong, wrong[:5]
+E   AssertionError: [('sysadmin@policy.test', False, True, 200, True), ('sysadmin@policy.test', False, True, 200, True), ('sysadmin@policy..., True, 200, True), ('sysadmin@policy.test', False, True, 200, True), ('sysadmin@policy.test', False, True, 200, True)]
+E   assert not [('sysadmin@policy.test', False, True, 200, True), ('sysadmin@policy.test', False, True, 200, True), ('sysadmin@policy...e, 200, True), ('sysadmin@policy.test', False, True, 200, True), ('sysadmin@policy.test', False, True, 200, True), ...]
+=========================== short test summary info ============================
+FAILED tests/policy/test_change_history.py::test_a_system_administrator_gets_no_history_of_business_documents[sysadmin-salary]
+FAILED tests/policy/test_change_history.py::test_a_system_administrator_gets_no_history_of_business_documents[sysadmin-payment]
+FAILED tests/policy/test_change_history.py::test_a_system_administrator_gets_no_history_of_business_documents[sysadmin-invoice]
+FAILED tests/policy/test_change_history.py::test_a_system_administrator_gets_no_history_of_business_documents[sysadmin-journal]
+FAILED tests/policy/test_change_history.py::test_a_system_administrator_gets_no_history_of_business_documents[sysadmin-request]
+FAILED tests/policy/test_change_history.py::test_a_system_administrator_gets_no_history_of_business_documents[sysadmin2-salary]
+FAILED tests/policy/test_change_history.py::test_a_system_administrator_gets_no_history_of_business_documents[sysadmin2-payment]
+FAILED tests/policy/test_change_history.py::test_a_system_administrator_gets_no_history_of_business_documents[sysadmin2-invoice]
+FAILED tests/policy/test_change_history.py::test_a_system_administrator_gets_no_history_of_business_documents[sysadmin2-journal]
+FAILED tests/policy/test_change_history.py::test_a_system_administrator_gets_no_history_of_business_documents[sysadmin2-request]
+FAILED tests/policy/test_change_history.py::test_unlimited_business_roles_get_only_the_history_of_their_documents[chief-salary]
+FAILED tests/policy/test_change_history.py::test_parameters_do_not_open_the_history
+FAILED tests/policy/test_change_history.py::test_amounts_cannot_be_guessed_with_a_filter
+FAILED tests/policy/test_change_history.py::test_version_tools_dashboards_and_comparison
+FAILED tests/policy/test_change_history.py::test_the_approval_log_follows_the_document_without_a_company_limit
+FAILED tests/policy/test_change_history.py::test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[ws]
+FAILED tests/policy/test_change_history.py::test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[wm]
+FAILED tests/policy/test_change_history.py::test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[sales]
+FAILED tests/policy/test_change_history.py::test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[api]
+FAILED tests/policy/test_change_history.py::test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[accountant]
+FAILED tests/policy/test_change_history.py::test_an_approval_request_does_not_tell_the_amount_of_a_closed_document[coadmin]
+FAILED tests/policy/test_change_history.py::test_the_exception_holds_exactly_these_four_types[Accounts Settings]
+FAILED tests/policy/test_change_history.py::test_the_exception_holds_exactly_these_four_types[Print Settings]
+FAILED tests/policy/test_change_history.py::test_the_exception_is_for_system_administrators_only[System Settings]
+FAILED tests/policy/test_change_history.py::test_the_exception_is_for_system_administrators_only[Workflow]
+FAILED tests/policy/test_change_history.py::test_the_exception_is_for_system_administrators_only[Email Account]
+FAILED tests/policy/test_change_history.py::test_the_exception_is_for_system_administrators_only[Custom Field]
+FAILED tests/policy/test_change_history.py::test_the_exception_opens_no_document_and_no_second_type
+FAILED tests/policy/test_change_history.py::test_parallel_requests_do_not_mix_readers
+29 failed, 46 passed in 39.03s
+
+# The bench tests cannot be loaded with the old code (they import names that came with the fix), so they prove nothing here.
