@@ -30,6 +30,7 @@ scheduler_events = {
 
 doc_events = {
 	"*": {
+		"before_validate": "twob_core.overrides.people.guard_links",  # G46
 		"validate": "twob_core.approvals.engine.on_validate",
 		# ADR-0001 C3 + approval policy: checked early (before_submit) and again in on_submit, in the
 		# same transaction, so a failure rolls back any ledger rows already written.
@@ -61,6 +62,7 @@ doc_events = {
 		"validate": "twob_core.access.guard_user_roles",
 		"on_update": "twob_core.credentials.log_change",
 	},
+	"Comment": {"before_validate": "twob_core.overrides.people.guard_mentions"},  # G46
 	"Activity Log": {"before_insert": "twob_core.credentials.block_impersonation"},
 	"User Permission": {
 		"validate": "twob_core.access.guard_user_permission",
@@ -109,13 +111,15 @@ doc_events.update({
 })
 
 # G40, G43, G53: history, log and approval requests follow the document they are about; access records
-# are limited to the companies of the reader
+# are limited to the companies of the reader. G46: people see the people who share a company with them
 permission_query_conditions = {
 	"TwoB Approval Log": "twob_core.company_scope.query_condition",
 	"TwoB Approval Request": "twob_core.company_scope.query_condition",
 	"Version": "twob_core.company_scope.query_condition",
 	"TwoB Access Change": "twob_core.company_scope.query_condition",
 	"User Permission": "twob_core.company_scope.query_condition",
+	"User": "twob_core.company_scope.query_condition",
+	"Contact": "twob_core.company_scope.query_condition",
 }
 has_permission = {
 	"TwoB Approval Log": "twob_core.company_scope.has_permission",
@@ -123,6 +127,8 @@ has_permission = {
 	"Version": "twob_core.company_scope.has_permission",
 	"TwoB Access Change": "twob_core.company_scope.has_permission",
 	"User Permission": "twob_core.company_scope.has_permission",
+	"User": "twob_core.company_scope.has_permission",
+	"Contact": "twob_core.company_scope.has_permission",
 }
 
 # B1: Frappe HR's partial bulk slip submission is replaced by the atomic, approval-gated 2B routine
@@ -145,3 +151,39 @@ override_whitelisted_methods = {
 	"frappe.core.page.permission_manager.permission_manager.remove": "twob_core.policy_guard.permission_manager_remove",
 	"frappe.core.page.permission_manager.permission_manager.reset": "twob_core.policy_guard.permission_manager_reset",
 }
+
+# G46: functions that read accounts without a check -> the same functions limited to visible people
+_PEOPLE = "twob_core.overrides.people."
+override_whitelisted_methods.update({
+	"frappe.desk.search.get_names_for_mentions": _PEOPLE + "get_names_for_mentions",
+	"frappe.desk.form.load.get_user_info_for_viewers": _PEOPLE + "get_user_info_for_viewers",
+	"frappe.desk.form.load.getdoc": _PEOPLE + "getdoc",
+	"frappe.desk.form.load.get_docinfo": _PEOPLE + "get_docinfo",
+	"frappe.desk.form.load.get_communications": _PEOPLE + "get_communications",
+	"frappe.desk.form.save.savedocs": _PEOPLE + "savedocs",
+	"frappe.desk.form.save.cancel": _PEOPLE + "cancel",
+	"frappe.desk.form.save.discard": _PEOPLE + "discard",
+	"frappe.desk.form.activity.get_activity_timeline": _PEOPLE + "get_activity_timeline",
+	"frappe.desk.form.activity.get_more_email_activities": _PEOPLE + "get_more_email_activities",
+	"frappe.desk.form.activity.get_more_milestone_activities": _PEOPLE + "get_more_milestone_activities",
+	"frappe.desk.form.assign_to.add": _PEOPLE + "assign",
+	"frappe.desk.form.assign_to.add_multiple": _PEOPLE + "assign_multiple",
+	"frappe.desk.doctype.notification_log.notification_log.get_notification_logs": _PEOPLE + "get_notification_logs",
+	"frappe.desk.listview.get_group_by_count": _PEOPLE + "get_group_by_count",
+	"frappe.desk.reportview.get": _PEOPLE + "get_report_view",
+	"frappe.email.get_recipient_avatars": _PEOPLE + "get_recipient_avatars",
+	"frappe.share.add": _PEOPLE + "share",
+	"frappe.share.get_users": _PEOPLE + "get_shares",
+	"frappe.flow.api.api.find_users": _PEOPLE + "flow_find_users",
+	"frappe.flow.api.api.share_session": _PEOPLE + "flow_share_session",
+	"erpnext.stock.doctype.shipment.shipment.get_company_contact": _PEOPLE + "get_company_contact",
+	"erpnext.assets.doctype.asset_maintenance.asset_maintenance.get_team_members": _PEOPLE + "get_team_members",
+	"hrms.hr.doctype.department_approver.department_approver.get_approvers": _PEOPLE + "get_approvers",
+	"hrms.hr.doctype.interview.interview.get_interviewer_list": _PEOPLE + "get_interviewer_list",
+	"hrms.hr.doctype.leave_application.leave_application.get_leave_approver": _PEOPLE + "get_leave_approver",
+	"hrms.hr.doctype.leave_application.leave_application.get_leave_approver_and_mandatory":
+		_PEOPLE + "get_leave_approver_and_mandatory",
+	"hrms.api.get_shift_request_approvers": _PEOPLE + "get_shift_request_approvers",
+	"hrms.api.get_leave_approval_details": _PEOPLE + "get_leave_approval_details",
+	"hrms.api.get_expense_approval_details": _PEOPLE + "get_expense_approval_details",
+})

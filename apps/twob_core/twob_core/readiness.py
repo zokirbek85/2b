@@ -8,10 +8,10 @@ A company without posting rules is safe but closed (G51), so it is listed as wel
 
 import frappe
 
-from twob_core import policy_drift
+from twob_core import hooks, policy_drift
 from twob_core.access import accounts_outside_policy, admin_web_access
 from twob_core.approvals.engine import SUBMIT_GOVERNED, has_posting_rule
-from twob_core.company_scope import REFERENCE, user_companies
+from twob_core.company_scope import PEOPLE, REFERENCE, user_companies
 from twob_core.guards import WAREHOUSE_BOUND_ROLES
 
 
@@ -45,10 +45,13 @@ def problems(companies=None) -> list[str]:
 		out.append(f"no active list of stock operations for {role}: the role cannot enter stock documents")
 	for company, types in closed_documents(companies).items():
 		out.append(f"company {company} cannot post, no active approval rule: {', '.join(types)}")
-	for doctype in REFERENCE:  # Frappe keeps the list of hooks in its cache until migrate or clear-cache (G43)
+	for doctype in (*REFERENCE, *PEOPLE):  # Frappe keeps the list of hooks in its cache until migrate or clear-cache (G43, G46)
 		for hook, function in (("permission_query_conditions", "query_condition"), ("has_permission", "has_permission")):
 			if f"twob_core.company_scope.{function}" not in frappe.get_hooks(hook).get(doctype, []):
-				out.append(f"{doctype} is not limited to readable documents ({hook}): run migrate or clear-cache")
+				out.append(f"{doctype} is not limited to what the reader may see ({hook}): run migrate or clear-cache")
+	overrides = frappe.get_hooks("override_whitelisted_methods")
+	if missing := [m for m, f in hooks.override_whitelisted_methods.items() if f not in overrides.get(m, [])]:
+		out.append(f"{len(missing)} functions of the framework are not limited ({missing[0]}, ...): run migrate or clear-cache")
 	if not frappe.db.exists("Email Account", {"enable_outgoing": 1, "default_outgoing": 1}):
 		out.append("no outgoing mail: accounts cannot be recovered")
 	if found := policy_drift.findings():

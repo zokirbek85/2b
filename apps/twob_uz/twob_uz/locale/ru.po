@@ -596,3 +596,8 @@ msgstr "{0}: изменено {1}. Для этого нужна отдельна
 
 msgid "… and {0} more"
 msgstr "… и еще {0}"
+
+# G46: author of an entry whom the reader may not see
+
+msgid "Another user"
+msgstr "Другой пользователь"

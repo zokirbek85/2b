@@ -1,4 +1,4 @@
-"""Who sees the audit trail, the change history and access administration (G40, G42, G43).
+"""Who sees the audit trail, the change history, access administration (G40, G42, G43) and people (G46).
 
 A user with Company User Permissions is *limited* to those companies; a user without any sees all
 companies (this is how Frappe treats User Permissions, and 2B relies on it).
@@ -9,6 +9,11 @@ user sees an audit row only if they may read the document it is about. This hold
 company limit (G43); only Administrator sees every row. One exception, TECHNICAL_HISTORY: System
 Administrators see the changes of four technical types. Nothing is written: old (hash-chained) log
 rows stay as they are. Approvers find their work in get_my_pending_approvals, which has its own check.
+
+People (G46): a person sees themselves and the enabled accounts that share a company with them, see
+visible_users. User has no company field, so Frappe showed every account to everybody. The same set
+limits the contacts Frappe keeps for accounts, the functions in overrides/people.py that read
+accounts without a check, and the ids a person may put into a document.
 
 - permission_query_conditions -> every list, count, export, report view and get_value
 - has_permission              -> opening one row by name
@@ -39,6 +44,7 @@ REFERENCE = {
 # System Administrator without a company limit sees in addition. These types hold no business data.
 TECHNICAL_HISTORY = frozenset({"System Settings", "Workflow", "Email Account", "Custom Field"})
 TECHNICAL_ROLE = "2B System Administrator"
+PEOPLE = ("User", "Contact")  # G46
 
 
 class _NameIn(Criterion):
@@ -66,6 +72,45 @@ def user_companies(user: str) -> set | None:
 		return None
 	# a permission that applies to one doctype only does not open the company here
 	return {r.get("doc") for r in rows if not r.get("applicable_for")}
+
+
+def visible_users(reader: str) -> set | None:
+	"""Accounts `reader` may see; None = all. Only Administrator and System Administrators without a
+	company limit see all: they create accounts and grant companies. Everybody else sees themselves and
+	the enabled accounts with a common company. Sub-companies count on both sides, so the relation is
+	the same in both directions. A permission for one doctype only does not make a colleague."""
+	if reader == "Administrator":
+		return None
+	if TECHNICAL_ROLE in frappe.get_roles(reader) and user_companies(reader) is None:
+		return None
+	tree = {c.name: (c.lft, c.rgt) for c in frappe.get_all("Company", fields=["name", "lft", "rgt"], limit=0)}
+	companies = {}
+	for r in frappe.get_all("User Permission", {"allow": "Company", "applicable_for": ["is", "not set"]},
+	                        ["user", "for_value", "hide_descendants"], limit=0):
+		mine = companies.setdefault(r.user, set())
+		mine.add(r.for_value)
+		if r.for_value in tree and not r.hide_descendants:
+			left, right = tree[r.for_value]
+			mine.update(c for c, (lft, rgt) in tree.items() if left <= lft and rgt <= right)
+	own = companies.get(reader, set())
+	colleagues = [u for u, c in companies.items() if own & c]
+	enabled = frappe.get_all("User", {"name": ["in", colleagues], "enabled": 1}, pluck="name", limit=0) if colleagues else []
+	return {reader, *enabled}
+
+
+def _hidden_contacts(visible: set):
+	"""Contacts that belong to an account the reader may not see, by the account or by an address. Frappe
+	makes one for every account, with name, e-mail and phone. A contact of a customer, supplier or other
+	partner is business data and stays, also when Frappe connects it to an account with that address."""
+	contact, account, mail, link = (frappe.qb.DocType(d) for d in ("Contact", "User", "Contact Email", "Dynamic Link"))
+	partners = frappe.qb.from_(link).select(link.parent).where(
+		(link.parenttype == "Contact") & link.parent.isnotnull() & link.link_doctype.notin(["User", "Employee", "Company"]))
+	hidden = account.name.notin(sorted(visible))
+	by_account = frappe.qb.from_(contact).join(account).on(account.name == contact.user).select(contact.name).where(
+		hidden & contact.name.notin(partners))
+	by_address = frappe.qb.from_(mail).join(account).on(account.name == mail.email_id).select(mail.parent).where(
+		hidden & (mail.parenttype == "Contact") & mail.parent.isnotnull() & mail.parent.notin(partners))
+	return by_account, by_address
 
 
 def _company_rows():
@@ -106,7 +151,7 @@ def _readable_names(doctype: str, user: str, companies: set | None):
 	if meta.issingle:
 		return True if has_frappe_permission(doctype, "read", user=user, print_logs=False) else None
 	if doctype == "User" and companies is not None:  # a User has no company field
-		return sorted(users_within(companies)) or None
+		return sorted(users_within(companies) & (visible_users(user) or set())) or None
 	query = frappe.qb.get_query(doctype, fields=["name"], user=user, ignore_permissions=False)
 	for closed in _closed_by_a_row(meta, user):
 		query = query.where(frappe.qb.DocType(doctype).name.notin(closed))
@@ -160,6 +205,13 @@ def _condition(doctype, user, reference_doctypes=None):
 	"""Extra condition for this reader; None = every row."""
 	if user == "Administrator":
 		return None
+	if doctype in PEOPLE:
+		if (visible := visible_users(user)) is None:
+			return None
+		name = frappe.qb.DocType(doctype).name
+		if doctype == "User":
+			return name.isin(sorted(visible))
+		return Criterion.all([~_NameIn(name, hidden) for hidden in _hidden_contacts(visible)])
 	companies = user_companies(user)
 	if companies is None and doctype not in REFERENCE:
 		return None

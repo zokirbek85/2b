@@ -596,3 +596,8 @@ msgstr "{0}: {1} o'zgargan. Buning uchun alohida ko'chirish kerak."
 
 msgid "… and {0} more"
 msgstr "… va yana {0} ta"
+
+# G46: author of an entry whom the reader may not see
+
+msgid "Another user"
+msgstr "Boshqa foydalanuvchi"
