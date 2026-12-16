@@ -163,6 +163,8 @@ Rejected documents (Submit purpose) stay permanently blocked, also after edits. 
 
 **Policy protection, 2026-12-15** ([g50-g44-fix.md](../security/g50-g44-fix.md)): rights of *every* role, property setters, scripts, webhooks, notifications, shares and report roles change only through reviewed code (`policy_guard.py`); `policy_drift.py` reports differences and removes nothing. The outgoing mail account changes by request and approval of two System Administrators (`mail_control.py`).
 
+**No rule, no posting, 2026-12-15** ([g51-g49-g47-fix.md](../security/g51-g49-g47-fix.md)): for the twelve document types of the approval policy (`SUBMIT_GOVERNED`) a company needs an active posting rule; without one the posting is refused, as cancellation already was. `twob_core.readiness.report` lists what a company cannot post yet.
+
 ## 13. Tamper-evident audit trail and DB access (gap 4)
 
 `twob_core/audit.py`. Each TwoB Approval Log entry stores `prev_hash` and `entry_hash = SHA-256(prev_hash + canonical entry)`; the last entry is read `FOR UPDATE`, so concurrent writers are serialized. `verify_chain()` (whitelisted, needs read on the log) recomputes the chain and reports changed and missing entries; a daily scheduler job logs an Error Log entry on failure. Tests prove that a direct SQL `UPDATE` or `DELETE` is detected. A database superuser could rewrite the whole chain consistently; anchoring the chain head outside the database is a production item (gap G24). At the DB layer the dev stack loads MariaDB `server_audit` (CONNECT, DDL, DML, DCL) for every DB user except the application users; root access is logged (tested).

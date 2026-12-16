@@ -2,7 +2,7 @@
 
 Date: 2026-12-15. Status: **audit and plan only, waits for the Product Owner.** No application code, right, setting or migration was changed. Code examined: commit `70e89dc`.
 
-> **Update, 2026-12-15:** the Product Owner approved step 1 and the eight decisions of section 8. G50 and G44 are implemented and, after acceptance by the Product Owner, closed (dev only), see [g50-g44-fix.md](g50-g44-fix.md). The other steps are not started. The text below is the plan as it was approved.
+> **Update, 2026-12-15:** the Product Owner approved step 1 and the eight decisions of section 8. G50 and G44 are implemented and, after acceptance by the Product Owner, closed (dev only), see [g50-g44-fix.md](g50-g44-fix.md). Step 2 (G51, G49, G47) is implemented in dev and waits for acceptance, see [g51-g49-g47-fix.md](g51-g49-g47-fix.md). Steps 3 and 4 are not started. The text below is the plan as it was approved.
 
 ## 1. Summary
 
