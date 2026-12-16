@@ -42,4 +42,4 @@ The new company posts nothing until its approval rules are prepared by one perso
 
 ## After every upgrade or restore
 
-Run `bench --site <site> migrate`, then steps 4 and 10, then review `twob_core.policy_drift.report`.
+Run `bench --site <site> migrate`, then steps 4 and 10, then review `twob_core.policy_drift.report`. Restart the web workers, the queue workers and the websocket service: the websocket service loads the 2B rules for live messages only at its start (G46).
