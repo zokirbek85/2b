@@ -1,0 +1,18 @@
+# Site built and used with the code BEFORE the fix, then updated. 2026-12-16
+## 1. new code, without migrate and without clear-cache: the final check asks for it
+User is not limited to what the reader may see (permission_query_conditions): run migrate or clear-cache
+User is not limited to what the reader may see (has_permission): run migrate or clear-cache
+Contact is not limited to what the reader may see (permission_query_conditions): run migrate or clear-cache
+Contact is not limited to what the reader may see (has_permission): run migrate or clear-cache
+30 functions of the framework are not limited (frappe.desk.search.get_names_for_mentions, ...): run migrate or clear-cache
+## 2. bench migrate (twice)
+Queued rebuilding of search index for g50-test.localhost
+
+Queued rebuilding of search index for g50-test.localhost
+
+## 3. the final check again (no line = everything registered)
+## 4. tests after migrate
+..................................................................       [100%]
+426 passed in 71.44s (0:01:11)
+## 5. audit chain
+{"ok": true, "entries": 1641, "problems": []}

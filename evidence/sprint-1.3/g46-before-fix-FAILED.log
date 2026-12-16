@@ -1,0 +1,505 @@
+# New tests against the code BEFORE the fix (company_scope, hooks, readiness of 6e32313, no realtime handler), throw-away site, 2026-12-16. Failures are expected here.
+.FFFFFFF.FFFFFFFFF.FFFFFFFFF.FFFFFFFFF.FFFFFFFFF.FFFFFFFFF.FF..........F [ 22%]
+FFFFFF.FFFFFFFFF.FFFFFFFFF.FFFFFFFFF.FFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFF [ 45%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFF.FFFFFFFFF.FF..... [ 67%]
+.....FFFFFFF.FFFFFFFFF.FFFFFFFFF.FFFFFFFFF.FFFFFFFFF.FF................. [ 90%]
+.....FFF.FF.FFFF..FF.FF.F.F.FF.                                          [100%]
+=================================== FAILURES ===================================
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (user: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (user: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (user: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest, or_filters)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest, or_filters)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: rest, or_filters)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (user: rest, or_filters)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (user: rest, or_filters)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: rest, or_filters)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (user: rest, or_filters)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest, or_filters)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest, or_filters)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (user: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (user: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (user: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: client list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: client list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: client list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (user: client list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (user: client list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: client list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (user: client list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: client list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: client list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (user: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (user: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (user: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: desk list 2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: desk list 2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: desk list 2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (user: desk list 2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (user: desk list 2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: desk list 2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (user: desk list 2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: desk list 2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: desk list 2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'a'} (user: link field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'hr_a', 'b', 'a'} (user: link field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'c'} (user: link field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'a'} (user: link field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'hr_a', 'b', 'a'} (user: link field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'a'} (user: link field, by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'hr_a', 'b', 'a'} (user: link field, by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'c'} (user: link field, by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'a'} (user: link field, by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'hr_a', 'b', 'a'} (user: link field, by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, all)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, all)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'a'} (user: link field, all)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'hr_a', 'b', 'a'} (user: link field, all)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'c'} (user: link field, all)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'a'} (user: link field, all)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'hr_a', 'b', 'a'} (user: link field, all)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, all)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, all)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, project)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, project)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'a'} (user: link field, project)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'hr_a', 'b', 'a'} (user: link field, project)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'c'} (user: link field, project)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'a'} (user: link field, project)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'hr_a', 'b', 'a'} (user: link field, project)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, project)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'b'} (user: link field, project)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: group by)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: group by)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: group by)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (user: group by)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (user: group by)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (user: group by)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (user: group by)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: group by)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (user: group by)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'free', 'b', 'c'} (mention: by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'free', 'b', 'c'} (mention: by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'a2', 'free', 'hr_a', 'a'} (mention: by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'a2', 'free', 'hr_a', 'ab', 'b', 'a'} (mention: by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'free', 'c'} (mention: by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'a2', 'free', 'hr_a', 'a'} (mention: by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'a2', 'ab', 'hr_a', 'b', 'a'} (mention: by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: new sees {'bc', 'admin_a', 'c', 'a2', 'free', 'ab', 'hr_a', 'b', 'a'} (mention: by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'free', 'b', 'c'} (mention: by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'free', 'b', 'c'} (mention: by name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'free', 'b', 'c'} (mention: by first name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'free', 'b', 'c'} (mention: by first name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'a2', 'free', 'hr_a', 'a'} (mention: by first name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'a2', 'free', 'hr_a', 'ab', 'b', 'a'} (mention: by first name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'free', 'c'} (mention: by first name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'a2', 'free', 'hr_a', 'a'} (mention: by first name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'a2', 'ab', 'hr_a', 'b', 'a'} (mention: by first name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: new sees {'bc', 'admin_a', 'c', 'a2', 'free', 'ab', 'hr_a', 'b', 'a'} (mention: by first name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'free', 'b', 'c'} (mention: by first name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'free', 'b', 'c'} (mention: by first name)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (viewers)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (viewers)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (viewers)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (viewers)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (viewers)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: new sees {'bc', 'admin_a', 'c', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (viewers)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers: get)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers: get)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (viewers: get)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (viewers: get)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (viewers: get)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (viewers: get)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (viewers: get)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: new sees {'bc', 'admin_a', 'c', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (viewers: get)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers: get)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers: get)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers: v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers: v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (viewers: v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (viewers: v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (viewers: v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (viewers: v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (viewers: v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: new sees {'bc', 'admin_a', 'c', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (viewers: v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers: v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (viewers: v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (mail avatars)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (mail avatars)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (mail avatars)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (mail avatars)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (mail avatars)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (mail avatars)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (mail avatars)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: new sees {'bc', 'admin_a', 'c', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (mail avatars)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (mail avatars)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (mail avatars)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (contact: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: rest)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (contact: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: rest v2)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (contact: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: desk list)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: link field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: link field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: link field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: link field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (contact: link field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: link field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: link field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: link field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: link field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: e-mail field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: e-mail field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (contact: e-mail field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: e-mail field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: e-mail field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail field)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: e-mail field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: e-mail field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (contact: e-mail field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: e-mail field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: e-mail field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail field, by id)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: e-mail rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: e-mail rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (contact: e-mail rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: e-mail rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: e-mail rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: e-mail rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: phone rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: a2 sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: phone rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: b sees {'admin_a', 'c', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: phone rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: c sees {'admin_a', 'new', 'a2', 'free', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: phone rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: ab sees {'new', 'free', 'off', 'c'} (contact: phone rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: bc sees {'admin_a', 'new', 'a2', 'free', 'hr_a', 'off', 'a'} (contact: phone rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: free sees {'bc', 'admin_a', 'c', 'new', 'a2', 'ab', 'off', 'hr_a', 'b', 'a'} (contact: phone rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: admin_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: phone rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:140: AssertionError: hr_a sees {'bc', 'c', 'new', 'free', 'off', 'b'} (contact: phone rows)
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:157: AssertionError: a
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:191: AssertionError: ('user get_value', '{"message":{"full_name":"Person Gaxbravo"}}')
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:248: AssertionError: ['{"message":[{"owner":"g46.b@policy.test","name":"d44ce4m49d"}]}', '{"exception":"frappe.exceptions.LinkValidationErr...g46@policy.test","exc_type":"LinkValidationError","exc":"[\\"Traceback (most recent call last):\\\
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:266: AssertionError: ['{"message":{"name":"d443brs6sf","owner":"g46.a@policy.test","creation":"2026-12-16 15:44:54.891870","modified":"2026...15:44:54.907524","modified":"2026-12-16 15:44:54.907524","modified_by":"g46.a@policy.test","docstatus":0,"idx":0,"com']
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:297: AssertionError: ('form', '{"docinfo": {"user_info": {"g46.b@policy.test": {"fullname": "Person Gaxbravo", "image": null, "name": "g46....cy.test\\" data-value=\\"x\\">@x</span> hello</p>", "owner": "g46.a@policy.test", "comment_type": "Comment", "publish')
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:297: AssertionError: ('form', '{"docinfo": {"user_info": {"g46.b@policy.test": {"fullname": "Person Gaxbravo", "image": null, "name": "g46....cy.test\\" data-value=\\"x\\">@x</span> hello</p>", "owner": "g46.a@policy.test", "comment_type": "Comment", "publish')
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:306: assert 'b' not in {'a', 'b'}
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:314: AssertionError: ('owner', 'a', '{"message":[{"count":2,"name":"g46.b@policy.test"},{"count":1,"name":"Administrator"}]}')
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:382: AssertionError: assert {'g46.a@polic...@policy.test'} == {'g46.a@polic...@policy.test'}
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:392: AssertionError: [['doc_update', {'doctype': 'Customer', 'modified': '2026-12-16 15:45:07.295867', 'name': 'G46-1785740827002'}], ['lis...ent_by': 'Person Gaxbravo', 'comment_email': 'g46.b@policy.test', 'comment_type': 'Comment', ...}, 'key': 'comments'}]]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:428: AssertionError: (0, '{"message":[{"name":"accountant_nas@policy.test","full_name":"accountant_nas"},{"name":"accountant_tb2@policy.tes...me":"Accountant"},{"name":"accountant@policy.test","full_name":"accountant"},{"name":"accountant2@policy.test","full_')
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:446: AssertionError: ('a', 'user: rest', {'a', 'a2', 'ab', 'admin_a', 'b', 'bc', ...})
+/Users/zokir/Documents/Projects/2B/tests/lib/policy_lib.py:107: AssertionError: call was not denied
+/Users/zokir/Documents/Projects/2B/tests/policy/test_people_visibility.py:468: assert 'g46new-1785...@policy.test' not in '{"data":[{"...icy.test"}]}'
+=========================== short test summary info ============================
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest, or_filters-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest, or_filters-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest, or_filters-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest, or_filters-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest, or_filters-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest, or_filters-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest, or_filters-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest, or_filters-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest, or_filters-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest v2-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest v2-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest v2-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest v2-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest v2-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest v2-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest v2-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest v2-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: rest v2-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: client list-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: client list-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: client list-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: client list-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: client list-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: client list-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: client list-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: client list-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: client list-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list 2-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list 2-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list 2-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list 2-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list 2-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list 2-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list 2-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list 2-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: desk list 2-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by id-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by id-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by id-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by id-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by id-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by id-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by id-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by id-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by id-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by name-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by name-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by name-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by name-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by name-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by name-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by name-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by name-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, by name-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, all-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, all-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, all-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, all-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, all-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, all-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, all-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, all-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, all-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, project-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, project-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, project-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, project-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, project-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, project-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, project-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, project-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: link field, project-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: group by-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: group by-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: group by-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: group by-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: group by-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: group by-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: group by-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: group by-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[user: group by-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by name-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by name-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by name-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by name-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by name-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by name-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by name-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by name-new]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by name-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by name-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by first name-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by first name-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by first name-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by first name-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by first name-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by first name-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by first name-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by first name-new]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by first name-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mention: by first name-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers-new]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: get-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: get-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: get-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: get-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: get-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: get-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: get-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: get-new]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: get-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: get-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: v2-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: v2-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: v2-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: v2-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: v2-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: v2-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: v2-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: v2-new]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: v2-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[viewers: v2-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mail avatars-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mail avatars-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mail avatars-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mail avatars-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mail avatars-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mail avatars-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mail avatars-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mail avatars-new]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mail avatars-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[mail avatars-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest v2-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest v2-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest v2-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest v2-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest v2-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest v2-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest v2-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest v2-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: rest v2-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: desk list-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: desk list-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: desk list-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: desk list-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: desk list-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: desk list-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: desk list-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: desk list-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: desk list-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: link field-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: link field-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: link field-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: link field-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: link field-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: link field-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: link field-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: link field-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: link field-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field, by id-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field, by id-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field, by id-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field, by id-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field, by id-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field, by id-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field, by id-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field, by id-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail field, by id-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail rows-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail rows-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail rows-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail rows-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail rows-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail rows-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail rows-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail rows-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: e-mail rows-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: phone rows-a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: phone rows-a2]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: phone rows-b]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: phone rows-c]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: phone rows-ab]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: phone rows-bc]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: phone rows-free]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: phone rows-admin_a]
+FAILED tests/policy/test_people_visibility.py::test_no_way_shows_a_person_of_another_company[contact: phone rows-hr_a]
+FAILED tests/policy/test_people_visibility.py::test_counts_do_not_tell_about_hidden_people
+FAILED tests/policy/test_people_visibility.py::test_a_direct_id_gives_nothing
+FAILED tests/policy/test_people_visibility.py::test_the_contact_of_a_colleague_opens
+FAILED tests/policy/test_people_visibility.py::test_a_contact_with_the_address_of_a_hidden_account_is_hidden
+FAILED tests/policy/test_people_visibility.py::test_a_link_to_a_hidden_person_is_refused_like_an_unknown_one
+FAILED tests/policy/test_people_visibility.py::test_assigning_a_hidden_person_is_refused
+FAILED tests/policy/test_people_visibility.py::test_mentioning_works_for_colleagues_only
+FAILED tests/policy/test_people_visibility.py::test_authors_in_a_shared_document[a-False]
+FAILED tests/policy/test_people_visibility.py::test_authors_in_a_shared_document[c-False]
+FAILED tests/policy/test_people_visibility.py::test_saving_a_shared_document_does_not_return_its_authors
+FAILED tests/policy/test_people_visibility.py::test_a_group_count_does_not_name_hidden_authors
+FAILED tests/policy/test_people_visibility.py::test_live_viewers_are_filtered_for_each_person
+FAILED tests/policy/test_people_visibility.py::test_live_updates_do_not_name_hidden_people
+FAILED tests/policy/test_people_visibility.py::test_changed_parameters_do_not_help
+FAILED tests/policy/test_people_visibility.py::test_parallel_requests_do_not_mix_people
+FAILED tests/policy/test_people_visibility.py::test_the_company_administrator_opens_own_people_only
+FAILED tests/policy/test_people_visibility.py::test_an_access_change_for_a_new_person_still_works
+248 failed, 71 passed in 65.48s (0:01:05)

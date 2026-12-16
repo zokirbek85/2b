@@ -1,0 +1,233 @@
+# Who sees whom, measured over HTTP on a throw-away site, 2026-12-16
+
+## BEFORE the fix (6e32313)
+Person (companies): a(1) a2(1) b(2) c(3) ab(1+2) bc(2+3) off(1,off) free(-) new(-) admin_a(1) hr_a(1)
+Y = in the answer, . = not in the answer, x = request refused
+
+1. user list
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+a2(1)                  Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+b(2)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 8 people too many
+c(3)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 9 people too many
+ab(1+2)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 4 people too many
+bc(2+3)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 7 people too many
+free(-)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 10 people too many
+new(-)                 .        .        .        .        .        .        .        .        Y        .        .
+admin_a(1)             Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+hr_a(1)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+sysadmin(all)          Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y
+
+1. link field
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 5 people too many
+a2(1)                  Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 5 people too many
+b(2)                   Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 7 people too many
+c(3)                   Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 8 people too many
+ab(1+2)                Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 3 people too many
+bc(2+3)                Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 6 people too many
+free(-)                Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 9 people too many
+new(-)                 .        .        .        .        .        .        .        .        Y        .        .
+admin_a(1)             Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 5 people too many
+hr_a(1)                Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 5 people too many
+sysadmin(all)          Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y
+
+2. mentions
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y   <- 4 people too many
+a2(1)                  Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y   <- 4 people too many
+b(2)                   Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y   <- 6 people too many
+c(3)                   Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y   <- 7 people too many
+ab(1+2)                Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y   <- 2 people too many
+bc(2+3)                Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y   <- 5 people too many
+free(-)                Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y   <- 8 people too many
+new(-)                 Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y   <- 9 people too many
+admin_a(1)             Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y   <- 4 people too many
+hr_a(1)                Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y   <- 4 people too many
+sysadmin(all)          Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y
+
+3. viewers
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+a2(1)                  Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+b(2)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 8 people too many
+c(3)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 9 people too many
+ab(1+2)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 4 people too many
+bc(2+3)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 7 people too many
+free(-)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 10 people too many
+new(-)                 Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 10 people too many
+admin_a(1)             Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+hr_a(1)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+sysadmin(all)          Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y
+
+4. contacts
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+a2(1)                  Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+b(2)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 8 people too many
+c(3)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 9 people too many
+ab(1+2)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 4 people too many
+bc(2+3)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 7 people too many
+free(-)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 10 people too many
+new(-)                 .        .        .        .        .        .        .        .        .        .        .
+admin_a(1)             Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+hr_a(1)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+sysadmin(all)          Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y
+
+5. mail field
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+a2(1)                  Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+b(2)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 8 people too many
+c(3)                   Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 9 people too many
+ab(1+2)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 4 people too many
+bc(2+3)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 7 people too many
+free(-)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 10 people too many
+new(-)                 .        .        .        .        .        .        .        .        .        .        .
+admin_a(1)             Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+hr_a(1)                Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y   <- 6 people too many
+sysadmin(all)          Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y
+
+5. export
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   x        x        x        x        x        x        x        x        x        x        x
+a2(1)                  x        x        x        x        x        x        x        x        x        x        x
+b(2)                   x        x        x        x        x        x        x        x        x        x        x
+c(3)                   x        x        x        x        x        x        x        x        x        x        x
+ab(1+2)                x        x        x        x        x        x        x        x        x        x        x
+bc(2+3)                x        x        x        x        x        x        x        x        x        x        x
+free(-)                x        x        x        x        x        x        x        x        x        x        x
+new(-)                 x        x        x        x        x        x        x        x        x        x        x
+admin_a(1)             x        x        x        x        x        x        x        x        x        x        x
+hr_a(1)                x        x        x        x        x        x        x        x        x        x        x
+sysadmin(all)          x        x        x        x        x        x        x        x        x        x        x
+
+5. project members
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 5 people too many
+a2(1)                  Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 5 people too many
+b(2)                   Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 7 people too many
+c(3)                   Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 8 people too many
+ab(1+2)                Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 3 people too many
+bc(2+3)                Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 6 people too many
+free(-)                Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 9 people too many
+new(-)                 .        .        .        .        .        .        .        .        Y        .        .
+admin_a(1)             Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 5 people too many
+hr_a(1)                Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y   <- 5 people too many
+sysadmin(all)          Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y
+
+## AFTER the fix (41f077e)
+Person (companies): a(1) a2(1) b(2) c(3) ab(1+2) bc(2+3) off(1,off) free(-) new(-) admin_a(1) hr_a(1)
+Y = in the answer, . = not in the answer, x = request refused
+
+1. user list
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        .        .        Y        .        .        .        .        Y        Y
+a2(1)                  Y        Y        .        .        Y        .        .        .        .        Y        Y
+b(2)                   .        .        Y        .        Y        Y        .        .        .        .        .
+c(3)                   .        .        .        Y        .        Y        .        .        .        .        .
+ab(1+2)                Y        Y        Y        .        Y        Y        .        .        .        Y        Y
+bc(2+3)                .        .        Y        Y        Y        Y        .        .        .        .        .
+free(-)                .        .        .        .        .        .        .        Y        .        .        .
+new(-)                 .        .        .        .        .        .        .        .        Y        .        .
+admin_a(1)             Y        Y        .        .        Y        .        .        .        .        Y        Y
+hr_a(1)                Y        Y        .        .        Y        .        .        .        .        Y        Y
+sysadmin(all)          Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y
+
+1. link field
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        .        .        Y        .        .        .        .        Y        Y
+a2(1)                  Y        Y        .        .        Y        .        .        .        .        Y        Y
+b(2)                   .        .        Y        .        Y        Y        .        .        .        .        .
+c(3)                   .        .        .        Y        .        Y        .        .        .        .        .
+ab(1+2)                Y        Y        Y        .        Y        Y        .        .        .        Y        Y
+bc(2+3)                .        .        Y        Y        Y        Y        .        .        .        .        .
+free(-)                .        .        .        .        .        .        .        Y        .        .        .
+new(-)                 .        .        .        .        .        .        .        .        Y        .        .
+admin_a(1)             Y        Y        .        .        Y        .        .        .        .        Y        Y
+hr_a(1)                Y        Y        .        .        Y        .        .        .        .        Y        Y
+sysadmin(all)          Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y
+
+2. mentions
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        .        .        Y        .        .        .        .        Y        Y
+a2(1)                  Y        Y        .        .        Y        .        .        .        .        Y        Y
+b(2)                   .        .        Y        .        Y        Y        .        .        .        .        .
+c(3)                   .        .        .        Y        .        Y        .        .        .        .        .
+ab(1+2)                Y        Y        Y        .        Y        Y        .        .        .        Y        Y
+bc(2+3)                .        .        Y        Y        Y        Y        .        .        .        .        .
+free(-)                .        .        .        .        .        .        .        Y        .        .        .
+new(-)                 .        .        .        .        .        .        .        .        .        .        .
+admin_a(1)             Y        Y        .        .        Y        .        .        .        .        Y        Y
+hr_a(1)                Y        Y        .        .        Y        .        .        .        .        Y        Y
+sysadmin(all)          Y        Y        Y        Y        Y        Y        .        Y        .        Y        Y
+
+3. viewers
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        .        .        Y        .        .        .        .        Y        Y
+a2(1)                  Y        Y        .        .        Y        .        .        .        .        Y        Y
+b(2)                   .        .        Y        .        Y        Y        .        .        .        .        .
+c(3)                   .        .        .        Y        .        Y        .        .        .        .        .
+ab(1+2)                Y        Y        Y        .        Y        Y        .        .        .        Y        Y
+bc(2+3)                .        .        Y        Y        Y        Y        .        .        .        .        .
+free(-)                .        .        .        .        .        .        .        Y        .        .        .
+new(-)                 .        .        .        .        .        .        .        .        Y        .        .
+admin_a(1)             Y        Y        .        .        Y        .        .        .        .        Y        Y
+hr_a(1)                Y        Y        .        .        Y        .        .        .        .        Y        Y
+sysadmin(all)          Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y
+
+4. contacts
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        .        .        Y        .        .        .        .        Y        Y
+a2(1)                  Y        Y        .        .        Y        .        .        .        .        Y        Y
+b(2)                   .        .        Y        .        Y        Y        .        .        .        .        .
+c(3)                   .        .        .        Y        .        Y        .        .        .        .        .
+ab(1+2)                Y        Y        Y        .        Y        Y        .        .        .        Y        Y
+bc(2+3)                .        .        Y        Y        Y        Y        .        .        .        .        .
+free(-)                .        .        .        .        .        .        .        Y        .        .        .
+new(-)                 .        .        .        .        .        .        .        .        .        .        .
+admin_a(1)             Y        Y        .        .        Y        .        .        .        .        Y        Y
+hr_a(1)                Y        Y        .        .        Y        .        .        .        .        Y        Y
+sysadmin(all)          Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y
+
+5. mail field
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        .        .        Y        .        .        .        .        Y        Y
+a2(1)                  Y        Y        .        .        Y        .        .        .        .        Y        Y
+b(2)                   .        .        Y        .        Y        Y        .        .        .        .        .
+c(3)                   .        .        .        Y        .        Y        .        .        .        .        .
+ab(1+2)                Y        Y        Y        .        Y        Y        .        .        .        Y        Y
+bc(2+3)                .        .        Y        Y        Y        Y        .        .        .        .        .
+free(-)                .        .        .        .        .        .        .        Y        .        .        .
+new(-)                 .        .        .        .        .        .        .        .        .        .        .
+admin_a(1)             Y        Y        .        .        Y        .        .        .        .        Y        Y
+hr_a(1)                Y        Y        .        .        Y        .        .        .        .        Y        Y
+sysadmin(all)          Y        Y        Y        Y        Y        Y        Y        Y        Y        Y        Y
+
+5. export
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   x        x        x        x        x        x        x        x        x        x        x
+a2(1)                  x        x        x        x        x        x        x        x        x        x        x
+b(2)                   x        x        x        x        x        x        x        x        x        x        x
+c(3)                   x        x        x        x        x        x        x        x        x        x        x
+ab(1+2)                x        x        x        x        x        x        x        x        x        x        x
+bc(2+3)                x        x        x        x        x        x        x        x        x        x        x
+free(-)                x        x        x        x        x        x        x        x        x        x        x
+new(-)                 x        x        x        x        x        x        x        x        x        x        x
+admin_a(1)             x        x        x        x        x        x        x        x        x        x        x
+hr_a(1)                x        x        x        x        x        x        x        x        x        x        x
+sysadmin(all)          x        x        x        x        x        x        x        x        x        x        x
+
+5. project members
+reader                 a       a2        b        c       ab       bc      off     free      new  admin_a     hr_a
+a(1)                   Y        Y        .        .        Y        .        .        .        .        Y        Y
+a2(1)                  Y        Y        .        .        Y        .        .        .        .        Y        Y
+b(2)                   .        .        Y        .        Y        Y        .        .        .        .        .
+c(3)                   .        .        .        Y        .        Y        .        .        .        .        .
+ab(1+2)                Y        Y        Y        .        Y        Y        .        .        .        Y        Y
+bc(2+3)                .        .        Y        Y        Y        Y        .        .        .        .        .
+free(-)                .        .        .        .        .        .        .        Y        .        .        .
+new(-)                 .        .        .        .        .        .        .        .        Y        .        .
+admin_a(1)             Y        Y        .        .        Y        .        .        .        .        Y        Y
+hr_a(1)                Y        Y        .        .        Y        .        .        .        .        Y        Y
+sysadmin(all)          Y        Y        Y        Y        Y        Y        .        Y        Y        Y        Y
