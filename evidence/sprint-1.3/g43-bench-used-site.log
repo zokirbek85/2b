@@ -1,0 +1,183 @@
+# Additional: bench tests of twob_core once more on g43-run2.localhost, now with the users and documents of the HTTP tests
+Starting test run with parameters: site=g43-run2.localhost, app=twob_core, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/frappe-bench/logs/frappe.testing.log
+
+Running 119 integration tests for twob_core
+
+twob_core.tests.test_policy_guard.TestPolicyGuard
+    ✔  test_a_share_is_taken_away_and_recorded
+    ✔  test_background_job_is_refused
+    ✔  test_code_that_skips_permissions_or_validation_is_refused
+    ✔  test_drift_finds_everything_else_that_opens_data  (9.6s)
+    ✔  test_drift_finds_rights_changed_in_the_database  (3.88s)
+    ✔  test_drift_is_recorded_once_and_removes_nothing
+       ▹  twob_core policy drift: 1 differences from the reviewed policy, see twob_core.policy_drift.report
+       ▹  twob_core policy drift: 9 accounts outside the 2B policy, see twob_core.policy_drift.report
+       ▹  twob_core policy drift: 1 differences from the reviewed policy, see twob_core.policy_drift.report
+       ▹  twob_core policy drift: 9 accounts outside the 2B policy, see twob_core.policy_drift.report
+    ✔  test_every_refused_document_type_has_all_three_hooks
+    ✔  test_every_role_of_the_site_is_covered
+    ✔  test_expressions_in_custom_fields_are_plain_comparisons
+    ✔  test_flags_sent_by_a_client_are_worth_nothing
+    ✔  test_html_in_a_comment_does_not_break_the_audit_chain
+    ✔  test_new_users_still_get_their_own_record
+    ✔  test_settings_pages_do_not_lift_limits
+    ✔  test_the_daily_checks_cannot_be_stopped
+    ✔  test_the_policy_restores_its_rights_and_names_the_difference  (2.15s)
+    ✔  test_the_site_has_no_drift
+    ✔  test_website_code_is_locked
+    ✔  test_who_reads_the_drift_report
+
+twob_core.tests.test_security.TestAdministratorCannotApprove
+    ✔  test_administrator_cannot_activate_configuration
+    ✔  test_administrator_cannot_approve_from_background_job
+    ✔  test_administrator_cannot_approve_in_process
+    ✔  test_administrator_cannot_decide_access_changes
+
+twob_core.tests.test_security.TestAuditTrailTamperEvidence
+    ✔  test_chain_is_intact
+    ✔  test_chain_order_does_not_depend_on_the_clock
+    ✔  test_direct_sql_delete_is_detected
+    ✔  test_direct_sql_update_is_detected
+    ✔  test_log_cannot_be_edited_or_deleted_through_the_application
+
+twob_core.tests.test_db_audit.TestDbAuditMonitor
+    ✔  test_each_drift_is_reported
+    ✔  test_events_with_select_are_drift
+    ✔  test_hourly_job_is_registered
+    ✔  test_hourly_job_logs_drift
+    ✔  test_live_configuration_passes
+
+twob_core.tests.test_change_history.TestChangeHistory
+    ✔  test_a_background_job_has_the_same_limit  (2.53s)
+    ✔  test_a_document_closed_by_one_of_its_rows_has_no_history
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/model/qb_query.py:163: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2024-01-01) deprecated for removal (from v17 onwards); note:
+       ▸   The 'limit_page_length' parameter is deprecated. Use 'limit' instead.
+       ▸  
+       ▸    deprecation_warning(
+    ✔  test_a_sent_document_does_not_change_the_answer
+    ✔  test_an_authorised_reader_without_a_limit_misses_nothing
+    ✔  test_approval_requests_follow_their_document
+    ✔  test_deleted_and_unknown_documents_are_hidden_without_a_limit_too
+    ✔  test_every_visible_row_belongs_to_a_document_the_reader_may_open  (30.3s)
+       ▹  
+       ▹  G43 sweep: 63 users, readers {'TwoB Approval Log': 46, 'TwoB Approval Request': 46, 'Version': 27} (24 without a company limit), 40224 documents checked
+    ✔  test_no_history_row_holds_a_password
+    ✔  test_settings_closed_by_a_company_limit
+    ✔  test_the_auditor_without_a_limit_keeps_the_log_about_people
+    ✔  test_the_exception_ends_with_the_role_and_at_a_company_limit
+    ✔  test_the_final_check_notices_an_old_list_of_hooks
+    ✔  test_the_protection_is_registered_for_every_type
+    ✔  test_the_technical_exception
+
+twob_core.tests.test_company_scope.TestAccessChangeLimits
+    ✔  test_background_job_has_the_same_limit
+    ✔  test_company_administrator_stays_inside_the_company
+    ✔  test_company_administrator_without_a_company_handles_nobody
+    ✔  test_old_request_with_a_standard_role_or_other_spelling_is_not_applied
+    ✔  test_role_profile_does_not_bring_roles
+
+twob_core.tests.test_company_scope.TestCompanyScope
+    ✔  test_a_sent_document_does_not_change_the_answer
+    ✔  test_company_names_with_special_characters
+    ✔  test_no_user_sees_an_audit_row_of_another_company  (2.19s)
+       ▹  
+       ▹  G40 sweep: 41 limited users, readers {'TwoB Approval Log': 39, 'Version': 17}, foreign rows checked [('TwoB Approval Log', '2B Second Co', 976), ('TwoB Approval Log', '2B Second Co', 2025), ('TwoB Approval Log', '2B Test Co', 1118), ('TwoB Approval Log', 'A2 NAS Test Co', 1191), ('Version', '2B Second Co', 479), ('Version', '2B Second Co', 1121), ('Version', '2B Test Co', 499), ('Version', 'A2 NAS Test Co', 662)]
+    ✔  test_own_rows_stay_visible_and_list_agrees_with_single_row_check
+    ✔  test_rows_about_deleted_and_unknown_documents_are_hidden
+    ✔  test_worker_list_and_background_export_keep_the_limit  (2.03s)
+
+twob_core.tests.test_admin_policy.TestAdministratorBusinessBan
+    ✔  test_administrator_has_no_chart_of_accounts_authority
+    ✔  test_background_job_as_administrator_is_refused
+    ✔  test_every_business_document_type_is_refused
+    ✔  test_hooks_are_registered_for_every_doctype
+    ✔  test_named_user_job_still_posts
+    ✔  test_real_submit_cancel_and_change_are_refused_in_process
+       ▸  /home/frappe/frappe-bench/apps/frappe/frappe/utils/redis_wrapper.py:53: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2026-11-20) deprecated for removal (from v17 onwards); note:
+       ▸   `frappe.cache()` is deprecated, use `frappe.cache` instead.
+       ▸  
+       ▸    deprecation_warning(
+    ✔  test_refusal_is_recorded_after_rollback
+    ✔  test_system_posting_routines_are_exempt
+    ✔  test_technical_scheduler_documents_are_not_business
+
+twob_core.tests.test_admin_policy.TestEmergencyAccess
+    ✔  test_outside_a_window_administrator_writes_are_recorded
+    ✔  test_window_is_console_only
+    ✔  test_window_needs_operator_reason_and_ticket
+    ✔  test_window_records_everything_and_bypasses_nothing
+       ▹  EMG-20261216135307-7fc1b7
+       ▹  EMG-20261216135307-7fc1b7 closed
+
+twob_core.tests.test_credentials.TestCredentials
+    ✔  test_background_job_is_refused
+    ✔  test_bootstrap_password_only_on_a_test_site
+    ✔  test_bootstrap_stops_when_two_system_administrators_exist
+    ✔  test_code_that_skips_permissions_or_validation_is_refused
+    ✔  test_emailed_login_link_is_refused_for_administrators
+    ✔  test_emergency_recovery
+       ▹  EMG-20261216135309-c1c910
+       ▹  EMG-20261216135309-c1c910 closed
+    ✔  test_emergency_recovery_not_from_web_or_job
+       ▹  EMG-20261216135309-167ddb
+       ▹  EMG-20261216135309-167ddb closed
+    ✔  test_recovery_rights_are_checked_again_when_approved
+    ✔  test_rename_and_merge_are_refused_everywhere
+    ✔  test_requester_cannot_approve_in_a_background_job
+    ✔  test_reset_link_is_never_handed_to_someone_else
+
+twob_core.tests.test_fault_injection.TestFaultInjectionIsInertWithoutAllowTests
+    ✔  test_armed_fault_fires_on_a_test_site
+    ✔  test_armed_fault_is_ignored_without_allow_tests
+    ✔  test_faults_cannot_be_armed_without_allow_tests
+
+twob_core.tests.test_new_site.TestNewSite
+    ✔  test_a_draft_rule_opens_nothing
+    ✔  test_a_rule_that_is_disabled_or_for_another_purpose_opens_nothing
+    ✔  test_a_site_without_frappe_hr_has_no_false_differences
+    ✔  test_an_empty_list_allows_the_warehouse_nothing
+    ✔  test_background_job_does_not_post_in_a_company_without_rules
+    ✔  test_disabled_and_2b_accounts_do_not_stop_the_installation
+    ✔  test_migrate_does_not_activate_a_change_of_the_list
+    ✔  test_no_type_is_posted_without_a_rule_of_the_company
+    ✔  test_operations_are_recognised_in_every_language
+    ✔  test_such_an_account_is_not_enabled_again
+    ✔  test_the_daily_check_names_such_accounts_once
+       ▹  twob_core policy drift: 10 accounts outside the 2B policy, see twob_core.policy_drift.report
+       ▹  twob_core policy drift: 10 accounts outside the 2B policy, see twob_core.policy_drift.report
+    ✔  test_the_final_check_finds_what_is_missing
+    ✔  test_the_final_check_shows_an_administrator_only_the_own_companies
+    ✔  test_the_installation_activates_the_complete_list
+    ✔  test_the_installation_stops_at_accounts_outside_the_policy
+    ✔  test_the_list_holds_every_type_with_a_posting_rule
+    ✔  test_write_offs_meet_their_rule_in_every_language
+
+twob_core.tests.test_admin_takeover.TestAdminTakeover
+    ✔  test_a_domain_in_use_is_not_changed
+    ✔  test_a_link_is_erased_when_the_mail_server_fails
+    ✔  test_a_session_starts_only_where_the_owner_proved_a_secret
+    ✔  test_a_single_row_does_not_reopen_the_setup
+    ✔  test_api_keys_of_other_document_types_are_refused
+    ✔  test_bootstrap_of_the_first_mail_account
+    ✔  test_frappes_own_refresh_of_the_app_list_still_works
+    ✔  test_incoming_accounts_stay_possible_and_do_not_become_outgoing
+    ✔  test_no_unknown_way_to_a_session_or_a_password
+    ✔  test_outgoing_accounts_are_refused_to_code_that_skips_validation
+    ✔  test_personal_links_do_not_stay_in_the_queue
+    ✔  test_signing_out_and_the_console_are_not_affected
+    ✔  test_the_wizard_drops_the_account_before_the_setup_is_finished
+    ✔  test_tokens_are_not_written_for_anybody
+
+twob_core.tests.test_bypass.TestServerSideBypass
+    ✔  test_background_job_cannot_post_governed_document
+    ✔  test_background_job_positive_control
+    ✔  test_direct_python_submit_by_privileged_user_is_blocked
+    ✔  test_ignore_permissions_and_administrator_do_not_bypass
+
+
+----------------------------------------------------------------------
+Ran 119 tests in 77.359s
+
+OK
+{"ok": true, "entries": 4433, "problems": []}

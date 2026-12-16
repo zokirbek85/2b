@@ -1,0 +1,35 @@
+# dev.localhost after G43 and G53, 2026-12-16, read only. The first two SHA-256 values equal those in g51-g49-g47-dev-check.txt.
+# The only action on dev: bench clear-cache, so that Frappe reads the new list of hooks. No migrate, no data change.
+log entries up to APL-2026-052544 : 44980 | sha256 e3dd25b03e6af293e02f1910d79244fc7979e80e0f73800bbedc556647081cb0
+log entries up to APL-2026-052546 : 44982 | sha256 8ec812a005897569bbcc281c94bbc53b48210afe91805d0a0608b9354b93bb9e
+log entries up to APL-2026-052550 : 44986 | sha256 a8e427c4016076864c018f4169633e6ca38260abdf67f80353ff8d137420dc5c
+newer log entries: []
+Version ((30257, datetime.datetime(2026, 12, 16, 10, 34, 28, 171093)),)
+TwoB Approval Request ((6686, datetime.datetime(2026, 12, 15, 9, 26, 51, 429291)),)
+Salary Structure Assignment ((3500, datetime.datetime(2026, 12, 15, 9, 26, 1, 97892)),)
+Payment Entry ((1339, datetime.datetime(2026, 12, 15, 9, 26, 49, 467090)),)
+sysadmin@policy.test Version: 3811 rows, of them salary assignments 0 | TwoB Approval Request: no right
+chief@policy.test Version: 10738 rows, of them salary assignments 0 | TwoB Approval Request: 3117 rows, of them salary assignments 0
+cfo@policy.test Version: 24560 rows, of them salary assignments 3500 | TwoB Approval Request: 6617 rows, of them salary assignments 3500
+auditor@policy.test Version: 24966 rows, of them salary assignments 3500 | TwoB Approval Request: 6617 rows, of them salary assignments 3500
+director@policy.test Version: no right | TwoB Approval Request: 1600 rows, of them salary assignments 0
+accountant@policy.test Version: no right | TwoB Approval Request: 1694 rows, of them salary assignments 0
+ws@policy.test Version: no right | TwoB Approval Request: 94 rows, of them salary assignments 0
+hook problems: [] | drift 0
+
+# Rows and time before and after (the 'before' rule was computed next to the new one)
+sysadmin@policy.test Version  before: 30257 rows, count 2 ms, page 0 ms | after: 3811 rows, count 21 ms, page 8 ms
+sysadmin@policy.test TwoB Approval Log (no right on the list) before: 44986 rows, count 2 ms, page 0 ms | after: 7463 rows, count 48 ms, page 31 ms
+sysadmin@policy.test TwoB Approval Request (no right on the list) before: 6686 rows, count 0 ms, page 0 ms | after: 0 rows, count 4 ms, page 4 ms
+chief@policy.test Version  before: 10738 rows, count 62 ms, page 25 ms | after: 10738 rows, count 64 ms, page 27 ms
+chief@policy.test TwoB Approval Log  before: 18976 rows, count 180 ms, page 77 ms | after: 18925 rows, count 141 ms, page 57 ms
+chief@policy.test TwoB Approval Request  before: 6686 rows, count 0 ms, page 0 ms | after: 3117 rows, count 19 ms, page 17 ms
+auditor@policy.test Version  before: 24966 rows, count 89 ms, page 31 ms | after: 24966 rows, count 89 ms, page 33 ms
+auditor@policy.test TwoB Approval Log  before: 34048 rows, count 149 ms, page 65 ms | after: 33997 rows, count 125 ms, page 58 ms
+auditor@policy.test TwoB Approval Request  before: 6686 rows, count 0 ms, page 0 ms | after: 6617 rows, count 24 ms, page 14 ms
+accountant@policy.test Version (no right on the list) before: 7269 rows, count 55 ms, page 23 ms | after: 7269 rows, count 58 ms, page 25 ms
+accountant@policy.test TwoB Approval Log  before: 7943 rows, count 115 ms, page 68 ms | after: 7892 rows, count 86 ms, page 56 ms
+accountant@policy.test TwoB Approval Request  before: 6686 rows, count 0 ms, page 0 ms | after: 1694 rows, count 21 ms, page 14 ms
+ws@policy.test Version (no right on the list) before: 702 rows, count 38 ms, page 19 ms | after: 702 rows, count 37 ms, page 20 ms
+ws@policy.test TwoB Approval Log  before: 826 rows, count 81 ms, page 51 ms | after: 775 rows, count 60 ms, page 44 ms
+ws@policy.test TwoB Approval Request  before: 6686 rows, count 0 ms, page 0 ms | after: 94 rows, count 8 ms, page 7 ms
