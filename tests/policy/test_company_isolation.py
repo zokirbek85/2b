@@ -125,9 +125,11 @@ def test_document_panel_still_shows_the_history_of_a_readable_document(s, vouche
 	denied(s["accountant_tb2"].call, "twob_core.approvals.engine.get_status", doctype="Purchase Invoice", name=mine)
 
 
-def test_administrators_without_a_company_limit_still_see_every_change(admin, s, vouchers):
+def test_only_the_administrator_account_sees_every_change(admin, s, vouchers):
+	"""Until G43 a System Administrator also saw them; the role may not open the invoices themselves."""
 	for v in vouchers.values():
-		assert s["sysadmin"].get(VERSION, v["version"]) and admin.get(LOG, v["log"])
+		assert admin.get(VERSION, v["version"]) and admin.get(LOG, v["log"])
+		denied(s["sysadmin"].get, VERSION, v["version"])
 
 
 def test_access_changes_and_user_permissions_follow_the_company(admin, s):
