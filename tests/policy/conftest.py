@@ -8,7 +8,7 @@ import pytest
 
 from frappe_client import SITE, Frappe
 from policy_lib import (ABBR, ABBR2, BOOTSTRAP_ADMINS, COMPANY, COMPANY2, COMPANY3, DOMAIN, PWD, USERS,  # noqa: F401
-                        access_change, activate, bench_execute, ensure, ensure_rule, one, own_password)
+                        access_change, bench_execute, ensure, ensure_rule, one, own_password)
 
 
 @pytest.fixture(scope="session")
@@ -85,10 +85,6 @@ def users(admin, setup):
 	for key in BOOTSTRAP_ADMINS:
 		bench_execute(SITE, "twob_core.access.bootstrap_admin", email=f"{key}@{DOMAIN}", first_name=key, password=PWD)
 	sa1, sa2 = Frappe(user=f"sysadmin@{DOMAIN}", pwd=PWD), Frappe(user=f"sysadmin2@{DOMAIN}", pwd=PWD)
-	# New site: the limits per stock operation wait for the activation by a second person (G49).
-	settings = admin.get("TwoB Security Settings", "TwoB Security Settings")
-	if settings["activation_status"] != "Active" and settings["pending_changed_by"] == settings["activated_by"] == "Administrator":
-		activate(sa1, "TwoB Security Settings", "TwoB Security Settings")
 	out = {}
 	for key, (roles, perms) in USERS.items():
 		email = f"{key}@{DOMAIN}"

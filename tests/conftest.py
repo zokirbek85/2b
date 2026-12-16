@@ -49,6 +49,12 @@ def company(admin):
 	ensure(admin, "Customer", [["name", "=", "P Customer"]], {"customer_name": "P Customer", "customer_type": "Company"})
 	ensure(admin, "Item", [["name", "=", "C3-SERVICE"]], {"item_code": "C3-SERVICE", "item_name": "C3 service",
 	       "item_group": "Services", "stock_uom": "Nos", "is_stock_item": 0})
+	if admin.exists("DocType", [["name", "=", "TwoB Approval Rule"]]) and not admin.exists("TwoB Approval Rule", [["name", "=", f"{ABBR} PE pay"]]):
+		from frappe_client import SITE
+		from policy_lib import bench_execute
+
+		# a company without rules posts nothing on a 2B site (G51); vanilla ERPNext has no such rule
+		bench_execute(SITE, "twob_core.setup.demo.install_reference_rules", company=COMPANY)
 	return COMPANY
 
 

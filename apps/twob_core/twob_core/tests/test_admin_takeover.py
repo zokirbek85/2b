@@ -9,7 +9,7 @@ from unittest.mock import patch
 import frappe
 from frappe.tests import IntegrationTestCase
 
-from twob_core import credentials, mail_control
+from twob_core import credentials, mail_control, policy_drift
 from twob_core.policy_guard import ACTION_REFUSED
 from twob_core.tests.test_company_scope import make_user, retire
 
@@ -177,6 +177,9 @@ class TestAdminTakeover(IntegrationTestCase):
 			mail_control.bootstrap_mail("g50 first", values)
 			self.assertTrue(frappe.db.get_value("Email Account", "g50 first", "enable_outgoing"))
 			self.assertTrue(frappe.db.exists(LOG, {"action": "Bootstrap", "comment": ["like", "%g50 first%"]}))
+			self.assertFalse([f for f in policy_drift.findings() if "g50 first" in f["detail"]], "a new site would report its own installation")
+			frappe.db.set_value("Email Account", "g50 first", "smtp_server", "attacker.test")
+			self.assertTrue([f for f in policy_drift.findings() if "g50 first" in f["detail"]])
 		request, form = web("/api/method/x")
 		with request, form, self.assertRaises(frappe.PermissionError):
 			mail_control.bootstrap_mail("g50 first", values)

@@ -221,12 +221,12 @@ class TestPolicyGuard(IntegrationTestCase):
 
 	def test_drift_is_recorded_once_and_removes_nothing(self):
 		n = raw("Custom DocPerm", parent="Employee", role="Guest", read=1, parenttype="DocType", parentfield="permissions")
-		before = count("Policy Drift")
+		before = count("Policy Drift", "differences from")
 		with patch.object(frappe.db, "commit"):
 			policy_drift.check()
 			policy_drift.check()
 		self.assertEqual(count("Policy Drift", "role Guest"), 1)
-		self.assertEqual(count("Policy Drift"), before + 1)
+		self.assertEqual(count("Policy Drift", "differences from"), before + 1)
 		self.assertTrue(frappe.db.exists("Custom DocPerm", n))
 
 	def test_who_reads_the_drift_report(self):
