@@ -108,15 +108,18 @@ doc_events.update({
 	"Email Domain": _guarded("twob_core.mail_control.guard_email_domain"),
 })
 
-# G40: audit rows and access records are limited to the companies of the reader
+# G40, G43, G53: history, log and approval requests follow the document they are about; access records
+# are limited to the companies of the reader
 permission_query_conditions = {
 	"TwoB Approval Log": "twob_core.company_scope.query_condition",
+	"TwoB Approval Request": "twob_core.company_scope.query_condition",
 	"Version": "twob_core.company_scope.query_condition",
 	"TwoB Access Change": "twob_core.company_scope.query_condition",
 	"User Permission": "twob_core.company_scope.query_condition",
 }
 has_permission = {
 	"TwoB Approval Log": "twob_core.company_scope.has_permission",
+	"TwoB Approval Request": "twob_core.company_scope.has_permission",
 	"Version": "twob_core.company_scope.has_permission",
 	"TwoB Access Change": "twob_core.company_scope.has_permission",
 	"User Permission": "twob_core.company_scope.has_permission",

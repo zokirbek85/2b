@@ -11,7 +11,7 @@ import frappe
 from twob_core import policy_drift
 from twob_core.access import accounts_outside_policy, admin_web_access
 from twob_core.approvals.engine import SUBMIT_GOVERNED, has_posting_rule
-from twob_core.company_scope import user_companies
+from twob_core.company_scope import REFERENCE, user_companies
 from twob_core.guards import WAREHOUSE_BOUND_ROLES
 
 
@@ -45,6 +45,10 @@ def problems(companies=None) -> list[str]:
 		out.append(f"no active list of stock operations for {role}: the role cannot enter stock documents")
 	for company, types in closed_documents(companies).items():
 		out.append(f"company {company} cannot post, no active approval rule: {', '.join(types)}")
+	for doctype in REFERENCE:  # Frappe keeps the list of hooks in its cache until migrate or clear-cache (G43)
+		for hook, function in (("permission_query_conditions", "query_condition"), ("has_permission", "has_permission")):
+			if f"twob_core.company_scope.{function}" not in frappe.get_hooks(hook).get(doctype, []):
+				out.append(f"{doctype} is not limited to readable documents ({hook}): run migrate or clear-cache")
 	if not frappe.db.exists("Email Account", {"enable_outgoing": 1, "default_outgoing": 1}):
 		out.append("no outgoing mail: accounts cannot be recovered")
 	if found := policy_drift.findings():
