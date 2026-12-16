@@ -1,0 +1,21 @@
+# dev.localhost before and after step 2 (G51, G49, G47), 2026-12-16. The old chain damage is known since G45 and was not repaired.
+# Only change: dev.admin@example.com disabled (decision 8 of the plan), not deleted, roles unchanged.
+## before
+entries up to APL-2026-052544 : 44980 | sha256 e3dd25b03e6af293e02f1910d79244fc7979e80e0f73800bbedc556647081cb0
+entries up to APL-2026-052546 : 44982 | sha256 8ec812a005897569bbcc281c94bbc53b48210afe91805d0a0608b9354b93bb9e
+ new entry APL-2026-052547 Policy Drift Administrator | [f5a90d2b9c0d] 11 accounts outside the 2B policy; company: all companies; account with roles outside the 2B policy: accountant@c3.test: Accounts User (1) | account with roles outside the 2B policy: au
+dev.admin@example.com {'enabled': 1, 'last_login': '2026-12-10 10:40:02.883690'} roles 43
+outside policy: ['accountant@c3.test', 'auditor@c3.test', 'c3probe1796967682@c3.test', 'chief@c3.test', 'chief2@c3.test', 'dev.admin@example.com', 'integration@c3.test', 'storekeeper@c3.test', 'words-en@c3.test', 'words-ru@c3.test', 'words-uz@c3.test']
+cannot post: {'2B Second Co': 11, 'A2 NAS Test Co': 12}
+drift 0
+## after
+entries up to APL-2026-052544 : 44980 | sha256 e3dd25b03e6af293e02f1910d79244fc7979e80e0f73800bbedc556647081cb0
+entries up to APL-2026-052546 : 44982 | sha256 8ec812a005897569bbcc281c94bbc53b48210afe91805d0a0608b9354b93bb9e
+ new entry APL-2026-052547 Policy Drift Administrator | [f5a90d2b9c0d] 11 accounts outside the 2B policy; company: all companies; account with roles outside the 2B policy: accountant@c3.test: Accounts User (1) | account with roles outside the 2B policy: au
+ new entry APL-2026-052548 Administrator Action dev.admin@example.com | on_update (console)
+ new entry APL-2026-052549 Administrator Action juko8msm32 | on_update (console)
+ new entry APL-2026-052550 Administrator Action dev.admin@example.com | on_update (console)
+dev.admin@example.com {'enabled': 0, 'last_login': '2026-12-10 10:40:02.883690'} roles 43
+outside policy: ['accountant@c3.test', 'auditor@c3.test', 'c3probe1796967682@c3.test', 'chief@c3.test', 'chief2@c3.test', 'integration@c3.test', 'storekeeper@c3.test', 'words-en@c3.test', 'words-ru@c3.test', 'words-uz@c3.test']
+cannot post: {'2B Second Co': 11, 'A2 NAS Test Co': 12}
+drift 0
