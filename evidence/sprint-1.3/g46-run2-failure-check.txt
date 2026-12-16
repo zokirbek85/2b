@@ -1,0 +1,11 @@
+Full run 2: one failure, tests/policy/test_vat.py::test_vat_in_the_desk_form (browser)
+"Page.evaluate: Execution context was destroyed, most likely because of a navigation" while the test waits for cur_frm.save().
+
+1. Alone, one after another, G46 code, same site: 12 of 12 passed.
+2. Under load, 4 copies at a time on the same site, 40 runs for each code version:
+     code            passed  this browser error  stopped earlier because the copies share one VAT rule (overlap, deadlock)
+     with G46             8                   2  30
+     without G46          9                   1  30
+   "without G46" = hooks.py, company_scope.py, readiness.py of 6e32313, realtime/handlers.js absent, services restarted.
+Conclusion: the same error appears without the G46 code, so G46 is not needed for it. The samples are too small to
+compare how often it appears. The test was not changed. Run 2 does not count as green; a further run follows on a new site.
