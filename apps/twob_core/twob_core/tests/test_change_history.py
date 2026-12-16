@@ -33,7 +33,7 @@ class TestChangeHistory(IntegrationTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
-		cls.addClassCleanup(retire, "g43.sys@policy.test", "g43.syslimited@policy.test")
+		cls.addClassCleanup(retire, "g43.sys@policy.test", "g43.syslimited@policy.test", "g43.both@policy.test")
 
 	def setUp(self):
 		frappe.set_user("Administrator")
@@ -108,15 +108,17 @@ class TestChangeHistory(IntegrationTestCase):
 		"""Frappe lists a payment method with an account of another company, but does not open it."""
 		reader = make_user("g43.limited.chief@policy.test", ["2B Chief Accountant"], [COMPANY])
 		names = {}
-		for key, companies in (("own", [COMPANY]), ("none", []), ("both", [COMPANY, OTHER])):
+		for key, companies in (("own", [COMPANY]), ("none", []), ("empty", [None]), ("both", [COMPANY, OTHER])):
 			doc = frappe.get_doc({"doctype": "Mode of Payment", "mode_of_payment": f"G43 {key} {frappe.generate_hash(length=6)}", "type": "Cash",
 			                      "accounts": [{"company": c, "default_account": None} for c in companies]})
 			doc.flags.ignore_links = doc.flags.ignore_mandatory = doc.flags.ignore_validate = True
 			names[key] = doc.insert(ignore_permissions=True).name
+		# Frappe fills an empty company with the default one
+		frappe.db.set_value("Mode of Payment Account", {"parent": names["empty"]}, "company", None)
 		rows = {key: history("Mode of Payment", n) for key, n in names.items()}
 		opened = {key for key, n in names.items() if frappe.has_permission("Mode of Payment", "read", doc=n, user=reader)}
-		self.assertEqual(opened, {"own", "none"})
-		self.assertEqual(self.visible(reader, VERSION, list(rows.values())), {rows["own"], rows["none"]})
+		self.assertEqual(opened, {"own", "none", "empty"})
+		self.assertEqual(self.visible(reader, VERSION, list(rows.values())), {rows["own"], rows["none"], rows["empty"]})
 		self.assertEqual(self.visible(self.chief, VERSION, list(rows.values())), set(rows.values()))
 
 	def test_the_technical_exception(self):
@@ -133,6 +135,24 @@ class TestChangeHistory(IntegrationTestCase):
 		# not in the approval log
 		log = frappe.get_all(LOG, {"reference_doctype": ["in", list(TECHNICAL_HISTORY)]}, pluck="name", limit=5)
 		self.assertEqual(self.visible(self.sys, LOG, log), set())
+		# ... also not for a person who reads the log through a second role
+		both = make_user("g43.both@policy.test", ["2B System Administrator", "2B Warehouse Staff"])
+		entry = frappe.get_all(LOG, {"reference_doctype": ["not in", ["User"]]}, pluck="name", limit=1)[0]
+		frappe.db.sql("update `tabTwoB Approval Log` set reference_doctype='Workflow', request=null where name=%s", entry)  # rolled back
+		self.assertEqual(self.visible(both, LOG, [entry]), set())
+
+	def test_settings_closed_by_a_company_limit(self):
+		"""Precaution: today no settings page with a company or warehouse is open to a 2B role."""
+		self.assertIs(company_scope._readable_names("TwoB Security Settings", self.auditor, None), True)
+		with patch.object(company_scope, "has_frappe_permission", lambda *a, **k: False):
+			self.assertIsNone(company_scope._readable_names("TwoB Security Settings", self.auditor, None))
+
+	def test_a_sent_document_does_not_change_the_answer(self):
+		own, closed = history("Payment Entry", _payment().name), history("Workflow", "G43")
+		for row, sent, answer in ((own, "Workflow", True), (closed, "Payment Entry", False)):
+			doc = frappe.get_doc(VERSION, row)
+			doc.ref_doctype = sent
+			self.assertIs(company_scope.has_permission(doc, "read", self.chief), answer)
 
 	def test_the_exception_ends_with_the_role_and_at_a_company_limit(self):
 		row = history("Workflow", "G43")
