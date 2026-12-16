@@ -178,6 +178,13 @@ def _allowed_values(user, doctype):
 	return {p.get("doc") for p in get_user_permissions(user).get(doctype, [])}
 
 
+def _operations(stock_entry_type) -> set:
+	"""Names under which the list may hold this operation. ERPNext's setup passes the names of its
+	standard types through the translation, so they may differ from site to site; their purpose stays the same."""
+	t = frappe.db.get_value("Stock Entry Type", stock_entry_type, ["purpose", "is_standard"], as_dict=True)
+	return {stock_entry_type, t.purpose} if t and cint(t.is_standard) else {stock_entry_type}
+
+
 def validate_stock_scope(doc, method=None):
 	"""Warehouse, company and operation-type restriction for stock documents."""
 	if _skip() or doc.docstatus == 2:
@@ -203,11 +210,11 @@ def validate_stock_scope(doc, method=None):
 		from twob_core.twob_core.doctype.twob_security_settings.twob_security_settings import active_settings
 
 		table = active_settings().get("stock_operations") or []
-		restricted = {r for r, _t in table}
-		mine = roles & restricted
+		# G49: the warehouse roles are always limited; an empty list allows them nothing
+		mine = roles & ({r for r, _t in table} | WAREHOUSE_BOUND_ROLES)
 		if mine:
 			allowed = {t for r, t in table if r in mine}
-			if doc.stock_entry_type not in allowed:
+			if not _operations(doc.stock_entry_type) & allowed:
 				frappe.throw(
 					_("Stock operation {0} is not permitted for your role.").format(frappe.bold(doc.stock_entry_type)),
 					frappe.PermissionError,

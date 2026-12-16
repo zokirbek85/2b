@@ -114,9 +114,10 @@ def activate(doctype: str, name: str, comment: str | None = None):
 	return {"name": doc.name, "activation_status": doc.activation_status}
 
 
-def bootstrap_activate(doctype, name, reason="initial configuration"):
+def bootstrap_activate(doctype, name, reason="initial configuration", ignore_links=False):
 	"""Server-side only (bench execute / install): activate without a second person, logged as Bootstrap."""
 	doc = frappe.get_doc(doctype, name)
+	doc.flags.ignore_links = ignore_links
 	_activate(doc, frappe.session.user, _("Bootstrap: {0}").format(reason))
 	from twob_core.approvals.engine import log_event
 

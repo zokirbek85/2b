@@ -44,13 +44,14 @@ def reference_rules(abbr: str):
 	rule("Asset acquisition", "Asset", [DIR])
 	rule("Asset disposal", "Asset", [CHIEF, DIR], purpose="Dispose")
 	rule("Asset value adjustment", "Asset Value Adjustment", [CHIEF])
-	# Stock: write-offs, inventory differences, unusual adjustments
+	# Stock: write-offs, inventory differences, unusual adjustments. By purpose, not by the name of
+	# the stock entry type, which the setup of ERPNext may translate
 	rule("Stock reconciliation", "Stock Reconciliation", [WM, CHIEF])
-	rule("Stock write-off", "Stock Entry", [WM], condition="doc.stock_entry_type == 'Material Issue'")
-	rule("Stock write-off large", "Stock Entry", [WM, CHIEF], condition="doc.stock_entry_type == 'Material Issue'", min_amount=10_000_000)
-	rule("Stock surplus", "Stock Entry", [WM], condition="doc.stock_entry_type == 'Material Receipt'")
+	rule("Stock write-off", "Stock Entry", [WM], condition="doc.purpose == 'Material Issue'")
+	rule("Stock write-off large", "Stock Entry", [WM, CHIEF], condition="doc.purpose == 'Material Issue'", min_amount=10_000_000)
+	rule("Stock surplus", "Stock Entry", [WM], condition="doc.purpose == 'Material Receipt'")
 	rule("Stock variance", "Stock Entry", [WM, CHIEF],
-	     condition="doc.stock_entry_type in ('Repack', 'Manufacture') and abs(flt(doc.value_difference)) > 0")
+	     condition="doc.purpose in ('Repack', 'Manufacture') and abs(flt(doc.value_difference)) > 0")
 	# Payroll (Frappe HR; local dev only, D15). Payroll Entry submit only creates draft slips;
 	# the final posting (slips + accrual journal) is the "Post Payroll" approval on the computed slips.
 	rule("Payroll run", "Payroll Entry", [HRM])

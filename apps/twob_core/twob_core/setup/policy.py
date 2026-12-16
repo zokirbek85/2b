@@ -172,13 +172,14 @@ DEFAULT_STOCK_OPERATIONS = {
 
 def ensure_security_settings():
 	s = frappe.get_single("TwoB Security Settings")
+	# G49: complete from the first minute. The operation types themselves are created later, by the Setup Wizard.
+	s.flags.ignore_links = True
 	changed = False
 	if not s.stock_operations:
 		for role, types in DEFAULT_STOCK_OPERATIONS.items():
 			for t in types:
-				if frappe.db.exists("Stock Entry Type", t):
-					s.append("stock_operations", {"role": role, "stock_entry_type": t})
-					changed = True
+				s.append("stock_operations", {"role": role, "stock_entry_type": t})
+				changed = True
 	if not s.chart_authority_roles:
 		s.chart_authority_roles = "2B Chief Accountant\n2B Chief Financial Officer"
 		changed = True
@@ -188,7 +189,7 @@ def ensure_security_settings():
 	if not frappe.db.get_single_value("TwoB Security Settings", "active_config"):
 		from twob_core.dual_control import bootstrap_activate
 
-		bootstrap_activate("TwoB Security Settings", "TwoB Security Settings", "initial security settings at install")
+		bootstrap_activate("TwoB Security Settings", "TwoB Security Settings", "initial security settings at install", ignore_links=True)
 	# ERPNext role-name settings point at 2B roles instead of standard roles
 	acc = frappe.get_single("Accounts Settings")
 	for field, role in (("credit_controller", "2B Chief Financial Officer"),):
@@ -212,7 +213,21 @@ def ensure_governed_fields():
 
 
 def before_install():
+	refuse_foreign_accounts()
 	ensure_roles()
+
+
+def refuse_foreign_accounts():
+	"""G47: whoever holds ERPNext's own roles stands outside the 2B policy and posts alone. The installation
+	names these accounts and stops; it changes nobody's rights."""
+	from twob_core.access import accounts_outside_policy
+
+	found = accounts_outside_policy()
+	if found:
+		frappe.throw("2B is not installed. These enabled accounts hold roles outside the 2B policy:\n" +
+		             "\n".join(f"- {user}: {len(roles)} roles ({', '.join(roles[:5])}{', ...' if len(roles) > 5 else ''})" for user, roles in found.items()) +
+		             "\nDisable each account or take these roles away, then install again (docs/deployment/installation-runbook.md).",
+		             frappe.PermissionError)
 
 
 def after_install():

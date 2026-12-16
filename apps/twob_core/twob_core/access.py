@@ -48,6 +48,17 @@ def technical_roles() -> set[str]:
 	return set(_policy().get("technical_roles") or [])
 
 
+def accounts_outside_policy() -> dict[str, list]:
+	"""Enabled accounts with roles that 2B does not grant (System Manager, Accounts User, ...)."""
+	allowed = technical_roles() | {"All", "Guest", "Desk User"}
+	users = frappe.get_all("User", {"enabled": 1, "name": ["not in", ("Administrator", "Guest")]}, pluck="name", limit=0)
+	out = {}
+	for r in frappe.get_all("Has Role", {"parenttype": "User", "parent": ["in", users or [""]]}, ["parent", "role"], order_by="parent, role", limit=0):
+		if r.role not in allowed and not r.role.startswith(ROLE_PREFIX):
+			out.setdefault(r.parent, []).append(r.role)
+	return out
+
+
 # --------------------------------------------------------------------------- guards
 
 def guard_user_roles(doc, method=None):
@@ -70,6 +81,11 @@ def guard_user_roles(doc, method=None):
 	before = doc.get_doc_before_save()
 	old = {r.role for r in before.get("roles")} if before else set()
 	ignore = {"All", "Guest", "Desk User"}
+	if before and cint(doc.enabled) and not cint(before.enabled):
+		extra = sorted(r for r in roles - ignore - technical_roles() if not r.startswith(ROLE_PREFIX))
+		if extra:  # G47: an account that was disabled because of these roles does not come back with them
+			frappe.throw(_("User {0} holds roles outside the 2B policy and is not enabled again: {1}").format(doc.name, ", ".join(extra[:10])),
+			             frappe.PermissionError, title=_("Least privilege"))
 	if (roles ^ old) - ignore:
 		frappe.throw(
 			_("Role changes require an approved access change (TwoB Access Change), requested and approved by two different administrators."),

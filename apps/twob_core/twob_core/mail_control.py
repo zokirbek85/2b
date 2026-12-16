@@ -28,7 +28,8 @@ TEXTS = ("email_id", "login_id", "smtp_server", "smtp_port")
 # not part of a request; emptied, because an old value would change where or how the mail goes
 CLEARED = {"service": None, "domain": None, "always_bcc": None, "auth_method": "Basic", "connected_app": None, "connected_user": None,
            "backend_app_flow": 0, "awaiting_password": 0, "append_emails_to_sent_folder": 0, "add_reply_to_header": 0, "api_key": None,
-           "frappe_mail_site": None, "add_signature": 0, "signature": None, "footer": None}
+           "frappe_mail_site": "",  # not None: Frappe would fill in its default
+           "add_signature": 0, "signature": None, "footer": None}
 
 
 # --------------------------------------------------------------------------- guards
@@ -214,5 +215,11 @@ def bootstrap_mail(account: str, values: dict):
 	password = values.pop("password", None)
 	full = _full_values(account, values)
 	_apply(account, full, password)
+	# recorded like a decided change: the drift report compares the account with these values from now on
+	now, me = now_datetime(), frappe.session.user
+	_save(frappe.get_doc({"doctype": CHANGE, "email_account": account, "status": "Applied", "reason": "first account of a new site",
+	                      "requested_by": me, "requested_on": now, "decided_by": me, "decided_on": now,
+	                      "decision_comment": "server console, before two System Administrators existed (bootstrap)",
+	                      "account_values": json.dumps(full, indent=1), "new_password": 1 if password else 0}))
 	_event("Bootstrap", account, f"outgoing mail from the server console; {_short(full)}")
 	frappe.db.commit()

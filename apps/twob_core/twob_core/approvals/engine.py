@@ -43,6 +43,13 @@ CANCEL_GOVERNED = {
 	"Expense Claim", "Subcontracting Receipt", "Salary Structure Assignment", "Additional Salary",
 }
 
+# G51: document types of the approval policy (D12, D15). A company posts them only when it has an active
+# posting rule for the type (fail closed, like cancellation). The amount limits stay data of the rules.
+SUBMIT_GOVERNED = {
+	"Payment Entry", "Journal Entry", "Purchase Invoice", "Sales Invoice", "Asset", "Asset Value Adjustment",
+	"Stock Reconciliation", "Stock Entry", "Payroll Entry", "Salary Slip", "Salary Structure Assignment", "Additional Salary",
+}
+
 
 class ApprovalRequiredError(frappe.PermissionError):
 	"""Raised when a governed action is attempted without a valid approval (HTTP 403)."""
@@ -250,8 +257,13 @@ def find_rule(doc, purpose: str = "Submit"):
 	return best
 
 
+def has_posting_rule(company: str | None, doctype: str) -> bool:
+	return bool(company) and any(cint(r.enabled) and r.company == company and r.document_type == doctype and r.purpose == "Submit"
+	                             for r in _active_rules())
+
+
 def is_governed(doc, purpose) -> bool:
-	if purpose == "Cancel" and doc.doctype in CANCEL_GOVERNED:
+	if doc.doctype in {"Cancel": CANCEL_GOVERNED, "Submit": SUBMIT_GOVERNED}.get(purpose, ()):
 		return True
 	return doc.doctype in governed_doctypes()
 
@@ -626,6 +638,12 @@ def _require_approved(doc, purpose):
 					_(doc.doctype), doc.name),
 				ApprovalRequiredError, title=_("Approval required"),
 			)
+		if purpose == "Submit" and doc.doctype in SUBMIT_GOVERNED and not has_posting_rule(doc.get("company"), doc.doctype):
+			frappe.throw(
+				_("{0} {1} cannot be posted: company {2} has no active approval rule for {0}. An administrator prepares the rules "
+				  "(TwoB Approval Rule) and a second person activates them.").format(_(doc.doctype), doc.name, frappe.bold(doc.get("company") or "-")),
+				ApprovalRequiredError, title=_("Company is not open for posting"),
+			)
 		return None
 	status = req.status if req else _("Not requested")
 	if not req or req.status != "Approved":
@@ -669,7 +687,7 @@ def check_submit(doc, method=None):
 
 				maybe_fail("payroll.accrual_on_submit", origin[1].f_locals["self"].name)
 		return
-	if doc.doctype not in governed_doctypes():
+	if not is_governed(doc, "Submit"):
 		return
 	req = _require_approved(doc, "Submit")
 	if req and method == "on_submit":

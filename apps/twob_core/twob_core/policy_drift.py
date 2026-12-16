@@ -26,6 +26,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint, cstr
 
+from twob_core.access import accounts_outside_policy
 from twob_core.policy_guard import CUSTOM_FIELD_LIMITS, DANGEROUS, RIGHTS
 
 BASELINE = os.path.join(os.path.dirname(__file__), "permission_policy", "shipped_rights.json")
@@ -93,11 +94,17 @@ def _baseline() -> dict:
 
 # --------------------------------------------------------------------------- differences
 
+HR_ROLES = ("HR Manager", "HR User", "Employee Self Service")
+
+
 def _rights_differences(baseline) -> list:
 	expected, _fields = shipped_rights()
+	without_hr = "hrms" not in frappe.get_installed_apps()
 	for dt, rows in baseline.items():
 		if dt in expected:
-			expected[dt].update({k: set(v) for k, v in rows.items()})
+			# rights that only the installation of Frappe HR adds are not expected on a site without it
+			expected[dt].update({k: set(v) for k, v in rows.items()
+			                     if not (without_hr and k.split("|")[0] in HR_ROLES and set(v) > expected[dt].get(k, set()))})
 	for dt, rows in expected.items():
 		for k in [k for k in rows if k.startswith("2B ")]:
 			del rows[k]
@@ -211,11 +218,13 @@ def notes() -> list:
 	out = []
 	if frappe.conf.get("twob_admin_web_access") == "allow":
 		out.append("Administrator may sign in over the web (twob_admin_web_access = allow): for development and test sites only")
-	holders = frappe.get_all("Has Role", {"role": "System Manager", "parenttype": "User", "parent": ["not in", ["Administrator"]]}, pluck="parent")
-	enabled = frappe.get_all("User", {"name": ["in", holders or [""]], "enabled": 1}, pluck="name")
-	if enabled:
-		out.append(f"users with ERPNext's own role System Manager: {', '.join(sorted(enabled))}")
-	return out
+	return out + account_lines()
+
+
+def account_lines() -> list:
+	"""G47: enabled accounts outside the 2B policy."""
+	return [f"account with roles outside the 2B policy: {user}: {', '.join(roles[:5])}{', ...' if len(roles) > 5 else ''} ({len(roles)})"
+	        for user, roles in accounts_outside_policy().items()]
 
 
 @frappe.whitelist()
@@ -231,19 +240,25 @@ def _line(f) -> str:
 
 def check() -> list:
 	"""Compare and record. The same set of differences is recorded once, not every day."""
+	found = findings()
+	_record("differences from the reviewed policy", [_line(f) for f in found])
+	_record("accounts outside the 2B policy", account_lines())
+	return found
+
+
+def _record(what: str, lines: list):
 	from twob_core.approvals.engine import LOG, log_event
 
-	found = findings()
-	if found:
-		mark = hashlib.sha256(json.dumps(found, sort_keys=True).encode()).hexdigest()[:12]
-		last = frappe.get_all(LOG, {"action": "Policy Drift"}, pluck="comment", order_by="creation desc", limit=1)
-		if not last or f"[{mark}]" not in last[0]:
-			log_event("Policy Drift", ("User", "Administrator"), user="Administrator", comment=(
-				f"[{mark}] {len(found)} differences from the reviewed policy; company: all companies; " + " | ".join(_line(f) for f in found[:5]))[:1000])
-			frappe.log_error(title="2B permission policy drift", message="\n".join(_line(f) for f in found[:MAX_LISTED]))
-			frappe.db.commit()
-		print(f"twob_core policy drift: {len(found)} differences, see twob_core.policy_drift.report")
-	return found
+	if not lines:
+		return
+	mark = hashlib.sha256(json.dumps(lines, sort_keys=True).encode()).hexdigest()[:12]
+	last = frappe.get_all(LOG, {"action": "Policy Drift", "comment": ["like", f"%{what}%"]}, pluck="comment", order_by="creation desc", limit=1)
+	if not last or f"[{mark}]" not in last[0]:
+		log_event("Policy Drift", ("User", "Administrator"), user="Administrator", comment=(
+			f"[{mark}] {len(lines)} {what}; company: all companies; " + " | ".join(lines[:5]))[:1000])
+		frappe.log_error(title="2B permission policy drift", message="\n".join(lines[:MAX_LISTED]))
+		frappe.db.commit()
+	print(f"twob_core policy drift: {len(lines)} {what}, see twob_core.policy_drift.report")
 
 
 def scheduled_check():
