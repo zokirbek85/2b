@@ -64,7 +64,7 @@ In each run 23 HTTP tests (22 of A6, 1 payroll measurement) and one bench test w
 
 **One older test was changed, because the policy changed.** `test_administrators_without_a_company_limit_still_see_every_change` demanded the opposite of the new rule. It is now `test_only_the_administrator_account_sees_every_change` and checks that a System Administrator is refused. No other older test was touched.
 
-**Speed on dev data** (30,257 history rows, 44,986 log rows): a page of 20 rows takes 6 to 65 ms, a count 4 to 135 ms, a single row under 1 ms.
+**Speed on dev data** (30,257 history rows, 44,986 log rows): a page of 20 rows takes up to about 65 ms, a count up to about 140 ms, a single row under 1 ms.
 
 ## 4. What changes for users
 
