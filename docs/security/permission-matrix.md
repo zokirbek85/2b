@@ -135,6 +135,8 @@ Frappe's built-in `Administrator` / `System Manager` is break-glass only. It is 
 | Role | R | R | — | — | — | — | — | — | — | — | — | — | R | — |
 | Version | R | — | — | R | R | — | — | — | — | — | — | — | RE | — |
 
+**Version, TwoB Approval Log and TwoB Approval Request:** R opens only rows about documents the person may open (G40, G43, G53). System Administrators also see the history of System Settings, Workflow, Email Account and Custom Field.
+
 Every 2B role also has **R** on this reference/master data (needed to fill in documents): Currency, UOM, Price List, Item Group, Brand, Fiscal Year, Mode of Payment, Territory, Customer Group, Supplier Group, Stock Entry Type, Purchase Taxes and Charges Template, Sales Taxes and Charges Template, Payment Terms Template, Address, Contact, Batch, Serial No, Bin, Project, Finance Book, Location, Accounting Period, Item Price, Item Tax Template, Tax Category, Bank Account, Bank, Designation, Holiday List, Payroll Period, Income Tax Slab, Employee Grade, Branch.
 
 No 2B role has any right on any other document type. A user who holds a 2B role cannot also hold a standard ERPNext/Frappe business role (enforced on save of the User and when an access change is requested), so nothing is inherited from ERPNext defaults. Allowed alongside 2B roles: the technical roles `Desk User` and Frappe's automatic `All`/`Guest`. Technical roles give UI access only, no document rights (D13 role clarification).
