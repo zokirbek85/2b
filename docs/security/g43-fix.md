@@ -2,7 +2,7 @@
 
 Date: 2026-12-16. Step 3 of the [security hardening plan](security-hardening-plan.md), decision 5 of its section 8. Scope: local development only. G46 is unchanged. No accounting right (A4) was opened.
 
-**Status: implemented and tested in dev, waits for the acceptance of the Product Owner.**
+> **Status: ACCEPTED / CLOSED — DEV ONLY.** The Product Owner accepted G43 and G53 on 2026-12-16. The acceptance covers the implementation and the test results in the local dev environment. It does not mean production-ready or pilot-ready. Skipped tests were not run and do not count as passed. A4 rights stay closed.
 
 | Gap | Before | Now |
 |---|---|---|
