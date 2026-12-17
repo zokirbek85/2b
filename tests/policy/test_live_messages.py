@@ -88,14 +88,18 @@ def test_a_reader_without_company_limit_keeps_the_messages(p):
 
 
 def test_a_renamed_document_is_announced_to_its_readers_only(p, admin):
-	"""The document is no longer found under the name of the room."""
-	name = admin.insert({"doctype": "Project", "project_name": uniq("Live"), "company": COMPANY2})["name"]
-	new = uniq("PROJ-LIVE")
+	"""The document is no longer found under the name of the room. Renamed in the background by b: a project
+	without entries in the approval log, because Frappe also rewrites the names in that log (G55)."""
+	name, new = uniq("PROJ-LIVE"), uniq("PROJ-LIVE")
+	as_b = f'frappe.set_user("{email("b")}")\n'
+	in_backend(f'{as_b}frappe.get_doc(doctype="Project", project_name="{name}", company="{COMPANY2}").insert(ignore_permissions=True, set_name="{name}")\nfrappe.db.commit()\n')
+	assert admin.exists("Project", [["name", "=", name]])
 	with Live(**company_sides(p)) as live:
 		live.look_at("a b ab", "Project")
 		live.look_at("a b ab", "Project", name)
-		admin.call("frappe.client.rename_doc", doctype="Project", old_name=name, new_name=new)
+		in_backend(f'{as_b}from frappe.model.rename_doc import rename_doc\nrename_doc("Project", "{name}", "{new}", ignore_permissions=True, show_alert=False)\nfrappe.db.commit()\n')
 		live.settle()
+	assert not admin.exists("TwoB Approval Log", [["reference_name", "in", [name, new]]])
 	for k in ("b", "ab"):
 		assert live.of(k, "doc_rename", new), live.received[k]
 	assert not live.received["a"], live.received["a"]
