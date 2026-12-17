@@ -57,3 +57,12 @@ If one of them reports a problem, no live messages are sent, or they are sent by
 | Could not load the 2B rule | Look for "NOT SENT" in its log; compare `apps/twob_core/realtime/` with the release; restart it |
 | Runs with other rules than installed | Restart it |
 | Checks of live messages failed | The web server could not answer. Look at its log (`twob_live`) and at the last reason; no restart of the websocket service is needed |
+
+**Audit trail (G55).** `migrate` puts two database triggers in place that refuse every change of the trail. `readiness.report` lists a missing one. After a restore also run `bench --site <site> execute twob_core.audit.verify_chain`.
+
+- *Restore into a site with another database account* (a new site, another server): the backup names the old account as owner of the triggers, and MariaDB refuses it (error 1227). Remove the owner from a copy of the backup and restore the copy:
+
+  ```bash
+  gunzip -c backup.sql.gz | sed -E '/TRIGGER/ s/DEFINER=`[^`]*`@`[^`]*`//' | gzip > restore.sql.gz
+  ```
+- *Binary logging on:* set `log_bin_trust_function_creators=1` on the database server before `migrate`, otherwise the triggers cannot be created (error 1419).

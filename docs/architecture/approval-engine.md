@@ -18,7 +18,7 @@ Related documents: [permission matrix](../security/permission-matrix.md), [secur
 |---|---|---|
 | TwoB Approval Rule (+ TwoB Approval Level) | `twob_core/twob_core/doctype/` | Configurable rule: company, document type, purpose (Submit / Cancel / Dispose / Post Payroll), closed-period role, currency scope, amount band, business unit (cost center), optional condition, priority, auto-post flag, ordered levels (role, optional named user). Versioned (track changes). |
 | TwoB Approval Request | same | One approval cycle for one document: status Pending → Approved / Rejected / Invalidated; current level; snapshot of the levels; SHA-256 fingerprint of the document; `posted_on` (single use). Written only by the engine. |
-| TwoB Approval Log | same | Append-only audit trail. Insert only by the engine; update and delete always refused. |
+| TwoB Approval Log | same | Append-only audit trail. Insert only by the engine; update and delete always refused, also by the database (G55). Names are text: an entry keeps the name a document had at the time. |
 | TwoB Security Settings | same (single) | Stock operations allowed per role; roles with chart-of-accounts authority. |
 | Engine | `twob_core/approvals/engine.py` | Rule matching, fingerprint, hooks, whitelisted API (`request_approval`, `approve`, `reject`, `get_status`, `get_my_pending_approvals`). |
 | Guards | `twob_core/guards.py` | Chart-of-accounts controls, stock scope, deletion of posted records, role separation on User. |

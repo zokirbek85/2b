@@ -135,7 +135,7 @@ Frappe's built-in `Administrator` / `System Manager` is break-glass only. It is 
 | Role | R | R | — | — | — | — | — | — | — | — | — | — | R | — |
 | Version | R | — | — | R | R | — | — | — | — | — | — | — | RE | — |
 
-**Version, TwoB Approval Log and TwoB Approval Request:** R opens only rows about documents the person may open (G40, G43, G53). System Administrators also see the history of System Settings, Workflow, Email Account and Custom Field.
+**Version, TwoB Approval Log and TwoB Approval Request:** R opens only rows about documents the person may open (G40, G43, G53). System Administrators also see the history of System Settings, Workflow, Email Account and Custom Field. After a renaming the entries of the log keep the old name; they stay visible to whoever may open the document under its present name (G55).
 
 **User and Contact:** a person finds only themselves and enabled people who share a company with them, in lists, link fields, mentions and contacts (G46). System Administrators without a company limit see all accounts. Contacts of customers and suppliers are not limited by this rule.
 
