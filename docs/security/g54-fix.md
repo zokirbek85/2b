@@ -1,8 +1,8 @@
 # G54: live messages reach only people who may open the document
 
-Date: 2026-12-16. Order of the Product Owner (D36). Scope: local development only. No accounting right (A4) was opened.
+Date: 2026-12-16, fail-closed part 2026-12-17. Orders of the Product Owner (D36). Scope: local development only. No accounting right (A4) was opened.
 
-**Status: implemented and tested in dev, waits for the acceptance of the Product Owner.**
+**Status: IMPLEMENTED / TESTED — AWAITING PO ACCEPTANCE.** Sections 1 to 6 describe the first part. Section 8 describes the fail-closed part, which replaced the limit "the rule lives in the websocket service".
 
 ## 1. Cause
 
@@ -89,9 +89,75 @@ In each run 23 HTTP tests (22 of A6, 1 payroll measurement) and 1 bench test wer
 ## 7. What remains
 
 - **Cost:** every message needs one short question per open screen to the web server. Frappe's own list already asks again after each message, so this roughly doubles that part. For many users at the same time it has to be measured on pilot hardware.
-- **The rule lives in the websocket service.** If that service cannot load `realtime/handlers.js`, Frappe's own behaviour would return without an error on the screen; its log says "failed to load event handlers". Restart it after every update and look at its log ([installation-runbook.md](../deployment/installation-runbook.md)). Nothing watches this automatically yet.
+- ~~The rule lives in the websocket service, and without it Frappe's own behaviour would return.~~ Closed on 2026-12-17, see section 8.
 - **Python realtime service:** Frappe also offers one. It does not load this file and must not be used.
 - **Text in a message to one person** (for example "document X was renamed") is not searched for document numbers. It goes only to the person who started the action.
 - **Frappe's AI chat (Flow)** has its own live channel with its own check. No 2B role has a right to it, and it is not part of this fix.
-- **New gap G55, not fixed (outside this order):** renaming a document rewrites its name in the audit trail, and the hash chain then reports a change. It is older than this fix and was found by its tests, see [security-gaps.md](security-gaps.md).
+- **New gap G55 (a separate order):** renaming a document rewrites its name in the audit trail, and the hash chain then reports a change. It is older than this fix and was found by its tests, see [security-gaps.md](security-gaps.md).
 - Not a production-ready or pilot-ready status.
+
+## 8. Fail closed (2026-12-17)
+
+**The weakness.** Frappe loads the rule of an app for each connection, after its own way of sending. If the 2B rule did not load, Frappe wrote a line into its log and went on alone. Proven on the old code: with a rule that cannot be loaded, a person of company 1 received number, type and author of an invoice of company 2 (`g54b-before-fix-FAILED.log`).
+
+**The rule now:** no check, no message. Saving, lists and reports do not use this service and go on as usual.
+
+| Layer | What it does | File |
+|---|---|---|
+| 1. Own service | 2B starts its own websocket service. It loads the 2B rule first. Frappe's way of sending to a whole room is never connected in it. A connection that cannot be secured stays open, but is in no room and can enter none | `realtime/server.js` |
+| 2. Own channel | 2B sends live messages on a channel of its own. Frappe's service does not listen to it, so starting that service by mistake brings back nothing | `live.py`, `emit` |
+| 3. Unclear is "no" | An error of the permission check, an unknown company scope, an unknown state of the account, a late, empty or incomplete answer: the message is not sent, and not sent later either | `handlers.js`, `live.py` |
+| 4. Signal | The service reports every 5 seconds whether the rule is loaded, which version it is and how many checks failed. Without the signal for 20 seconds the site is not ready | `realtime/status.js` |
+
+| Case of the order | What happens | Tested |
+|---|---|---|
+| 2B module cannot be loaded | Nobody receives anything; not ready; container unhealthy | yes |
+| Permission resolver or permission check fails | Nothing sent, counted as a fault | yes |
+| Company scope unknown, also "no limit" from an outdated cache although the table has a company | Nothing sent, counted as a fault | yes |
+| State of the account unknown | Nothing sent | yes |
+| New connection while the rule or the check fails | Nothing sent | yes |
+| Change made by the queue worker while the check fails | Nothing sent | yes |
+| Many changes at the same time while the check fails | Nothing sent; works again without a restart when the check works again | yes |
+| Frappe's own service started instead | Receives no 2B message; not ready | yes |
+| Message written directly to a room without a rule | Nothing sent | yes |
+
+**Log.** A fault is logged with one of a few fixed texts and the name of the site. Document, person and the text of the error are never written. Tests search the log for them.
+
+**Monitoring**
+
+| Where | What |
+|---|---|
+| `bench --site <site> execute twob_core.readiness.report` | Lists the problem; the site is not ready |
+| Every 10 minutes (`live.scheduled_check`) | One Error Log entry per state, "2B live messages: the protection is not in force" |
+| `node apps/twob_core/realtime/health.js` | Exit code 0 only with the rule in force. Docker uses it as the health check |
+| `docker logs` of the websocket service | Lines with "NOT SENT" and the reason |
+
+**What to do:** see "Live messages" in [installation-runbook.md](../deployment/installation-runbook.md).
+
+### Tests of this part
+
+| Check | Result | Evidence (`evidence/sprint-1.3/`) |
+|---|---|---|
+| New tests on the **old** code | With the rule missing or failing, a person of company 1 received the messages of company 2. The third case fails only because the old code has no status signal | `g54b-before-fix-FAILED.log` |
+| New code | 9 HTTP and 9 bench tests pass, and the 23 tests of the first part | full runs |
+| Each rule removed on its own | **All 28 rules of the first part are noticed**, also rule 6. Of 22 new removals 21 are noticed. The last one (no. 30) is a second layer: each of the two layers alone is enough, without both the test fails | `g54b-mutation-check.txt` |
+| Full regression on new clean sites, with G40–G53 | **Runs 4 and 6 green**: each 846 HTTP tests passed, 147 + 95 bench tests OK, audit chain intact. **Run 5 was not green**: 845 passed, 1 error | `g54-full-run4.log`, `-run5.log`, `-run6.log` |
+| `migrate` twice on an older site | Clean; 458 tests pass afterwards, audit chain intact | `g54b-migrate-check.txt` |
+| Dev site | `clear-cache` and restart only. The 44,986 old audit entries have the same SHA-256 | `g54b-dev-check.txt` |
+
+In each full run 23 HTTP tests and 1 bench test were skipped. They do not count as passed.
+
+**The error of run 5** came from the test client: the web server closes a connection after 15 seconds without a request, and one request was sent at that moment. Measured (5 of 40 lost at 14.995 s, none with new connections, `g54b-dropped-connection.txt`). The client now opens a new connection for each request; no check was changed. Two failures of another test during the rule removals probably have the same cause, but their output was not kept, so this is not proven.
+
+**The unstable browser test** `test_vat_in_the_desk_form` passed in all three full runs. Alone it passed 29 of 30 times (one failure on the site of run 5).
+
+### Correction about rule 6 (rooms without a rule)
+
+The first report said that nobody can be in such rooms. That was not complete. Whoever has a document open is in an internal room of viewers (`open_doc:`), and a message written directly to this room would have reached them if the rule were missing. Frappe and 2B send no such messages, and the people in that room were allowed to open the document when they entered. There is now a test that writes to this room and to seven others, and it notices the missing rule. For all other unknown names the second layer holds: a connection can enter rooms only through five commands, each builds the room name itself, so nobody can be in any other room.
+
+### What remains of this part
+
+- **Start command.** The websocket service must be started with `apps/twob_core/realtime/server.js`. Only `deploy/dev/compose.yml` exists today; every later installation needs the same command.
+- **A console script that loads no 2B code** sends on Frappe's channel. The 2B service checks these messages like all others. Only together with Frappe's own service and a broken rule would they go out unchecked; readiness reports that service.
+- **A site without 2B** on the same bench (control site `vanilla`) receives no live messages from this service.
+- **If the websocket service is down,** the web server of the dev stack (nginx) does not start again after a restart, because it looks for the name of the service. Older than this fix, not changed.

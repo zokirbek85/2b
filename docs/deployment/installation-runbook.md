@@ -42,4 +42,18 @@ The new company posts nothing until its approval rules are prepared by one perso
 
 ## After every upgrade or restore
 
-Run `bench --site <site> migrate`, then steps 4 and 10, then review `twob_core.policy_drift.report`. Restart the web workers, the queue workers and the websocket service: the websocket service loads the 2B rules for live messages only at its start (G46, G54). Then open a page of the site and look at the log of the websocket service: it must not contain "failed to load event handlers" or "failed to setup event handlers". With one of these lines live messages go out without the 2B rules.
+Run `bench --site <site> migrate`, then steps 4 and 10, then review `twob_core.policy_drift.report`. Restart the web workers, the queue workers and the websocket service: each loads the 2B rules only at its start (G46, G54).
+
+**Live messages (G54).** Start the websocket service with `node apps/twob_core/realtime/server.js`, never with `apps/frappe/socketio.js`. Check it after every restart:
+
+1. `node apps/twob_core/realtime/health.js` in its container says "the 2B rule is in force".
+2. `bench --site <site> execute twob_core.readiness.report` lists no problem about live messages or the websocket service.
+
+If one of them reports a problem, no live messages are sent, or they are sent by an outdated rule. Work goes on; screens refresh only when they are loaded again.
+
+| Message | What to do |
+|---|---|
+| No signal from the websocket service of 2B | It does not run, has no connection to Redis, or Frappe's own service was started. Check the start command, then restart it |
+| Could not load the 2B rule | Look for "NOT SENT" in its log; compare `apps/twob_core/realtime/` with the release; restart it |
+| Runs with other rules than installed | Restart it |
+| Checks of live messages failed | The web server could not answer. Look at its log (`twob_live`) and at the last reason; no restart of the websocket service is needed |
