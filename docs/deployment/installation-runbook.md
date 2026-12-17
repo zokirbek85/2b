@@ -42,4 +42,4 @@ The new company posts nothing until its approval rules are prepared by one perso
 
 ## After every upgrade or restore
 
-Run `bench --site <site> migrate`, then steps 4 and 10, then review `twob_core.policy_drift.report`. Restart the web workers, the queue workers and the websocket service: the websocket service loads the 2B rules for live messages only at its start (G46).
+Run `bench --site <site> migrate`, then steps 4 and 10, then review `twob_core.policy_drift.report`. Restart the web workers, the queue workers and the websocket service: the websocket service loads the 2B rules for live messages only at its start (G46, G54). Then open a page of the site and look at the log of the websocket service: it must not contain "failed to load event handlers" or "failed to setup event handlers". With one of these lines live messages go out without the 2B rules.
