@@ -26,7 +26,10 @@ scheduler_events = {
 	"daily": ["twob_core.audit.daily_verify", "twob_core.policy_drift.scheduled_check"],
 	# A5: MariaDB audit configuration drift (EVENT privilege, plugin variables)
 	"hourly": ["twob_core.db_audit.scheduled_check"],
+	"cron": {"*/10 * * * *": ["twob_core.live.scheduled_check"]},  # G54
 }
+before_request = ["twob_core.live.use_own_channel"]
+before_job = ["twob_core.live.use_own_channel"]
 
 doc_events = {
 	"*": {

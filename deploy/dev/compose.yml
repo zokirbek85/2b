@@ -260,8 +260,15 @@ services:
       restart_policy:
         condition: on-failure
     command:
+      # G54: the websocket service of 2B. Never apps/frappe/socketio.js: it has no 2B rule of its own
       - node
-      - /home/frappe/frappe-bench/apps/frappe/socketio.js
+      - /home/frappe/frappe-bench/apps/twob_core/realtime/server.js
+    healthcheck:
+      test: ["CMD", "node", "/home/frappe/frappe-bench/apps/twob_core/realtime/health.js"]
+      start_period: 15s
+      interval: 15s
+      timeout: 6s
+      retries: 2
     environment:
       FRAPPE_REDIS_CACHE: redis://redis-cache:6379
       FRAPPE_REDIS_QUEUE: redis://redis-queue:6379

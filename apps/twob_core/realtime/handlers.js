@@ -12,12 +12,15 @@
 // Everything else is not sent. Without an answer from the server nothing is sent. Live messages only
 // refresh a screen: a message that is not sent shows up with the next loading of the page.
 //
-// Frappe's realtime service loads this file for every connection of a site with twob_core, right
-// after its own handlers. The connection leaves the rooms Frappe has put it into and enters rooms
-// with another name, so Frappe's own sending reaches nobody.
+// Loaded by server.js, the websocket service of 2B. Frappe's own service would load this file as well,
+// for every connection, after its own handlers; therefore the connection also leaves the rooms Frappe
+// has put it into and enters rooms with another name. live.py sends on a channel of its own, which
+// Frappe's service does not hear. A fault is logged with a fixed text and never with the message.
 
 const { get_redis_subscriber } = require("../../frappe/node_utils");
+const { failed, start } = require("./status");
 
+const CHANNELS = ["twob:events", "events"]; // live.py; a process that has not loaded 2B yet
 const CHECK = "/api/method/twob_core.live.check";
 const TIMEOUT = 10000; // ms for one answer
 const QUESTION = 2000; // characters of one question; the address of a request is limited to 4094
@@ -95,19 +98,26 @@ function people_in(message) {
 
 // ------------------------------------------------------------ the question before sending
 
+const fault = (socket, reason) => {
+	failed(socket.nsp.name.slice(1), reason);
+	return null;
+};
+
 // the answer of the server for this person, or null
 async function ask(socket, documents, users) {
 	let answer;
 	try {
 		const args = { documents: JSON.stringify(documents), users: JSON.stringify(users) };
 		const res = await socket.frappe_request(CHECK, args, { signal: AbortSignal.timeout(TIMEOUT) });
-		if (!res.ok) return null;
+		// this person may not use the site: no fault, but no message either
+		if ([401, 403].includes(res.status)) return null;
+		if (!res.ok) return fault(socket, "the server could not check the rights");
 		answer = (await res.json()).message;
 	} catch (err) {
-		console.warn("twob_core: live message not checked", err.message);
-		return null;
+		return fault(socket, err.name === "TimeoutError" ? "the server did not answer in time" : "no usable answer from the server");
 	}
-	if (!answer) return null;
+	if (!answer || !("user" in answer)) return fault(socket, "no usable answer from the server");
+	if (answer.faults) fault(socket, "the right to a document could not be checked");
 	if (answer.user === socket.user) return answer;
 	// signed out, disabled or signed in as somebody else: this connection has ended
 	socket.disconnect(true);
@@ -174,7 +184,7 @@ function send(socket, item) {
 	if (socket.twob_sending) return;
 	socket.twob_sending = true;
 	send_waiting(socket)
-		.catch((err) => console.warn("twob_core: live message not sent", err.message))
+		.catch(() => fault(socket, "error while sending"))
 		.finally(() => (socket.twob_sending = false));
 }
 
@@ -239,23 +249,29 @@ function relay(io, { event, message, room, namespace }) {
 }
 
 let subscriber = null;
-function start_relay(io) {
+let server = null;
+let new_client = get_redis_subscriber;
+function listen(make_client) {
 	if (subscriber) return;
-	subscriber = get_redis_subscriber();
-	subscriber.on("error", (err) => console.warn("twob_core: redis error", err.message));
+	new_client = make_client || new_client; // server.js: the one that Frappe's part does not get
+	subscriber = new_client();
+	subscriber.on("error", (err) => console.warn("twob_core: redis error", err.code));
+	const hear = (text) => {
+		if (!server) return; // nobody is connected
+		let site = null;
+		try {
+			const sent = JSON.parse(text);
+			site = sent.namespace;
+			relay(server, sent);
+		} catch {
+			failed(site, "a message could not be read");
+		}
+	};
 	subscriber
 		.connect()
-		.then(() =>
-			subscriber.subscribe("events", (text) => {
-				try {
-					relay(io, JSON.parse(text));
-				} catch (err) {
-					console.warn("twob_core: live message not sent", err.message);
-				}
-			})
-		)
-		.catch((err) => {
-			console.warn("twob_core: live messages not available", err.message);
+		.then(() => Promise.all(CHANNELS.map((channel) => subscriber.subscribe(channel, hear))))
+		.catch(() => {
+			failed(null, "live messages are not received");
 			subscriber = null; // the next connection tries again
 		});
 }
@@ -326,5 +342,8 @@ module.exports = function twob_handlers(socket) {
 	if (socket.user === "Guest") return;
 	socket.join(ours(user_room(socket.user)));
 	if (socket.user_type === "System User") socket.join(ours(SITE_ROOM));
-	start_relay(socket.nsp.server);
+	server = socket.nsp.server;
+	listen();
+	start();
 };
+module.exports.listen = listen;

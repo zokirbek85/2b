@@ -8,7 +8,7 @@ A company without posting rules is safe but closed (G51), so it is listed as wel
 
 import frappe
 
-from twob_core import hooks, policy_drift
+from twob_core import hooks, live, policy_drift
 from twob_core.access import accounts_outside_policy, admin_web_access
 from twob_core.approvals.engine import SUBMIT_GOVERNED, has_posting_rule
 from twob_core.company_scope import PEOPLE, REFERENCE, user_companies
@@ -52,6 +52,7 @@ def problems(companies=None) -> list[str]:
 	overrides = frappe.get_hooks("override_whitelisted_methods")
 	if missing := [m for m, f in hooks.override_whitelisted_methods.items() if f not in overrides.get(m, [])]:
 		out.append(f"{len(missing)} functions of the framework are not limited ({missing[0]}, ...): run migrate or clear-cache")
+	out += live.problems()  # G54
 	if not frappe.db.exists("Email Account", {"enable_outgoing": 1, "default_outgoing": 1}):
 		out.append("no outgoing mail: accounts cannot be recovered")
 	if found := policy_drift.findings():
