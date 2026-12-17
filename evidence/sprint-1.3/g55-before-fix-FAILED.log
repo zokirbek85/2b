@@ -1,0 +1,111 @@
+# G55: the new tests against the old code (apps/ of commit 48c44be without the G55 change), throw-away site g54-run5.localhost, 2026-12-17 16:24:46
+FFFFFFF.F                                                                [100%]
+=================================== FAILURES ===================================
+_____________ test_renaming_keeps_the_old_entries[chief-Supplier] ______________
+tests/policy/test_audit_immutability.py:65: in test_renaming_keeps_the_old_entries
+    assert entries(doctype, first) == before
+E   AssertionError: assert {} == {'APL-2026-00...': None, ...}}
+E     
+E     Right contains 4 more items:
+E     {'APL-2026-004770': {'_assign': None,
+E                          '_comments': None,
+E                          '_liked_by': None,
+E                          '_user_tags': None,
+E                          'action': 'Administrator Action',...
+E     
+E     ...Full output truncated (84 lines hidden), use '-vv' to show
+_____________ test_renaming_keeps_the_old_entries[chief-Customer] ______________
+tests/policy/test_audit_immutability.py:65: in test_renaming_keeps_the_old_entries
+    assert entries(doctype, first) == before
+E   AssertionError: assert {} == {'APL-2026-00...': None, ...}}
+E     
+E     Right contains 4 more items:
+E     {'APL-2026-004774': {'_assign': None,
+E                          '_comments': None,
+E                          '_liked_by': None,
+E                          '_user_tags': None,
+E                          'action': 'Administrator Action',...
+E     
+E     ...Full output truncated (84 lines hidden), use '-vv' to show
+_____________ test_renaming_keeps_the_old_entries[admin-Supplier] ______________
+tests/policy/test_audit_immutability.py:65: in test_renaming_keeps_the_old_entries
+    assert entries(doctype, first) == before
+E   AssertionError: assert {} == {'APL-2026-00...': None, ...}}
+E     
+E     Right contains 4 more items:
+E     {'APL-2026-004778': {'_assign': None,
+E                          '_comments': None,
+E                          '_liked_by': None,
+E                          '_user_tags': None,
+E                          'action': 'Administrator Action',...
+E     
+E     ...Full output truncated (84 lines hidden), use '-vv' to show
+________ test_a_change_after_renaming_is_a_new_entry_under_the_new_name ________
+tests/policy/test_audit_immutability.py:78: in test_a_change_after_renaming_is_a_new_entry_under_the_new_name
+    assert [e["action"] for e in added] == ["Administrator Action"] and entries("Supplier", old) == before
+E   AssertionError: assert (['Administrator Action'] == ['Administrator Action']
+E     
+E     Use -v to get more diff and {} == {'APL-2026-00...': None, ...}}
+E     
+E     Right contains 2 more items:
+E     {'APL-2026-004782': {'_assign': None,
+E                          '_comments': None,
+E                          '_liked_by': None,
+E                          '_user_tags': None,
+E                          'action': 'Administrator Action',...
+E     
+E     ...Full output truncated (40 lines hidden), use '-vv' to show)
+_________________ test_merge_and_restore_keep_the_old_entries __________________
+tests/policy/test_audit_immutability.py:84: in test_merge_and_restore_keep_the_old_entries
+    admin.call(RENAME, doctype="Supplier", old_name=gone, new_name=stays, merge=True)  # a merge deletes: no business role may
+tests/lib/frappe_client.py:70: in call
+    return self._check(self.s.post(f"{self.base}/api/method/{method}", json=data)).get("message")
+tests/lib/frappe_client.py:65: in _check
+    raise FrappeError(r.status_code, exc_type, msg)
+E   frappe_client.FrappeError: HTTP 417 LinkExistsError: Cannot delete or cancel because Supplier <a href="http://g54-run5.localhost/desk/supplier/G55-0668665912015" rel="noopener noreferrer">G55-0668665912015</a> is linked with TwoB Approval Log <a href="http://g54-run5.localhost/desk/twob-approval-log/APL-2026-004790" rel="noopener noreferrer">APL-2026-004790</a>  | You can disable this Supplier instead of deleting it.
+________________ test_the_history_stays_readable_after_renaming ________________
+tests/policy/test_audit_immutability.py:103: in test_the_history_stays_readable_after_renaming
+    assert {r["name"] for r in s[k].get_list(LOG, [["reference_name", "=", old]])} == before
+E   AssertionError: assert set() == {'APL-2026-00...-2026-004792'}
+E     
+E     Extra items in the right set:
+E     'APL-2026-004791'
+E     'APL-2026-004790'
+E     'APL-2026-004792'
+E     Use -v to get more diff
+______________ test_nobody_edits_or_deletes_an_entry_over_the_api ______________
+tests/policy/test_audit_immutability.py:135: in test_nobody_edits_or_deletes_an_entry_over_the_api
+    assert entries("Purchase Invoice", pi)[name] == entry, sess.user
+E   AssertionError: Administrator
+E   assert {'_assign': N...': 'g55', ...} == {'_assign': N...s': None, ...}
+E     
+E     Omitting 20 identical items, use -vv to show
+E     Differing items:
+E     {'_user_tags': 'g55'} != {'_user_tags': None}
+E     {'_liked_by': '["Administrator"]'} != {'_liked_by': None}
+E     Use -v to get more diff
+___________________ test_parallel_renaming_and_audit_events ____________________
+tests/policy/test_audit_immutability.py:159: in test_parallel_renaming_and_audit_events
+    assert entries("Supplier", *names) == before
+E   AssertionError: assert {} == {'APL-2026-00...ne, ...}, ...}
+E     
+E     Right contains 12 more items:
+E     {'APL-2026-004798': {'_assign': None,
+E                          '_comments': None,
+E                          '_liked_by': None,
+E                          '_user_tags': None,
+E                          'action': 'Administrator Action',...
+E     
+E     ...Full output truncated (260 lines hidden), use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/policy/test_audit_immutability.py::test_renaming_keeps_the_old_entries[chief-Supplier]
+FAILED tests/policy/test_audit_immutability.py::test_renaming_keeps_the_old_entries[chief-Customer]
+FAILED tests/policy/test_audit_immutability.py::test_renaming_keeps_the_old_entries[admin-Supplier]
+FAILED tests/policy/test_audit_immutability.py::test_a_change_after_renaming_is_a_new_entry_under_the_new_name
+FAILED tests/policy/test_audit_immutability.py::test_merge_and_restore_keep_the_old_entries
+FAILED tests/policy/test_audit_immutability.py::test_the_history_stays_readable_after_renaming
+FAILED tests/policy/test_audit_immutability.py::test_nobody_edits_or_deletes_an_entry_over_the_api
+FAILED tests/policy/test_audit_immutability.py::test_parallel_renaming_and_audit_events
+8 failed, 1 passed in 47.26s
+== audit chain of this site afterwards
+{"ok": false, "entries": 4541, "problems": [{"entry": "APL-2026-004716", "problem": "entry content changed after it was written"}, {"entry": "APL-2026-004717", "problem": "entry content changed after it was written"}, {"entry": "APL-2026-004718", "problem": "entry content changed after it was written"}, {"entry": "APL-2026-004719", "problem": "entry content changed after it was written"}, {"entry": "APL-2026-004720", "problem": "entry content changed after it was written"}, {"entry": "APL-2026-004721", "problem": "entry content changed after it was written"}, {"entry": "APL-2026-004722", "prob
