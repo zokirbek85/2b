@@ -37,7 +37,9 @@ class Frappe:
 	def __init__(self, user="Administrator", pwd=None, site=SITE, base=BASE):
 		self.base, self.site, self.user = base, site, user
 		self.s = requests.Session()
-		self.s.headers.update({"Host": site, "Accept": "application/json"})
+		# a new connection for each request: the web server closes one that was idle for 15 seconds, and a
+		# request sent at that very moment is lost (evidence/sprint-1.3/g54b-dropped-connection.txt)
+		self.s.headers.update({"Host": site, "Accept": "application/json", "Connection": "close"})
 		if user:
 			self._check(self.s.post(f"{base}/api/method/login",
 			                        data={"usr": user, "pwd": pwd or ADMIN_PASSWORD}))
