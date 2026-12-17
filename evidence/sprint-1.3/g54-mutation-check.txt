@@ -1,0 +1,32 @@
+# Each rule of realtime/handlers.js and live.py removed on its own, code 7d0ca2b, tests 8a2bbb5, 2026-12-17 (number 4 repeated with the changed rename test of cafcaf7)
+ 1 noticed by test_site_wide_messages_reach_only_readers | connection stays in Frappe's rooms
+ 2 noticed by test_a_saved_document_is_announced_only_to_its_readers[a-2B | list message: no right to the document needed
+ 3 noticed by test_a_company_taken_away_ends_the_messages | document message: no check at sending
+ 4 noticed by test_a_renamed_document_is_announced_to_its_readers_only | rename: new name not used
+ 5 noticed by test_a_document_inside_a_personal_message_is_checked | personal message: document inside not checked
+ 6 NOT NOTICED | unknown rooms
+ 7 noticed by test_site_wide_messages_reach_only_readers | unknown site-wide messages pass
+ 8 noticed by test_site_wide_messages_reach_only_readers | POS closing entry to everybody
+ 9 noticed by test_site_wide_messages_reach_only_readers | bank import number
+10 noticed by test_bulk_results_reach_the_hr_people_of_the_company | employees of a bulk result not checked
+11 noticed by test_site_wide_messages_reach_only_readers | empty bulk result to everybody
+12 noticed by test_a_list_message_without_a_document_goes_to_its_author_only | import message to everybody
+13 noticed by test_a_list_message_without_a_document_goes_to_its_author_only | refused messages are sent
+14 noticed by test_only_the_person_who_started_a_task_follows_it | tasks of other people
+15 noticed by test_an_ended_account_receives_nothing[disabled | ended account is not noticed
+16 noticed by test_an_ended_account_receives_nothing[disabled | ended connection stays open
+17 noticed by test_without_a_clear_yes_nothing_is_sent | no answer from the server
+18 noticed by test_a_saved_document_is_announced_only_to_its_readers[a-2B | answer 'no' is ignored
+19 noticed by test_live_updates_do_not_name_hidden_people | G46: hidden people in a comment
+20 noticed by test_live_updates_do_not_name_hidden_people | G46: address in the list message
+21 noticed by test_live_viewers_are_filtered_for_each_person | G46: viewers
+22 noticed by test_messages_keep_their_order | order of messages
+23 noticed by test_without_a_clear_yes_nothing_is_sent | length of a question
+24 noticed by test_an_ended_account_receives_nothing[disabled, | disabled account with a session left
+25 noticed by test_the_server_answers_only_for_the_signed_in_person | guest
+26 noticed by test_the_question_does_not_keep_a_session_alive | question keeps the session alive
+27 noticed by test_a_saved_document_is_announced_only_to_its_readers[a-2B | right to the type only
+28 noticed by test_the_server_answers_only_for_the_signed_in_person | G46: visible people
+27 of 28 noticed; not noticed: [6]
+
+Number 6 is a second layer: the rooms without a rule (website, unknown names) have no members, because no connection can enter them. Removing the line therefore changes nothing that a test could see.

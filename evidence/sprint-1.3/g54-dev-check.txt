@@ -1,0 +1,22 @@
+# dev.localhost with the G54 code, 2026-12-17, read only. The three SHA-256 values must equal those in g46-dev-check.txt.
+# Actions on dev: bench clear-cache and a restart of the services. No migrate, no test, no data change.
+log entries up to APL-2026-052544 : 44980 | sha256 e3dd25b03e6af293e02f1910d79244fc7979e80e0f73800bbedc556647081cb0
+log entries up to APL-2026-052546 : 44982 | sha256 8ec812a005897569bbcc281c94bbc53b48210afe91805d0a0608b9354b93bb9e
+log entries up to APL-2026-052550 : 44986 | sha256 a8e427c4016076864c018f4169633e6ca38260abdf67f80353ff8d137420dc5c
+newer log entries: [('APL-2026-052551', 'Policy Drift')]
+Version ((30257, datetime.datetime(2026, 12, 16, 10, 34, 28, 171093)),)
+TwoB Approval Request ((6686, datetime.datetime(2026, 12, 15, 9, 26, 51, 429291)),)
+Salary Structure Assignment ((3500, datetime.datetime(2026, 12, 15, 9, 26, 1, 97892)),)
+Payment Entry ((1339, datetime.datetime(2026, 12, 15, 9, 26, 49, 467090)),)
+User Permission ((101, datetime.datetime(2026, 12, 15, 11, 23, 50, 791987)),)
+Has Role ((1014, datetime.datetime(2026, 12, 16, 10, 34, 27, 925767)),)
+{'2B Test Co': 'ACC-PINV-2026-01082', '2B Second Co': 'ACC-PINV-2026-01071'}
+accountant@policy.test may receive messages about: ['2B Test Co']
+accountant_tb2@policy.test may receive messages about: ['2B Second Co']
+sysadmin@policy.test may receive messages about: []
+auditor@policy.test may receive messages about: ['2B Test Co']
+ws@policy.test may receive messages about: []
+hook problems: [] | drift 0
+websocket service: lines about rules that did not load: 0
+
+The new entry APL-2026-052551 was written by the daily check of the scheduler (policy_drift.scheduled_check, G47) at 10:16 on 2026-12-17, when Docker was started again. It names 10 old test accounts with ERPNext roles. It was not written by G54 and no older entry changed.

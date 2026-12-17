@@ -1,0 +1,8 @@
+# New gap found during G54 (not fixed): renaming a document rewrites the audit trail. Throw-away site g46-run2.localhost, 2026-12-17
+## audit chain before
+{"ok": true, "entries": 4747, "problems": []}
+asset ACC-ASS-2026-00001: 3 log entries
+the Chief Accountant renames it over the normal function: RENAMED-8751275920001
+log entries under the old name: 0, under the new name: 3
+## audit chain after
+{"ok": false, "entries": 4748, "problems": [{"entry": "APL-2026-004529", "problem": "entry content changed after it was written"}, {"entry": "APL-2026-004530", "problem": "entry content changed after it was written"}, {"entry": "APL-2026-004532", "problem": "entry content changed after it was written"}]}

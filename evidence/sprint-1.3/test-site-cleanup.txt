@@ -1,0 +1,23 @@
+# Removal of four throw-away test sites, ordered by the Product Owner, 2026-12-16. Dev stack twob-dev, local machine.
+## 1. Inventory before
+g50-test.localhost | database _3bd8053360c89637 on server 'db' (container twob-dev-db-1) | allow_tests True | sites that use this database: sites/g50-test.localhost/site_config.json | database user: _3bd8053360c89637@%
+    companies: 2B Test Co; 2B Second Co; A2 NAS Test Co | accounts not of the test domains: Guest,Administrator
+g46-run1.localhost | database _0fb7d336bc873eed on server 'db' (container twob-dev-db-1) | allow_tests True | sites that use this database: sites/g46-run1.localhost/site_config.json | database user: _0fb7d336bc873eed@%
+    companies: 2B Test Co; 2B Second Co; A2 NAS Test Co | accounts not of the test domains: Guest,Administrator
+g46-run2.localhost | database _7003f5deaf479983 on server 'db' (container twob-dev-db-1) | allow_tests True | sites that use this database: sites/g46-run2.localhost/site_config.json | database user: _7003f5deaf479983@%
+    companies: 2B Test Co; 2B Second Co; A2 NAS Test Co | accounts not of the test domains: Guest,Administrator
+g46-run3.localhost | database _7233f7ebf2913e0a on server 'db' (container twob-dev-db-1) | allow_tests True | sites that use this database: sites/g46-run3.localhost/site_config.json | database user: _7233f7ebf2913e0a@%
+    companies: 2B Test Co; 2B Second Co; A2 NAS Test Co | accounts not of the test domains: Guest,Administrator
+Own container: none. Own volume: none. The sites live in the shared volumes twob-dev_sites (folder) and twob-dev_db-data (database), which dev.localhost and vanilla.localhost use too.
+containers: backend f13845d26a54, db 227350e8190d
+databases: _0fb7d336bc873eed _3bd8053360c89637 _65adf7b311889508 _7003f5deaf479983 _7233f7ebf2913e0a _d7a347acb5210d48 information_schema mysql performance_schema sys twob_audit
+database users: _0fb7d336bc873eed@% _3bd8053360c89637@% _65adf7b311889508@% _7003f5deaf479983@% _7233f7ebf2913e0a@% _d7a347acb5210d48@% root@% twob_checker@% healthcheck@127.0.0.1 healthcheck@::1 healthcheck@localhost mariadb.sys@localhost root@localhost
+sites: sites/assets/ sites/dev.localhost/ sites/flow-server/ sites/g46-run1.localhost/ sites/g46-run2.localhost/ sites/g46-run3.localhost/ sites/g50-test.localhost/ sites/vanilla.localhost/
+archived: archived/sites: a1-install.localhost a2-install.localhost a3-install.localhost
+
+## 2. Removal
+NOT done. The removal command was stopped by a safety check of the tool before anything ran. All four sites, their databases and folders are still there.
+The removal is left to the Product Owner.
+
+Update 2026-12-17: the four sites are still there. g46-run1, g46-run2 and g46-run3 were used for checks of G54 and G55 in the meantime (g46-run2 and g46-run3 have a damaged audit chain from G55, see g55-rename-rewrites-audit-log.txt).
+New throw-away sites of this work, NOT covered by the permission to remove: g54-run1 (incomplete), g54-run2, g54-run3.

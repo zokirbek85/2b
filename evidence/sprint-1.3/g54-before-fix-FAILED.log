@@ -1,0 +1,73 @@
+# New G54 tests against the code BEFORE the fix (realtime/handlers.js of 98dfa65, no live.py), throw-away site g46-run3.localhost, 2026-12-16. Failures are expected here.
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-8.3.4, pluggy-1.7.0 -- /Users/zokir/Documents/Projects/2B/.venv/bin/python
+rootdir: /Users/zokir/Documents/Projects/2B
+collecting ... collected 23 items
+
+tests/policy/test_live_messages.py::test_a_saved_document_is_announced_only_to_its_readers[a-2B Test Co-a ab] FAILED [  4%]
+tests/policy/test_live_messages.py::test_a_saved_document_is_announced_only_to_its_readers[b-2B Second Co-b ab] FAILED [  8%]
+tests/policy/test_live_messages.py::test_the_right_to_the_list_is_not_enough PASSED [ 13%]
+tests/policy/test_live_messages.py::test_a_reader_without_company_limit_keeps_the_messages PASSED [ 17%]
+tests/policy/test_live_messages.py::test_renamed_and_deleted_documents_are_announced_to_their_readers_only FAILED [ 21%]
+tests/policy/test_live_messages.py::test_a_list_message_without_a_document_goes_to_its_author_only FAILED [ 26%]
+tests/policy/test_live_messages.py::test_a_company_taken_away_ends_the_messages FAILED [ 30%]
+tests/policy/test_live_messages.py::test_a_role_taken_away_ends_the_messages FAILED [ 34%]
+tests/policy/test_live_messages.py::test_an_ended_account_receives_nothing[disabled by the administrator] FAILED [ 39%]
+tests/policy/test_live_messages.py::test_an_ended_account_receives_nothing[disabled, session left] FAILED [ 43%]
+tests/policy/test_live_messages.py::test_an_ended_account_receives_nothing[signed out] FAILED [ 47%]
+tests/policy/test_live_messages.py::test_guessed_names_and_rooms_open_nothing FAILED [ 52%]
+tests/policy/test_live_messages.py::test_only_the_person_who_started_a_task_follows_it FAILED [ 56%]
+tests/policy/test_live_messages.py::test_site_wide_messages_reach_only_readers FAILED [ 60%]
+tests/policy/test_live_messages.py::test_bulk_results_reach_the_hr_people_of_the_company FAILED [ 65%]
+tests/policy/test_live_messages.py::test_a_document_inside_a_personal_message_is_checked FAILED [ 69%]
+tests/policy/test_live_messages.py::test_background_jobs_follow_the_same_rule FAILED [ 73%]
+tests/policy/test_live_messages.py::test_after_a_new_connection_the_rule_is_the_same FAILED [ 78%]
+tests/policy/test_live_messages.py::test_parallel_changes_do_not_mix FAILED [ 82%]
+tests/policy/test_live_messages.py::test_messages_keep_their_order PASSED [ 86%]
+tests/policy/test_live_messages.py::test_the_server_answers_only_for_the_signed_in_person FAILED [ 91%]
+tests/policy/test_live_messages.py::test_the_question_does_not_keep_a_session_alive FAILED [ 95%]
+tests/policy/test_live_messages.py::test_without_a_clear_yes_nothing_is_sent FAILED [100%]
+
+=================================== FAILURES ===================================
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:60: AssertionError: ('b', [['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00231'}]])
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:60: AssertionError: ('a', [['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00232'}]])
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:63: frappe_client.FrappeError: HTTP 417 LinkExistsError: Cannot delete or cancel because Cost Center <a href="http://g46-run3.localhost/desk/cost-center/Live%20renamed-2242329582008%20-%20TB2" rel="noopener noreferrer">Live renamed-2242329582008 - TB2</a> is linked with TwoB Approval Log <a href="http://g46-run3.localhost/desk/twob-approval-log/APL-2026-004761" rel="noopener noreferrer">APL-2026-004761</a>  | You can disable this Cost Center instead of deleting it.
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:115: AssertionError: {'a': [['list_update', {'doctype': 'Purchase Invoice', 'name': None}], ['attachment_queue_update', {'document_type': 'Purchase Invoice'}]], 'ab': [['list_update', {'doctype': 'Purchase Invoice', 'name': None}], ['attachment_queue_update', {'document_type': 'Purchase Invoice'}]], 'b': [['list_update', {'doctype': 'Purchase Invoice', 'name': None, 'user': 'g46.b@policy.test'}], ['attachment_queue_update', {'document_type': 'Purchase Invoice'}]]}
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:140: AssertionError: [['update_user_permissions', {}], ['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00237'}], ['doc_update', {'doctype': 'Purchase Invoice', 'modified': '2026-12-16 17:01:04.577456', 'name': 'ACC-PINV-2026-00236'}], ['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00236'}]]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:149: AssertionError: [['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00238'}]]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:167: AssertionError: [['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00239'}], ['msgprint', {'message': 'about ACC-PINV-2026-00239'}]]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:167: AssertionError: [['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00240'}], ['msgprint', {'message': 'about ACC-PINV-2026-00240'}]]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:167: AssertionError: [['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00241'}], ['msgprint', {'message': 'about ACC-PINV-2026-00241'}]]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:197: AssertionError: [['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00242'}]]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:225: AssertionError: {'a': [['progress', {'description': 'DOC-2242329582025', 'percent': 10, 'task_id': 'task-2242329582024', 'title': 'Updating Purchase Invoice'}], ['progress', {'description': 'DOC-2242329582025', 'percent': 10, 'task_id': 'task-2242329582024', 'title': 'Updating Purchase Invoice'}], ['progress', {'description': 'DOC-2242329582025', 'percent': 10, 'task_id': 'task-2242329582024', 'title': 'Updating Purchase Invoice'}]], 'ab': [['progress', {'description': 'DOC-2242329582025', 'percent': 10, 'task_id': 'task-2242329582024', 'title': 'Updating Purchase Invoice'}], ['progress', {'description': 'DOC-2242329582025', 'percent': 10, 'task_id': 'task-2242329582024', 'title': 'Updating Purchase Invoice'}], ['progress', {'description': 'DOC-2242329582025', 'percent': 10, 'task_id': 'task-2242329582024', 'title': 'Updating Purchase Invoice'}]], 'b': [['progress', {'description': 'DOC-2242329582025', 'percent': 10, 'task_id': 'task-2242329582024', 'title': 'Updating Purchase Invoice'}], ['progress', {'description': 'DOC-2242329582025', 'percent': 10, 'task_id': 'task-2242329582024', 'title': 'Updating Purchase Invoice'}]]}
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:256: AssertionError: ('a', [['completed_bulk_salary_structure_assignment', {'failure': ['EMP-LIVE-2'], 'success': [{'doc': '<a href="http://x/desk/salary-structure-assignment/SSA-LIVE-1">SSA-LIVE-1</a>', 'employee': 'EMP-LIVE'}]}], ['completed_bulk_leave_allocation', {'failure': ['EMP-LIVE'], 'success': []}], ['completed_bulk_shift_assignment', {'failure': [], 'success': []}], ['poe_POS-LIVE-1', {'doc': {'doctype': 'POS Closing Entry', 'grand_total': 777, 'name': 'PCE-LIVE'}, 'operation': 'Closed'}], ['data_import_refresh', {'data_import': 'BSI-LIVE'}], ['ledger_merge_progress', {'current': 1, 'ledger_merge': 'LM-LIVE', 'total': 2}], ...])
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:270: AssertionError: {'a2': [['completed_bulk_leave_allocation', {'failure': ['HR-EMP-00001'], 'success': []}]], 'b': [['completed_bulk_leave_allocation', {'failure': ['HR-EMP-00001'], 'success': []}]], 'hr_a': [['completed_bulk_leave_allocation', {'failure': ['HR-EMP-00001'], 'success': []}]], 'hr_b': [['completed_bulk_leave_allocation', {'failure': ['HR-EMP-00001'], 'success': []}]]}
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:281: AssertionError: [['show_call_popup', {'doctype': 'Purchase Invoice', 'grand_total': 1000, 'name': 'ACC-PINV-2026-00244'}], ['notification', {}]]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:297: AssertionError: [['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00245'}]]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:314: AssertionError: [['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00248'}]]
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:332: AssertionError: ('a', ['ACC-PINV-2026-00249', 'ACC-PINV-2026-00250', 'ACC-PINV-2026-00251', 'ACC-PINV-2026-00252', 'ACC-PINV-2026-00253', 'ACC-PINV-2026-00254', ...], ['ACC-PINV-2026-00250', 'ACC-PINV-2026-00251', 'ACC-PINV-2026-00254', 'ACC-PINV-2026-00255', 'ACC-PINV-2026-00258', 'ACC-PINV-2026-00259', ...])
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:348: KeyError: 'message'
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:348: KeyError: 'message'
+/Users/zokir/Documents/Projects/2B/tests/policy/test_live_messages.py:446: AssertionError: assert [] == ['personal', ...e_allocation']
+=========================== short test summary info ============================
+FAILED tests/policy/test_live_messages.py::test_a_saved_document_is_announced_only_to_its_readers[a-2B Test Co-a ab]
+FAILED tests/policy/test_live_messages.py::test_a_saved_document_is_announced_only_to_its_readers[b-2B Second Co-b ab]
+FAILED tests/policy/test_live_messages.py::test_renamed_and_deleted_documents_are_announced_to_their_readers_only
+FAILED tests/policy/test_live_messages.py::test_a_list_message_without_a_document_goes_to_its_author_only
+FAILED tests/policy/test_live_messages.py::test_a_company_taken_away_ends_the_messages
+FAILED tests/policy/test_live_messages.py::test_a_role_taken_away_ends_the_messages
+FAILED tests/policy/test_live_messages.py::test_an_ended_account_receives_nothing[disabled by the administrator]
+FAILED tests/policy/test_live_messages.py::test_an_ended_account_receives_nothing[disabled, session left]
+FAILED tests/policy/test_live_messages.py::test_an_ended_account_receives_nothing[signed out]
+FAILED tests/policy/test_live_messages.py::test_guessed_names_and_rooms_open_nothing
+FAILED tests/policy/test_live_messages.py::test_only_the_person_who_started_a_task_follows_it
+FAILED tests/policy/test_live_messages.py::test_site_wide_messages_reach_only_readers
+FAILED tests/policy/test_live_messages.py::test_bulk_results_reach_the_hr_people_of_the_company
+FAILED tests/policy/test_live_messages.py::test_a_document_inside_a_personal_message_is_checked
+FAILED tests/policy/test_live_messages.py::test_background_jobs_follow_the_same_rule
+FAILED tests/policy/test_live_messages.py::test_after_a_new_connection_the_rule_is_the_same
+FAILED tests/policy/test_live_messages.py::test_parallel_changes_do_not_mix
+FAILED tests/policy/test_live_messages.py::test_the_server_answers_only_for_the_signed_in_person
+FAILED tests/policy/test_live_messages.py::test_the_question_does_not_keep_a_session_alive
+FAILED tests/policy/test_live_messages.py::test_without_a_clear_yes_nothing_is_sent
+=================== 20 failed, 3 passed in 120.28s (0:02:00) ===================

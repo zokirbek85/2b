@@ -1,0 +1,4 @@
+# One document saved while N lists are open (half company 1, half company 2), local machine, 2026-12-17
+2 open lists: the 1 readers have the message 25 ms after saving; people of the other company who received something: 0; saving itself takes 44 ms
+20 open lists: the 10 readers have the message 52 ms after saving; people of the other company who received something: 0; saving itself takes 38 ms
+60 open lists: the 30 readers have the message 128 ms after saving; people of the other company who received something: 0; saving itself takes 41 ms
