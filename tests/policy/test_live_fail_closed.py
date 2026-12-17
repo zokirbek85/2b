@@ -93,6 +93,13 @@ def test_without_the_rule_nobody_receives_anything(p, fault, text):
 				assert live.connect(k, p[k]) is True
 			look(live, name)
 			new2 = everything(p, live, name)
+			# and written straight to the channel and the rooms of Frappe, as a script without 2B would do
+			in_backend(f"""
+from frappe.utils.background_jobs import get_redis_connection_without_auth
+for room in ("all", "website", "user:{email('a')}", "doctype:{PI}", "doc:{PI}/{name}"):
+	get_redis_connection_without_auth().publish("events", json.dumps({{"event": "straight", "message": {{"name": "{name}"}}, "room": room, "namespace": "{SITE}"}}))
+""")
+			live.settle()
 		assert live.received == {"a": [], "b": [], "ab": []}
 		status, problems = service.status()
 		code, _text = service.health()
