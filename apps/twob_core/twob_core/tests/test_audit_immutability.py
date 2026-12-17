@@ -35,6 +35,12 @@ def rows(*names):
 
 
 class TestAuditImmutability(IntegrationTestCase):
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		if gaps := audit.protection_gaps():  # before a test puts them back
+			raise AssertionError(f"install and migrate must leave the triggers in place: {gaps}")
+
 	def setUp(self):
 		frappe.set_user("Administrator")
 
@@ -106,15 +112,20 @@ class TestAuditImmutability(IntegrationTestCase):
 			self.assertIn(f"{names[1]}: entry content changed", events()[-1].comment)
 			self.assertEqual(rows(*names), damaged)
 			frappe.db.sql(f"delete from `tab{LOG}` where name=%s", names[0])
-			audit.record_damage()
+			audit.daily_verify()  # the daily job does the same
 			self.assertEqual(len(events()), before + 2)
 		self.assertNotIn("somebody else", str(rows(*names)))
 
 	def test_the_chain_is_never_built_again(self):
-		before = frappe.db.sql(f"select name, entry_hash from `tab{LOG}` order by name")
+		"""Building it again after a change would hide the change."""
+		name = self.entry()
+		frappe.db.commit()
 		with database_administrator():
+			frappe.db.sql(f"update `tab{LOG}` set comment='tampered' where name=%s", name)
+			before = frappe.db.sql(f"select name, prev_hash, entry_hash from `tab{LOG}` order by name")
 			audit.rebuild_chain_for_legacy_rows()
-			self.assertEqual(frappe.db.sql(f"select name, entry_hash from `tab{LOG}` order by name"), before)
+			self.assertEqual(frappe.db.sql(f"select name, prev_hash, entry_hash from `tab{LOG}` order by name"), before)
+			self.assertIn(name, [p["entry"] for p in audit._verify()[1]])
 
 	def visible(self, user, names):
 		frappe.set_user(user)
