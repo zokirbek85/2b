@@ -1,0 +1,18 @@
+# Full run 5 had one error: the preparation of a test lost its connection. nginx closes a connection after 15 s without a request (keepalive_timeout 15).
+# Measured with a second request after the given pause, 2026-12-17:
+kept connection idle 5 s: dropped 0 of 40
+kept connection idle 14.97 s: dropped 0 of 40
+kept connection idle 14.985 s: dropped 0 of 40
+kept connection idle 14.99 s: dropped 0 of 40
+kept connection idle 14.995 s: dropped 5 of 40
+kept connection idle 15.0 s: dropped 0 of 40
+kept connection idle 15.005 s: dropped 0 of 40
+kept connection idle 20 s: dropped 0 of 40
+new connection each time idle 5 s: dropped 0 of 40
+new connection each time idle 14.97 s: dropped 0 of 40
+new connection each time idle 14.985 s: dropped 0 of 40
+new connection each time idle 14.99 s: dropped 0 of 40
+new connection each time idle 14.995 s: dropped 0 of 40
+new connection each time idle 15.0 s: dropped 0 of 40
+new connection each time idle 15.005 s: dropped 0 of 40
+new connection each time idle 20 s: dropped 0 of 40

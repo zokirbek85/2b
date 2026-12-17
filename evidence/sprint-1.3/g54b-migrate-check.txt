@@ -1,0 +1,13 @@
+# Site g46-run1.localhost, built and used with the code before G54; migrated with the fail-closed code, 2026-12-17
+## bench migrate, twice
+run 1: exit 0
+
+run 2: exit 0
+
+## live, people, history and isolation tests after migrate
+458 passed in 339.14s (0:05:39)
+## audit chain
+{"ok": true, "entries": 5610, "problems": []}
+## websocket service since its restart: lines about rules that did not load
+0
+the 2B rule is in force

@@ -1,0 +1,67 @@
+# G54 fail closed: each rule removed on its own, site g46-run1, 2026-12-17. 1-28: the rules of the first part; 29-50: fail closed
+ 1 noticed by test_without_a_clear_yes_nothing_is_sent | connection stays in Frappe's rooms
+ 2 noticed by test_a_saved_document_is_announced_only_to_its_readers[a-2B Test Co-a ab] | list message: no right to the document needed
+ 3 noticed by test_a_company_taken_away_ends_the_messages | document message: no check at sending
+ 4 noticed by test_a_renamed_document_is_announced_to_its_readers_only | rename: new name not used
+ 5 noticed by test_a_document_inside_a_personal_message_is_checked | personal message: document inside not checked
+ 6 noticed by test_rooms_without_a_rule_stay_silent | unknown rooms
+ 7 noticed by test_site_wide_messages_reach_only_readers | unknown site-wide messages pass
+ 8 noticed by test_site_wide_messages_reach_only_readers | POS closing entry to everybody
+ 9 noticed by test_site_wide_messages_reach_only_readers | bank import number
+10 noticed by test_bulk_results_reach_the_hr_people_of_the_company | employees of a bulk result not checked
+11 noticed by test_site_wide_messages_reach_only_readers | empty bulk result to everybody
+12 noticed by test_a_list_message_without_a_document_goes_to_its_author_only | import message to everybody
+13 noticed by test_a_list_message_without_a_document_goes_to_its_author_only | refused messages are sent
+14 noticed by test_only_the_person_who_started_a_task_follows_it | tasks of other people
+15 noticed by test_an_ended_account_receives_nothing[disabled by the administrator] | ended account is not noticed
+16 noticed by test_an_ended_account_receives_nothing[disabled by the administrator] | ended connection stays open
+17 noticed by test_without_a_clear_yes_nothing_is_sent | no answer from the server
+18 noticed by test_a_saved_document_is_announced_only_to_its_readers[a-2B Test Co-a ab] | answer 'no' is ignored
+19 noticed by test_live_updates_do_not_name_hidden_people | G46: hidden people in a comment
+20 noticed by test_live_updates_do_not_name_hidden_people | G46: address in the list message
+21 noticed by test_live_viewers_are_filtered_for_each_person | G46: viewers
+22 noticed by test_messages_keep_their_order - a... | order of messages
+23 noticed by test_without_a_clear_yes_nothing_is_sent | length of a question
+24 noticed by test_an_ended_account_receives_nothing[disabled, session left], bench test_state_of_the_person_not_known | disabled account with a session left
+25 noticed by test_the_server_answers_only_for_the_signed_in_person | guest
+26 noticed by test_the_question_does_not_keep_a_session_alive | question keeps the session alive
+27 noticed by test_a_saved_document_is_announced_only_to_its_readers[a-2B Test Co-a ab], bench test_company_rule_fails | right to the type only
+28 noticed by test_the_server_answers_only_for_the_signed_in_person, bench test_normal | G46: visible people
+29 noticed by test_rooms_without_a_rule_stay_silent | Frappe's part hears the messages
+30 NOT NOTICED | locked connection stays in Frappe's rooms
+31 noticed by test_rooms_without_a_rule_stay_silent | Frappe's part hears the messages AND locked connection stays in Frappe's rooms
+32 noticed by test_without_the_rule_nobody_receives_anything[cannot load] | locked connection: Frappe's own handlers go on
+33 noticed by test_without_the_rule_nobody_receives_anything[cannot load] | connection without a rule is not locked
+34 noticed by test_without_the_rule_nobody_receives_anything[cannot secure] | connection with a failed rule is not locked
+35 noticed by test_without_the_rule_nobody_receives_anything[cannot load] | Frappe loads the rule file again and logs the error
+36 noticed by test_without_a_clear_yes_nothing_is_sent | error of the server is not a fault
+37 noticed by test_without_a_usable_answer_nothing_is_sent | empty answer
+38 noticed by test_without_a_usable_answer_nothing_is_sent | faults of the server are not reported
+39 noticed by test_without_a_clear_yes_nothing_is_sent | missing answer counts as yes
+40 noticed by bench test_company_rule_fails | failed check counts as yes
+41 noticed by bench test_company_scope_not_known | company scope not compared with the table
+42 noticed by bench test_company_scope_not_known | unknown companies: go on
+43 noticed by test_the_right_to_the_list_is_not_enough, bench test_unknown_site_uses_the_checked_channel | unknown site uses Frappe's channel
+44 noticed by test_frappes_own_service_hears_nothing[cannot load] | messages use Frappe's channel
+45 noticed by test_without_the_rule_nobody_receives_anything[cannot load] | ready without the rule
+46 noticed by test_the_right_to_the_list_is_not_enough | ready with an outdated rule
+47 noticed by test_a_stopped_or_outdated_service_is_not_ready | ready with Frappe's own service
+48 noticed by bench test_not_ready_without_the_rule | ready without a signal
+49 noticed by bench test_not_ready_without_the_rule | readiness does not ask
+50 noticed by bench test_company_rule_fails | text of an error in the log
+49 of 50 noticed; not noticed: [30]
+
+# 43 and 46 were first stopped by test_the_right_to_the_list_is_not_enough, which has nothing to do with them. Repeated without stopping at the first failure:
+43 noticed by bench test_unknown_site_uses_the_checked_channel (no HTTP test fails)
+46 noticed by test_a_stopped_or_outdated_service_is_not_ready (only this one)
+# That test then passed 42 of 42 times on the unchanged code (28 of them after a restart). The cause of the two failures is not known.
+
+# 30 is a second layer behind 29. After the fail-closed test was extended by messages written straight to Frappe's channel:
+only layer 1 removed (Frappe's part hears the messages) -> 2 passed, 7 deselected in 44.20s
+   
+only layer 2 removed (locked connection stays in rooms) -> 2 passed, 7 deselected in 46.24s
+   
+both removed -> 2 failed, 7 deselected in 34.02s
+   
+    test_without_the_rule_nobody_receives_anything[cannot load]
+    test_without_the_rule_nobody_receives_anything[cannot secure]
