@@ -1,0 +1,51 @@
+# G54 fail closed: the new tests against the old code (apps/twob_core and websocket command of commit afb4216), site g46-run1, 2026-12-17 12:38:07
+# Frappe's own service, started as before. rule works / cannot be loaded / fails for a connection
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-8.3.4, pluggy-1.7.0 -- /Users/zokir/Documents/Projects/2B/.venv/bin/python
+rootdir: /Users/zokir/Documents/Projects/2B
+collecting ... collected 8 items / 5 deselected / 3 selected
+
+tests/policy/test_live_fail_closed.py::test_frappes_own_service_hears_nothing[rule works] FAILED [ 33%]
+tests/policy/test_live_fail_closed.py::test_frappes_own_service_hears_nothing[cannot load] FAILED [ 66%]
+tests/policy/test_live_fail_closed.py::test_frappes_own_service_hears_nothing[cannot secure] FAILED [100%]
+
+=================================== FAILURES ===================================
+______________ test_frappes_own_service_hears_nothing[rule works] ______________
+tests/policy/test_live_fail_closed.py:120: in test_frappes_own_service_hears_nothing
+    status, problems = service.status()
+tests/lib/live.py:140: in status
+    out = in_backend(f"""
+tests/lib/live.py:171: in in_backend
+    assert out.returncode == 0, out.stderr[-2000:]
+E   AssertionError: <frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env
+E   <frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env
+E   Traceback (most recent call last):
+E     File "<stdin>", line 11, in <module>
+E   AttributeError: module 'twob_core.live' has no attribute 'problems'
+_____________ test_frappes_own_service_hears_nothing[cannot load] ______________
+tests/policy/test_live_fail_closed.py:117: in test_frappes_own_service_hears_nothing
+    assert seen == {"a": [], "b": [], "ab": []}
+E   AssertionError: assert {'a': [['list...ccess': []}]]} == {'a': [], 'ab': [], 'b': []}
+E     
+E     Differing items:
+E     {'a': [['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00200', 'user': 'g46.b@policy.test'}], [...ulk_leave_allocation', {'failure': ['EMP-1'], 'success': []}], ['msgprint', {'message': 'about ACC-PINV-2026-00200'}]]} != {'a': []}
+E     {'ab': [['doc_update', {'doctype': 'Purchase Invoice', 'modified': '2026-12-17 12:38:28.572700', 'name': 'ACC-PINV-202...INV-2026-00200'}, 'operation': 'Closed'}], ['completed_bulk_leave_allocation', {'failure': ['EMP-1'], 'success': []}]]} != {'ab': []}
+E     {'b': [['doc_update', {'doctype': 'Purchase Invoice', '...
+E     
+E     ...Full output truncated (144 lines hidden), use '-vv' to show
+____________ test_frappes_own_service_hears_nothing[cannot secure] _____________
+tests/policy/test_live_fail_closed.py:117: in test_frappes_own_service_hears_nothing
+    assert seen == {"a": [], "b": [], "ab": []}
+E   AssertionError: assert {'a': [['list...ccess': []}]]} == {'a': [], 'ab': [], 'b': []}
+E     
+E     Differing items:
+E     {'a': [['list_update', {'doctype': 'Purchase Invoice', 'name': 'ACC-PINV-2026-00202', 'user': 'g46.b@policy.test'}], [...ulk_leave_allocation', {'failure': ['EMP-1'], 'success': []}], ['msgprint', {'message': 'about ACC-PINV-2026-00202'}]]} != {'a': []}
+E     {'ab': [['doc_update', {'doctype': 'Purchase Invoice', 'modified': '2026-12-17 12:38:35.440082', 'name': 'ACC-PINV-202...INV-2026-00202'}, 'operation': 'Closed'}], ['completed_bulk_leave_allocation', {'failure': ['EMP-1'], 'success': []}]]} != {'ab': []}
+E     {'b': [['doc_update', {'doctype': 'Purchase Invoice', '...
+E     
+E     ...Full output truncated (144 lines hidden), use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/policy/test_live_fail_closed.py::test_frappes_own_service_hears_nothing[rule works]
+FAILED tests/policy/test_live_fail_closed.py::test_frappes_own_service_hears_nothing[cannot load]
+FAILED tests/policy/test_live_fail_closed.py::test_frappes_own_service_hears_nothing[cannot secure]
+======================= 3 failed, 5 deselected in 29.99s =======================
