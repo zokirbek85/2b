@@ -243,6 +243,9 @@ def after_migrate():
 	if skipped:
 		print("twob_core policy: doctypes not installed, skipped:", ", ".join(skipped))
 	frappe.db.commit()
+	from twob_core.audit import protect
 	from twob_core.policy_drift import check
+
+	protect()  # G55
 
 	check()

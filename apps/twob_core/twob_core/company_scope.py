@@ -32,6 +32,7 @@ from frappe.utils import cint
 from pypika.terms import Criterion
 
 LOG = "TwoB Approval Log"
+RENAMED = ("Renamed", "Merged")  # audit.py
 REQUEST = "TwoB Approval Request"
 ACCESS = "TwoB Access Change"
 # audit doctype -> (field with the doctype, field with the name) of the document the row is about
@@ -181,6 +182,37 @@ def _name_in(field, names):
 	return field.isin(names) if isinstance(names, list) else _NameIn(field, names)
 
 
+def _renamed_entries(doctype: str) -> dict:
+	"""Log entries that carry an earlier name of a document -> its present name (G55). Entries keep the
+	name of their time, a renaming is an entry of its own (audit.record_rename). An earlier name may be
+	in use again for another document: only entries older than the renaming belong to the renamed one."""
+	table = frappe.qb.DocType(LOG)
+	later = {}
+	for old, new, at in (frappe.qb.from_(table).select(table.comment, table.reference_name, table.creation)
+	                     .where((table.reference_doctype == doctype) & table.action.isin(RENAMED)).orderby(table.creation).run()):
+		later.setdefault(old.casefold(), []).append((at, new))
+	if not later:
+		return {}
+	out = {}
+	for entry, name, at in (frappe.qb.from_(table).select(table.name, table.reference_name, table.creation)
+	                        .where((table.reference_doctype == doctype) & table.reference_name.isin(list(later))).run()):
+		present = name
+		while step := next((s for s in later.get(present.casefold(), []) if s[0] > at), None):
+			at, present = step
+		if present != name:
+			out[entry] = present
+	return out
+
+
+def _among(doctype, names, wanted) -> set:
+	"""Those of `wanted` that are in `names` (a result of _readable_names)."""
+	if names is True:
+		return wanted
+	if isinstance(names, list):
+		return wanted & set(names)
+	return {r[0] for r in names.where(frappe.qb.DocType(doctype).name.isin(sorted(wanted))).run()}
+
+
 def _reference_condition(audit_doctype, user, companies, reference_doctypes):
 	table = frappe.qb.DocType(audit_doctype)
 	dt_field, name_field = (table[f] for f in REFERENCE[audit_doctype])
@@ -194,10 +226,15 @@ def _reference_condition(audit_doctype, user, companies, reference_doctypes):
 			names = True if companies is None else sorted(users_within(companies)) or None
 		else:
 			names = _readable_names(dt, user, companies)
-		if names is True:
-			cond |= dt_field == dt
-		elif names is not None:
-			cond |= (dt_field == dt) & _name_in(name_field, names)
+		if names is None:
+			continue
+		allowed = None if names is True else _name_in(name_field, names)
+		if allowed is not None and audit_doctype == LOG and (moved := _renamed_entries(dt)):
+			open_now = _among(dt, names, set(moved.values()))
+			allowed &= table.name.notin(sorted(moved))
+			if mine := sorted(e for e, present in moved.items() if present in open_now):
+				allowed |= table.name.isin(mine)
+		cond |= (dt_field == dt) & allowed if allowed is not None else dt_field == dt
 	return cond
 
 

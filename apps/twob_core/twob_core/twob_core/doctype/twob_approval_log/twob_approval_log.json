@@ -5,7 +5,7 @@
  "custom": 0,
  "engine": "InnoDB",
  "creation": "2026-12-11 09:00:00.000000",
- "modified": "2026-12-15 12:00:00.000000",
+ "modified": "2026-12-17 17:00:00.000000",
  "owner": "Administrator",
  "modified_by": "Administrator",
  "fields": [
@@ -20,17 +20,15 @@
   },
   {
    "fieldname": "reference_doctype",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "label": "Document Type",
-   "options": "DocType",
    "read_only": 1,
    "in_standard_filter": 1
   },
   {
    "fieldname": "reference_name",
-   "fieldtype": "Dynamic Link",
+   "fieldtype": "Data",
    "label": "Document",
-   "options": "reference_doctype",
    "read_only": 1,
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -39,7 +37,7 @@
    "fieldname": "action",
    "fieldtype": "Select",
    "label": "Action",
-   "options": "Requested\nApproved\nFinal Approval\nRejected\nInvalidated\nPosted\nSystem Posting\nCancelled\nSystem Cancellation\nCorrected Copy\nConfig Changed\nConfig Activated\nAccess Change Requested\nAccess Change Approved\nAccess Change Rejected\nAccess Change Applied\nBootstrap\nAdministrator Session\nAdministrator Session Refused\nPosting Failed\nCancellation Failed\nAdministrator Action\nAdministrator Action Refused\nEmergency Access Started\nEmergency Access Finished\nEmergency Action\nAccess Change Refused\nCredential Change\nCredential Change Refused\nPolicy Change Refused\nPolicy Changed\nPolicy Applied\nPolicy Drift\nMail Change Requested\nMail Change Applied\nMail Change Rejected\nMail Change Refused",
+   "options": "Requested\nApproved\nFinal Approval\nRejected\nInvalidated\nPosted\nSystem Posting\nCancelled\nSystem Cancellation\nCorrected Copy\nConfig Changed\nConfig Activated\nAccess Change Requested\nAccess Change Approved\nAccess Change Rejected\nAccess Change Applied\nBootstrap\nAdministrator Session\nAdministrator Session Refused\nPosting Failed\nCancellation Failed\nAdministrator Action\nAdministrator Action Refused\nEmergency Access Started\nEmergency Access Finished\nEmergency Action\nAccess Change Refused\nCredential Change\nCredential Change Refused\nPolicy Change Refused\nPolicy Changed\nPolicy Applied\nPolicy Drift\nMail Change Requested\nMail Change Applied\nMail Change Rejected\nMail Change Refused\nRenamed\nMerged\nAudit Trail Damaged",
    "read_only": 1,
    "in_list_view": 1
   },
@@ -56,9 +54,8 @@
   },
   {
    "fieldname": "user",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "label": "User",
-   "options": "User",
    "read_only": 1,
    "in_list_view": 1
   },

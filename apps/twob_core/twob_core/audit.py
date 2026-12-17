@@ -1,8 +1,14 @@
 """Tamper evidence for the 2B audit trail (TwoB Approval Log).
 
-Every entry stores prev_hash and entry_hash = SHA-256(prev_hash + canonical entry). The app never
-updates or deletes entries; anything that does so outside the application (direct SQL, a DB admin)
-breaks the chain, which verify_chain() reports. A daily job runs the verification.
+Every entry stores prev_hash and entry_hash = SHA-256(prev_hash + canonical entry). Entries are never
+updated or deleted (G55):
+- the names in an entry are plain text, not links: Frappe rewrites every link when a document is
+  renamed or merged, and history must keep the name of its time;
+- two database triggers refuse every UPDATE and DELETE of the table, whoever asks (`protect`);
+- a renaming or merge is an entry of its own (`record_rename`), with the old name as comment.
+  company_scope.py follows it, so the history stays readable for those who may read the document.
+Whoever administers the database can still remove the triggers. That breaks the chain, which
+verify_chain() reports; a daily job runs it and records the damage as a new entry.
 """
 
 import hashlib
@@ -11,12 +17,16 @@ from datetime import timedelta
 
 import frappe
 from frappe import _
-from frappe.utils import get_datetime, now_datetime
+from frappe.utils import cstr, get_datetime, now_datetime
 
 LOG = "TwoB Approval Log"
 FIELDS = ("name", "request", "reference_doctype", "reference_name", "action", "level", "user", "timestamp",
           "doc_hash", "comment")
 GENESIS = "0" * 64
+RENAMED = ("Renamed", "Merged")
+DAMAGED = "Audit Trail Damaged"
+REFUSAL = "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Entries of the 2B audit trail are never changed or deleted'"
+TRIGGERS = {"twob_log_no_update": "UPDATE", "twob_log_no_delete": "DELETE"}
 
 
 def entry_hash(row, prev_hash) -> str:
@@ -76,6 +86,11 @@ def verify_chain():
 	"""Recompute the chain. Returns {"ok", "entries", "problems": [...]}."""
 	if not frappe.has_permission(LOG, "read"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	entries, problems = _verify()
+	return {"ok": not problems, "entries": entries, "problems": problems[:100]}
+
+
+def _verify():
 	rows = frappe.db.sql(
 		f"select {', '.join('`' + f + '`' for f in FIELDS)}, prev_hash, entry_hash from `tab{LOG}` order by creation, name",
 		as_dict=True,
@@ -87,7 +102,7 @@ def verify_chain():
 		if entry_hash(r, r.prev_hash or "") != r.entry_hash:
 			problems.append({"entry": r.name, "problem": "entry content changed after it was written"})
 		prev = r.entry_hash
-	return {"ok": not problems, "entries": len(rows), "problems": problems[:100]}
+	return len(rows), problems
 
 
 def daily_verify():
@@ -98,10 +113,78 @@ def daily_verify():
 		frappe.log_error(title="2B emergency access window not finished", message=json.dumps(open_windows()))
 	if not res["ok"]:
 		frappe.log_error(title="2B audit trail integrity failure", message=json.dumps(res, indent=1))
+	record_damage()
+
+
+def record_damage():
+	"""A broken chain or a missing trigger is an event of its own, written once for the same state. The
+	damaged entries stay as they are."""
+	from twob_core.approvals.engine import log_event
+
+	_entries, problems = _verify()
+	found = [f"{p['entry']}: {p['problem']}" for p in problems] + protection_gaps()
+	if not found:
+		return
+	mark = hashlib.sha256(json.dumps(found).encode()).hexdigest()[:12]
+	last = frappe.get_all(LOG, {"action": DAMAGED}, pluck="comment", order_by="creation desc", limit=1)
+	if not last or f"[{mark}]" not in last[0]:
+		log_event(DAMAGED, ("User", "Administrator"), user="Administrator",
+		          comment=(f"[{mark}] {len(found)} findings; " + " | ".join(found[:5]))[:1000])
+		frappe.db.commit()
+
+
+# --------------------------------------------------------------------------- entries are never changed
+
+
+def _installed_triggers() -> dict:
+	return {r[0]: r[1:] for r in frappe.db.sql(
+		"select trigger_name, event_manipulation, action_timing, action_statement from information_schema.triggers "
+		"where trigger_schema = database() and event_object_table = %s", f"tab{LOG}")}
+
+
+def protection_gaps() -> list[str]:
+	installed = _installed_triggers()
+	return [f"the database does not refuse {event} of the audit trail (trigger {name}): run migrate"
+	        for name, event in TRIGGERS.items() if installed.get(name) != (event, "BEFORE", REFUSAL)]
+
+
+def protect():
+	"""After install and every migrate. Writes only what is missing."""
+	installed = _installed_triggers()
+	for name, event in TRIGGERS.items():
+		if installed.get(name) != (event, "BEFORE", REFUSAL):
+			frappe.db.sql_ddl(f"create or replace trigger `{name}` before {event} on `tab{LOG}` for each row {REFUSAL}")
+
+
+def record_rename(doc, method=None, old=None, new=None, merge=False):
+	"""doc_events '*' after_rename, in the transaction of the renaming."""
+	if merge:
+		frappe.flags.twob_merged = (doc.doctype, old)  # Frappe deletes the old document next
+	if frappe.db.exists(LOG, {"reference_doctype": doc.doctype, "reference_name": cstr(old)}):
+		from twob_core.approvals.engine import log_event
+
+		log_event("Merged" if merge else "Renamed", (doc.doctype, new), comment=cstr(old))
+
+
+def keep_documents_with_history(doc, method=None):
+	"""doc_events '*' on_trash. Frappe refuses to delete a document that others link to. The entries are
+	no links any more, so this keeps the rule for them (forced deletion and merge as before)."""
+	if doc.flags.force_delete or frappe.flags.twob_merged == (doc.doctype, doc.name):
+		return
+	entry = frappe.db.exists(LOG, {"reference_doctype": doc.doctype, "reference_name": cstr(doc.name)})
+	if not entry and doc.doctype == "User":
+		entry = frappe.db.exists(LOG, {"user": doc.name})
+	if entry:
+		from frappe.model.delete_doc import raise_link_exists_exception
+
+		raise_link_exists_exception(doc, LOG, entry)
 
 
 def rebuild_chain_for_legacy_rows():
-	"""One-off (patch): chain entries written before hashing existed, in creation order."""
+	"""One-off (patch): chain entries written before hashing existed, in creation order. Never for a
+	trail that has a chain already."""
+	if frappe.db.sql(f"select 1 from `tab{LOG}` where entry_hash is not null limit 1"):
+		return
 	prev = GENESIS
 	for r in frappe.db.sql(
 		f"select {', '.join('`' + f + '`' for f in FIELDS)}, entry_hash from `tab{LOG}` order by creation, name", as_dict=True

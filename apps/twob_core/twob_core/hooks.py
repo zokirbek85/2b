@@ -54,7 +54,9 @@ doc_events = {
 		"before_update_after_submit": "twob_core.admin_policy.block_admin_business_action",
 		"on_update_after_submit": ["twob_core.approvals.engine.on_update_after_submit", "twob_core.emergency.audit_admin_write"],
 		"on_update": "twob_core.emergency.audit_admin_write",  # D18: Administrator writes are recorded
-		"on_trash": ["twob_core.guards.block_posted_delete", "twob_core.emergency.audit_admin_write"],
+		"on_trash": ["twob_core.guards.block_posted_delete", "twob_core.emergency.audit_admin_write",
+		             "twob_core.audit.keep_documents_with_history"],
+		"after_rename": "twob_core.audit.record_rename",  # G55
 	},
 	"Account": {
 		"validate": "twob_core.guards.validate_account",
