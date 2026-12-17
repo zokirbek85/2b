@@ -13,6 +13,7 @@ from frappe.tests import IntegrationTestCase
 from frappe.utils import add_to_date, now_datetime
 
 from twob_core.access import approve_access_change
+from twob_core.tests.test_audit_immutability import database_administrator
 from twob_core.approvals.engine import approve, log_event, request_approval
 from twob_core.audit import verify_chain
 from twob_core.dual_control import activate
@@ -107,14 +108,16 @@ class TestAuditTrailTamperEvidence(IntegrationTestCase):
 
 	def test_direct_sql_update_is_detected(self):
 		names = frappe.get_all(LOG, pluck="name", order_by="creation asc", limit=3)
-		frappe.db.sql(f"update `tab{LOG}` set comment='tampered' where name=%s", names[1])
-		res = verify_chain()
+		with database_administrator():  # G55: without removing the triggers it is refused
+			frappe.db.sql(f"update `tab{LOG}` set comment='tampered' where name=%s", names[1])
+			res = verify_chain()
 		self.assertFalse(res["ok"])
 		self.assertIn({"entry": names[1], "problem": "entry content changed after it was written"}, res["problems"])
 
 	def test_direct_sql_delete_is_detected(self):
 		names = frappe.get_all(LOG, pluck="name", order_by="creation asc", limit=3)
-		frappe.db.sql(f"delete from `tab{LOG}` where name=%s", names[1])
-		res = verify_chain()
+		with database_administrator():
+			frappe.db.sql(f"delete from `tab{LOG}` where name=%s", names[1])
+			res = verify_chain()
 		self.assertFalse(res["ok"])
 		self.assertIn(names[2], [p["entry"] for p in res["problems"]])

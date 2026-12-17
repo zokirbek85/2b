@@ -15,6 +15,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from twob_core import company_scope, readiness
+from twob_core.approvals.engine import log_event
 from twob_core.company_scope import LOG, REFERENCE, REQUEST, TECHNICAL_HISTORY, TECHNICAL_ROLE
 from twob_core.tests.test_bypass import COMPANY, _payment, _wait
 from twob_core.tests.test_company_scope import make_user, retire
@@ -60,7 +61,16 @@ class TestChangeHistory(IntegrationTestCase):
 		self.assertEqual(listed, single, (user, doctype))
 		return listed
 
+	def present_name(self, row):
+		"""G55: an entry keeps the name of its time; the renamings recorded after it lead to the document."""
+		name, at = row.dn, row.creation
+		while step := frappe.get_all(LOG, {"action": ["in", ["Renamed", "Merged"]], "reference_doctype": row.dt, "comment": name, "creation": [">", at]},
+		                             ["reference_name", "creation"], order_by="creation", limit=1) if row.dt in self.renamed_types else None:
+			name, at = step[0].reference_name, step[0].creation
+		return name
+
 	def test_every_visible_row_belongs_to_a_document_the_reader_may_open(self):
+		self.renamed_types = set(frappe.get_all(LOG, {"action": ["in", ["Renamed", "Merged"]]}, pluck="reference_doctype"))
 		pe = _payment()
 		history("Payment Entry", pe.name)
 		users = frappe.get_all("User", {"enabled": 1, "name": ["not in", ["Administrator", "Guest"]]}, pluck="name")
@@ -71,14 +81,14 @@ class TestChangeHistory(IntegrationTestCase):
 			for doctype, (dt_field, name_field) in REFERENCE.items():
 				frappe.set_user(user)
 				try:
-					rows = frappe.get_list(doctype, fields=["name", f"{dt_field} as dt", f"{name_field} as dn"], limit=0)
+					rows = frappe.get_list(doctype, fields=["name", f"{dt_field} as dt", f"{name_field} as dn", "creation"], limit=0)
 				except frappe.PermissionError:
 					continue
 				finally:
 					frappe.set_user("Administrator")
 				readers[doctype] += 1
 				unlimited += free
-				for dt, dn in {(r.dt, r.dn) for r in rows}:
+				for dt, dn in {(r.dt, self.present_name(r) if doctype == LOG else r.dn) for r in rows}:
 					if doctype == VERSION and free and TECHNICAL_ROLE in roles and dt in TECHNICAL_HISTORY:
 						continue
 					if doctype == LOG and dt == "User" and frappe.has_permission("TwoB Access Change", "read", user=user):
@@ -137,8 +147,7 @@ class TestChangeHistory(IntegrationTestCase):
 		self.assertEqual(self.visible(self.sys, LOG, log), set())
 		# ... also not for a person who reads the log through a second role
 		both = make_user("g43.both@policy.test", ["2B System Administrator", "2B Warehouse Staff"])
-		entry = frappe.get_all(LOG, {"reference_doctype": ["not in", ["User"]]}, pluck="name", limit=1)[0]
-		frappe.db.sql("update `tabTwoB Approval Log` set reference_doctype='Workflow', request=null where name=%s", entry)  # rolled back
+		entry = log_event("Config Changed", ("Workflow", "G43")).name  # rolled back; G55: entries cannot be changed for a test
 		self.assertEqual(self.visible(both, LOG, [entry]), set())
 
 	def test_settings_closed_by_a_company_limit(self):
