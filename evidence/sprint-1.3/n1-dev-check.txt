@@ -1,0 +1,30 @@
+# dev.localhost, N1, 2026-12-18 15:08:57. Before and after one bench migrate. Read only except the migrate.
+## before
+select * up to APL-2026-052544 : 44980 entries | sha256 e3dd25b03e6af293e02f1910d79244fc7979e80e0f73800bbedc556647081cb0
+select * up to APL-2026-052546 : 44982 entries | sha256 8ec812a005897569bbcc281c94bbc53b48210afe91805d0a0608b9354b93bb9e
+select * up to APL-2026-052550 : 44986 entries | sha256 a8e427c4016076864c018f4169633e6ca38260abdf67f80353ff8d137420dc5c
+all 22 columns by name, up to APL-2026-052550 : 44986 entries | sha256 45912f19863f66b67ea33121bffb8137a45b034affb1386c18712420c0c3aa33
+column types: (('reference_doctype', 'varchar(140)'), ('reference_name', 'varchar(140)'), ('user', 'varchar(140)'))
+newer entries: [('APL-2026-052551', 'Policy Drift')]
+field types in the DocType: [('reference_doctype', 'Data'), ('reference_name', 'Data'), ('user', 'Data')]
+triggers: both in place
+chain: entries 44987 | problems 18 | first [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048020', 'problem': 'entry content changed after it was written'}]
+N1 field enable_account in the DB: False
+enabled 2B System Administrators: 6
+## bench --site dev.localhost migrate
+exit 0
+
+Queued rebuilding of search index for dev.localhost
+
+## after
+select * up to APL-2026-052544 : 44980 entries | sha256 e3dd25b03e6af293e02f1910d79244fc7979e80e0f73800bbedc556647081cb0
+select * up to APL-2026-052546 : 44982 entries | sha256 8ec812a005897569bbcc281c94bbc53b48210afe91805d0a0608b9354b93bb9e
+select * up to APL-2026-052550 : 44986 entries | sha256 a8e427c4016076864c018f4169633e6ca38260abdf67f80353ff8d137420dc5c
+all 22 columns by name, up to APL-2026-052550 : 44986 entries | sha256 45912f19863f66b67ea33121bffb8137a45b034affb1386c18712420c0c3aa33
+column types: (('reference_doctype', 'varchar(140)'), ('reference_name', 'varchar(140)'), ('user', 'varchar(140)'))
+newer entries: [('APL-2026-052551', 'Policy Drift')]
+field types in the DocType: [('reference_doctype', 'Data'), ('reference_name', 'Data'), ('user', 'Data')]
+triggers: both in place
+chain: entries 44987 | problems 18 | first [{'entry': 'APL-2026-048018', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048019', 'problem': 'entry content changed after it was written'}, {'entry': 'APL-2026-048020', 'problem': 'entry content changed after it was written'}]
+N1 field enable_account in the DB: True
+enabled 2B System Administrators: 6

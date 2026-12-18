@@ -1,0 +1,119 @@
+# N1: clean site n1-run1.localhost, code e5aa9f9, 2026-12-18 14:28:43
+# Created like the earlier test sites, but WITHOUT twob_admin_web_access until the three stage checks are done. allow_tests and throttle_user_limit are set for the tests.
+rename_field: kra_template not found in table for: Appraisal
+Thank you for installing Frappe HR!
+*** Scheduler is disabled ***
+## install-app twob_core
+Updating DocTypes for twob_core     : [====                                    ] 11%Updating DocTypes for twob_core     : [========                                ] 22%Updating DocTypes for twob_core     : [=============                           ] 33%Updating DocTypes for twob_core     : [=================                       ] 44%Updating DocTypes for twob_core     : [======================                  ] 55%Updating DocTypes for twob_core     : [==========================              ] 66%Updating DocTypes for twob_core     : [===============================         ] 77%Updating DocTypes for twob_core     : [===================================     ] 88%Updating DocTypes for twob_core     : [========================================] 100%
+twob_core policy: doctypes not installed, skipped: TwoB Accounting Framework, TwoB Rule Set Version, TwoB Framework Assignment, TwoB VAT Setup, TwoB Chart Template, TwoB Company Chart
+Updating Dashboard for twob_core
+## install-app twob_uz
+Updating DocTypes for twob_uz       : [=====                                   ] 14%Updating DocTypes for twob_uz       : [===========                             ] 28%Updating DocTypes for twob_uz       : [=================                       ] 42%Updating DocTypes for twob_uz       : [======================                  ] 57%Updating DocTypes for twob_uz       : [============================            ] 71%Updating DocTypes for twob_uz       : [==================================      ] 85%Updating DocTypes for twob_uz       : [========================================] 100%
+Updating Dashboard for twob_uz
+
+frappe    16.65.0 UNVERSIONED
+erpnext   16.62.0 UNVERSIONED
+hrms      16.60.3 HEAD
+twob_core 0.0.1   UNVERSIONED
+twob_uz   0.0.1   UNVERSIONED
+
+database _a5877cff2bf3193e, own user _a5877cff2bf3193e@%
+
+################ 1. right after installation (14:30:11)
+twob_admin_web_access in site config: None
+Administrator may use the web (access.admin_web_access): False
+setup wizard complete: False
+Administrator enabled / roles: (1, ['2B Accountant', '2B Auditor', '2B Chief Accountant', '2B Chief Financial Officer', '2B Company Administrator', '2B Director'], 68)
+other accounts: []
+accounts outside the 2B policy: {}
+audit triggers: protection gaps: none
+audit chain: 62 entries, 0 problems
+live messages: problems: []
+readiness problems: 3
+   - the Setup Wizard is not finished
+   - 0 System Administrators; at least 2 are needed for every change of access
+   - no outgoing mail: accounts cannot be recovered
+policy drift findings: 0
+policy drift notes: []
+approval rules: 0
+companies: []
+Custom DocPerm rows: 1557
+Server Script / Client Script / Webhook: (0, 0, 0)
+System Settings: allow login using mobile / user name, disable signup: (0, 0, 1)
+N1 guard on User.before_validate: True
+N1 field enable_account / status Expired: (True, True)
+N1 log actions: True
+enabled 2B System Administrators: 0
+Administrator sign-in over the web (HTTP code, message): {"exception":"frappe.exceptions.AuthenticationError: Administrator web/API access is disabled on this site. Use a named account.","exc_type":"AuthenticationError","_exc_source":"twob_core (app)","exc": "(traceback cut)"}
+## migrate 1
+
+Queued rebuilding of search index for n1-run1.localhost
+
+
+################ 2. after migrate 1 (14:30:23)
+twob_admin_web_access in site config: None
+Administrator may use the web (access.admin_web_access): False
+setup wizard complete: False
+Administrator enabled / roles: (1, ['2B Accountant', '2B Auditor', '2B Chief Accountant', '2B Chief Financial Officer', '2B Company Administrator', '2B Director'], 68)
+other accounts: []
+accounts outside the 2B policy: {}
+audit triggers: protection gaps: none
+audit chain: 63 entries, 0 problems
+live messages: problems: []
+readiness problems: 3
+   - the Setup Wizard is not finished
+   - 0 System Administrators; at least 2 are needed for every change of access
+   - no outgoing mail: accounts cannot be recovered
+policy drift findings: 0
+policy drift notes: []
+approval rules: 0
+companies: []
+Custom DocPerm rows: 1557
+Server Script / Client Script / Webhook: (0, 0, 0)
+System Settings: allow login using mobile / user name, disable signup: (0, 0, 1)
+N1 guard on User.before_validate: True
+N1 field enable_account / status Expired: (True, True)
+N1 log actions: True
+enabled 2B System Administrators: 0
+Administrator sign-in over the web (HTTP code, message): {"exception":"frappe.exceptions.AuthenticationError: Administrator web/API access is disabled on this site. Use a named account.","exc_type":"AuthenticationError","_exc_source":"twob_core (app)","exc": "(traceback cut)"}
+## migrate 2
+
+Queued rebuilding of search index for n1-run1.localhost
+
+
+################ 3. after migrate 2 (14:30:34)
+twob_admin_web_access in site config: None
+Administrator may use the web (access.admin_web_access): False
+setup wizard complete: False
+Administrator enabled / roles: (1, ['2B Accountant', '2B Auditor', '2B Chief Accountant', '2B Chief Financial Officer', '2B Company Administrator', '2B Director'], 68)
+other accounts: []
+accounts outside the 2B policy: {}
+audit triggers: protection gaps: none
+audit chain: 64 entries, 0 problems
+live messages: problems: []
+readiness problems: 3
+   - the Setup Wizard is not finished
+   - 0 System Administrators; at least 2 are needed for every change of access
+   - no outgoing mail: accounts cannot be recovered
+policy drift findings: 0
+policy drift notes: []
+approval rules: 0
+companies: []
+Custom DocPerm rows: 1557
+Server Script / Client Script / Webhook: (0, 0, 0)
+System Settings: allow login using mobile / user name, disable signup: (0, 0, 1)
+N1 guard on User.before_validate: True
+N1 field enable_account / status Expired: (True, True)
+N1 log actions: True
+enabled 2B System Administrators: 0
+Administrator sign-in over the web (HTTP code, message): {"exception":"frappe.exceptions.AuthenticationError: Administrator web/API access is disabled on this site. Use a named account.","exc_type":"AuthenticationError","_exc_source":"twob_core (app)","exc": "(traceback cut)"}
+
+################ test setup as for the earlier full runs: twob_admin_web_access allow, reference rules, seed
+..........                                                               [100%]
+10 passed in 25.91s
+
+{"created": [], "skipped_not_installed": []}
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env
+{"structure": "TB Standard Monthly TBT", "payable": "Payroll Payable - TBT", "holiday_list": "TB Holidays 2B Test Co", "cost_center": "Main - TBT"}
+{'structure': 'TB Standard Monthly TBT', 'payable': 'Payroll Payable - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'cost_center': 'Main - TBT'}
+{"ok": true, "entries": 1266, "problems": []}

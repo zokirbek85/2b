@@ -1,0 +1,50 @@
+# N1 before the fix: the new tests on the OLD code (code b0f4dda, only the new test files added), site audit-run1.localhost, 2026-12-18 14:12:32
+## HTTP
+E   frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.lifecycle.disable_account with No module named 'twob_core.lifecycle'
+______ ERROR at setup of test_parallel_disabling_never_goes_below_two[2] _______
+E   frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.lifecycle.disable_account with No module named 'twob_core.lifecycle'
+=================================== FAILURES ===================================
+/Users/zokir/Documents/Projects/2B/tests/policy/test_account_lifecycle.py:117: AssertionError: sysadmin enabled the account alone through REST
+/Users/zokir/Documents/Projects/2B/tests/policy/test_account_lifecycle.py:117: AssertionError: sysadmin enabled the account alone through client.set_value
+/Users/zokir/Documents/Projects/2B/tests/policy/test_account_lifecycle.py:117: AssertionError: sysadmin enabled the account alone through Desk form
+/Users/zokir/Documents/Projects/2B/tests/policy/test_account_lifecycle.py:117: AssertionError: sysadmin enabled the account alone through bulk update
+/Users/zokir/Documents/Projects/2B/tests/policy/test_account_lifecycle.py:125: AssertionError: disabled through REST without a reason and without an entry
+/Users/zokir/Documents/Projects/2B/tests/policy/test_account_lifecycle.py:125: AssertionError: disabled through client.set_value without a reason and without an entry
+/Users/zokir/Documents/Projects/2B/tests/policy/test_account_lifecycle.py:125: AssertionError: disabled through Desk form without a reason and without an entry
+/Users/zokir/Documents/Projects/2B/tests/policy/test_account_lifecycle.py:125: AssertionError: disabled through bulk update without a reason and without an entry
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:65: frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.lifecycle.disable_account with No module named 'twob_core.lifecycle'
+/Users/zokir/Documents/Projects/2B/tests/policy/test_account_lifecycle.py:165: AssertionError: refusals are recorded
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:65: frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.lifecycle.disable_account with No module named 'twob_core.lifecycle'
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:65: frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.lifecycle.disable_account with No module named 'twob_core.lifecycle'
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:65: frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.lifecycle.disable_account with No module named 'twob_core.lifecycle'
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:65: frappe_client.FrappeError: HTTP 417 ValidationError: Failed to get method for command twob_core.lifecycle.disable_account with No module named 'twob_core.lifecycle'
+/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py:65: frappe_client.FrappeError: HTTP 403 PermissionError: User n1-8515254956019@policy.test has 2B business roles and may not also hold standard business roles: Employee. Allowed technical roles: Desk User
+=========================== short test summary info ============================
+FAILED tests/policy/test_account_lifecycle.py::test_one_administrator_does_not_enable_an_account_directly[REST]
+FAILED tests/policy/test_account_lifecycle.py::test_one_administrator_does_not_enable_an_account_directly[client.set_value]
+FAILED tests/policy/test_account_lifecycle.py::test_one_administrator_does_not_enable_an_account_directly[Desk form]
+FAILED tests/policy/test_account_lifecycle.py::test_one_administrator_does_not_enable_an_account_directly[bulk update]
+FAILED tests/policy/test_account_lifecycle.py::test_disabling_goes_through_the_lifecycle_with_a_reason[REST]
+FAILED tests/policy/test_account_lifecycle.py::test_disabling_goes_through_the_lifecycle_with_a_reason[client.set_value]
+FAILED tests/policy/test_account_lifecycle.py::test_disabling_goes_through_the_lifecycle_with_a_reason[Desk form]
+FAILED tests/policy/test_account_lifecycle.py::test_disabling_goes_through_the_lifecycle_with_a_reason[bulk update]
+FAILED tests/policy/test_account_lifecycle.py::test_disabling_is_immediate_recorded_and_ends_every_access
+FAILED tests/policy/test_account_lifecycle.py::test_who_may_disable - Asserti...
+FAILED tests/policy/test_account_lifecycle.py::test_enabling_needs_a_second_administrator_and_brings_no_role_back
+FAILED tests/policy/test_account_lifecycle.py::test_the_approver_must_hold_the_company_of_the_person
+FAILED tests/policy/test_account_lifecycle.py::test_wrong_state_and_old_requests_are_refused
+FAILED tests/policy/test_account_lifecycle.py::test_nobody_enables_the_own_account
+FAILED tests/policy/test_account_lifecycle.py::test_an_employee_status_does_not_change_the_account
+ERROR tests/policy/test_account_lifecycle.py::test_two_system_administrators_always_remain
+ERROR tests/policy/test_account_lifecycle.py::test_parallel_disabling_never_goes_below_two[0]
+ERROR tests/policy/test_account_lifecycle.py::test_parallel_disabling_never_goes_below_two[1]
+ERROR tests/policy/test_account_lifecycle.py::test_parallel_disabling_never_goes_below_two[2]
+15 failed, 3 passed, 4 errors in 18.64s
+## bench
+ImportError: cannot import name 'lifecycle' from 'twob_core' (/home/frappe/frappe-bench/apps/twob_core/twob_core/__init__.py)
+ImportError: cannot import name 'lifecycle' from 'twob_core' (/home/frappe/frappe-bench/apps/twob_core/twob_core/__init__.py)
+ImportError: cannot import name 'lifecycle' from 'twob_core' (/home/frappe/frappe-bench/apps/twob_core/twob_core/__init__.py)
+ImportError: cannot import name 'lifecycle' from 'twob_core' (/home/frappe/frappe-bench/apps/twob_core/twob_core/__init__.py)
+AssertionError: PermissionError not raised
+Ran 6 tests in 0.558s
+FAILED (failures=1, errors=4)
