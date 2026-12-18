@@ -21,3 +21,25 @@ The removal is left to the Product Owner.
 
 Update 2026-12-17: the four sites are still there. g46-run1, g46-run2 and g46-run3 were used for checks of G54 and G55 in the meantime (g46-run2 and g46-run3 have a damaged audit chain from G55, see g55-rename-rewrites-audit-log.txt).
 New throw-away sites of this work, NOT covered by the permission to remove: g54-run1 (incomplete), g54-run2, g54-run3.
+
+# Removal of g54-run1, g54-run2, g54-run3, ordered by the Product Owner on 2026-12-17. Done 2026-12-18 09:56:44
+## Inventory before (each site has its own database and database user; no other site names them; no own container or volume)
+g54-run1.localhost | database _46c92893a1d010de on db(common_site_config) | allow_tests True | tables 954 | db user _46c92893a1d010de@% | config files naming it: sites/g54-run1.localhost/site_config.json 
+    companies: NULL | accounts outside the test domains: Administrator,Guest
+g54-run2.localhost | database _c12598f39bc7bc68 on db(common_site_config) | allow_tests True | tables 968 | db user _c12598f39bc7bc68@% | config files naming it: sites/g54-run2.localhost/site_config.json 
+    companies: 2B Test Co; 2B Second Co; A2 NAS Test Co | accounts outside the test domains: Guest,Administrator
+g54-run3.localhost | database _83f6ba404c6ddbbc on db(common_site_config) | allow_tests True | tables 968 | db user _83f6ba404c6ddbbc@% | config files naming it: sites/g54-run3.localhost/site_config.json 
+    companies: 2B Test Co; 2B Second Co; A2 NAS Test Co | accounts outside the test domains: Guest,Administrator
+Evidence kept before: g54-full-run2.log and g54-full-run3.log (committed). g54-run1 had no result.
+## Command, per site: bench drop-site <site> --no-backup --db-root-username=root (drops database and user, moves the folder to archived/sites)
+## Check after
+_46c92893a1d010de: databases 0 , users 0 
+_c12598f39bc7bc68: databases 0 , users 0 
+_83f6ba404c6ddbbc: databases 0 , users 0 
+site folders: sites/dev.localhost sites/g46-run1.localhost sites/g46-run2.localhost sites/g46-run3.localhost sites/g50-test.localhost sites/g54-run4.localhost sites/g54-run5.localhost sites/g54-run6.localhost sites/g55-run1.localhost sites/g55-run2.localhost sites/g55-run3.localhost sites/g55-run4.localhost sites/g55-run5.localhost sites/vanilla.localhost 
+archived: a1-install.localhost a2-install.localhost a3-install.localhost g54-run1.localhost g54-run2.localhost g54-run3.localhost 
+databases now: _086bf8dd72a13856 _0fb7d336bc873eed _3605d653040aa60a _3986a7ab51773d77 _3af9ad2cbaf0fe77 _3bd8053360c89637 _4c982775ad87a202 _65adf7b311889508 _7003f5deaf479983 _7233f7ebf2913e0a _b914f75e8a5ffc60 _c4bc4d004e6a111b _c71d79bb81388e14 _d7a347acb5210d48 information_schema mysql performance_schema sys twob_audit 
+containers twob-dev: twob-dev-backend-1 twob-dev-configurator-1 twob-dev-create-site-1 twob-dev-db-1 twob-dev-frontend-1 twob-dev-queue-long-1 twob-dev-queue-short-1 twob-dev-redis-cache-1 twob-dev-redis-queue-1 twob-dev-scheduler-1 twob-dev-websocket-1 
+volumes twob-dev: twob-dev_db-audit twob-dev_db-data twob-dev_logs twob-dev_redis-queue-data twob-dev_sites 
+dev.localhost: 200
+Not removed, not covered by any permission: g46-run1, g46-run2, g46-run3, g50-test (left to the PO since 2026-12-16), g54-run4, g54-run5, g54-run6, g55-run1 to g55-run6 (this work).
