@@ -1,0 +1,69 @@
+# Deadlocks while six suppliers were renamed at the same time, full run 7 on the new site g55-run7, 2026-12-18. MariaDB innodb_print_all_deadlocks was on for this run only.
+# Each deadlock is between two renamings: Frappe updates every Payment Entry of the supplier by a scan (no index on party) and then writes the comment 'renamed from'. The audit trail takes no part. Deadlocks of the framework tests (expected, they test racing activations) are left out.
+TRANSACTION 3633054, ACTIVE 1 sec inserting
+INSERT INTO `tabComment` (`name`, `owner`, `creation`, `modified`, `modified_by`, `docstatus`, `idx`, `comment_type`, `comment_email`, `subject`, `comment_by`, `published`, `seen`, `reference_doctype`, `reference_name`, `reference_owner`, `content`, `ip_addres
+2026-12-18  5:52:48 74727 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 265509 page no 5 n bits 272 index reference_doctype_reference_name_index of table `_c277244fecc87706`.`tabComment` trx id 3633054 lock_mode X locks gap before rec insert intention waiting
+2026-12-18  5:52:48 74727 [Note] InnoDB: *** CONFLICTING WITH:
+RECORD LOCKS space id 265509 page no 5 n bits 272 index reference_doctype_reference_name_index of table `_c277244fecc87706`.`tabComment` trx id 3633054 lock_mode X locks gap before rec
+RECORD LOCKS space id 265509 page no 5 n bits 272 index reference_doctype_reference_name_index of table `_c277244fecc87706`.`tabComment` trx id 3633055 lock_mode X locks gap before rec
+RECORD LOCKS space id 265509 page no 5 n bits 272 index reference_doctype_reference_name_index of table `_c277244fecc87706`.`tabComment` trx id 3633053 lock_mode X locks gap before rec
+TRANSACTION 3633055, ACTIVE 1 sec starting index read
+UPDATE `tabPayment Entry` SET `party`='G55-7304630915062-P' WHERE `party_type`='Supplier' AND `party`='G55-7304630915062'
+2026-12-18  5:52:48 74727 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 265857 page no 8 n bits 96 index PRIMARY of table `_c277244fecc87706`.`tabPayment Entry` trx id 3633055 lock_mode X waiting
+2026-12-18  5:52:48 74727 [Note] InnoDB: *** CONFLICTING WITH:
+RECORD LOCKS space id 265857 page no 8 n bits 96 index PRIMARY of table `_c277244fecc87706`.`tabPayment Entry` trx id 3633054 lock_mode X
+2026-12-18  5:52:48 74727 [Note] InnoDB: *** WE ROLL BACK TRANSACTION (2)
+TRANSACTION 3633053, ACTIVE 1 sec starting index read
+UPDATE `tabPayment Entry` SET `party`='G55-7304630915060-P' WHERE `party_type`='Supplier' AND `party`='G55-7304630915060'
+2026-12-18  5:52:48 74726 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 265857 page no 8 n bits 96 index PRIMARY of table `_c277244fecc87706`.`tabPayment Entry` trx id 3633053 lock_mode X waiting
+2026-12-18  5:52:48 74726 [Note] InnoDB: *** CONFLICTING WITH:
+RECORD LOCKS space id 265857 page no 8 n bits 96 index PRIMARY of table `_c277244fecc87706`.`tabPayment Entry` trx id 3633054 lock_mode X
+TRANSACTION 3633054, ACTIVE 1 sec inserting
+INSERT INTO `tabComment` (`name`, `owner`, `creation`, `modified`, `modified_by`, `docstatus`, `idx`, `comment_type`, `comment_email`, `subject`, `comment_by`, `published`, `seen`, `reference_doctype`, `reference_name`, `reference_owner`, `content`, `ip_addres
+2026-12-18  5:52:48 74726 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 265509 page no 5 n bits 272 index reference_doctype_reference_name_index of table `_c277244fecc87706`.`tabComment` trx id 3633054 lock_mode X locks gap before rec insert intention waiting
+2026-12-18  5:52:48 74726 [Note] InnoDB: *** CONFLICTING WITH:
+RECORD LOCKS space id 265509 page no 5 n bits 272 index reference_doctype_reference_name_index of table `_c277244fecc87706`.`tabComment` trx id 3633054 lock_mode X locks gap before rec
+RECORD LOCKS space id 265509 page no 5 n bits 272 index reference_doctype_reference_name_index of table `_c277244fecc87706`.`tabComment` trx id 3633053 lock_mode X locks gap before rec
+2026-12-18  5:52:48 74726 [Note] InnoDB: *** WE ROLL BACK TRANSACTION (1)
+TRANSACTION 3633062, ACTIVE 1 sec inserting
+INSERT INTO `tabComment` (`name`, `owner`, `creation`, `modified`, `modified_by`, `docstatus`, `idx`, `comment_type`, `comment_email`, `subject`, `comment_by`, `published`, `seen`, `reference_doctype`, `reference_name`, `reference_owner`, `content`, `ip_addres
+2026-12-18  5:52:49 74732 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 265509 page no 5 n bits 272 index reference_doctype_reference_name_index of table `_c277244fecc87706`.`tabComment` trx id 3633062 lock_mode X locks gap before rec insert intention waiting
+2026-12-18  5:52:49 74732 [Note] InnoDB: *** CONFLICTING WITH:
+RECORD LOCKS space id 265509 page no 5 n bits 272 index reference_doctype_reference_name_index of table `_c277244fecc87706`.`tabComment` trx id 3633062 lock_mode X locks gap before rec
+RECORD LOCKS space id 265509 page no 5 n bits 272 index reference_doctype_reference_name_index of table `_c277244fecc87706`.`tabComment` trx id 3633068 lock_mode X locks gap before rec
+TRANSACTION 3633068, ACTIVE 1 sec starting index read
+UPDATE `tabPayment Entry` SET `party`='G55-7304630915064-P' WHERE `party_type`='Supplier' AND `party`='G55-7304630915064'
+2026-12-18  5:52:49 74732 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 265857 page no 8 n bits 96 index PRIMARY of table `_c277244fecc87706`.`tabPayment Entry` trx id 3633068 lock_mode X waiting
+2026-12-18  5:52:49 74732 [Note] InnoDB: *** CONFLICTING WITH:
+RECORD LOCKS space id 265857 page no 8 n bits 96 index PRIMARY of table `_c277244fecc87706`.`tabPayment Entry` trx id 3633062 lock_mode X
+2026-12-18  5:52:49 74732 [Note] InnoDB: *** WE ROLL BACK TRANSACTION (2)
+TRANSACTION 3634381, ACTIVE 0 sec fetching rows
+2026-12-18  5:54:10 77743 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+2026-12-18  5:54:10 77743 [Note] InnoDB: *** CONFLICTING WITH:
+TRANSACTION 3634382, ACTIVE 0 sec starting index read
+2026-12-18  5:54:10 77743 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+2026-12-18  5:54:10 77743 [Note] InnoDB: *** CONFLICTING WITH:
+2026-12-18  5:54:10 77743 [Note] InnoDB: *** WE ROLL BACK TRANSACTION (2)
+TRANSACTION 3634389, ACTIVE 0 sec starting index read
+2026-12-18  5:54:10 77749 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+2026-12-18  5:54:10 77749 [Note] InnoDB: *** CONFLICTING WITH:
+TRANSACTION 3634388, ACTIVE 0 sec fetching rows
+2026-12-18  5:54:10 77749 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+2026-12-18  5:54:10 77749 [Note] InnoDB: *** CONFLICTING WITH:
+2026-12-18  5:54:10 77749 [Note] InnoDB: *** WE ROLL BACK TRANSACTION (1)
+TRANSACTION 3634429, ACTIVE 0 sec starting index read
+2026-12-18  5:54:10 77783 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+2026-12-18  5:54:10 77783 [Note] InnoDB: *** CONFLICTING WITH:
+TRANSACTION 3634428, ACTIVE 0 sec fetching rows
+2026-12-18  5:54:10 77783 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+2026-12-18  5:54:10 77783 [Note] InnoDB: *** CONFLICTING WITH:
+2026-12-18  5:54:10 77783 [Note] InnoDB: *** WE ROLL BACK TRANSACTION (1)
+TRANSACTION 3634436, ACTIVE 0 sec starting index read
+2026-12-18  5:54:10 77789 [Note] InnoDB: *** WAITING FOR THIS LOCK TO BE GRANTED:
+2026-12-18  5:54:10 77789 [Note] InnoDB: *** CONFLICTING WITH:

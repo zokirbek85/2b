@@ -1,0 +1,27 @@
+# Backup and restore with the triggers, throw-away sites g55-run5.localhost and g55-run6.localhost after their full runs, 2026-12-18 10:28:25
+entries of g55-run5.localhost (last, number, SHA-256 over all columns): APL-2026-004800 4525 1ada739d70a6625cbcc8a3bf8d21d8ab24622dddf8dab8a78398b693da55ed12
+owners of triggers in the backup:       2 50017 DEFINER=`_c71d79bb81388e14`@`%`
+owners left in the copy: 0
+## 1. the backup as it is, into the same site (bench restore)
+b"--------------\n/*!50003 CREATE*/ /*!50017 DEFINER=`_c71d79bb81388e14`@`%`*/ /*!50003 trigger `twob_log_no_update` before UPDATE on `tabTwoB Approval Log` for each row SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Entries of the 2B audit trail are never change
+Command failed
+exit 1
+## 2. the copy of the runbook, into the same site
+*** Scheduler is enabled ***
+Site g55-run5.localhost has been restored
+exit 0
+entries: APL-2026-004800 4525 1ada739d70a6625cbcc8a3bf8d21d8ab24622dddf8dab8a78398b693da55ed12
+gaps: 
+Queued rebuilding of search index for g55-run5.localhost
+after migrate, entries: APL-2026-004800 4525 1ada739d70a6625cbcc8a3bf8d21d8ab24622dddf8dab8a78398b693da55ed12
+gaps: 
+{"ok": true, "entries": 4526, "problems": []}
+## 3. the copy of the runbook, into another site with its own database account
+*** Scheduler is enabled ***
+Site g55-run6.localhost has been restored
+exit 0
+entries: APL-2026-004800 4525 1ada739d70a6625cbcc8a3bf8d21d8ab24622dddf8dab8a78398b693da55ed12
+Queued rebuilding of search index for g55-run6.localhost
+after migrate, entries: APL-2026-004800 4525 1ada739d70a6625cbcc8a3bf8d21d8ab24622dddf8dab8a78398b693da55ed12
+gaps: 
+{"ok": true, "entries": 4526, "problems": []}
