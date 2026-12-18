@@ -4,6 +4,8 @@ Date: 2026-12-18. Order of the Product Owner: "Security Baseline Audit (G40–G5
 
 Evidence: [`evidence/sprint-1.3/security-baseline/`](../../evidence/sprint-1.3/security-baseline/).
 
+> **Follow-up (2026-12-18).** G40–G42, G48, G54 and G55 were accepted as ACCEPTED / CLOSED — DEV ONLY (D39). Finding N1 was implemented ([n1-account-lifecycle.md](n1-account-lifecycle.md), D38) and accepted by the PO as ACCEPTED / CLOSED — DEV ONLY (D40; commits `2214761` (code), `e5aa9f9` (tests), `76d2c4e` (evidence), `ad5908a` (docs)). N2 stays open. The audit text below is unchanged.
+
 ## 1. Executive summary
 
 **DEV security baseline: checked.** All the protections of G40–G55 work on a new clean site, together and one after another:

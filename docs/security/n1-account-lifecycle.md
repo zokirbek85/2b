@@ -2,7 +2,7 @@
 
 Date: 2026-12-18. Order of the Product Owner "N1: account lifecycle security hardening" (D38). Found by the [security baseline audit](security-baseline-audit-g40-g55.md). Scope: local development only. No A4 right was opened. ERPNext and Frappe are unchanged. N2 (API keys), the separation of database accounts and D8 were not started.
 
-**Status: IMPLEMENTED / TESTED — AWAITING PO ACCEPTANCE.**
+**Status: ACCEPTED / CLOSED — DEV ONLY** (PO, 2026-12-18, D40). The acceptance covers the implementation and the test results below, on the evidence of commits `2214761` (code), `e5aa9f9` (tests), `76d2c4e` (evidence), `ad5908a` (docs). The remaining limits of section 5 stay. Not a production-ready or pilot-ready status.
 
 ## 1. Cause
 

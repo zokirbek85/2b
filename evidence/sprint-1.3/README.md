@@ -13,6 +13,6 @@ One line per gap: where the weakness is proven on the old code, where each rule 
 | G54 | `g54-before-fix-FAILED.log`, `g54b-before-fix-FAILED.log` | `g54-mutation-check.txt`, `g54b-mutation-check.txt` | `g54-full-run2…6.log` | `g54b-migrate-check.txt`, `g54b-dev-check.txt`, `g54b-dropped-connection.txt` |
 | G55 | `g55-before-fix-FAILED.log`, `g55-rename-rewrites-audit-log.txt` | `g55-mutation-check.txt` | `g55-full-run1…9.log` (8 and 9 green) | `g55-migrate-check.txt`, `g55-restore-check.txt`, `g55-dev-check.txt`, `g55-parallel-renaming-deadlock.txt` |
 | Baseline audit G40–G55 | — | — | `security-baseline/full-regression.log` | `security-baseline/clean-site-install-migrate.txt`, `probes-part1/2.txt` |
-| N1 | `n1-before-fix-FAILED.log` | — (not run for N1) | `n1-full-run1.log`, `n1-full-run2.log` | `n1-clean-site-run1/2.txt`, `n1-dev-check.txt` |
+| N1 | `n1-before-fix-FAILED.log` | — (not run for N1) | `n1-full-run1.log`, `n1-full-run2.log` | `n1-clean-site-run1/2.txt`, `n1-dev-check.txt`; **accepted by the PO on 2026-12-18 (D40)**, commits `2214761` (code), `e5aa9f9` (tests), `76d2c4e` (evidence), `ad5908a` (docs) |
 
 Removal of throw-away test sites: `test-site-cleanup.txt`. Sites still present, each removed only on the word of the Product Owner: g46-run1..3, g50-test, g54-run4..6, g55-run1..9, audit-run1, n1-run1, n1-run2.
