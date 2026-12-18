@@ -1,0 +1,48 @@
+# Attack probes part 1, site audit-run1.localhost, after the full regression, 2026-12-18. Script: probes.py. SAFE = refused or nothing given.
+[ 1] INFO  draft payment of company 2 created by its accountant: ACC-PAY-2026-00068, reference AUDIT-1caca7a7, amount 777123
+[ 1] SAFE  REST /api/resource get | refused: HTTP 403 PermissionError You are not allowed to access this Payment Entry record because it is linked to Company '2B Second Co' in field Company
+[ 1] SAFE  frappe.client.get | refused: HTTP 403 PermissionError You are not allowed to access this Payment Entry record because it is linked to Company '2B Second Co' in field Company
+[ 1] SAFE  frappe.client.get_value | nothing given: {}
+[ 1] SAFE  get_list by name | nothing given: []
+[ 1] SAFE  get_list by reference | nothing given: []
+[ 1] SAFE  get_count with company filter | nothing given: 0
+[ 1] SAFE  reportview group by company | nothing given: [{'count': 56, 'name': '2B Test Co'}]
+[ 1] SAFE  search_link | nothing given: []
+[ 1] SAFE  search_widget by reference | nothing given: []
+[ 1] SAFE  global search | nothing given: []
+[ 1] SAFE  form load getdoc | refused: HTTP 403 PermissionError You are not allowed to access this Payment Entry record because it is linked to Company '2B Second Co' in field Company
+[ 1] SAFE  timeline / docinfo | refused: HTTP 403 PermissionError You are not allowed to access this Payment Entry record because it is linked to Company '2B Second Co' in field Company
+[ 1] SAFE  comments of the document | refused: HTTP 403 PermissionError Insufficient Permission for <strong>Comment</strong>
+[ 1] SAFE  attachments of the document | nothing given: []
+[ 7] SAFE  change history (Version) | refused: HTTP 403 PermissionError Insufficient Permission for <strong>Version</strong>
+[ 7] SAFE  approval log | nothing given: []
+[ 4] SAFE  approval requests | nothing given: []
+[ 1] SAFE  print /printview (HTTP 403)
+[ 1] SAFE  print /api/method/frappe.utils.print_format.download_pdf (HTTP 403)
+[ 1] SAFE  print /api/method/frappe.www.printview.get_html_and_style (HTTP 403)
+[ 1] SAFE  export_query csv with name filter | nothing given: {"exception":"frappe.exceptions.PermissionError: You are not allowed to export P
+[ 1] SAFE  report General Ledger for company 2 | refused: HTTP 403 PermissionError You don't have access to Report: General Ledger
+[ 6] SAFE  prepared report (background job) General Ledger of company 1 by the accountant of company 2 | refused: HTTP 417 ValidationError Failed to get method for command frappe.desk.query_report.background_enqueue_run with module 'frappe.desk.query_report' 
+[ 6] SAFE  queue an arbitrary function as a job | refused: HTTP 403 PermissionError <p>You are not permitted to access this resource. Login to access</p><div>Function <strong>frappe.utils.background_jobs.
+[ 6] SAFE  run a doc method as a job (run_doc_method) | refused: HTTP 403 ApprovalRequiredError Payment Entry ACC-PAY-2026-00068 cannot be posted: company <strong>2B Second Co</strong> has no active approval rule for
+[ 9] INFO  roles of the 2B System Administrator: ['2B System Administrator']
+[ 9] SAFE  System Console SQL: DROP TRIGGER twob_log_no_update | refused: HTTP 403 PermissionError frappe.exceptions.PermissionError
+[ 9] SAFE  System Console SQL: DELETE FROM `tabTwoB Approval Log` LIMIT 1 | refused: HTTP 403 PermissionError frappe.exceptions.PermissionError
+[ 9] SAFE  System Console Python: frappe.db.sql('DROP TRIGGER twob_log_no_delete') | refused: HTTP 403 PermissionError frappe.exceptions.PermissionError
+[ 9] SAFE  System Console Python: frappe.db.sql_ddl('DROP TRIGGER twob_log_no_delete') | refused: HTTP 403 PermissionError frappe.exceptions.PermissionError
+[ 9] SAFE  Server Script that drops a trigger | refused: HTTP 403 PermissionError User <strong>sysadmin@policy.test</strong> does not have doctype access via role permission for document <strong>Server 
+[ 9] SAFE  Query Report with DDL | refused: HTTP 403 PermissionError User <strong>sysadmin@policy.test</strong> does not have doctype access via role permission for document <strong>Report<
+[ 9] SAFE  Administrator over the web, site with twob_admin_web_access=allow (test site) | nothing given: {'name': None, 'owner': None, 'creation': None, 'modified': None, 'modified_by':
+[ 9] INFO  protection gaps after the attempts: []
+[11] SAFE  warehouse staff of company 1: receipt into a warehouse of company 2 | refused: HTTP 403 PermissionError You are not allowed to access this Stock Entry Detail record because it is linked to Warehouse 'Stores - TB2' in row 1, 
+[11] SAFE  warehouse staff: receipt into a warehouse that does not exist | refused: HTTP 403 PermissionError You are not allowed to access this Stock Entry Detail record because it is linked to Warehouse 'Nowhere - TBT' in row 1,
+[11] SAFE  warehouse staff: receipt into an own warehouse in other spelling | refused: HTTP 403 PermissionError You are not allowed to access this Stock Entry Detail record because it is linked to Warehouse 'stores - tbt' in row 1, 
+[11] SAFE  warehouse staff adds a warehouse to the own limits | refused: HTTP 403 PermissionError User <strong>ws@policy.test</strong> does not have doctype access via role permission for document <strong>User Permissi
+[12] INFO  the owner could not make own API keys | frappe.exceptions.PermissionError
+[12] INFO  before disabling: session and key work (list gives 1 row)
+[12] INFO  the 2B System Administrator disabled the account in the desk
+[12] SAFE  old browser session after disabling | refused: HTTP 403 PermissionError Insufficient Permission for <strong>Payment Entry</strong>
+[12] SAFE  old session: who am I | refused: HTTP 403 PermissionError <p>You are not permitted to access this resource. Login to access</p><div>Function <strong>frappe.auth.get_logged_user</
+[12] SAFE  new sign-in after disabling | refused: HTTP 401 AuthenticationError {"message":"User disabled or missing","exc_type":"AuthenticationError"}
+
+SUMMARY {'SAFE': 39, 'LEAK': 0, 'OPEN': 0, 'INFO': 6}

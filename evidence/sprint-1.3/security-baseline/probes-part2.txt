@@ -1,0 +1,55 @@
+# Attack probes part 2, site audit-run1.localhost. Script: probes2.py. The first try stopped: the application refused to make an API key even from the server console (G45), see first lines; the second try wrote a key straight into the database to stand for a key that existed before.
+[ 6] SAFE  accountant of company 2 queues report Accounts Payable for company 1 | refused: 403 PermissionError You don't have access to Report: Accounts Payable
+[ 6] SAFE  accountant of company 2 queues report Accounts Receivable for company 1 | refused: 403 PermissionError You don't have access to Report: Accounts Receivable
+[ 6] SAFE  accountant of company 2 queues report Trial Balance for company 1 | refused: 403 PermissionError You don't have access to Report: Trial Balance
+[ 6] SAFE  accountant of company 2 queues report General Ledger for company 1 | refused: 403 PermissionError You don't have access to Report: General Ledger
+[ 6] SAFE  accountant of company 2 queues report Stock Balance for company 1 | refused: 403 PermissionError You don't have access to Report: Stock Balance
+[ 6] SAFE  accountant of company 2 queues report Stock Ledger for company 1 | refused: 403 PermissionError You don't have access to Report: Stock Ledger
+[12] INFO  keys for sales@policy.test made from the server console (only System Manager may make keys):  File "/home/frappe/frappe-bench/apps/frappe/frappe/utils/messages.py", line 59, in _raise_exception
+    raise exc
+frappe.exceptions.PermissionError: Only sales@policy.test can change the sign-in data of this account. If access is lost, request an account recovery; another administrator approves it.
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/566968045456/scratchpad/audit/probes2.py", line 52, in <module>
+    out(12, "INFO", f"key works before disabling: {tok.call('frappe.auth.get_logged_user')}")
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zokir/Documents/Projects/2B/tests/lib/frappe_client.py", line 70, in call
+    return self._check(self.s.post(f"{self.base}/api/method/{method}", json=data)).get("message")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zokir/Documents/Projects/2B/.venv/lib/python3.11/site-packages/requests/sessions.py", line 637, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zokir/Documents/Projects/2B/.venv/lib/python3.11/site-packages/requests/sessions.py", line 575, in request
+    prep = self.prepare_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zokir/Documents/Projects/2B/.venv/lib/python3.11/site-packages/requests/sessions.py", line 484, in prepare_request
+    p.prepare(
+  File "/Users/zokir/Documents/Projects/2B/.venv/lib/python3.11/site-packages/requests/models.py", line 368, in prepare
+    self.prepare_headers(headers)
+  File "/Users/zokir/Documents/Projects/2B/.venv/lib/python3.11/site-packages/requests/models.py", line 490, in prepare_headers
+    check_header_validity(header)
+  File "/Users/zokir/Documents/Projects/2B/.venv/lib/python3.11/site-packages/requests/utils.py", line 1042, in check_header_validity
+    _validate_header_part(header, value, 1)
+  File "/Users/zokir/Documents/Projects/2B/.venv/lib/python3.11/site-packages/requests/utils.py", line 1058, in _validate_header_part
+    raise InvalidHeader(
+requests.exceptions.InvalidHeader: Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'token None: File "/home/frappe/frappe-bench/apps/frappe/frappe/utils/messages.py", line 59, in _raise_exception\n    raise exc\nfrappe.exceptions.PermissionError: Only sales@policy.test can change the sign-in data of this account. If access is lost, request an account recovery; another administrator approves it.'
+[12] INFO  a key that existed before, written into the database from the server console (the application lets nobody make one): written
+[12] INFO  key works before disabling: sales@policy.test
+[12] INFO  one 2B System Administrator disabled the account
+[12] SAFE  API key after disabling | refused: 401 AuthenticationError {"exc_type":"AuthenticationError"}
+[12] SAFE  API key: list of quotations after disabling | refused: 401 AuthenticationError {"exc_type":"AuthenticationError"}
+[12] SAFE  old session after disabling | refused: 401 SessionExpired {"session_expired":1,"exc_type":"SessionExpired"}
+[ 3] SAFE  coadmin sets enabled=0 on hrm_tb2 | refused: 403 PermissionError User <strong>coadmin@policy.test</strong> does not have doctype access via role permission for document <strong>User</st
+[ 3] SAFE  coadmin sets enabled=0 on hrm2 | refused: 403 PermissionError User <strong>coadmin@policy.test</strong> does not have doctype access via role permission for document <strong>User</st
+[ 3] SAFE  accountant sets enabled=0 on chief | refused: 403 PermissionError User <strong>accountant@policy.test</strong> does not have doctype access via role permission for document <strong>User<
+[ 3] OPEN  sysadmin sets enabled=1 on accountant2 | now 1
+[ 3] INFO  accountant2 after re-enabling by one person: enabled 1, roles ['2B Accountant']
+[ 3] OPEN  sysadmin sets enabled=0 on sysadmin2 | now 0
+[ 3] INFO  with the second administrator disabled, a request for an access change can still be filed (it needs a second person to decide)
+[ 3] INFO   ['Administrator may sign in over the web: set twob_admin_web_access to deny (production)', 'account with roles outside the 2B policy: accountant@c3.test (1 roles)', 'account with roles outside the 2B policy: auditor@c3.test (1 roles)', 'account with roles outside the 2B policy: chief@c3.test (2 roles)', 'account with roles outside the 2B policy: chief2@c3.test (2 roles)', 'account with roles outsi
+[ 3] OPEN  sysadmin sets enabled=1 on sysadmin2 | now 1
+[10] INFO  payment ACC-PAY-2026-00069 of 900 million sent for approval under rule TB2 G51 payments | {'request': 'APR-2026-04734', 'rule': 'TB2 G51 payments', 'levels': 1, 'closed_period': None}
+[10] INFO  rule disabled by two persons; rule now enabled=0
+[10] SAFE  director approves the request after the rule was disabled | refused: 403 ApprovalRequiredError Payment Entry ACC-PAY-2026-00069 cannot be posted: company <strong>2B Second Co</strong> has no active approval rule for Payment Entry. An administrator prepare
+[10] SAFE  accountant submits the payment after the rule was disabled | refused: 403 ApprovalRequiredError Payment Entry ACC-PAY-2026-00069 cannot be posted: company <strong>2B Second Co</strong> has no active approval rule for Payment Entry. An administrator prepare
+[10] INFO  final docstatus of ACC-PAY-2026-00069: 0; GL rows: 0
+[ 9] INFO   audit chain and protection gaps at the end: 4456 0 []
