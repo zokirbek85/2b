@@ -44,7 +44,7 @@ def create(admin, s):
 				              add_permissions=[{"allow": "Company", "for_value": c} for c in companies])
 			own_password(mail)
 			if key == "off":
-				s["sysadmin"].update("User", mail, {"enabled": 0})
+				s["sysadmin"].call("twob_core.lifecycle.disable_account", user=mail, reason="test person: a disabled account")  # N1
 		if key != "off":
 			out[key] = Frappe(user=mail, pwd=PWD)
 	return out

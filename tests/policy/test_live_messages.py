@@ -155,7 +155,7 @@ def test_an_ended_account_receives_nothing(p, s, guest_of_two, way):
 	with Live(x=guest_of_two, b=p["b"]) as live:
 		live.look_at("x b", PI)
 		if way == "disabled by the administrator":
-			s["sysadmin"].update("User", guest_of_two.user, {"enabled": 0})
+			s["sysadmin"].call("twob_core.lifecycle.disable_account", user=guest_of_two.user, reason="test: ended account")  # N1
 		elif way == "signed out":
 			guest_of_two.call("logout")
 		else:

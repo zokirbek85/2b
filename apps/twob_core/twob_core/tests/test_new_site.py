@@ -210,10 +210,15 @@ class TestNewSite(IntegrationTestCase):
 		doc = frappe.get_doc("User", user)
 		doc.first_name = "still disabled"
 		doc.save(ignore_permissions=True)
-		frappe.db.set_value("User", STAFF, "enabled", 0)  # an account with 2B roles comes back as before
+		frappe.db.set_value("User", STAFF, "enabled", 0)  # an account with 2B roles is not stopped by G47 ...
 		doc = frappe.get_doc("User", STAFF)
 		doc.enabled = 1
-		doc.save(ignore_permissions=True)
+		with self.assertRaisesRegex(frappe.PermissionError, "second administrator"):  # ... but by N1 (D38): not by one person
+			doc.save(ignore_permissions=True)
+		from twob_core import lifecycle
+
+		lifecycle.apply_enable(STAFF)  # the path of an approved request: G47 does not stop it
+		self.assertEqual(frappe.db.get_value("User", STAFF, "enabled"), 1)
 
 	def test_the_daily_check_names_such_accounts_once(self):
 		user = standard_roles("g47.first@policy.test", "System Manager")
