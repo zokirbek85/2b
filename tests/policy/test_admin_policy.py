@@ -26,7 +26,11 @@ def test_administrator_cannot_submit_cancel_or_change_on_any_web_path(admin, s, 
 	denied(savedocs, admin, "Payment Entry", pe, "Cancel", exc=ADMIN)
 	denied(savedocs, admin, "Payment Entry", pe, "Update", exc=ADMIN)         # change after submission
 	assert docstatus(admin, "Payment Entry", pe) == 1
-	trail = admin.get_list("TwoB Approval Log", [["reference_name", "=", pe], ["action", "=", "Administrator Action Refused"]],
+	# entries from before this document: a number of a payment rolled back by an earlier test is given again,
+	# and refusals are kept beyond the rollback (seen in evidence/sprint-1.3/g55-full-run1.log)
+	created = admin.get("Payment Entry", pe)["creation"]
+	trail = admin.get_list("TwoB Approval Log", [["reference_name", "=", pe], ["action", "=", "Administrator Action Refused"],
+	                                             ["creation", ">=", created]],
 	                       ["comment", "user"], limit=0)
 	assert len(trail) == 5 and all(t["user"] == "Administrator" and "(web)" in t["comment"] for t in trail), trail
 
