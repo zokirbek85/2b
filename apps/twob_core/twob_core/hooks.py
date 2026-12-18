@@ -63,7 +63,8 @@ doc_events = {
 		"on_trash": "twob_core.guards.protect_account_delete",
 	},
 	"User": {
-		"before_validate": "twob_core.credentials.guard_credentials",
+		# N1: before_validate runs also when validation is skipped
+		"before_validate": ["twob_core.credentials.guard_credentials", "twob_core.lifecycle.guard_enabled"],
 		"validate": "twob_core.access.guard_user_roles",
 		"on_update": "twob_core.credentials.log_change",
 	},

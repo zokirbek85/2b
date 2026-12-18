@@ -341,6 +341,10 @@ def _decide(name, approve, comment):
 	if me in (doc.requested_by, doc.user):
 		frappe.throw(_("The requester or the affected user cannot decide this access change (dual authorization)."),
 		             frappe.PermissionError, title=_("Separation of duties"))
+	if doc.get("enable_account"):  # N1: enabling an account, see lifecycle.py
+		from twob_core import lifecycle
+
+		return lifecycle.decide_enable(doc, approve, comment)
 	add_permissions, remove_permissions = _lines(doc.add_permissions), _lines(doc.remove_permissions)
 	if approve:
 		# checked again: roles, companies and administrators may have changed since the request

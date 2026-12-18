@@ -5,7 +5,7 @@
  "custom": 0,
  "engine": "InnoDB",
  "creation": "2026-12-11 09:00:00.000000",
- "modified": "2026-12-15 09:00:00.000000",
+ "modified": "2026-12-18 15:00:00.000000",
  "owner": "Administrator",
  "modified_by": "Administrator",
  "fields": [
@@ -22,7 +22,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Pending\nApplied\nRejected",
+   "options": "Pending\nApplied\nRejected\nExpired",
    "read_only": 1,
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -83,6 +83,14 @@
    "in_standard_filter": 1
   },
   {
+   "fieldname": "enable_account",
+   "fieldtype": "Check",
+   "label": "Enable Account",
+   "read_only": 1,
+   "default": "0",
+   "description": "N1: the account is enabled again, without its roles. Valid for 72 hours."
+  },
+  {
    "fieldname": "add_roles",
    "fieldtype": "Small Text",
    "label": "Roles to add",
@@ -124,6 +132,7 @@
   "decided_on",
   "decision_comment",
   "sb2",
+  "enable_account",
   "add_roles",
   "remove_roles",
   "cb2",
