@@ -1,0 +1,26 @@
+# G55: each rule removed on its own, throw-away site g54-run6, 2026-12-17
+ 1 noticed by test_a_change_after_renaming_is_a_new_entry_under_the_new_name, test_a_document_with_history_is_still_not_deleted, test_merge_and_restore_keep_the_old_entries, test_parallel_renaming_and_audit_events, test_renaming_keeps_the_old_entries[admin-Supplier], test_renaming_keeps_the_old_entries[chief-Customer], test_renaming_keeps_the_old_entries[chief-Supplier], test_the_history_stays_readable_after_renaming, bench test_frappe_finds_no_link_in_an_entry, bench test_history_follows_the_document_and_not_the_name | name is a link again
+ 2 noticed by bench test_frappe_finds_no_link_in_an_entry | user is a link again
+ 3 noticed by test_nobody_edits_or_deletes_an_entry_over_the_api, bench test_every_way_to_write_is_refused, bench test_protection_is_watched_and_comes_back_with_migrate | no trigger against UPDATE
+ 4 noticed by bench test_every_way_to_write_is_refused, bench test_protection_is_watched_and_comes_back_with_migrate | no trigger against DELETE
+ 5 NOT NOTICED | migrate does not install the triggers
+ 6 noticed by bench test_protection_is_watched_and_comes_back_with_migrate | a trigger without effect counts as protection
+ 7 noticed by test_merge_and_restore_keep_the_old_entries, test_parallel_renaming_and_audit_events, test_renaming_keeps_the_old_entries[admin-Supplier], test_renaming_keeps_the_old_entries[chief-Customer], test_renaming_keeps_the_old_entries[chief-Supplier], test_the_history_stays_readable_after_renaming, bench test_history_follows_the_document_and_not_the_name | renaming is not recorded
+ 8 noticed by test_merge_and_restore_keep_the_old_entries | merge recorded as renaming
+ 9 noticed by test_a_document_with_history_is_still_not_deleted | documents with history can be deleted
+10 noticed by test_merge_and_restore_keep_the_old_entries | merge is refused
+11 NOT NOTICED | daily check does not record the damage
+12 noticed by bench test_a_damaged_chain_is_an_event_of_its_own_and_is_not_repaired | damage recorded again every day
+13 noticed by bench test_protection_is_watched_and_comes_back_with_migrate | missing trigger is no event
+14 NOT NOTICED | chain can be built again
+15 noticed by bench test_protection_is_watched_and_comes_back_with_migrate | readiness does not look at the triggers
+16 noticed by test_the_history_stays_readable_after_renaming, bench test_history_follows_the_document_and_not_the_name | history does not follow the renaming
+17 noticed by bench test_history_follows_the_document_and_not_the_name | a name used again shows the old history
+18 noticed by bench test_history_follows_the_document_and_not_the_name | old entries stay visible under the name
+15 of 18 noticed; not noticed: [5, 11, 14]
+
+# 5, 11 and 14: the tests were extended (triggers present before the first test, the daily job itself, rebuilding a changed chain) and the removals repeated:
+ 5 noticed by test_nobody_edits_or_deletes_an_entry_over_the_api, bench setUpClass | migrate does not install the triggers
+11 noticed by bench test_a_damaged_chain_is_an_event_of_its_own_and_is_not_repaired | daily check does not record the damage
+14 noticed by bench test_the_chain_is_never_built_again | chain can be built again
+3 of 3 noticed; not noticed: []
