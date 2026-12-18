@@ -5,7 +5,8 @@ updated or deleted (G55):
 - the names in an entry are plain text, not links: Frappe rewrites every link when a document is
   renamed or merged, and history must keep the name of its time;
 - two database triggers refuse every UPDATE and DELETE of the table, whoever asks (`protect`);
-- a renaming or merge is an entry of its own (`record_rename`), with the old name as comment.
+- a renaming or merge is an entry of its own (`record_rename`), with the old name as comment,
+  written right after the renaming is saved.
   company_scope.py follows it, so the history stays readable for those who may read the document.
 Whoever administers the database can still remove the triggers. That breaks the chain, which
 verify_chain() reports; a daily job runs it and records the damage as a new entry.
@@ -157,13 +158,30 @@ def protect():
 
 
 def record_rename(doc, method=None, old=None, new=None, merge=False):
-	"""doc_events '*' after_rename, in the transaction of the renaming."""
+	"""doc_events '*' after_rename. The entry is written right after the renaming is saved, in a short
+	transaction of its own: a renaming locks rows in many tables, and taking the end of the chain inside
+	it made renamings and approvals wait for each other (deadlock). If it cannot be written, the old
+	entries stay hidden from the readers of the document (never shown to others) and an error is logged."""
 	if merge:
 		frappe.flags.twob_merged = (doc.doctype, old)  # Frappe deletes the old document next
-	if frappe.db.exists(LOG, {"reference_doctype": doc.doctype, "reference_name": cstr(old)}):
+	if not frappe.db.exists(LOG, {"reference_doctype": doc.doctype, "reference_name": cstr(old)}):
+		return
+	action, ref, user = "Merged" if merge else "Renamed", (doc.doctype, new), frappe.session.user
+
+	def write():
 		from twob_core.approvals.engine import log_event
 
-		log_event("Merged" if merge else "Renamed", (doc.doctype, new), comment=cstr(old))
+		for attempt in range(3):
+			try:
+				log_event(action, ref, user=user, comment=cstr(old))
+				frappe.db.commit()
+				return
+			except frappe.QueryDeadlockError:
+				frappe.db.rollback()
+		frappe.log_error(title="2B audit trail: a renaming was not recorded", message=f"{ref[0]}: {old} -> {new}")
+		frappe.db.commit()
+
+	frappe.db.after_commit.add(write)
 
 
 def keep_documents_with_history(doc, method=None):
