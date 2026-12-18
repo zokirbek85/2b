@@ -143,17 +143,21 @@ def test_a_document_with_history_is_still_not_deleted(admin, s, unchanged):
 
 
 def test_parallel_renaming_and_audit_events(admin, s, unchanged):
+	"""Renamings while approvals write entries at the same time. The renamings follow each other: two renamings
+	of the same document type at once can block each other inside Frappe, without the trail
+	(evidence/sprint-1.3/g55-parallel-renaming-deadlock.txt)."""
 	names = [party(admin, "Supplier") for _ in range(6)]
 	before = entries("Supplier", *names)
 
-	def rename(n):
-		s["chief"].call(RENAME, doctype="Supplier", old_name=n, new_name=f"{n}-P")
+	def renamings():
+		for n in names:
+			s["chief"].call(RENAME, doctype="Supplier", old_name=n, new_name=f"{n}-P")
 
 	def invoice(_i):
 		request(s["accountant"], "Purchase Invoice", purchase_invoice(s["accountant"], 50_000_000, company=COMPANY))
 
 	with concurrent.futures.ThreadPoolExecutor(6) as pool:
-		done = [pool.submit(f, x) for pair in zip([(rename, n) for n in names], [(invoice, i) for i in range(6)]) for f, x in pair]
+		done = [pool.submit(renamings)] + [pool.submit(invoice, i) for i in range(10)]
 		failed = [str(d.exception()) for d in done if d.exception()]
 	assert not failed, failed
 	assert entries("Supplier", *names) == before
