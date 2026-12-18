@@ -60,9 +60,9 @@ If one of them reports a problem, no live messages are sent, or they are sent by
 
 **Audit trail (G55).** `migrate` puts two database triggers in place that refuse every change of the trail. `readiness.report` lists a missing one. After a restore also run `bench --site <site> execute twob_core.audit.verify_chain`.
 
-- *Restore into a site with another database account* (a new site, another server): the backup names the old account as owner of the triggers, and MariaDB refuses it (error 1227). Remove the owner from a copy of the backup and restore the copy:
+- *Restore, always from a copy without the owner of the triggers.* A backup names the database account of the site as owner of the two triggers. `bench restore` creates that account again for the host it runs on, so MariaDB refuses the triggers (error 1227) and the restore stops in the middle, also for the same site. Restore this copy instead, then run `migrate`:
 
   ```bash
-  gunzip -c backup.sql.gz | sed -E '/TRIGGER/ s/DEFINER=`[^`]*`@`[^`]*`//' | gzip > restore.sql.gz
+  gunzip -c backup.sql.gz | sed -E 's#/\*!50017 DEFINER=`[^`]*`@`[^`]*`\*/##' | gzip > restore.sql.gz
   ```
 - *Binary logging on:* set `log_bin_trust_function_creators=1` on the database server before `migrate`, otherwise the triggers cannot be created (error 1419).
