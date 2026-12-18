@@ -24,3 +24,39 @@
 11 noticed by bench test_a_damaged_chain_is_an_event_of_its_own_and_is_not_repaired | daily check does not record the damage
 14 noticed by bench test_the_chain_is_never_built_again | chain can be built again
 3 of 3 noticed; not noticed: []
+
+# G55: removals 7 and 8 again on the code after 261d193 (renaming recorded after commit), site g55-run9, 2026-12-18 11:45:22
+## 7, first try: the edit also removed line 82 (log_when_settled), so it does not count
+2
+    	assert not failed, failed
+FAILED tests/policy/test_audit_immutability.py::test_renaming_keeps_the_old_entries[chief-Supplier]
+FAILED tests/policy/test_audit_immutability.py::test_renaming_keeps_the_old_entries[chief-Customer]
+FAILED tests/policy/test_audit_immutability.py::test_renaming_keeps_the_old_entries[admin-Supplier]
+FAILED tests/policy/test_audit_immutability.py::test_merge_and_restore_keep_the_old_entries
+FAILED tests/policy/test_audit_immutability.py::test_the_history_stays_readable_after_renaming
+FAILED tests/policy/test_audit_immutability.py::test_parallel_renaming_and_audit_events
+6 failed, 3 passed in 43.19s
+Ran 7 tests in 3.209s
+FAILED (failures=1, errors=1)
+
+## 7 renaming is not recorded (line 184 of record_rename removed; the first try also removed line 82, log_when_settled, and is not counted)
+1
+    	assert not failed, failed
+FAILED tests/policy/test_audit_immutability.py::test_renaming_keeps_the_old_entries[chief-Supplier]
+FAILED tests/policy/test_audit_immutability.py::test_renaming_keeps_the_old_entries[chief-Customer]
+FAILED tests/policy/test_audit_immutability.py::test_renaming_keeps_the_old_entries[admin-Supplier]
+FAILED tests/policy/test_audit_immutability.py::test_merge_and_restore_keep_the_old_entries
+FAILED tests/policy/test_audit_immutability.py::test_the_history_stays_readable_after_renaming
+FAILED tests/policy/test_audit_immutability.py::test_parallel_renaming_and_audit_events
+6 failed, 3 passed in 45.67s
+Ran 7 tests in 4.343s
+FAILED (failures=1, errors=1)
+
+## 8 merge recorded as renaming
+1
+FAILED tests/policy/test_audit_immutability.py::test_merge_and_restore_keep_the_old_entries
+1 failed, 8 passed in 45.05s
+Ran 7 tests in 4.930s
+OK
+## code restored (cmp equal)
+# 7 and 8 are noticed also on the present code. The other 16 removals were not repeated after 261d193, which changed only record_rename.

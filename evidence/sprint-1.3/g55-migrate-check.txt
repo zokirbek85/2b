@@ -1,0 +1,28 @@
+# Site g46-run1.localhost, built before G54 and G55, 2026-12-18 11:36:38
+entries before (last, number, SHA-256 over all columns): APL-2026-006704 6020 b2e906cea8471c7ac1908b6022f11922290d37d457e1b4d8af537f5afea79600
+protection gaps before: 
+migrate 1: exit 0
+the same entries: APL-2026-006704 6020 b2e906cea8471c7ac1908b6022f11922290d37d457e1b4d8af537f5afea79600
+protection gaps: 
+migrate 2: exit 0
+the same entries: APL-2026-006704 6020 b2e906cea8471c7ac1908b6022f11922290d37d457e1b4d8af537f5afea79600
+protection gaps: 
+## audit, history, isolation, live and account tests after migrate
+........................................................................ [ 37%]
+............................................................F........... [ 74%]
+..................................................                       [100%]
+=================================== FAILURES ===================================
+__________________ test_background_jobs_follow_the_same_rule ___________________
+tests/policy/test_live_messages.py:296: in test_background_jobs_follow_the_same_rule
+    assert live.of(k, "list_update", name) and live.of(k, "doc_update", name), (k, live.received[k])
+E   AssertionError: ('b', [['doc_viewers', {'docname': 'ACC-PINV-2026-02426', 'doctype': 'Purchase Invoice', 'users': ['g46.b@policy.test', 'g46.ab@policy.test']}]])
+E   assert ([])
+E    +  where [] = of('b', 'list_update', 'ACC-PINV-2026-02426')
+E    +    where of = <live.Live object at 0x1099cd350>.of
+=========================== short test summary info ============================
+FAILED tests/policy/test_live_messages.py::test_background_jobs_follow_the_same_rule
+1 failed, 193 passed in 256.21s (0:04:16)
+the same entries after the tests: APL-2026-006704 6020 b2e906cea8471c7ac1908b6022f11922290d37d457e1b4d8af537f5afea79600
+{"ok": true, "entries": 6433, "problems": []}
+
+# Note 2026-12-18: test_background_jobs_follow_the_same_rule then passed 5 of 5 times on the same site; the websocket service logged no refused message (no 'NOT SENT'). Probably the queue worker was late after the two migrates, which queue the rebuilding of the search index. Not proven.
