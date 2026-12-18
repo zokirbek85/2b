@@ -127,6 +127,21 @@ class TestAuditImmutability(IntegrationTestCase):
 			self.assertEqual(frappe.db.sql(f"select name, prev_hash, entry_hash from `tab{LOG}` order by name"), before)
 			self.assertIn(name, [p["entry"] for p in audit._verify()[1]])
 
+	def test_a_renaming_is_recorded_after_it_is_saved_and_never_lost_silently(self):
+		dt, name = "Payment Entry", _payment().name
+		self.entry(dt, name)
+		count = lambda: frappe.db.count(LOG, {"action": "Renamed", "reference_name": "G55-AFTER"})  # noqa: E731
+		rename_doc(dt, name, "G55-AFTER", force=True, ignore_permissions=True, show_alert=False)
+		self.assertEqual(count(), 0)  # nothing of the trail is locked during the renaming
+		with patch.object(frappe.db, "commit"):
+			frappe.db.after_commit.run()
+		self.assertEqual(count(), 1)
+		rename_doc(dt, "G55-AFTER", "G55-LOST", force=True, ignore_permissions=True, show_alert=False)
+		errors = frappe.db.count("Error Log", {"method": "2B audit trail: a renaming was not recorded"})
+		with patch("twob_core.approvals.engine.log_event", side_effect=frappe.QueryDeadlockError), patch.object(frappe.db, "commit"):
+			frappe.db.after_commit.run()
+		self.assertEqual(frappe.db.count("Error Log", {"method": "2B audit trail: a renaming was not recorded"}), errors + 1)
+
 	def visible(self, user, names):
 		frappe.set_user(user)
 		try:
@@ -144,6 +159,8 @@ class TestAuditImmutability(IntegrationTestCase):
 		old = self.entry(dt, first)
 		for a, b in ((first, "G55-SECOND"), ("G55-SECOND", "G55-THIRD")):
 			rename_doc(dt, a, b, force=True, ignore_permissions=True, show_alert=False)
+			with patch.object(frappe.db, "commit"):  # the entry is written after the renaming is saved; here without saving
+				frappe.db.after_commit.run()
 		middle = frappe.get_all(LOG, {"action": "Renamed", "reference_name": "G55-SECOND"}, pluck="name")[0]
 		self.assertEqual(frappe.db.get_value(LOG, middle, "comment"), first)
 		self.assertEqual(self.visible(one, [old, middle]), {old, middle})
