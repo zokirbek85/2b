@@ -2,7 +2,7 @@
 
 Date: 2026-12-16, fail-closed part 2026-12-17. Orders of the Product Owner (D36). Scope: local development only. No accounting right (A4) was opened.
 
-**Status: IMPLEMENTED / TESTED — AWAITING PO ACCEPTANCE.** Sections 1 to 6 describe the first part. Section 8 describes the fail-closed part, which replaced the limit "the rule lives in the websocket service".
+**Status: ACCEPTED / CLOSED — DEV ONLY** (PO, 2026-12-18, D39), on the evidence of the [security baseline audit](security-baseline-audit-g40-g55.md). The remaining limits below stay. Not a production-ready or pilot-ready status. Sections 1 to 6 describe the first part. Section 8 describes the fail-closed part, which replaced the limit "the rule lives in the websocket service".
 
 ## 1. Cause
 

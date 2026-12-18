@@ -1,5 +1,7 @@
 # G40–G42: fixes before A4 (stage 1)
 
+> **Status: ACCEPTED / CLOSED — DEV ONLY** (PO, 2026-12-18, D39), on the evidence of the [security baseline audit](security-baseline-audit-g40-g55.md). G48 (order of the audit chain, [g45-fix.md](g45-fix.md)) was accepted with the same decision.
+
 Date: 2026-12-14. Scope: local development only. No A4 right was granted or prepared. Product Owner decision Q8 (D28): these three weaknesses are closed and tested before A4.
 
 Code: [company_scope.py](../../apps/twob_core/twob_core/company_scope.py) (new), [access.py](../../apps/twob_core/twob_core/access.py), [hooks.py](../../apps/twob_core/twob_core/hooks.py). No database structure change, no migration of data, no change to `policy.json`, no ERPNext or Frappe core change.

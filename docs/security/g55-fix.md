@@ -2,7 +2,7 @@
 
 Date: 2026-12-17. Order of the Product Owner (D37). Scope: local development only. No accounting right (A4) was opened. ERPNext and Frappe are unchanged.
 
-**Status: IMPLEMENTED / TESTED — AWAITING PO ACCEPTANCE.**
+**Status: ACCEPTED / CLOSED — DEV ONLY** (PO, 2026-12-18, D39), on the evidence of the [security baseline audit](security-baseline-audit-g40-g55.md). The remaining limits below stay. Not a production-ready or pilot-ready status.
 
 ## 1. Cause
 
