@@ -1,0 +1,47 @@
+{
+ "creation": "2026-12-18 16:10:08.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "idx": 0,
+ "modified": "2026-12-18 16:10:08.000000",
+ "modified_by": "Administrator",
+ "name": "TwoB Bank and Cash",
+ "owner": "Administrator",
+ "app": "twob_ui",
+ "charts": [],
+ "content": "[{\"id\": \"bankhdr0001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Bank and Cash</b></span>\", \"col\": 12}}, {\"id\": \"banksc00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment Entry\", \"col\": 3}}, {\"id\": \"bankrp00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Ledger\", \"col\": 3}}]",
+ "custom_blocks": [],
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "wallet",
+ "is_hidden": 0,
+ "label": "TwoB Bank and Cash",
+ "links": [],
+ "module": "TwoB Bank",
+ "number_cards": [],
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 3.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Payment Entry",
+   "link_to": "Payment Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "label": "TwoB Ledger",
+   "link_to": "TwoB Ledger",
+   "type": "Report",
+   "doc_view": ""
+  }
+ ],
+ "standard": 1,
+ "title": "Bank and Cash",
+ "type": "Workspace"
+}

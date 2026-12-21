@@ -30,7 +30,9 @@
 		if (latest) {
 			const lvl = latest.status === "Pending" ? ` (${__("level")} ${latest.current_level}/${latest.total_levels})` : "";
 			const what = latest.purpose === "Submit" ? "" : ` · ${__(latest.purpose)}`;
-			frm.dashboard.add_indicator(`${__("Approval")}${what}: ${__(latest.status)}${lvl}`, COLORS[latest.status] || "blue");
+			// In the message area above the form: on forms with tabs (invoices) the dashboard indicators
+			// sit inside the Connections tab, where nobody sees them.
+			frm.dashboard.add_comment(`${__("Approval")}${what}: ${__(latest.status)}${lvl}`, COLORS[latest.status] || "blue", true);
 		}
 		if (frm.doc.twob_supersedes) {
 			frm.dashboard.add_comment(__("Corrected copy of rejected {0}", [frm.doc.twob_supersedes]), "blue", true);

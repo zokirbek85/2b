@@ -1,0 +1,61 @@
+{
+ "creation": "2026-12-18 16:10:08.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "idx": 0,
+ "modified": "2026-12-18 16:10:08.000000",
+ "modified_by": "Administrator",
+ "name": "TwoB Approvals",
+ "owner": "Administrator",
+ "app": "twob_ui",
+ "charts": [],
+ "content": "[{\"id\": \"approvalshdr0001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Approvals</b></span>\", \"col\": 12}}, {\"id\": \"approvalssc00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Approval Request\", \"col\": 3}}, {\"id\": \"approvalssc00001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Approval Log\", \"col\": 3}}, {\"id\": \"approvalssc00002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Approval Rule\", \"col\": 3}}, {\"id\": \"approvalsrp00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Pending Approvals\", \"col\": 3}}]",
+ "custom_blocks": [],
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "circle-check",
+ "is_hidden": 0,
+ "label": "TwoB Approvals",
+ "links": [],
+ "module": "TwoB Approvals",
+ "number_cards": [],
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 11.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB Approval Request",
+   "link_to": "TwoB Approval Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB Approval Log",
+   "link_to": "TwoB Approval Log",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB Approval Rule",
+   "link_to": "TwoB Approval Rule",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "label": "TwoB Pending Approvals",
+   "link_to": "TwoB Pending Approvals",
+   "type": "Report",
+   "doc_view": ""
+  }
+ ],
+ "standard": 1,
+ "title": "Approvals",
+ "type": "Workspace"
+}

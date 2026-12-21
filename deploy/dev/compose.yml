@@ -2,7 +2,7 @@
 # From deploy/dev:  docker compose -p twob-dev up -d
 services:
   backend:
-    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr-ui}
     networks:
       - frappe_network
     deploy:
@@ -13,6 +13,7 @@ services:
       - logs:/home/frappe/frappe-bench/logs
       - ../../apps/twob_core:/home/frappe/frappe-bench/apps/twob_core
       - ../../apps/twob_uz:/home/frappe/frappe-bench/apps/twob_uz
+      - ../../apps/twob_ui:/home/frappe/frappe-bench/apps/twob_ui
     environment:
       DB_HOST: db
       DB_PORT: "3306"
@@ -23,7 +24,7 @@ services:
         condition: service_completed_successfully
 
   configurator:
-    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr-ui}
     networks:
       - frappe_network
     deploy:
@@ -52,9 +53,10 @@ services:
       - logs:/home/frappe/frappe-bench/logs
       - ../../apps/twob_core:/home/frappe/frappe-bench/apps/twob_core
       - ../../apps/twob_uz:/home/frappe/frappe-bench/apps/twob_uz
+      - ../../apps/twob_ui:/home/frappe/frappe-bench/apps/twob_ui
 
   create-site:
-    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr-ui}
     environment:
       DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set in .env}
@@ -69,6 +71,7 @@ services:
       - logs:/home/frappe/frappe-bench/logs
       - ../../apps/twob_core:/home/frappe/frappe-bench/apps/twob_core
       - ../../apps/twob_uz:/home/frappe/frappe-bench/apps/twob_uz
+      - ../../apps/twob_ui:/home/frappe/frappe-bench/apps/twob_ui
     entrypoint:
       - bash
       - -c
@@ -137,7 +140,7 @@ services:
       - db-audit:/var/log/mysql
 
   frontend:
-    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr-ui}
     networks:
       - frappe_network
     depends_on:
@@ -164,11 +167,12 @@ services:
       - logs:/home/frappe/frappe-bench/logs
       - ../../apps/twob_core:/home/frappe/frappe-bench/apps/twob_core
       - ../../apps/twob_uz:/home/frappe/frappe-bench/apps/twob_uz
+      - ../../apps/twob_ui:/home/frappe/frappe-bench/apps/twob_ui
     ports:
       - "127.0.0.1:${TWOB_DEV_PORT:-8092}:8080"
 
   queue-long:
-    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr-ui}
     networks:
       - frappe_network
     deploy:
@@ -184,6 +188,7 @@ services:
       - logs:/home/frappe/frappe-bench/logs
       - ../../apps/twob_core:/home/frappe/frappe-bench/apps/twob_core
       - ../../apps/twob_uz:/home/frappe/frappe-bench/apps/twob_uz
+      - ../../apps/twob_ui:/home/frappe/frappe-bench/apps/twob_ui
     environment:
       FRAPPE_REDIS_CACHE: redis://redis-cache:6379
       FRAPPE_REDIS_QUEUE: redis://redis-queue:6379
@@ -192,7 +197,7 @@ services:
         condition: service_completed_successfully
 
   queue-short:
-    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr-ui}
     networks:
       - frappe_network
     deploy:
@@ -208,6 +213,7 @@ services:
       - logs:/home/frappe/frappe-bench/logs
       - ../../apps/twob_core:/home/frappe/frappe-bench/apps/twob_core
       - ../../apps/twob_uz:/home/frappe/frappe-bench/apps/twob_uz
+      - ../../apps/twob_ui:/home/frappe/frappe-bench/apps/twob_ui
     environment:
       FRAPPE_REDIS_CACHE: redis://redis-cache:6379
       FRAPPE_REDIS_QUEUE: redis://redis-queue:6379
@@ -234,7 +240,7 @@ services:
         condition: on-failure
 
   scheduler:
-    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr-ui}
     networks:
       - frappe_network
     deploy:
@@ -248,12 +254,13 @@ services:
       - logs:/home/frappe/frappe-bench/logs
       - ../../apps/twob_core:/home/frappe/frappe-bench/apps/twob_core
       - ../../apps/twob_uz:/home/frappe/frappe-bench/apps/twob_uz
+      - ../../apps/twob_ui:/home/frappe/frappe-bench/apps/twob_ui
     depends_on:
       configurator:
         condition: service_completed_successfully
 
   websocket:
-    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr}
+    image: ${TWOB_DEV_IMAGE:-twob/erpnext-dev:16.62.0-hr-ui}
     networks:
       - frappe_network
     deploy:
@@ -277,6 +284,7 @@ services:
       - logs:/home/frappe/frappe-bench/logs
       - ../../apps/twob_core:/home/frappe/frappe-bench/apps/twob_core
       - ../../apps/twob_uz:/home/frappe/frappe-bench/apps/twob_uz
+      - ../../apps/twob_ui:/home/frappe/frappe-bench/apps/twob_ui
     depends_on:
       configurator:
         condition: service_completed_successfully

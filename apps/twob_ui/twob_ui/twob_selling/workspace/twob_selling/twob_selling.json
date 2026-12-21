@@ -1,0 +1,68 @@
+{
+ "creation": "2026-12-18 16:10:08.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "idx": 0,
+ "modified": "2026-12-18 16:10:08.000000",
+ "modified_by": "Administrator",
+ "name": "TwoB Selling",
+ "owner": "Administrator",
+ "app": "twob_ui",
+ "charts": [],
+ "content": "[{\"id\": \"sellinghdr0001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Selling</b></span>\", \"col\": 12}}, {\"id\": \"sellingsc00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Invoice\", \"col\": 3}}, {\"id\": \"sellingsc00001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer\", \"col\": 3}}, {\"id\": \"sellingsc00002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Order\", \"col\": 3}}, {\"id\": \"sellingsc00003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Delivery Note\", \"col\": 3}}, {\"id\": \"sellingrp00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Ledger\", \"col\": 3}}]",
+ "custom_blocks": [],
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "store",
+ "is_hidden": 0,
+ "label": "TwoB Selling",
+ "links": [],
+ "module": "TwoB Selling",
+ "number_cards": [],
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 2.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Sales Invoice",
+   "link_to": "Sales Invoice",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Customer",
+   "link_to": "Customer",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Sales Order",
+   "link_to": "Sales Order",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Delivery Note",
+   "link_to": "Delivery Note",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "label": "TwoB Ledger",
+   "link_to": "TwoB Ledger",
+   "type": "Report",
+   "doc_view": ""
+  }
+ ],
+ "standard": 1,
+ "title": "Selling",
+ "type": "Workspace"
+}

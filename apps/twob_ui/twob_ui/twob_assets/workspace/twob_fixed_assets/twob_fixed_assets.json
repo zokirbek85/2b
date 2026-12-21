@@ -1,0 +1,61 @@
+{
+ "creation": "2026-12-18 16:10:08.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "idx": 0,
+ "modified": "2026-12-18 16:10:08.000000",
+ "modified_by": "Administrator",
+ "name": "TwoB Fixed Assets",
+ "owner": "Administrator",
+ "app": "twob_ui",
+ "charts": [],
+ "content": "[{\"id\": \"assetshdr0001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Fixed Assets</b></span>\", \"col\": 12}}, {\"id\": \"assetssc00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asset\", \"col\": 3}}, {\"id\": \"assetssc00001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asset Category\", \"col\": 3}}, {\"id\": \"assetssc00002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asset Movement\", \"col\": 3}}, {\"id\": \"assetssc00003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asset Value Adjustment\", \"col\": 3}}]",
+ "custom_blocks": [],
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "landmark",
+ "is_hidden": 0,
+ "label": "TwoB Fixed Assets",
+ "links": [],
+ "module": "TwoB Assets",
+ "number_cards": [],
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 7.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Asset",
+   "link_to": "Asset",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Asset Category",
+   "link_to": "Asset Category",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Asset Movement",
+   "link_to": "Asset Movement",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Asset Value Adjustment",
+   "link_to": "Asset Value Adjustment",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Fixed Assets",
+ "type": "Workspace"
+}

@@ -1,0 +1,6 @@
+Copyright (c) 2026 2B. All rights reserved.
+
+LICENSE PENDING: the license of this application will be decided by the
+Product Owner after the qualified legal review of GPLv3 obligations
+(decision D2, docs/decision-register.md). Until then this code is for
+internal development only and must not be distributed.

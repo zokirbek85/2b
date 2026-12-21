@@ -1,0 +1,127 @@
+{
+ "creation": "2026-12-18 16:10:08.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "modified": "2026-12-18 16:10:08.000000",
+ "modified_by": "Administrator",
+ "name": "twob_ui",
+ "owner": "Administrator",
+ "app": "twob_ui",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "system-monitor-soft",
+   "link_to": "TwoB Home",
+   "link_type": "Sidebar",
+   "title": "Home"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "shopping-cart-soft",
+   "link_to": "TwoB Buying",
+   "link_type": "Sidebar",
+   "title": "Buying"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "storefront-soft",
+   "link_to": "TwoB Selling",
+   "link_type": "Sidebar",
+   "title": "Selling"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "twob-wallet-soft",
+   "link_to": "TwoB Bank and Cash",
+   "link_type": "Sidebar",
+   "title": "Bank and Cash"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "shelf-rack-soft",
+   "link_to": "TwoB Stock",
+   "link_type": "Sidebar",
+   "title": "Stock"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "factory-soft",
+   "link_to": "TwoB Manufacturing",
+   "link_type": "Sidebar",
+   "title": "Manufacturing"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "calculator-soft",
+   "link_to": "TwoB Accounting",
+   "link_type": "Sidebar",
+   "title": "Accounting"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "asset-hand-soft",
+   "link_to": "TwoB Fixed Assets",
+   "link_type": "Sidebar",
+   "title": "Fixed Assets"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "twob-briefcase-soft",
+   "link_to": "TwoB Payroll",
+   "link_type": "Sidebar",
+   "title": "Payroll"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "twob-percent-soft",
+   "link_to": "TwoB Taxes",
+   "link_type": "Sidebar",
+   "title": "Taxes"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "data-table-soft",
+   "link_to": "TwoB Reports",
+   "link_type": "Sidebar",
+   "title": "Reports"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "workflow-builder-soft",
+   "link_to": "TwoB Approvals",
+   "link_type": "Sidebar",
+   "title": "Approvals"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "users-soft",
+   "link_to": "TwoB Company and Users",
+   "link_type": "Sidebar",
+   "title": "Company and Users"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "sliders-soft",
+   "link_to": "TwoB Settings",
+   "link_type": "Sidebar",
+   "title": "Settings"
+  }
+ ],
+ "standard": 1,
+ "user": ""
+}

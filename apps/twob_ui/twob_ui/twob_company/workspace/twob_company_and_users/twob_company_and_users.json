@@ -1,0 +1,61 @@
+{
+ "creation": "2026-12-18 16:10:08.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "idx": 0,
+ "modified": "2026-12-18 16:10:08.000000",
+ "modified_by": "Administrator",
+ "name": "TwoB Company and Users",
+ "owner": "Administrator",
+ "app": "twob_ui",
+ "charts": [],
+ "content": "[{\"id\": \"companyhdr0001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Company and Users</b></span>\", \"col\": 12}}, {\"id\": \"companysc00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Company\", \"col\": 3}}, {\"id\": \"companysc00001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User\", \"col\": 3}}, {\"id\": \"companysc00002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Permission\", \"col\": 3}}, {\"id\": \"companysc00003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Access Change\", \"col\": 3}}]",
+ "custom_blocks": [],
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "users",
+ "is_hidden": 0,
+ "label": "TwoB Company and Users",
+ "links": [],
+ "module": "TwoB Company",
+ "number_cards": [],
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 12.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Company",
+   "link_to": "Company",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "User",
+   "link_to": "User",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "User Permission",
+   "link_to": "User Permission",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB Access Change",
+   "link_to": "TwoB Access Change",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Company and Users",
+ "type": "Workspace"
+}

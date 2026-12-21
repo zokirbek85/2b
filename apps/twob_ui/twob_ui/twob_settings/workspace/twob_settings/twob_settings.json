@@ -1,0 +1,82 @@
+{
+ "creation": "2026-12-18 16:10:08.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "idx": 0,
+ "modified": "2026-12-18 16:10:08.000000",
+ "modified_by": "Administrator",
+ "name": "TwoB Settings",
+ "owner": "Administrator",
+ "app": "twob_ui",
+ "charts": [],
+ "content": "[{\"id\": \"settingshdr0001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Settings</b></span>\", \"col\": 12}}, {\"id\": \"settingssc00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Security Settings\", \"col\": 3}}, {\"id\": \"settingssc00001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Accounting Framework\", \"col\": 3}}, {\"id\": \"settingssc00002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Rule Set Version\", \"col\": 3}}, {\"id\": \"settingssc00003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Framework Assignment\", \"col\": 3}}, {\"id\": \"settingssc00004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Chart Template\", \"col\": 3}}, {\"id\": \"settingssc00005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Company Chart\", \"col\": 3}}, {\"id\": \"settingssc00006\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Mail Change\", \"col\": 3}}]",
+ "custom_blocks": [],
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "settings",
+ "is_hidden": 0,
+ "label": "TwoB Settings",
+ "links": [],
+ "module": "TwoB Settings",
+ "number_cards": [],
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 13.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB Security Settings",
+   "link_to": "TwoB Security Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB Accounting Framework",
+   "link_to": "TwoB Accounting Framework",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB Rule Set Version",
+   "link_to": "TwoB Rule Set Version",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB Framework Assignment",
+   "link_to": "TwoB Framework Assignment",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB Chart Template",
+   "link_to": "TwoB Chart Template",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB Company Chart",
+   "link_to": "TwoB Company Chart",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB Mail Change",
+   "link_to": "TwoB Mail Change",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Settings",
+ "type": "Workspace"
+}

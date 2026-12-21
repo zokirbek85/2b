@@ -1,0 +1,100 @@
+/* 2B design tokens on top of Frappe Desk. Only variables and 2B classes: no Frappe file is changed.
+   Brand: ink #0B1220, blue #2563EB, sky #38BDF8, slate #64748B, white #FFFFFF. */
+:root {
+	--twob-ink: #0B1220;
+	--twob-blue: #2563EB;
+	--twob-sky: #38BDF8;
+	--twob-slate: #64748B;
+	--twob-white: #FFFFFF;
+	--twob-line: #E2E8F0;
+	--twob-soft: #F1F5F9;
+	--twob-blue-soft: #EFF6FF;
+	--twob-red: #DC2626;
+	--twob-amber: #D97706;
+	--twob-radius: 10px;
+
+	--primary: var(--twob-blue);
+	--primary-color: var(--twob-blue);
+	--btn-primary: var(--twob-blue);
+}
+[data-theme="light"] .btn-primary,
+.btn-primary {
+	background-color: var(--twob-blue);
+	border-color: var(--twob-blue);
+	color: var(--twob-white);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+	background-color: #1D4ED8;
+	border-color: #1D4ED8;
+	color: var(--twob-white);
+}
+a { color: inherit; }
+
+/* ---------------------------------------------------------------- home page */
+.twob-home { padding: 4px 15px 32px; color: var(--twob-ink); }
+.twob-company {
+	display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+	padding: 18px 20px; border-radius: var(--twob-radius);
+	background: var(--twob-ink); color: var(--twob-white); margin-bottom: 16px;
+}
+.twob-company-name { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.twob-company-meta, .twob-period { color: #CBD5E1; font-size: 13px; margin-top: 4px; }
+.twob-company .twob-muted { color: var(--twob-sky); }
+
+.twob-figures {
+	display: grid; gap: 12px; margin-bottom: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+.twob-figure {
+	background: var(--twob-white); border: 1px solid var(--twob-line); border-radius: var(--twob-radius);
+	padding: 14px 16px; min-height: 86px;
+}
+.twob-figure-label { display: flex; align-items: center; justify-content: flex-start; gap: 6px; color: var(--twob-slate); font-size: 13px; text-align: left; }
+.twob-figure-label svg { margin: 0 !important; flex: none; }
+.twob-figure-label svg { stroke: var(--twob-blue); }
+.twob-figure-value { white-space: nowrap; font-size: 20px; font-weight: 600; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.twob-figure.is-negative .twob-figure-value { color: var(--twob-red); }
+
+.twob-columns { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); margin-bottom: 12px; }
+.twob-card {
+	background: var(--twob-white); border: 1px solid var(--twob-line); border-radius: var(--twob-radius);
+	padding: 14px 16px;
+}
+.twob-card h4 { font-size: 14px; font-weight: 600; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.twob-badge {
+	background: var(--twob-blue-soft); color: var(--twob-blue); border-radius: 999px; padding: 1px 8px;
+	font-size: 12px; font-weight: 600;
+}
+.twob-row {
+	display: flex; justify-content: space-between; align-items: center; gap: 12px;
+	padding: 8px 6px; border-top: 1px solid var(--twob-soft); color: var(--twob-ink); font-size: 13px;
+	text-decoration: none;
+}
+a.twob-row:hover { background: var(--twob-soft); text-decoration: none; border-radius: 6px; }
+.twob-amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.twob-muted { color: var(--twob-slate); }
+.twob-more { display: inline-block; margin-top: 8px; color: var(--twob-blue); font-size: 13px; }
+.twob-alert { justify-content: flex-start; }
+.twob-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--twob-slate); }
+.twob-dot.is-high { background: var(--twob-red); }
+.twob-dot.is-medium { background: var(--twob-amber); }
+.twob-note { color: var(--twob-slate); font-size: 12px; margin-top: 14px; }
+.twob-empty { padding: 40px; text-align: center; color: var(--twob-slate); }
+
+/* ---------------------------------------------------------------- module workspaces */
+.twob-status {
+	border: 1px dashed var(--twob-line); background: var(--twob-soft); border-radius: var(--twob-radius);
+	padding: 10px 14px; color: var(--twob-slate); font-size: 13px;
+}
+
+@media (max-width: 640px) {
+	.twob-company { padding: 14px; }
+	.twob-company-name { font-size: 17px; }
+	.twob-figure-value { font-size: 17px; }
+	.twob-columns { grid-template-columns: 1fr; }
+}
+.twob-status { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 16px; }
+.twob-status ul { margin: 6px 0 0; padding-left: 18px; }
+.twob-status li { margin: 2px 0; color: var(--twob-ink); }
+.twob-status b { color: var(--twob-ink); }

@@ -118,3 +118,12 @@ def test_rule_configuration_is_admin_only(admin, s, setup):
 	s["auditor"].get("TwoB Approval Rule", "P tmp rule")
 	versions = admin.get_list("Version", [["ref_doctype", "=", "TwoB Approval Rule"], ["docname", "=", "P tmp rule"]])
 	assert versions, "rule changes are versioned"
+
+
+@pytest.mark.parametrize("who", ["accountant", "chief", "director", "procurement", "auditor"])
+def test_buying_settings_are_read_only(s, who):
+	"""Policy v1.7 (PO 2026-12-18): ERPNext's purchase invoice form reads maintain_same_rate. Every 2B role
+	may read the settings; nobody changes them through a 2B role."""
+	s[who].call("frappe.client.get_single_value", doctype="Buying Settings", field="maintain_same_rate")
+	denied(s[who].call, "frappe.client.set_value", doctype="Buying Settings", name="Buying Settings",
+	       fieldname="maintain_same_rate", value=1)

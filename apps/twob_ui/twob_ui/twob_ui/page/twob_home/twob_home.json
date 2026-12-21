@@ -1,0 +1,59 @@
+{
+ "content": null,
+ "creation": "2026-12-18 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TwoB UI",
+ "name": "twob-home",
+ "owner": "Administrator",
+ "page_name": "twob-home",
+ "roles": [
+  {
+   "role": "2B System Administrator"
+  },
+  {
+   "role": "2B Company Administrator"
+  },
+  {
+   "role": "2B Director"
+  },
+  {
+   "role": "2B Chief Financial Officer"
+  },
+  {
+   "role": "2B Chief Accountant"
+  },
+  {
+   "role": "2B Accountant"
+  },
+  {
+   "role": "2B Procurement Manager"
+  },
+  {
+   "role": "2B Sales Manager"
+  },
+  {
+   "role": "2B Warehouse Manager"
+  },
+  {
+   "role": "2B Warehouse Staff"
+  },
+  {
+   "role": "2B HR Manager"
+  },
+  {
+   "role": "2B HR Staff"
+  },
+  {
+   "role": "2B Auditor"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "2B Home"
+}

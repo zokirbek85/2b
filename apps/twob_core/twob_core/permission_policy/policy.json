@@ -1,6 +1,6 @@
 {
- "version": "1.6",
- "status": "v1.0 approved by PO 2026-12-11 (D12); v1.1 per D13/D14/D15 2026-12-11; v1.2 adds the three framework registry documents (A1, 2026-12-14) with the same rights as TwoB Approval Rule; v1.3: the Chief Accountant prepares drafts of them but never activates (D24, PO 2026-12-14); v1.4: TwoB VAT Setup (A3) with the same rights, approved by the PO (D25, 2026-12-14); v1.5: TwoB Chart Template and TwoB Company Chart (A2) with the same rights; v1.6: TwoB Mail Change (G50, PO 2026-12-15), read only",
+ "version": "1.7",
+ "status": "v1.0 approved by PO 2026-12-11 (D12); v1.1 per D13/D14/D15 2026-12-11; v1.2 adds the three framework registry documents (A1, 2026-12-14) with the same rights as TwoB Approval Rule; v1.3: the Chief Accountant prepares drafts of them but never activates (D24, PO 2026-12-14); v1.4: TwoB VAT Setup (A3) with the same rights, approved by the PO (D25, 2026-12-14); v1.5: TwoB Chart Template and TwoB Company Chart (A2) with the same rights; v1.6: TwoB Mail Change (G50, PO 2026-12-15), read only; v1.7: Buying Settings read only for every 2B role, because ERPNext's purchase invoice form reads its setting maintain_same_rate (PO 2026-12-18)",
  "legend": {
   "c": "create",
   "r": "read (+report, print)",
@@ -68,7 +68,8 @@
   "Payroll Period",
   "Income Tax Slab",
   "Employee Grade",
-  "Branch"
+  "Branch",
+  "Buying Settings"
  ],
  "matrix": {
   "Account": {

@@ -1,0 +1,180 @@
+# twob_ui clean site ui-run1.localhost, code 2ac13e1 plus the uncommitted twob_ui working tree, 2026-12-18 17:05:44
+# Created like the earlier test sites, but WITHOUT twob_admin_web_access until the three stage checks are done. allow_tests and throttle_user_limit are set for the tests.
+rename_field: kra_template not found in table for: Appraisal
+Thank you for installing Frappe HR!
+*** Scheduler is disabled ***
+## install-app twob_core
+Updating DocTypes for twob_core     : [====                                    ] 11%Updating DocTypes for twob_core     : [========                                ] 22%Updating DocTypes for twob_core     : [=============                           ] 33%Updating DocTypes for twob_core     : [=================                       ] 44%Updating DocTypes for twob_core     : [======================                  ] 55%Updating DocTypes for twob_core     : [==========================              ] 66%Updating DocTypes for twob_core     : [===============================         ] 77%Updating DocTypes for twob_core     : [===================================     ] 88%Updating DocTypes for twob_core     : [========================================] 100%
+twob_core policy: doctypes not installed, skipped: TwoB Accounting Framework, TwoB Rule Set Version, TwoB Framework Assignment, TwoB VAT Setup, TwoB Chart Template, TwoB Company Chart
+Updating Dashboard for twob_core
+## install-app twob_uz
+Updating DocTypes for twob_uz       : [=====                                   ] 14%Updating DocTypes for twob_uz       : [===========                             ] 28%Updating DocTypes for twob_uz       : [=================                       ] 42%Updating DocTypes for twob_uz       : [======================                  ] 57%Updating DocTypes for twob_uz       : [============================            ] 71%Updating DocTypes for twob_uz       : [==================================      ] 85%Updating DocTypes for twob_uz       : [========================================] 100%
+Updating Dashboard for twob_uz
+## install-app twob_ui
+Updating DocTypes for twob_ui       : [=                                       ] 3%Updating DocTypes for twob_ui       : [==                                      ] 6%Updating DocTypes for twob_ui       : [====                                    ] 10%Updating DocTypes for twob_ui       : [=====                                   ] 13%Updating DocTypes for twob_ui       : [======                                  ] 16%Updating DocTypes for twob_ui       : [========                                ] 20%Updating DocTypes for twob_ui       : [=========                               ] 23%Updating DocTypes for twob_ui       : [==========                              ] 26%Updating DocTypes for twob_ui       : [============                            ] 30%Updating DocTypes for twob_ui       : [=============                           ] 33%Updating DocTypes for twob_ui       : [==============                          ] 36%Updating DocTypes for twob_ui       : [================                        ] 40%Updating DocTypes for twob_ui       : [=================                       ] 43%Updating DocTypes for twob_ui       : [==================                      ] 46%Updating DocTypes for twob_ui       : [====================                    ] 50%Updating DocTypes for twob_ui       : [=====================                   ] 53%Updating DocTypes for twob_ui       : [======================                  ] 56%Updating DocTypes for twob_ui       : [========================                ] 60%Updating DocTypes for twob_ui       : [=========================               ] 63%Updating DocTypes for twob_ui       : [==========================              ] 66%Updating DocTypes for twob_ui       : [============================            ] 70%Updating DocTypes for twob_ui       : [=============================           ] 73%Updating DocTypes for twob_ui       : [==============================          ] 76%Updating DocTypes for twob_ui       : [================================        ] 80%Updating DocTypes for twob_ui       : [=================================       ] 83%Updating DocTypes for twob_ui       : [==================================      ] 86%Updating DocTypes for twob_ui       : [====================================    ] 90%Updating DocTypes for twob_ui       : [=====================================   ] 93%Updating DocTypes for twob_ui       : [======================================  ] 96%Updating DocTypes for twob_ui       : [========================================] 100%
+Updating Dashboard for twob_ui
+
+frappe    16.65.0 UNVERSIONED
+erpnext   16.62.0 UNVERSIONED
+hrms      16.60.3 HEAD
+twob_core 0.0.1   UNVERSIONED
+twob_uz   0.0.1   UNVERSIONED
+twob_ui   0.0.1   UNVERSIONED
+
+database _6d1b33fd56c8fd7a, own user _6d1b33fd56c8fd7a@%
+
+################ 1. right after installation (17:07:36)
+twob_admin_web_access in site config: None
+Administrator may use the web (access.admin_web_access): False
+setup wizard complete: False
+Administrator enabled / roles: (1, ['2B Accountant', '2B Auditor', '2B Chief Accountant', '2B Chief Financial Officer', '2B Company Administrator', '2B Director'], 68)
+other accounts: []
+accounts outside the 2B policy: {}
+audit triggers: protection gaps: none
+audit chain: 62 entries, 0 problems
+live messages: problems: []
+readiness problems: 3
+   - the Setup Wizard is not finished
+   - 0 System Administrators; at least 2 are needed for every change of access
+   - no outgoing mail: accounts cannot be recovered
+policy drift findings: 0
+policy drift notes: []
+approval rules: 0
+companies: []
+Custom DocPerm rows: 1557
+Server Script / Client Script / Webhook: (0, 0, 0)
+System Settings: allow login using mobile / user name, disable signup: (0, 0, 1)
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/database/database.py", line 1360, in count
+    ).run(debug=debug)[0][0]
+      ~~~^^^^^^^^^^^^^
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/query_builder/utils.py", line 155, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/database/database.py", line 290, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/database/database.py", line 392, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+    ~~~~~~~~^^^
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+MySQLdb.OperationalError: (1054, "Unknown column 'app' in 'WHERE'")
+Administrator sign-in over the web (HTTP code, message): {"exception":"frappe.exceptions.AuthenticationError: Administrator web/API access is disabled on this site. Use a named account.","exc_type":"AuthenticationError","_exc_source":"twob_core (app)","exc": "(traceback cut)"}
+## migrate 1
+
+Queued rebuilding of search index for ui-run1.localhost
+
+
+################ 2. after migrate 1 (17:07:52)
+twob_admin_web_access in site config: None
+Administrator may use the web (access.admin_web_access): False
+setup wizard complete: False
+Administrator enabled / roles: (1, ['2B Accountant', '2B Auditor', '2B Chief Accountant', '2B Chief Financial Officer', '2B Company Administrator', '2B Director'], 68)
+other accounts: []
+accounts outside the 2B policy: {}
+audit triggers: protection gaps: none
+audit chain: 63 entries, 0 problems
+live messages: problems: []
+readiness problems: 3
+   - the Setup Wizard is not finished
+   - 0 System Administrators; at least 2 are needed for every change of access
+   - no outgoing mail: accounts cannot be recovered
+policy drift findings: 0
+policy drift notes: []
+approval rules: 0
+companies: []
+Custom DocPerm rows: 1557
+Server Script / Client Script / Webhook: (0, 0, 0)
+System Settings: allow login using mobile / user name, disable signup: (0, 0, 1)
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/database/database.py", line 1360, in count
+    ).run(debug=debug)[0][0]
+      ~~~^^^^^^^^^^^^^
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/query_builder/utils.py", line 155, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/database/database.py", line 290, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/database/database.py", line 392, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+    ~~~~~~~~^^^
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+MySQLdb.OperationalError: (1054, "Unknown column 'app' in 'WHERE'")
+Administrator sign-in over the web (HTTP code, message): {"exception":"frappe.exceptions.AuthenticationError: Administrator web/API access is disabled on this site. Use a named account.","exc_type":"AuthenticationError","_exc_source":"twob_core (app)","exc": "(traceback cut)"}
+## migrate 2
+
+Queued rebuilding of search index for ui-run1.localhost
+
+
+################ 3. after migrate 2 (17:08:10)
+twob_admin_web_access in site config: None
+Administrator may use the web (access.admin_web_access): False
+setup wizard complete: False
+Administrator enabled / roles: (1, ['2B Accountant', '2B Auditor', '2B Chief Accountant', '2B Chief Financial Officer', '2B Company Administrator', '2B Director'], 68)
+other accounts: []
+accounts outside the 2B policy: {}
+audit triggers: protection gaps: none
+audit chain: 64 entries, 0 problems
+live messages: problems: []
+readiness problems: 3
+   - the Setup Wizard is not finished
+   - 0 System Administrators; at least 2 are needed for every change of access
+   - no outgoing mail: accounts cannot be recovered
+policy drift findings: 0
+policy drift notes: []
+approval rules: 0
+companies: []
+Custom DocPerm rows: 1557
+Server Script / Client Script / Webhook: (0, 0, 0)
+System Settings: allow login using mobile / user name, disable signup: (0, 0, 1)
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/database/database.py", line 1360, in count
+    ).run(debug=debug)[0][0]
+      ~~~^^^^^^^^^^^^^
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/query_builder/utils.py", line 155, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/database/database.py", line 290, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/database/database.py", line 392, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+    ~~~~~~~~^^^
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+MySQLdb.OperationalError: (1054, "Unknown column 'app' in 'WHERE'")
+Administrator sign-in over the web (HTTP code, message): {"exception":"frappe.exceptions.AuthenticationError: Administrator web/API access is disabled on this site. Use a named account.","exc_type":"AuthenticationError","_exc_source":"twob_core (app)","exc": "(traceback cut)"}
+
+################ test setup as for the earlier full runs: twob_admin_web_access allow, reference rules, seed
+..........                                                               [100%]
+10 passed in 31.45s
+
+{"created": [], "skipped_not_installed": []}
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env
+{"structure": "TB Standard Monthly TBT", "payable": "Payroll Payable - TBT", "holiday_list": "TB Holidays 2B Test Co", "cost_center": "Main - TBT"}
+{'structure': 'TB Standard Monthly TBT', 'payable': 'Payroll Payable - TBT', 'holiday_list': 'TB Holidays 2B Test Co', 'cost_center': 'Main - TBT'}
+{"ok": true, "entries": 1266, "problems": []}
+
+################ twob_ui check, run again after migrate 2 (the first version of this check queried a column Workspace does not have)
+twob_ui: installed True | home page twob-home | default app twob_ui | languages [{'name': 'en', 'enabled': 1}, {'name': 'ru', 'enabled': 1}, {'name': 'uz', 'enabled': 1}] | 2B sidebars 14 | workspaces 13 | dock twob_ui | Custom DocPerm 1557

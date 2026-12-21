@@ -9,6 +9,9 @@ echo "== in-bench tests ($SITE)"
 for app in twob_core twob_uz; do
   docker exec twob-dev-backend-1 bench --site "$SITE" run-tests --app "$app"
 done
+if docker exec twob-dev-backend-1 bench --site "$SITE" list-apps | grep -q '^twob_ui'; then
+  docker exec twob-dev-backend-1 bench --site "$SITE" run-tests --app twob_ui
+fi
 echo "== API tests ($SITE)"
 .venv/bin/python -m pytest tests -q -p no:cacheprovider -rs
 if [[ "${1:-}" == "--control" ]]; then

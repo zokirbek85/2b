@@ -1,0 +1,40 @@
+{
+ "creation": "2026-12-18 16:10:08.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "idx": 0,
+ "modified": "2026-12-18 16:10:08.000000",
+ "modified_by": "Administrator",
+ "name": "TwoB Taxes",
+ "owner": "Administrator",
+ "app": "twob_ui",
+ "charts": [],
+ "content": "[{\"id\": \"taxeshdr0001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Taxes</b></span>\", \"col\": 12}}, {\"id\": \"taxessc00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB VAT Setup\", \"col\": 3}}]",
+ "custom_blocks": [],
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "percent",
+ "is_hidden": 0,
+ "label": "TwoB Taxes",
+ "links": [],
+ "module": "TwoB Taxes",
+ "number_cards": [],
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 9.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "TwoB VAT Setup",
+   "link_to": "TwoB VAT Setup",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Taxes",
+ "type": "Workspace"
+}
