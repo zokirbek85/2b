@@ -207,8 +207,11 @@ msgstr "Производство ещё не создано: распредел�
 msgid "Journal entries with approval, chart of accounts, cost centers, the 2B ledger report."
 msgstr "Проводки с согласованием, план счетов, центры затрат, отчёт 2B по проводкам."
 
-msgid "Trial balance (OSV), account card and chess sheet (C2) are not built yet."
-msgstr "ОСВ, карточка счёта и шахматка (C2) ещё не созданы."
+msgid "Trial balance (OSV), account card and correspondence sheet (C2, development version) from posted entries."
+msgstr "По проводкам: оборотно-сальдовая ведомость (ОСВ), карточка счёта и шахматка (C2, версия для разработки)."
+
+msgid "A cancellation in a later month is shown in that month's turnover; the rule is provisional until the Chief Accountant confirms it."
+msgstr "Отмена в следующем месяце показывается в оборотах того месяца; правило временное до подтверждения главным бухгалтером."
 
 msgid "The NAS chart of accounts is a draft (A2, D26); until it is approved, ERPNext's standard chart is used."
 msgstr "План счетов НСБУ — черновик (A2, D26); до его утверждения используется стандартный план ERPNext."
@@ -249,8 +252,8 @@ msgstr "Документы, ожидающие вашего согласован
 msgid "ERPNext's financial reports (general ledger, trial balance, balance sheet, profit and loss) are not open to 2B roles; opening them needs a decision of the Product Owner."
 msgstr "Финансовые отчёты ERPNext (главная книга, оборотная ведомость, баланс, прибыли и убытки) закрыты для ролей 2B; открыть их может только решение Product Owner."
 
-msgid "Statutory reports (OSV, forms) are not built yet (C2)."
-msgstr "Регламентированные отчёты (ОСВ, формы) ещё не созданы (C2)."
+msgid "Statutory forms (balance sheet, income statement) are not built yet."
+msgstr "Регламентированные формы (баланс, финансовые результаты) ещё не созданы."
 
 msgid "Approval requests, the approval log that is never changed, and the approval rules (a rule changes only by two persons)."
 msgstr "Запросы на согласование, неизменяемый журнал согласований и правила (правило меняют только два человека)."

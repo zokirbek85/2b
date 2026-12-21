@@ -1,15 +1,15 @@
 {
- "creation": "2026-12-18 16:10:08.000000",
+ "creation": "2026-12-21 13:51:16.000000",
  "docstatus": 0,
  "doctype": "Workspace",
  "idx": 0,
- "modified": "2026-12-18 16:10:08.000000",
+ "modified": "2026-12-21 13:51:16.000000",
  "modified_by": "Administrator",
  "name": "TwoB Reports",
  "owner": "Administrator",
  "app": "twob_ui",
  "charts": [],
- "content": "[{\"id\": \"reportshdr0001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"reportsrp00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Ledger\", \"col\": 3}}, {\"id\": \"reportsrp00001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Pending Approvals\", \"col\": 3}}]",
+ "content": "[{\"id\": \"reportshdr0001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"reportsrp00000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Trial Balance\", \"col\": 3}}, {\"id\": \"reportsrp00001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Account Card\", \"col\": 3}}, {\"id\": \"reportsrp00002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Correspondence Sheet\", \"col\": 3}}, {\"id\": \"reportsrp00003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Ledger\", \"col\": 3}}, {\"id\": \"reportsrp00004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"TwoB Pending Approvals\", \"col\": 3}}]",
  "custom_blocks": [],
  "for_user": "",
  "hide_custom": 1,
@@ -26,6 +26,27 @@
  "roles": [],
  "sequence_id": 10.0,
  "shortcuts": [
+  {
+   "color": "Blue",
+   "label": "TwoB Trial Balance",
+   "link_to": "TwoB Trial Balance",
+   "type": "Report",
+   "doc_view": ""
+  },
+  {
+   "color": "Blue",
+   "label": "TwoB Account Card",
+   "link_to": "TwoB Account Card",
+   "type": "Report",
+   "doc_view": ""
+  },
+  {
+   "color": "Blue",
+   "label": "TwoB Correspondence Sheet",
+   "link_to": "TwoB Correspondence Sheet",
+   "type": "Report",
+   "doc_view": ""
+  },
   {
    "color": "Blue",
    "label": "TwoB Ledger",

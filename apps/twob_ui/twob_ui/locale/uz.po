@@ -207,8 +207,11 @@ msgstr "Ishlab chiqarish hali qurilmagan: paxta tozalash xarajatlarini taqsimlas
 msgid "Journal entries with approval, chart of accounts, cost centers, the 2B ledger report."
 msgstr "Tasdiqlash bilan buxgalteriya yozuvlari, schyotlar rejasi, xarajatlar markazlari, 2B buxgalteriya yozuvlari hisoboti."
 
-msgid "Trial balance (OSV), account card and chess sheet (C2) are not built yet."
-msgstr "Aylanma qaydnoma (OSV), schyot kartochkasi va shaxmatka (C2) hali qurilmagan."
+msgid "Trial balance (OSV), account card and correspondence sheet (C2, development version) from posted entries."
+msgstr "Provodkalar asosida: aylanma-qoldiq qaydnomasi (OSV), schyot kartochkasi va shaxmatka (C2, ishlab chiqish versiyasi)."
+
+msgid "A cancellation in a later month is shown in that month's turnover; the rule is provisional until the Chief Accountant confirms it."
+msgstr "Keyingi oyda qilingan bekor qilish o'sha oy aylanmasida ko'rinadi; bu qoida Bosh buxgalter tasdiqlaguncha vaqtinchalik."
 
 msgid "The NAS chart of accounts is a draft (A2, D26); until it is approved, ERPNext's standard chart is used."
 msgstr "BHMS schyotlar rejasi qoralama (A2, D26); u tasdiqlanguncha ERPNext'ning standart rejasi ishlatiladi."
@@ -249,8 +252,8 @@ msgstr "Tasdig'ingizni kutayotgan hujjatlar."
 msgid "ERPNext's financial reports (general ledger, trial balance, balance sheet, profit and loss) are not open to 2B roles; opening them needs a decision of the Product Owner."
 msgstr "ERPNext moliyaviy hisobotlari (bosh daftar, aylanma, balans, foyda va zarar) 2B rollariga ochilmagan; ochish uchun Product Owner qarori kerak."
 
-msgid "Statutory reports (OSV, forms) are not built yet (C2)."
-msgstr "Rasmiy hisobotlar (OSV, shakllar) hali qurilmagan (C2)."
+msgid "Statutory forms (balance sheet, income statement) are not built yet."
+msgstr "Rasmiy shakllar (balans, moliyaviy natijalar) hali qurilmagan."
 
 msgid "Approval requests, the approval log that is never changed, and the approval rules (a rule changes only by two persons)."
 msgstr "Tasdiqlash so'rovlari, o'zgarmas tasdiqlash jurnali va tasdiqlash qoidalari (qoida faqat ikki kishi tomonidan o'zgartiriladi)."

@@ -36,7 +36,7 @@ NAV = [
 	 [], []),
 	("accounting", "TwoB Accounting", "Accounting", "calculator-soft", "calculator",
 	 ["Journal Entry", "Account", "Cost Center"],
-	 ["TwoB Ledger"]),
+	 ["TwoB Trial Balance", "TwoB Account Card", "TwoB Correspondence Sheet", "TwoB Correspondence Entries", "TwoB Ledger"]),
 	("assets", "TwoB Assets", "Fixed Assets", "asset-hand-soft", "landmark",
 	 ["Asset", "Asset Category", "Asset Movement", "Asset Value Adjustment"],
 	 []),
@@ -48,7 +48,7 @@ NAV = [
 	 []),
 	("reports", "TwoB Reports", "Reports", "data-table-soft", "chart-column",
 	 [],
-	 ["TwoB Ledger", "TwoB Pending Approvals"]),
+	 ["TwoB Trial Balance", "TwoB Account Card", "TwoB Correspondence Sheet", "TwoB Ledger", "TwoB Pending Approvals"]),
 	("approvals", "TwoB Approvals", "Approvals", "workflow-builder-soft", "circle-check",
 	 ["TwoB Approval Request", "TwoB Approval Log", "TwoB Approval Rule"],
 	 ["TwoB Pending Approvals"]),
@@ -71,8 +71,12 @@ def base(doctype, name):
 	        "modified_by": "Administrator", "name": name, "owner": "Administrator"}
 
 
-def item(label, link_type, link_to, icon="", typ="Link", child=0):
-	return {"added": 0, "child": child, "collapsible": 1, "hidden": 0, "icon": icon, "indent": 0, "is_default_module": 0,
+# Reports of twob_uz that open under Accounting; without the claim Frappe shows the technical menu of their module.
+OWNED = {"accounting": {"TwoB Trial Balance", "TwoB Account Card", "TwoB Correspondence Sheet", "TwoB Correspondence Entries"}}
+
+
+def item(label, link_type, link_to, icon="", typ="Link", child=0, owned=0):
+	return {"added": 0, "child": child, "collapsible": 1, "hidden": 0, "icon": icon, "indent": 0, "is_default_module": owned,
 	        "keep_closed": 0, "label": label, "link_to": link_to, "link_type": link_type, "open_in_new_tab": 0,
 	        "show_arrow": 0, "type": typ}
 
@@ -102,7 +106,7 @@ def main():
 		items += [item(d, "DocType", d) for d in docs]
 		if reports:
 			items.append(item("Reports", "DocType", None, typ="Section Break"))
-			items += [item(r, "Report", r, child=1) for r in reports]
+			items += [item(r, "Report", r, child=1, owned=int(r in OWNED.get(key, ()))) for r in reports]
 		sidebar = {**base("Sidebar", name), "app": "twob_ui", "header_icon": icon, "module": module, "sequence_id": 0.0,
 		           "standard": 1, "title": label, "items": items}
 		write(mod_dir / "sidebar" / scrub(name) / f"{scrub(name)}.json", sidebar)

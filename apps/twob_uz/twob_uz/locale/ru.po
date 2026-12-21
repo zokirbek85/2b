@@ -601,3 +601,158 @@ msgstr "… и еще {0}"
 
 msgid "Another user"
 msgstr "Другой пользователь"
+
+# C2: trial balance, account card, correspondence sheet
+
+msgid "Account currency"
+msgstr "Валюта счёта"
+
+msgid "Account {0} does not belong to this company."
+msgstr "Счёт {0} не относится к этой компании."
+
+msgid "Business unit"
+msgstr "Бизнес-единица"
+
+msgid "Cancelled in the period, not counted"
+msgstr "Отменено в периоде, не учтено"
+
+msgid "Cancelled within the period and left out of the turnover: {0} documents."
+msgstr "Отменено в периоде и не включено в обороты документов: {0}."
+
+msgid "Closing (Cr)"
+msgstr "Кон. сальдо (Кт)"
+
+msgid "Closing (Dr)"
+msgstr "Кон. сальдо (Дт)"
+
+msgid "Closing balance"
+msgstr "Конечное сальдо"
+
+msgid "Corresponding account"
+msgstr "Корреспондирующий счёт"
+
+msgid "Counterparty"
+msgstr "Контрагент"
+
+msgid "Cr"
+msgstr "Кт"
+
+msgid "Credit account"
+msgstr "Счёт кредита"
+
+msgid "Debit = credit"
+msgstr "Дебет = кредит"
+
+msgid "Debit \\ Credit"
+msgstr "Дебет \\ Кредит"
+
+msgid "Debit account"
+msgstr "Счёт дебета"
+
+msgid "Debit and credit balances of counterparties separately"
+msgstr "Развёрнутое сальдо по контрагентам"
+
+msgid "Document No"
+msgstr "Номер документа"
+
+msgid "Dr"
+msgstr "Дт"
+
+msgid "Dr/Cr"
+msgstr "Дт/Кт"
+
+msgid "Exact: one account on one side"
+msgstr "Точно: один счёт на одной стороне"
+
+msgid "Exact: separate operations of one document"
+msgstr "Точно: отдельные операции одного документа"
+
+msgid "From account"
+msgstr "Со счёта"
+
+msgid "Not checked: only a part of the ledger is shown"
+msgstr "Не проверяется: показана только часть проводок"
+
+msgid "Not determined"
+msgstr "Не определено"
+
+msgid "Opening (Cr)"
+msgstr "Нач. сальдо (Кт)"
+
+msgid "Opening (Dr)"
+msgstr "Нач. сальдо (Дт)"
+
+msgid "Opening balance"
+msgstr "Начальное сальдо"
+
+msgid "Reversal of an earlier period"
+msgstr "Отмена документа прошлого периода"
+
+msgid "Select a company."
+msgstr "Выберите компанию."
+
+msgid "Select an account."
+msgstr "Выберите счёт."
+
+msgid "Show counterparties"
+msgstr "Показать контрагентов"
+
+msgid "Show what was cancelled within the period"
+msgstr "Показать отменённое в периоде"
+
+msgid "Subtotals by account groups"
+msgstr "Промежуточные итоги по группам счетов"
+
+msgid "The first account of the range comes after the last one."
+msgstr "Первый счёт диапазона стоит после последнего."
+
+msgid "The start of the period is after its end."
+msgstr "Начало периода позже его конца."
+
+msgid "To account"
+msgstr "По счёт"
+
+msgid "Total credit"
+msgstr "Итого кредит"
+
+msgid "Total debit"
+msgstr "Итого дебет"
+
+msgid "Turnover"
+msgstr "Обороты"
+
+msgid "Turnover (Cr)"
+msgstr "Обороты (Кт)"
+
+msgid "Turnover (Dr)"
+msgstr "Обороты (Дт)"
+
+msgid "Turnover and closing balance"
+msgstr "Обороты и конечное сальдо"
+
+msgid "You have no access to this company."
+msgstr "У вас нет доступа к этой компании."
+
+msgid "You have no access to this cost center."
+msgstr "У вас нет доступа к этому центру затрат."
+
+msgid "debit = credit"
+msgstr "дебет = кредит"
+
+msgid "difference"
+msgstr "разница"
+
+msgid "TwoB Trial Balance"
+msgstr "Оборотно-сальдовая ведомость (ОСВ)"
+
+msgid "TwoB Account Card"
+msgstr "Карточка счёта"
+
+msgid "TwoB Correspondence Sheet"
+msgstr "Шахматная ведомость"
+
+msgid "TwoB Correspondence Entries"
+msgstr "Проводки корреспонденции"
+
+msgid "Counterparty type"
+msgstr "Тип контрагента"

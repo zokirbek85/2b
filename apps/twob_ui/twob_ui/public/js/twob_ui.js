@@ -33,9 +33,10 @@ twob_ui.STATUS = {
 		todo: ["Manufacturing is not built yet: cost allocation of cotton ginning (C1) and production rights come in phase 2."],
 	},
 	"TwoB Accounting": {
-		ready: ["Journal entries with approval, chart of accounts, cost centers, the 2B ledger report."],
+		ready: ["Journal entries with approval, chart of accounts, cost centers, the 2B ledger report.",
+			"Trial balance (OSV), account card and correspondence sheet (C2, development version) from posted entries."],
 		todo: [
-			"Trial balance (OSV), account card and chess sheet (C2) are not built yet.",
+			"A cancellation in a later month is shown in that month's turnover; the rule is provisional until the Chief Accountant confirms it.",
 			"The NAS chart of accounts is a draft (A2, D26); until it is approved, ERPNext's standard chart is used.",
 			"Period closing (D29) and the 37 financial document types of A4 are closed.",
 		],
@@ -56,10 +57,11 @@ twob_ui.STATUS = {
 		todo: ["The VAT rate is a draft and not active; VAT rounding is provisional (D25).", "Tax returns and e-invoices are not built."],
 	},
 	"TwoB Reports": {
-		ready: ["2B ledger: the posted entries you may read.", "Approvals waiting for you."],
+		ready: ["Trial balance (OSV), account card and correspondence sheet (C2, development version) from posted entries.",
+			"2B ledger: the posted entries you may read.", "Approvals waiting for you."],
 		todo: [
 			"ERPNext's financial reports (general ledger, trial balance, balance sheet, profit and loss) are not open to 2B roles; opening them needs a decision of the Product Owner.",
-			"Statutory reports (OSV, forms) are not built yet (C2).",
+			"Statutory forms (balance sheet, income statement) are not built yet.",
 		],
 	},
 	"TwoB Approvals": {

@@ -601,3 +601,158 @@ msgstr "… va yana {0} ta"
 
 msgid "Another user"
 msgstr "Boshqa foydalanuvchi"
+
+# C2: trial balance, account card, correspondence sheet
+
+msgid "Account currency"
+msgstr "Schyot valyutasi"
+
+msgid "Account {0} does not belong to this company."
+msgstr "{0} schyoti bu korxonaga tegishli emas."
+
+msgid "Business unit"
+msgstr "Biznes bo'linma"
+
+msgid "Cancelled in the period, not counted"
+msgstr "Shu davrda bekor qilingan, hisobga olinmagan"
+
+msgid "Cancelled within the period and left out of the turnover: {0} documents."
+msgstr "Davr ichida bekor qilingan va aylanmaga kiritilmagan hujjatlar: {0} ta."
+
+msgid "Closing (Cr)"
+msgstr "Davr oxiri (Kt)"
+
+msgid "Closing (Dr)"
+msgstr "Davr oxiri (Dt)"
+
+msgid "Closing balance"
+msgstr "Oxirgi qoldiq"
+
+msgid "Corresponding account"
+msgstr "Korrespondent schyot"
+
+msgid "Counterparty"
+msgstr "Kontragent"
+
+msgid "Cr"
+msgstr "Kt"
+
+msgid "Credit account"
+msgstr "Kredit schyoti"
+
+msgid "Debit = credit"
+msgstr "Debet = kredit"
+
+msgid "Debit \\ Credit"
+msgstr "Debet \\ Kredit"
+
+msgid "Debit account"
+msgstr "Debet schyoti"
+
+msgid "Debit and credit balances of counterparties separately"
+msgstr "Kontragentlarning debet va kredit qoldiqlari alohida"
+
+msgid "Document No"
+msgstr "Hujjat raqami"
+
+msgid "Dr"
+msgstr "Dt"
+
+msgid "Dr/Cr"
+msgstr "Dt/Kt"
+
+msgid "Exact: one account on one side"
+msgstr "Aniq: bir tomonda bitta schyot"
+
+msgid "Exact: separate operations of one document"
+msgstr "Aniq: bitta hujjatdagi alohida operatsiyalar"
+
+msgid "From account"
+msgstr "Schyotdan"
+
+msgid "Not checked: only a part of the ledger is shown"
+msgstr "Tekshirilmadi: yozuvlarning faqat bir qismi ko'rsatilgan"
+
+msgid "Not determined"
+msgstr "Aniqlanmagan"
+
+msgid "Opening (Cr)"
+msgstr "Davr boshi (Kt)"
+
+msgid "Opening (Dr)"
+msgstr "Davr boshi (Dt)"
+
+msgid "Opening balance"
+msgstr "Boshlang'ich qoldiq"
+
+msgid "Reversal of an earlier period"
+msgstr "Oldingi davr hujjatining bekor qilinishi"
+
+msgid "Select a company."
+msgstr "Korxonani tanlang."
+
+msgid "Select an account."
+msgstr "Schyotni tanlang."
+
+msgid "Show counterparties"
+msgstr "Kontragentlarni ko'rsatish"
+
+msgid "Show what was cancelled within the period"
+msgstr "Davr ichida bekor qilinganlarni ko'rsatish"
+
+msgid "Subtotals by account groups"
+msgstr "Schyot guruhlari bo'yicha oraliq jami"
+
+msgid "The first account of the range comes after the last one."
+msgstr "Oraliqning birinchi schyoti oxirgisidan keyin turibdi."
+
+msgid "The start of the period is after its end."
+msgstr "Davr boshi uning oxiridan keyin."
+
+msgid "To account"
+msgstr "Schyotgacha"
+
+msgid "Total credit"
+msgstr "Jami kredit"
+
+msgid "Total debit"
+msgstr "Jami debet"
+
+msgid "Turnover"
+msgstr "Aylanma"
+
+msgid "Turnover (Cr)"
+msgstr "Aylanma (Kt)"
+
+msgid "Turnover (Dr)"
+msgstr "Aylanma (Dt)"
+
+msgid "Turnover and closing balance"
+msgstr "Aylanma va oxirgi qoldiq"
+
+msgid "You have no access to this company."
+msgstr "Sizda bu korxonaga ruxsat yo'q."
+
+msgid "You have no access to this cost center."
+msgstr "Sizda bu xarajatlar markaziga ruxsat yo'q."
+
+msgid "debit = credit"
+msgstr "debet = kredit"
+
+msgid "difference"
+msgstr "farq"
+
+msgid "TwoB Trial Balance"
+msgstr "Aylanma-qoldiq qaydnomasi (OSV)"
+
+msgid "TwoB Account Card"
+msgstr "Schyot kartochkasi"
+
+msgid "TwoB Correspondence Sheet"
+msgstr "Shaxmatka"
+
+msgid "TwoB Correspondence Entries"
+msgstr "Korrespondensiya yozuvlari"
+
+msgid "Counterparty type"
+msgstr "Kontragent turi"

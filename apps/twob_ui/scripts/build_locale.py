@@ -109,8 +109,12 @@ T = {
 	"Journal entries with approval, chart of accounts, cost centers, the 2B ledger report.":
 		("Tasdiqlash bilan buxgalteriya yozuvlari, schyotlar rejasi, xarajatlar markazlari, 2B buxgalteriya yozuvlari hisoboti.",
 		 "Проводки с согласованием, план счетов, центры затрат, отчёт 2B по проводкам."),
-	"Trial balance (OSV), account card and chess sheet (C2) are not built yet.":
-		("Aylanma qaydnoma (OSV), schyot kartochkasi va shaxmatka (C2) hali qurilmagan.", "ОСВ, карточка счёта и шахматка (C2) ещё не созданы."),
+	"Trial balance (OSV), account card and correspondence sheet (C2, development version) from posted entries.":
+		("Provodkalar asosida: aylanma-qoldiq qaydnomasi (OSV), schyot kartochkasi va shaxmatka (C2, ishlab chiqish versiyasi).",
+		 "По проводкам: оборотно-сальдовая ведомость (ОСВ), карточка счёта и шахматка (C2, версия для разработки)."),
+	"A cancellation in a later month is shown in that month's turnover; the rule is provisional until the Chief Accountant confirms it.":
+		("Keyingi oyda qilingan bekor qilish o'sha oy aylanmasida ko'rinadi; bu qoida Bosh buxgalter tasdiqlaguncha vaqtinchalik.",
+		 "Отмена в следующем месяце показывается в оборотах того месяца; правило временное до подтверждения главным бухгалтером."),
 	"The NAS chart of accounts is a draft (A2, D26); until it is approved, ERPNext's standard chart is used.":
 		("BHMS schyotlar rejasi qoralama (A2, D26); u tasdiqlanguncha ERPNext'ning standart rejasi ishlatiladi.",
 		 "План счетов НСБУ — черновик (A2, D26); до его утверждения используется стандартный план ERPNext."),
@@ -135,7 +139,7 @@ T = {
 	"ERPNext's financial reports (general ledger, trial balance, balance sheet, profit and loss) are not open to 2B roles; opening them needs a decision of the Product Owner.":
 		("ERPNext moliyaviy hisobotlari (bosh daftar, aylanma, balans, foyda va zarar) 2B rollariga ochilmagan; ochish uchun Product Owner qarori kerak.",
 		 "Финансовые отчёты ERPNext (главная книга, оборотная ведомость, баланс, прибыли и убытки) закрыты для ролей 2B; открыть их может только решение Product Owner."),
-	"Statutory reports (OSV, forms) are not built yet (C2).": ("Rasmiy hisobotlar (OSV, shakllar) hali qurilmagan (C2).", "Регламентированные отчёты (ОСВ, формы) ещё не созданы (C2)."),
+	"Statutory forms (balance sheet, income statement) are not built yet.": ("Rasmiy shakllar (balans, moliyaviy natijalar) hali qurilmagan.", "Регламентированные формы (баланс, финансовые результаты) ещё не созданы."),
 	"Approval requests, the approval log that is never changed, and the approval rules (a rule changes only by two persons).":
 		("Tasdiqlash so'rovlari, o'zgarmas tasdiqlash jurnali va tasdiqlash qoidalari (qoida faqat ikki kishi tomonidan o'zgartiriladi).",
 		 "Запросы на согласование, неизменяемый журнал согласований и правила (правило меняют только два человека)."),

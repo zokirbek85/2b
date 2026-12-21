@@ -1,0 +1,39 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2026-12-21 13:00:00.000000",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letterhead": null,
+ "modified": "2026-12-21 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "TwoB Uzbekistan",
+ "name": "TwoB Account Card",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "GL Entry",
+ "report_name": "TwoB Account Card",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "2B Chief Financial Officer"
+  },
+  {
+   "role": "2B Chief Accountant"
+  },
+  {
+   "role": "2B Accountant"
+  },
+  {
+   "role": "2B Director"
+  },
+  {
+   "role": "2B Auditor"
+  }
+ ],
+ "timeout": 0
+}

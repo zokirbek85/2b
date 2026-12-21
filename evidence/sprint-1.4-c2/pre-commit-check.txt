@@ -1,0 +1,6 @@
+# Check before the commit, 2026-12-21 14:26:42, files as committed
+in-bench C2: 19 tests OK; HTTP and browser C2: 24 passed, 0 failed (ui-run1.localhost)
+full regression earlier the same day (c2-full-run1.log): 276 in-bench OK; 919 passed, 0 failed, 23 skipped; no code changed since, only documents
+demo.localhost: ledger, documents, approvals, accounts identical to the snapshot taken before C2
+dev.localhost: the 44,986 old audit entries unchanged, SHA-256 a8e427c4016076864c018f4169633e6ca38260abdf67f80353ff8d137420dc5c
+Status: IMPLEMENTED / PENDING ACCOUNTING VALIDATION
