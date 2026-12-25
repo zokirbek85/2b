@@ -1,0 +1,30 @@
+# D-2: 2B dev stack back to normal, 2026-12-25 09:51:53 +0500
+## started at 04:43:12 UTC: queue-short, queue-long, frontend, scheduler (restart policies unchanged)
+twob-dev-frontend-1	Up 8 minutes
+twob-dev-websocket-1	Up 43 minutes (healthy)
+twob-dev-backend-1	Up 43 minutes
+twob-dev-queue-short-1	Up 8 minutes
+twob-dev-scheduler-1	Up 8 minutes
+twob-dev-queue-long-1	Up 8 minutes
+twob-dev-db-1	Up 43 minutes (healthy)
+twob-dev-redis-queue-1	Up 43 minutes
+twob-dev-redis-cache-1	Up 43 minutes
+## queue backlog: 1246 jobs at 04:44 (two idle days, 24 sites), drained by about 04:55
+long 0
+default 0
+short 0
+## first scheduled G56 seal on the test site g56-core-run1
+56	2026-12-25 04:46:16.531163	289	313	20
+55	2026-12-23 11:16:43.047223	288	288	1
+APL-2026-011185	Ledger Archive Sealed	2026-12-25 09:46:16.536057
+## failed jobs since the start (exception types)
+ 248 MySQLdb.ProgrammingError: (1146, "Table '_3af9ad2cbaf0fe77.tabWorkflow' doesn't exist")
+ 248 MySQLdb.ProgrammingError: ('DocType', 'TwoB Approval Rule')
+  72 MySQLdb.OperationalError: (1045, "Access denied for user '_d6run1'@'172.23.0.9' (using password: YES)")
+   4 frappe.exceptions.IncorrectSitePath: 404 Not Found: g57-nc1.localhost does not exist.
+   4 frappe.exceptions.IncorrectSitePath: 404 Not Found: g56-restore2.localhost does not exist.
+   _3af9ad2cbaf0fe77 = g55-run3.localhost, 868 tables (incomplete install from earlier work; no tabWorkflow); not touched
+   g57-nc1 / g56-restore2 = search-index jobs of today's deleted temporary sites
+## Process Subscription refusals today (known gap G32; no site has subscriptions)
+APL-2026-011186	Process Subscription	Administrator	submit refused (background job)	2026-12-25 09:48:19.371286
+   _d6run1 = the D-6 temporary site while it existed: its DB user was bound to the backend's address (172.23.0.7) by new-site, so the workers (172.23.0.9) were refused; site and server removed at about 09:51

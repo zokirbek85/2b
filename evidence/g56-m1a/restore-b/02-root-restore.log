@@ -1,0 +1,13 @@
+# D-3 Variant B, root restore, start 2026-12-23 15:10:54 +0500
+## recreate the partial test DB _g56restore1 (on g56-restore-db only)
+--------------
+drop database _g56restore1
+--------------
+
+--------------
+create database _g56restore1 character set utf8mb4 collate utf8mb4_unicode_ci
+--------------
+
+## import as root@localhost of g56-restore-db, dump streamed unchanged
+exit=0
+## end 2026-12-23 15:10:59 +0500

@@ -1,0 +1,9 @@
+2026-12-23 10:11:19,455 INFO ipython === bench console session ===
+2026-12-23 10:11:19,455 INFO ipython exec(open("/tmp/rb1.py").read())
+2026-12-23 10:11:19,455 INFO ipython === session end ===
+2026-12-23 10:11:27,979 INFO ipython === bench console session ===
+2026-12-23 10:11:27,979 INFO ipython exec(open("/tmp/rb1.py").read())
+2026-12-23 10:11:27,979 INFO ipython === session end ===
+2026-12-23 10:11:37,144 INFO ipython === bench console session ===
+2026-12-23 10:11:37,144 INFO ipython exec(open("/tmp/rb2.py").read())
+2026-12-23 10:11:37,144 INFO ipython === session end ===

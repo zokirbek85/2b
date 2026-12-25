@@ -1,0 +1,476 @@
+{
+ "tests/g56_core/test_m1a_archive.py::test_01_gl_entry_delete_and_update": {
+  "before": "GL Entry: two committed rows G56T-89e0f9e7da, G56T-2c90f59f17; archive rows of GL Entry: 148",
+  "operation": "UPDATE debit 100 -> 150; UPDATE of modified/_user_tags only; qb DELETE by voucher of G56T-2c90f59f17",
+  "expected": "1 UPDATE copy with full old and new row; no copy for bookkeeping-only change; 1 DELETE copy with full old row",
+  "actual": "archive rows of GL Entry: 148 -> 150; UPDATE old/new debit: 100.0 / 150.0",
+  "db_evidence": {
+   "id": 270,
+   "src": "GL Entry",
+   "op": "DELETE",
+   "row_name": "G56T-2c90f59f17",
+   "voucher_type": "Journal Entry",
+   "voucher_no": "G56T-JV-5a18449152",
+   "company": "G56 Co A",
+   "run": null,
+   "taken_at": "2026-12-23 11:16:08.555988",
+   "db_user": "_727c5b910106a5c0@172.23.0.5",
+   "conn": 569,
+   "trg_version": "g56-m1a-1",
+   "row_hash": "c4526fca5b54cc438abdf5ef347fc3c390cba012f34771c9ae97557edd36f71c"
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_02_gl_entry_update_bytes": {
+  "before": "GL Entry G56T-946304b4e1 remarks 'abc'",
+  "operation": "UPDATE remarks -> 'ABC'",
+  "expected": "copied (collation must not hide the change)",
+  "actual": "1 UPDATE copy",
+  "db_evidence": {
+   "id": 271
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_03_payment_ledger_entry": {
+  "before": "Payment Ledger Entry: two committed rows G56T-f9c2d9f6f1, G56T-2c4babe595; archive rows of Payment Ledger Entry: 30",
+  "operation": "UPDATE amount 100 -> 175; UPDATE of modified/_user_tags only; qb DELETE by voucher of G56T-2c4babe595",
+  "expected": "1 UPDATE copy with full old and new row; no copy for bookkeeping-only change; 1 DELETE copy with full old row",
+  "actual": "archive rows of Payment Ledger Entry: 30 -> 32; UPDATE old/new amount: 100.0 / 175.0",
+  "db_evidence": {
+   "id": 273,
+   "src": "Payment Ledger Entry",
+   "op": "DELETE",
+   "row_name": "G56T-2c4babe595",
+   "voucher_type": "Journal Entry",
+   "voucher_no": "G56T-JV-3672defcaa",
+   "company": "G56 Co A",
+   "run": null,
+   "taken_at": "2026-12-23 11:16:13.170901",
+   "db_user": "_727c5b910106a5c0@172.23.0.5",
+   "conn": 586,
+   "trg_version": "g56-m1a-1",
+   "row_hash": "77bcb6612f5a927bc3f65962ed63fb7ffe649636422e0f09cf6cd50c9bd13969"
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_04_advance_payment_ledger_entry": {
+  "before": "Advance Payment Ledger Entry: two committed rows G56T-d51285e572, G56T-9e8336d6ec; archive rows of Advance Payment Ledger Entry: 20",
+  "operation": "UPDATE amount 100 -> 125; UPDATE of modified/_user_tags only; qb DELETE by voucher of G56T-9e8336d6ec",
+  "expected": "1 UPDATE copy with full old and new row; no copy for bookkeeping-only change; 1 DELETE copy with full old row",
+  "actual": "archive rows of Advance Payment Ledger Entry: 20 -> 22; UPDATE old/new amount: 100.0 / 125.0",
+  "db_evidence": {
+   "id": 275,
+   "src": "Advance Payment Ledger Entry",
+   "op": "DELETE",
+   "row_name": "G56T-9e8336d6ec",
+   "voucher_type": "Journal Entry",
+   "voucher_no": "G56T-JV-27a0a84313",
+   "company": "G56 Co A",
+   "run": null,
+   "taken_at": "2026-12-23 11:16:16.873882",
+   "db_user": "_727c5b910106a5c0@172.23.0.5",
+   "conn": 602,
+   "trg_version": "g56-m1a-1",
+   "row_hash": "07cb3efd4152959f9ec6fe70e8805b05beab755a83c61d4ec9952e18dafc9534"
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_05_stock_ledger_entry": {
+  "before": "Stock Ledger Entry: two committed rows G56T-55a5dd77ff, G56T-cd2624ea25; archive rows of Stock Ledger Entry: 37",
+  "operation": "UPDATE stock_value_difference 100 -> 90; UPDATE of modified/_user_tags only; qb DELETE by voucher of G56T-cd2624ea25",
+  "expected": "1 UPDATE copy with full old and new row; no copy for bookkeeping-only change; 1 DELETE copy with full old row",
+  "actual": "archive rows of Stock Ledger Entry: 37 -> 39; UPDATE old/new stock_value_difference: 100.0 / 90.0",
+  "db_evidence": {
+   "id": 277,
+   "src": "Stock Ledger Entry",
+   "op": "DELETE",
+   "row_name": "G56T-cd2624ea25",
+   "voucher_type": "Journal Entry",
+   "voucher_no": "G56T-JV-d3da341f55",
+   "company": "G56 Co A",
+   "run": null,
+   "taken_at": "2026-12-23 11:16:20.580916",
+   "db_user": "_727c5b910106a5c0@172.23.0.5",
+   "conn": 620,
+   "trg_version": "g56-m1a-1",
+   "row_hash": "ce5d09d569c5c7bc0dde177ca7d6a0464d444cb40fa47d415afa36cb3773468e"
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_06_copy_and_change_fail_or_roll_back_together": {
+  "before": "2 GL rows of voucher G56T-JV-f2313723b3; archive 244 rows",
+  "operation": "(1) multi-row DELETE then rollback; (2) DELETE while every archive insert fails (temporary test trigger)",
+  "expected": "(1) 2 copies inside the transaction, none after rollback; (2) DELETE refused, both rows stay, no copy",
+  "actual": "(1) copies inside: 2, after rollback archive 244; (2) error '(1644, 'g56 test: archive unavailable')', GL rows left 2",
+  "db_evidence": {
+   "archive_rows_after": 244,
+   "gl_rows_left": 2
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_07_missing_trigger_is_a_gap": {
+  "before": "protection complete",
+  "operation": "DROP TRIGGER twob_g56_gl_entry_delete; one GL delete; protect()",
+  "expected": "gap reported; the delete in the gap is NOT copied (limit, detected only); protect restores",
+  "actual": "gaps: ['trigger twob_g56_gl_entry_delete is missing']; copies of the delete in the gap: 0; gaps after protect: []",
+  "db_evidence": {
+   "gaps": [
+    "trigger twob_g56_gl_entry_delete is missing"
+   ]
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_08_changed_trigger_is_a_gap": {
+  "before": "protection complete",
+  "operation": "trigger body replaced: stock_value no longer compared",
+  "expected": "gap 'different'; protect restores",
+  "actual": "gaps: ['trigger twob_g56_stock_ledger_entry_update is different from what it must be (changed, or a column is not covered)']; after protect: []",
+  "db_evidence": {
+   "gaps": [
+    "trigger twob_g56_stock_ledger_entry_update is different from what it must be (changed, or a column is not covered)"
+   ]
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_09_wrong_owner_is_a_gap": {
+  "before": "trigger owned by the site's database user",
+  "operation": "same trigger re-created by the superuser as root@%",
+  "expected": "gap 'belongs to root@%'; protect re-creates it under the site user",
+  "actual": "gaps: ['trigger twob_g56_payment_ledger_entry_delete belongs to root@%, not to _727c5b910106a5c0@%']; after: []",
+  "db_evidence": {
+   "definer_set": "root@%"
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_10_changed_archive_row_is_found": {
+  "before": "sealed archive row 1",
+  "operation": "(0) application UPDATE; (1) owner drops refusal and edits the row; daily_verify twice; (2) owner also recomputes the row hash",
+  "expected": "(0) refused; (1) verify: content changed, one 'Ledger Archive Damaged' entry; (2) verify: seal broken",
+  "actual": "(0) (1644, 'The 2B ledger archive is never changed or deleted'); (1) ['trigger twob_g56_archive_no_update is missing', 'archive row 1: content changed'], damage entries +1; (2) ['trigger twob_g56_archive_no_update is missing', 'archive row 23: sealed in seal 2 but missing']; restored: new problems []",
+  "db_evidence": {
+   "id": 1,
+   "v1": [
+    "trigger twob_g56_archive_no_update is missing",
+    "archive row 1: content changed",
+    "archive row 23: sealed in seal 2 but missing"
+   ],
+   "v2": [
+    "trigger twob_g56_archive_no_update is missing",
+    "archive row 23: sealed in seal 2 but missing",
+    "archive row 35: sealed in seal 6 but missing"
+   ]
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_11_missing_row_or_seal_is_found": {
+  "before": "archive row 280 sealed in seal 52",
+  "operation": "(1) owner deletes the archive row; (2) owner also deletes the last seal; then both put back",
+  "expected": "(1) 'sealed but missing'; (2) seal anchored in the audit trail missing; after putting back: ok",
+  "actual": "(1) ['trigger twob_g56_archive_no_delete is missing', 'archive row 23: sealed in seal 2 but missing']; (2) ['trigger twob_g56_archive_no_delete is missing', 'trigger twob_g56_seal_no_delete is missing', 'archive row 23: sealed in seal 2 but missing']; after: new problems []",
+  "db_evidence": {
+   "v1": [
+    "trigger twob_g56_archive_no_delete is missing",
+    "archive row 23: sealed in seal 2 but missing",
+    "archive row 35: sealed in seal 6 but missing"
+   ],
+   "v2": [
+    "trigger twob_g56_archive_no_delete is missing",
+    "trigger twob_g56_seal_no_delete is missing",
+    "archive row 23: sealed in seal 2 but missing"
+   ]
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_12_seal_twice_and_in_parallel": {
+  "before": "3 new archive rows unsealed",
+  "operation": "seal(); seal() again; 4 more rows; two seal() in parallel processes",
+  "expected": "3 then 0; in parallel one seals 4, the other 0; one audit entry per real seal; no row sealed twice",
+  "actual": "3, 0; parallel [4, 0]; audit entries +2; rows sealed twice 0; new verify problems []",
+  "db_evidence": {
+   "seal_1": {
+    "sealed": 3,
+    "seal": 53,
+    "hash": "66c6825541cb4867e56a42d4b47029350c9d1926c7de80cfaa98781e1c2f96e2"
+   },
+   "parallel": [
+    {
+     "sealed": 4,
+     "seal": 54,
+     "hash": "7cf7b5584c0545cd460040f108ec2f368c17892ebcc6d3a19a7cbd66c45eb177"
+    },
+    {
+     "sealed": 0
+    }
+   ],
+   "verify": {
+    "rows": 252,
+    "sealed": 252,
+    "seals": 52
+   }
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_13_scheduler_jobs_repeat_safely": {
+  "before": "1 unsealed row; jobs synced by migrate",
+  "operation": "Scheduled Job Type.execute() of both jobs, twice; then setting off",
+  "expected": "row sealed once; no new finding; an unchanged state recorded at most once; with setting off: no-op, check reports 'not enabled' (never ok)",
+  "actual": "jobs [['twob_core.ledger.archive.hourly_seal', 'Hourly', 0], ['twob_core.ledger.archive.daily_verify', 'Daily', 0]]; new verify problems [] unsealed=0; damage entries 1; error logs 1; off: {'gaps': ['the G56 ledger archive is not enabled on this site (twob_g56_archive)'], 'seal': {'sealed': 0, 'skipped': 'not enabled'}, 'verify_ok': False, 'hourly': None, 'daily': None}",
+  "db_evidence": {
+   "verify": {
+    "rows": 253,
+    "sealed": 253,
+    "seals": 53
+   }
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_14_companies_do_not_mix_and_no_application_path": {
+  "before": "GL rows of G56 Co A and G56 Co B",
+  "operation": "both deleted; archive read; Frappe list / REST paths tried",
+  "expected": "each copy carries only its own company; no DocType, no list, no whitelisted function",
+  "actual": "A -> G56 Co A, B -> G56 Co B; paths {'doctype': False, 'twob_g56_archive': 'DoesNotExistError', 'Twob G56 Archive': 'DoesNotExistError', 'whitelisted': []}",
+  "db_evidence": {
+   "ids": [
+    289,
+    290
+   ]
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_15_restore_under_another_db_user": {
+  "before": "triggers owned by the site user; a dump keeps that owner",
+  "operation": "trigger owner set to a database user that does not exist (state after restore under another user); GL delete; protect(); GL delete again",
+  "expected": "dump carries DEFINER; delete refused with 1449 (fail closed, row kept); gap reported; protect repairs; copy made",
+  "actual": "dump definers ['`_727c5b910106a5c0`@`%`*/']; error '(1449, \"The user specified as a definer ('g56_ghost'@'%') does not exist\")'; row kept 1; gaps ['trigger twob_g56_gl_entry_delete belongs to g56_ghost@%, not to _727c5b910106a5c0@%']; after []; copies 1",
+  "db_evidence": {
+   "definers_in_dump": [
+    "`_727c5b910106a5c0`@`%`*/"
+   ]
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_16_every_ledger_has_both_triggers[GL Entry]": {
+  "before": "-",
+  "operation": "read triggers of tabGL Entry",
+  "expected": "BEFORE DELETE and BEFORE UPDATE",
+  "actual": "[{'trigger_name': 'twob_g56_gl_entry_update', 'event_manipulation': 'UPDATE', 'action_timing': 'BEFORE'}, {'trigger_name': 'twob_g56_gl_entry_delete', 'event_manipulation': 'DELETE', 'action_timing': 'BEFORE'}]",
+  "db_evidence": [
+   {
+    "trigger_name": "twob_g56_gl_entry_update",
+    "event_manipulation": "UPDATE",
+    "action_timing": "BEFORE"
+   },
+   {
+    "trigger_name": "twob_g56_gl_entry_delete",
+    "event_manipulation": "DELETE",
+    "action_timing": "BEFORE"
+   }
+  ],
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_16_every_ledger_has_both_triggers[Payment Ledger Entry]": {
+  "before": "-",
+  "operation": "read triggers of tabPayment Ledger Entry",
+  "expected": "BEFORE DELETE and BEFORE UPDATE",
+  "actual": "[{'trigger_name': 'twob_g56_payment_ledger_entry_update', 'event_manipulation': 'UPDATE', 'action_timing': 'BEFORE'}, {'trigger_name': 'twob_g56_payment_ledger_entry_delete', 'event_manipulation': 'DELETE', 'action_timing': 'BEFORE'}]",
+  "db_evidence": [
+   {
+    "trigger_name": "twob_g56_payment_ledger_entry_update",
+    "event_manipulation": "UPDATE",
+    "action_timing": "BEFORE"
+   },
+   {
+    "trigger_name": "twob_g56_payment_ledger_entry_delete",
+    "event_manipulation": "DELETE",
+    "action_timing": "BEFORE"
+   }
+  ],
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_16_every_ledger_has_both_triggers[Advance Payment Ledger Entry]": {
+  "before": "-",
+  "operation": "read triggers of tabAdvance Payment Ledger Entry",
+  "expected": "BEFORE DELETE and BEFORE UPDATE",
+  "actual": "[{'trigger_name': 'twob_g56_advance_payment_ledger_entry_update', 'event_manipulation': 'UPDATE', 'action_timing': 'BEFORE'}, {'trigger_name': 'twob_g56_advance_payment_ledger_entry_delete', 'event_manipulation': 'DELETE', 'action_timing': 'BEFORE'}]",
+  "db_evidence": [
+   {
+    "trigger_name": "twob_g56_advance_payment_ledger_entry_update",
+    "event_manipulation": "UPDATE",
+    "action_timing": "BEFORE"
+   },
+   {
+    "trigger_name": "twob_g56_advance_payment_ledger_entry_delete",
+    "event_manipulation": "DELETE",
+    "action_timing": "BEFORE"
+   }
+  ],
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_16_every_ledger_has_both_triggers[Stock Ledger Entry]": {
+  "before": "-",
+  "operation": "read triggers of tabStock Ledger Entry",
+  "expected": "BEFORE DELETE and BEFORE UPDATE",
+  "actual": "[{'trigger_name': 'twob_g56_stock_ledger_entry_update', 'event_manipulation': 'UPDATE', 'action_timing': 'BEFORE'}, {'trigger_name': 'twob_g56_stock_ledger_entry_delete', 'event_manipulation': 'DELETE', 'action_timing': 'BEFORE'}]",
+  "db_evidence": [
+   {
+    "trigger_name": "twob_g56_stock_ledger_entry_update",
+    "event_manipulation": "UPDATE",
+    "action_timing": "BEFORE"
+   },
+   {
+    "trigger_name": "twob_g56_stock_ledger_entry_delete",
+    "event_manipulation": "DELETE",
+    "action_timing": "BEFORE"
+   }
+  ],
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_repost.py::test_17_real_repost_copies_what_it_changed": {
+  "before": "item G56-2454307050001: receipt 10, issue 1, count MAT-RECO-2026-00006 to 3 (GL 60,000); archive max id 291.0",
+  "operation": "late receipt MAT-PRE-2026-00014 at 09:00; repost_entries() as Administrator (what the hourly job does)",
+  "expected": "RIV Failed by D18 (unchanged in M1-A'); GL of the count unchanged and no GL copy (rolled back together); stock rows changed before the failure are all copied with old and new values",
+  "actual": "RIV Failed; GL rows same, amounts [(60000.0, 0.0), (0.0, 60000.0)]; GL/PLE copies 0; SLE UPDATE copies 5, of the count: old -60000.0 new -90000.0; stock now -90000.0; D18 refusals logged 0; new verify problems []",
+  "db_evidence": {
+   "riv": "i4ctvvmbqi",
+   "error": "frappe/frappe/utils/messages.py\", line 59, in _raise_exception\n    raise exc\ntwob_core.admin_policy.AdminBusinessActionError: Administrator cannot submit business documents (GL Entry 5894dfecb7). Technical administration does not grant business authority; a named user with the 2B rights must do it.\n",
+   "sle_copies": [
+    {
+     "id": 292,
+     "row_name": "4dc4be6495",
+     "voucher_no": "MAT-PRE-2026-00013",
+     "op": "UPDATE",
+     "db_user": "_727c5b910106a5c0@172.23.0.5",
+     "trg_version": "g56-m1a-1"
+    },
+    {
+     "id": 293,
+     "row_name": "c5e49ed9b3",
+     "voucher_no": "MAT-STE-2026-00008",
+     "op": "UPDATE",
+     "db_user": "_727c5b910106a5c0@172.23.0.5",
+     "trg_version": "g56-m1a-1"
+    },
+    {
+     "id": 294,
+     "row_name": "4dc4be6495",
+     "voucher_no": "MAT-PRE-2026-00013",
+     "op": "UPDATE",
+     "db_user": "_727c5b910106a5c0@172.23.0.5",
+     "trg_version": "g56-m1a-1"
+    },
+    {
+     "id": 295,
+     "row_name": "c5e49ed9b3",
+     "voucher_no": "MAT-STE-2026-00008",
+     "op": "UPDATE",
+     "db_user": "_727c5b910106a5c0@172.23.0.5",
+     "trg_version": "g56-m1a-1"
+    },
+    {
+     "id": 296,
+     "row_name": "d37a1be808",
+     "voucher_no": "MAT-RECO-2026-00006",
+     "op": "UPDATE",
+     "db_user": "_727c5b910106a5c0@172.23.0.5",
+     "trg_version": "g56-m1a-1"
+    }
+   ]
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1a_archive.py::test_18_emergency_switch_keeps_the_archive": {
+  "before": "protection complete; archive 256 rows",
+  "operation": "unprotect() (emergency switch); protect()",
+  "expected": "the 8 copy triggers go and are reported; archive rows and the 6 refusal triggers stay; protect restores",
+  "actual": "gaps 8; refusal triggers left 6; archive 256 -> 256; after protect []",
+  "db_evidence": {
+   "gaps": [
+    "trigger twob_g56_gl_entry_update is missing",
+    "trigger twob_g56_gl_entry_delete is missing",
+    "trigger twob_g56_payment_ledger_entry_update is missing",
+    "trigger twob_g56_payment_ledger_entry_delete is missing",
+    "trigger twob_g56_advance_payment_ledger_entry_update is missing",
+    "trigger twob_g56_advance_payment_ledger_entry_delete is missing",
+    "trigger twob_g56_stock_ledger_entry_update is missing",
+    "trigger twob_g56_stock_ledger_entry_delete is missing"
+   ]
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_g57_audit_owner.py::test_g57_01_in_order": {
+  "before": "site after migrate",
+  "operation": "read G55 triggers; UPDATE and DELETE of the newest audit entry",
+  "expected": "no gap; both triggers owned by the site account; both refused by 2B",
+  "actual": "owners {'twob_log_no_update': '_727c5b910106a5c0@%', 'twob_log_no_delete': '_727c5b910106a5c0@%'}; site account _727c5b910106a5c0@%; UPDATE -> (1644, 'Entries of the 2B audit trail are never changed or deleted'); DELETE -> (1644, 'Entries of the 2B audit trail are never changed or deleted')",
+  "db_evidence": {
+   "twob_log_no_update": "_727c5b910106a5c0@%",
+   "twob_log_no_delete": "_727c5b910106a5c0@%"
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_g57_audit_owner.py::test_g57_02_foreign_owner_is_a_gap_and_is_rebound": {
+  "before": "both triggers owned by the site account",
+  "operation": "superuser recreates twob_log_no_update with owner root@localhost (same body); gap check; UPDATE; protect()",
+  "expected": "gap names the foreign owner; UPDATE still refused; protect() rebinds to the site account",
+  "actual": "owners before {'twob_log_no_update': 'root@localhost', 'twob_log_no_delete': '_727c5b910106a5c0@%'}; gaps ['the audit trail trigger twob_log_no_update belongs to root@localhost, not to _727c5b910106a5c0@%: run migrate']; UPDATE -> (1644, 'Entries of the 2B audit trail are never changed or deleted'); after protect gaps [], owners {'twob_log_no_update': '_727c5b910106a5c0@%', 'twob_log_no_delete': '_727c5b910106a5c0@%'}",
+  "db_evidence": {
+   "before": {
+    "twob_log_no_update": "root@localhost",
+    "twob_log_no_delete": "_727c5b910106a5c0@%"
+   },
+   "after": {
+    "twob_log_no_update": "_727c5b910106a5c0@%",
+    "twob_log_no_delete": "_727c5b910106a5c0@%"
+   }
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_g57_audit_owner.py::test_g57_03_missing_owner_is_reported_and_rebound": {
+  "before": "both triggers owned by the site account",
+  "operation": "superuser recreates twob_log_no_delete with an owner that does not exist (as after a restore under another account or a dropped account); DELETE; gap check, readiness, record_damage; protect()",
+  "expected": "DELETE fails with database error 1449 (row kept, but not the 2B refusal); gap, readiness and a damage entry name the missing owner; protect() rebinds; DELETE refused by 2B again",
+  "actual": "DELETE -> (1449, \"The user specified as a definer ('g57_ghost'@'%') does not exist\"); rows 7572->7572; gaps ['the audit trail trigger twob_log_no_delete belongs to g57_ghost@%, not to _727c5b910106a5c0@%: run migrate']; readiness ['the audit trail trigger twob_log_no_delete belongs to g57_ghost@%, not to _727c5b910106a5c0@%: run migrate']; damage entry [d3491aae5429] 1 findings; the audit trail trigger twob_log_no_delete belongs to g57_ghost@%, not to _727c5b910106a5c0@%: run migrate; after protect [], owners {'twob_log_no_update': '_727c5b910106a5c0@%', 'twob_log_no_delete': '_727c5b910106a5c0@%'}",
+  "db_evidence": {
+   "after": {
+    "twob_log_no_update": "_727c5b910106a5c0@%",
+    "twob_log_no_delete": "_727c5b910106a5c0@%"
+   }
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_g57_audit_owner.py::test_g57_04_body_change_is_still_a_gap": {
+  "before": "both triggers in order",
+  "operation": "trigger of the same name and owner whose body does nothing; UPDATE (rolled back); gap check; protect()",
+  "expected": "reported as not refusing (G55 behaviour unchanged); protect() repairs",
+  "actual": "gaps ['the database does not refuse UPDATE of the audit trail (trigger twob_log_no_update): run migrate']; UPDATE -> changed (rolled back); after []",
+  "result": "PASS"
+ },
+ "tests/g56_core/test_g57_audit_owner.py::test_g57_05_protect_writes_nothing_when_in_order": {
+  "before": "{\"twob_log_no_update\": {\"definer\": \"_727c5b910106a5c0@%\", \"created\": \"2026-12-23 11:15:56.720000\"}, \"twob_log_no_delete\": {\"definer\": \"_727c5b910106a5c0@%\", \"created\": \"2026-12-23 11:15:54.250000\"}}",
+  "operation": "protect() with everything in order",
+  "expected": "no trigger recreated",
+  "actual": "{\"twob_log_no_update\": {\"definer\": \"_727c5b910106a5c0@%\", \"created\": \"2026-12-23 11:15:56.720000\"}, \"twob_log_no_delete\": {\"definer\": \"_727c5b910106a5c0@%\", \"created\": \"2026-12-23 11:15:54.250000\"}}",
+  "db_evidence": {
+   "twob_log_no_update": {
+    "definer": "_727c5b910106a5c0@%",
+    "created": "2026-12-23 11:15:56.720000"
+   },
+   "twob_log_no_delete": {
+    "definer": "_727c5b910106a5c0@%",
+    "created": "2026-12-23 11:15:54.250000"
+   }
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_g57_audit_owner.py::test_g57_06_migrate_rebinds": {
+  "before": "{\"twob_log_no_update\": \"root@localhost\", \"twob_log_no_delete\": \"g57_ghost@%\"}",
+  "operation": "bench migrate (after_migrate -> setup.policy -> audit.protect)",
+  "expected": "both triggers owned by the site account, no gap",
+  "actual": "{\"twob_log_no_update\": \"_727c5b910106a5c0@%\", \"twob_log_no_delete\": \"_727c5b910106a5c0@%\"}",
+  "db_evidence": {
+   "twob_log_no_update": "_727c5b910106a5c0@%",
+   "twob_log_no_delete": "_727c5b910106a5c0@%"
+  },
+  "result": "PASS"
+ }
+}

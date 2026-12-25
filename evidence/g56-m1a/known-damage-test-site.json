@@ -1,0 +1,13 @@
+{
+ "site": "g56-core-run1.localhost",
+ "recorded": "2026-12-23",
+ "cause": "Defect in the first version of test_11 (test harness, not the archive): it deleted a sealed archive row and the last seal as the database superuser, as intended, but then failed to put them back (JSON 'null' passed as Python code). It ran twice. The binary log of the dev database is off, so the two deleted archive rows cannot be recovered. Synthetic test data only, on the throw-away M1-A' site. verify() reported the damage at once.",
+ "problems": [
+  "archive row 23: sealed in seal 2 but missing",
+  "archive row 35: sealed in seal 6 but missing",
+  "1 sealed rows refer to seal 2, which is missing",
+  "4 sealed rows refer to seal 6, which is missing",
+  "seal anchored in audit entry APL-2026-000008 is missing from the archive",
+  "seal anchored in audit entry APL-2026-000013 is missing from the archive"
+ ]
+}

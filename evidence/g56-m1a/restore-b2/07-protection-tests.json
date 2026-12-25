@@ -1,0 +1,87 @@
+{
+    "seal_first_run_note": "the first seal() ran in an earlier attempt of this script (it stopped later on a wrong column name); its seal is listed below",
+    "seal_again": {
+        "sealed": 0
+    },
+    "newest_seals": [
+        {
+            "id": 51,
+            "at": "2026-12-25 04:28:15.634489",
+            "first_id": 244,
+            "last_id": 268,
+            "rows_sealed": 20
+        },
+        {
+            "id": 50,
+            "at": "2026-12-23 09:30:22.064967",
+            "first_id": 243,
+            "last_id": 243,
+            "rows_sealed": 1
+        }
+    ],
+    "seal_audit_entries": [
+        {
+            "name": "APL-2026-007914",
+            "creation": "2026-12-25 09:28:15.751669",
+            "comment": "{\"first_id\": 244, \"hash\": \"6bcd1c512111e96e91da45abed399549d38ef42fabd0c444a819f7bd68a0ad1b\", \"last_id\": 268, \"prev_hash\": \"712398825a3994d303c91d6543f952acc22aee37d3e2f65fabd6485d6e3c0b27\", \"rows\": 2"
+        },
+        {
+            "name": "APL-2026-004831",
+            "creation": "2026-12-23 14:30:22.066860",
+            "comment": "{\"first_id\": 243, \"hash\": \"712398825a3994d303c91d6543f952acc22aee37d3e2f65fabd6485d6e3c0b27\", \"last_id\": 243, \"prev_hash\": \"606d7eb0200ff21e4b69a467129d2576745606d0b3de7db03554b7c3d9c4601b\", \"rows\": 1"
+        }
+    ],
+    "verify_ok": false,
+    "verify_problems": [
+        "archive row 23: sealed in seal 2 but missing",
+        "archive row 35: sealed in seal 6 but missing",
+        "1 sealed rows refer to seal 2, which is missing",
+        "4 sealed rows refer to seal 6, which is missing",
+        "seal anchored in audit entry APL-2026-000008 is missing from the archive",
+        "seal anchored in audit entry APL-2026-000013 is missing from the archive"
+    ],
+    "g55_update": "(1644, 'Entries of the 2B audit trail are never changed or deleted')",
+    "g55_delete": "(1644, 'Entries of the 2B audit trail are never changed or deleted')",
+    "gl_delete": "changed",
+    "gl_delete_archived_in_same_tx": [
+        {
+            "id": 270,
+            "src": "GL Entry",
+            "row_name": "003c14a90d",
+            "op": "DELETE",
+            "old_name": "003c14a90d"
+        }
+    ],
+    "after_rollback_archive_count_same": true,
+    "after_rollback_gl_row_back": true,
+    "gl_update": "changed",
+    "gl_update_archived_in_same_tx": [
+        {
+            "id": 271,
+            "row_name": "003c14a90d",
+            "op": "UPDATE",
+            "old_debit": "0.000000000",
+            "new_debit": "1.000000000"
+        }
+    ],
+    "after_rollback_debit_unchanged": true,
+    "archive_update": "(1644, 'The 2B ledger archive is never changed or deleted')",
+    "archive_delete": "(1644, 'The 2B ledger archive is never changed or deleted')",
+    "orm": {
+        "gl": 460,
+        "companies": [
+            "2B Test Co",
+            "2B Second Co",
+            "A2 NAS Test Co"
+        ],
+        "apps": [
+            "frappe",
+            "erpnext",
+            "hrms",
+            "twob_core",
+            "twob_uz",
+            "twob_ui"
+        ],
+        "users_enabled": 109
+    }
+}

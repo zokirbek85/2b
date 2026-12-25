@@ -1,0 +1,56 @@
+# Docker / scheduler state, 2026-12-23 14:28:19 +0500. Mac rebooted at about 14:12 (uptime 7 min at 14:19); Docker Desktop was off.
+# 14:19:26 Docker Desktop started by Claude (open -a Docker). Containers with restart policies came up by themselves (list below).
+# 14:19:52 docker stop twob-dev-scheduler-1 (only this container). redis-queue was still down, so it could not enqueue: its log shows only asset linking.
+# 14:20 redis-queue started: 0 queues waiting (no rq:queue:* keys), only old job/result hashes. Then queue-short, queue-long, frontend started.
+
+asptex_backend	Up 8 minutes (healthy)
+asptex_frontend	Up 8 minutes
+asptex_nginx	Up 8 minutes
+asptex_postgres	Up 8 minutes (healthy)
+asptex_redis	Up 8 minutes (healthy)
+g56-restore-db	Up 16 seconds
+gold_ai-backend-1	Up 8 minutes (healthy)
+gold_ai-db-1	Up 8 minutes (healthy)
+gold_ai-frontend-1	Up 8 minutes
+gold_ai-nginx-1	Up 8 minutes
+gold_ai-redis-1	Up 8 minutes (healthy)
+kip_tarozi-backend-1	Up 8 minutes (healthy)
+kip_tarozi-db-1	Up 8 minutes (healthy)
+kip_tarozi-frontend-1	Up 8 minutes
+twob-audit-checker-1	Up 8 minutes
+twob-audit-shipper-dev-1	Up 8 minutes
+twob-audit-shipper-lab-1	Up 8 minutes
+twob-audit-signer-1	Up 8 minutes
+twob-audit-vault-1	Up 8 minutes
+twob-dev-backend-1	Up 8 minutes
+twob-dev-configurator-1	Exited (0) 4 days ago
+twob-dev-create-site-1	Exited (0) 4 days ago
+twob-dev-db-1	Up 8 minutes (healthy)
+twob-dev-frontend-1	Up 8 minutes
+twob-dev-queue-long-1	Up 8 minutes
+twob-dev-queue-short-1	Up 8 minutes
+twob-dev-redis-cache-1	Up 8 minutes
+twob-dev-redis-queue-1	Up 8 minutes
+twob-dev-scheduler-1	Exited (137) 8 minutes ago
+twob-dev-websocket-1	Up 8 minutes (healthy)
+twob-erpnext-backend-1	Exited (0) 12 days ago
+twob-erpnext-configurator-1	Exited (0) 13 days ago
+twob-erpnext-create-site-1	Exited (0) 13 days ago
+twob-erpnext-db-1	Exited (0) 12 days ago
+twob-erpnext-frontend-1	Exited (0) 12 days ago
+twob-erpnext-queue-long-1	Restarting (1) 59 seconds ago
+twob-erpnext-queue-short-1	Up 4 seconds
+twob-erpnext-redis-cache-1	Exited (0) 12 days ago
+twob-erpnext-redis-queue-1	Exited (0) 12 days ago
+twob-erpnext-scheduler-1	Up 8 minutes
+twob-erpnext-webhook	Exited (137) 12 days ago
+twob-erpnext-websocket-1	Up 8 minutes
+twob-odoo-db-1	Exited (0) 13 days ago
+twob-odoo-odoo-1	Exited (0) 13 days ago
+twob-odoo-webhook-1	Exited (137) 13 days ago
+
+/twob-dev-scheduler-1 restart=on-failure status=exited exit=137
+Linking fresh assets to volume...
+Linking fresh assets to volume...
+ln: failed to create symbolic link '/home/frappe/frappe-bench/sites/assets/assets': File exists
+Linking fresh assets to volume...

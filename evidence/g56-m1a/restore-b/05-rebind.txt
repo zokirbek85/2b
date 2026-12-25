@@ -1,0 +1,20 @@
+G56_PROTECT ok
+G55_PROTECT ran (existing audit.protect)
+G56_GAPS []
+G55_GAPS []
+TRIGGER twob_g56_advance_payment_ledger_entry_delete _g56restore1@172.23.0.7
+TRIGGER twob_g56_advance_payment_ledger_entry_update _g56restore1@172.23.0.7
+TRIGGER twob_g56_archive_no_delete _g56restore1@172.23.0.7
+TRIGGER twob_g56_archive_no_update _g56restore1@172.23.0.7
+TRIGGER twob_g56_gl_entry_delete _g56restore1@172.23.0.7
+TRIGGER twob_g56_gl_entry_update _g56restore1@172.23.0.7
+TRIGGER twob_g56_payment_ledger_entry_delete _g56restore1@172.23.0.7
+TRIGGER twob_g56_payment_ledger_entry_update _g56restore1@172.23.0.7
+TRIGGER twob_g56_seal_no_delete _g56restore1@172.23.0.7
+TRIGGER twob_g56_seal_no_update _g56restore1@172.23.0.7
+TRIGGER twob_g56_seal_row_no_delete _g56restore1@172.23.0.7
+TRIGGER twob_g56_seal_row_no_update _g56restore1@172.23.0.7
+TRIGGER twob_g56_stock_ledger_entry_delete _g56restore1@172.23.0.7
+TRIGGER twob_g56_stock_ledger_entry_update _g56restore1@172.23.0.7
+TRIGGER twob_log_no_delete _727c5b910106a5c0@%
+TRIGGER twob_log_no_update _727c5b910106a5c0@%

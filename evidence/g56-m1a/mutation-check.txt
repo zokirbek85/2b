@@ -1,0 +1,8 @@
+# G56 M1-A' mutation check on g56-core-run1.localhost, 2026-12-23 13:33:33. Each protection removed on purpose; the named tests must fail.
+## owner_check_removed -> test_09 or test_15: 2 failed, 17 deselected in 5.13s
+## row_hash_check_removed -> test_10: 1 failed, 18 deselected in 3.62s
+## audit_anchor_check_removed -> test_11: 1 failed, 18 deselected in 3.42s
+## bookkeeping_filter_removed -> test_01: 1 failed, 18 deselected in 2.56s
+## gl_delete_trigger_copies_nothing -> test_01: 1 failed, 18 deselected in 3.46s
+## restored: gaps= file identical: yes
+## all tests again: 19 passed in 46.89s

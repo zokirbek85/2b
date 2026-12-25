@@ -1,0 +1,50 @@
+# D-3 Variant B, initial checks, 2026-12-23 15:10:44 +0500
+## restore container
+name=/g56-restore-db image=mariadb:11.8 status=running label=g56-m1a-restore-test restart=no published_ports={} networks=twob-dev_frappe_network  mounts=volume:9631eb80877cad58951a3e9fa6a00979b5a605a5f70779078c4fb8b966e22592  created=2026-12-23T09:28:03.330730963Z
+## containers on twob-dev_frappe_network
+twob-dev-queue-short-1 g56-restore-db twob-dev-queue-long-1 twob-dev-db-1 twob-audit-checker-1 twob-dev-redis-cache-1 twob-dev-redis-queue-1 twob-dev-backend-1 twob-dev-websocket-1 twob-dev-frontend-1 
+## restore site folder
+total 28
+drwxr-xr-x  6 frappe root 4096 2026-12-23_09:53:26 .
+drwxrwxr-x 28 frappe root 4096 2026-12-23_09:43:33 ..
+drwxr-xr-x  2 frappe root 4096 2026-12-23_09:53:26 locks
+drwxr-xr-x  2 frappe root 4096 2026-12-23_09:43:33 logs
+drwxr-xr-x  4 frappe root 4096 2026-12-23_09:43:33 private
+drwxr-xr-x  3 frappe root 4096 2026-12-23_09:43:33 public
+-rw-r--r--  1 frappe root  147 2026-12-23_09:43:33 site_config.json
+{'db_host': 'g56-restore-db', 'db_name': '_g56restore1', 'db_password': '***', 'db_type': 'mariadb', 'db_user': '_g56restore1'}
+## DBs and users on restore server
+_g56restore1
+information_schema
+mysql
+performance_schema
+sys
+root	%
+healthcheck	127.0.0.1
+_g56restore1	172.23.0.7
+healthcheck	::1
+healthcheck	localhost
+mariadb.sys	localhost
+root	localhost
+27
+## original dump (test site backup, not modified)
+81fe5bdb139e2dc54b8c11a74442e2690e34916799edd3ddce71126730e06194  /home/frappe/frappe-bench/sites/g56-core-run1.localhost/private/backups/20261223_144312-g56-core-run1_localhost-database.sql.gz
+486b21e96391217df3064c7db2806b1ed19ab57d446b8ff88c43997334f1eb95  -
+964
+## triggers in dump: definer, name, body md5
+`_727c5b910106a5c0`@`%` twob_g56_advance_payment_ledger_entry_update before UPDATE on `tabAdvance Payment Ledger Entry` 9c47a08886
+`_727c5b910106a5c0`@`%` twob_g56_advance_payment_ledger_entry_delete before DELETE on `tabAdvance Payment Ledger Entry` f751ba6cdc
+`_727c5b910106a5c0`@`%` twob_g56_gl_entry_update before UPDATE on `tabGL Entry` cc752069fd
+`_727c5b910106a5c0`@`%` twob_g56_gl_entry_delete before DELETE on `tabGL Entry` 83c1e8de90
+`_727c5b910106a5c0`@`%` twob_g56_payment_ledger_entry_update before UPDATE on `tabPayment Ledger Entry` 623dc8f3ed
+`_727c5b910106a5c0`@`%` twob_g56_payment_ledger_entry_delete before DELETE on `tabPayment Ledger Entry` 61fcd0e4cf
+`_727c5b910106a5c0`@`%` twob_g56_stock_ledger_entry_update before UPDATE on `tabStock Ledger Entry` 8e23093ebf
+`_727c5b910106a5c0`@`%` twob_g56_stock_ledger_entry_delete before DELETE on `tabStock Ledger Entry` 45a7f39b30
+`_727c5b910106a5c0`@`%` twob_log_no_update before UPDATE on `tabTwoB Approval Log` 48981dffed
+`_727c5b910106a5c0`@`%` twob_log_no_delete before DELETE on `tabTwoB Approval Log` 48981dffed
+`_727c5b910106a5c0`@`%` twob_g56_archive_no_update before UPDATE on `twob_g56_archive` 20da236206
+`_727c5b910106a5c0`@`%` twob_g56_archive_no_delete before DELETE on `twob_g56_archive` 20da236206
+`_727c5b910106a5c0`@`%` twob_g56_seal_no_update before UPDATE on `twob_g56_seal` 20da236206
+`_727c5b910106a5c0`@`%` twob_g56_seal_no_delete before DELETE on `twob_g56_seal` 20da236206
+`_727c5b910106a5c0`@`%` twob_g56_seal_row_no_update before UPDATE on `twob_g56_seal_row` 20da236206
+`_727c5b910106a5c0`@`%` twob_g56_seal_row_no_delete before DELETE on `twob_g56_seal_row` 20da236206

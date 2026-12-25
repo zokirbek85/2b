@@ -1,0 +1,38 @@
+{
+ "row_23": {
+  "src": "GL Entry",
+  "op": "DELETE",
+  "row_name": "G56T-b80967d84b",
+  "voucher_type": "Journal Entry",
+  "voucher_no": "G56T-JV-dfdb451ee5",
+  "company": "G56 Co A",
+  "run": null,
+  "taken_at": "2026-12-23 08:05:20.747234",
+  "db_user": "_727c5b910106a5c0@172.23.0.8",
+  "conn": "3743",
+  "trg_version": "g56-m1a-1",
+  "old_row": "{\"name\": \"G56T-b80967d84b\", \"creation\": \"2026-12-01 10:00:00.000000\", \"modified\": \"2026-12-01 10:00:00.000000\", \"modified_by\": \"Administrator\", \"owner\": \"Administrator\", \"docstatus\": 1, \"idx\": 0, \"posting_date\": \"2026-12-01\", \"transaction_date\": null, \"fiscal_year\": null, \"due_date\": null, \"account\": \"G56 Test Account\", \"account_currency\": null, \"against\": null, \"party_type\": null, \"party\": null, \"voucher_type\": \"Journal Entry\", \"voucher_no\": \"G56T-JV-dfdb451ee5\", \"voucher_subtype\": null, \"transaction_currency\": null, \"against_voucher_type\": null, \"against_voucher\": null, \"voucher_detail_no\": null, \"transaction_exchange_rate\": 0.000000000, \"reporting_currency_exchange_rate\": 0.000000000, \"debit_in_account_currency\": 100.000000000, \"debit\": 100.000000000, \"debit_in_transaction_currency\": 0.000000000, \"debit_in_reporting_currency\": 0.000000000, \"credit_in_account_currency\": 0.000000000, \"credit\": 0.000000000, \"credit_in_transaction_currency\": 0.000000000, \"credit_in_reporting_currency\": 0.000000000, \"cost_center\": null, \"project\": null, \"finance_book\": null, \"company\": \"G56 Co A\", \"is_opening\": null, \"is_advance\": null, \"to_rename\": 1, \"is_cancelled\": 0, \"remarks\": null, \"_user_tags\": null, \"_comments\": null, \"_assign\": null, \"_liked_by\": null}",
+  "new_row": null,
+  "logged_at_utc": "20261223 08:05:20",
+  "row_hash": "cf04358b568f683d5244891f6fda193ae256ea60bf7db4cbeb62e92ef8d13f8d",
+  "id": 23
+ },
+ "row_35": {
+  "src": "GL Entry",
+  "op": "DELETE",
+  "row_name": "G56T-568bd84f5f",
+  "voucher_type": "Journal Entry",
+  "voucher_no": "G56T-JV-c1182d890a",
+  "company": "G56 Co A",
+  "run": null,
+  "taken_at": "2026-12-23 08:05:41.076581",
+  "db_user": "_727c5b910106a5c0@172.23.0.8",
+  "conn": "3809",
+  "trg_version": "g56-m1a-1",
+  "old_row": "{\"name\": \"G56T-568bd84f5f\", \"creation\": \"2026-12-01 10:00:00.000000\", \"modified\": \"2026-12-01 10:00:00.000000\", \"modified_by\": \"Administrator\", \"owner\": \"Administrator\", \"docstatus\": 1, \"idx\": 0, \"posting_date\": \"2026-12-01\", \"transaction_date\": null, \"fiscal_year\": null, \"due_date\": null, \"account\": \"G56 Test Account\", \"account_currency\": null, \"against\": null, \"party_type\": null, \"party\": null, \"voucher_type\": \"Journal Entry\", \"voucher_no\": \"G56T-JV-c1182d890a\", \"voucher_subtype\": null, \"transaction_currency\": null, \"against_voucher_type\": null, \"against_voucher\": null, \"voucher_detail_no\": null, \"transaction_exchange_rate\": 0.000000000, \"reporting_currency_exchange_rate\": 0.000000000, \"debit_in_account_currency\": 100.000000000, \"debit\": 100.000000000, \"debit_in_transaction_currency\": 0.000000000, \"debit_in_reporting_currency\": 0.000000000, \"credit_in_account_currency\": 0.000000000, \"credit\": 0.000000000, \"credit_in_transaction_currency\": 0.000000000, \"credit_in_reporting_currency\": 0.000000000, \"cost_center\": null, \"project\": null, \"finance_book\": null, \"company\": \"G56 Co A\", \"is_opening\": null, \"is_advance\": null, \"to_rename\": 1, \"is_cancelled\": 0, \"remarks\": null, \"_user_tags\": null, \"_comments\": null, \"_assign\": null, \"_liked_by\": null}",
+  "new_row": null,
+  "logged_at_utc": "20261223 08:05:41",
+  "row_hash": "119af9681fae8b66192ada687013c16c4d1eed03ccb962ceb0be5d793e5490b1",
+  "id": 35
+ }
+}

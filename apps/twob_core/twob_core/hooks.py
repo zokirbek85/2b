@@ -10,9 +10,13 @@ required_apps = ["frappe/erpnext"]
 
 # Policy (roles, explicit least-privilege matrix, account/stock settings) is applied on every migrate.
 before_install = "twob_core.setup.policy.before_install"
-after_install = "twob_core.setup.policy.after_install"
+after_install = ["twob_core.setup.policy.after_install", "twob_core.ledger.archive.protect"]
 before_migrate = "twob_core.setup.policy.ensure_roles"
-after_migrate = "twob_core.setup.policy.after_migrate"
+after_migrate = [
+	"twob_core.setup.policy.after_migrate",
+	# G56 M1-A': ledger archive triggers; a no-op unless site config twob_g56_archive is set
+	"twob_core.ledger.archive.protect",
+]
 
 app_include_js = ["/assets/twob_core/js/twob_approval.js"]
 
@@ -23,9 +27,10 @@ on_session_creation = "twob_core.access.on_session_creation"
 auth_hooks = ["twob_core.credentials.refuse_foreign_keys", "twob_core.access.deny_admin_requests"]
 
 scheduler_events = {
-	"daily": ["twob_core.audit.daily_verify", "twob_core.policy_drift.scheduled_check"],
+	"daily": ["twob_core.audit.daily_verify", "twob_core.policy_drift.scheduled_check",
+	          "twob_core.ledger.archive.daily_verify"],  # G56 M1-A' (no-op unless enabled)
 	# A5: MariaDB audit configuration drift (EVENT privilege, plugin variables)
-	"hourly": ["twob_core.db_audit.scheduled_check"],
+	"hourly": ["twob_core.db_audit.scheduled_check", "twob_core.ledger.archive.hourly_seal"],  # G56 M1-A'
 	"cron": {"*/10 * * * *": ["twob_core.live.scheduled_check"]},  # G54
 }
 before_request = ["twob_core.live.use_own_channel"]

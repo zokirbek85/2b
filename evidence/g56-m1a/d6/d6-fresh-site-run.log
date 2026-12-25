@@ -1,0 +1,70 @@
+# D-6 fresh site d6-run1.localhost on isolated container d6-db, code 6833f42 + working tree, 2026-12-25 09:46:03 +0500
+## new-site with erpnext and hrms
+rename_field: kra_title not found in table for: Appraisal Template
+rename_field: kra_template not found in table for: Appraisal
+Thank you for installing Frappe HR!
+*** Scheduler is disabled ***
+## install-app twob_core
+Installing twob_core...
+twob_core policy: doctypes not installed, skipped: TwoB Accounting Framework, TwoB Rule Set Version, TwoB Framework Assignment, TwoB VAT Setup, TwoB Chart Template, TwoB Company Chart
+## install-app twob_uz
+
+Installing twob_uz...
+## migrate
+Queued rebuilding of search index for d6-run1.localhost
+
+
+frappe    16.65.0 UNVERSIONED
+erpnext   16.62.0 UNVERSIONED
+hrms      16.60.3 HEAD
+twob_core 0.0.1   UNVERSIONED
+twob_uz   0.0.1   UNVERSIONED
+
+## tests/c3
+..........                                                               [100%]
+10 passed in 25.13s
+{"created": [], "skipped_not_installed": []}
+## payroll data before the tests (no seed script was run)
+HLA submitted	0
+Salary Structure	0
+## the two payroll test files that failed 99 times on a fresh site
+ERROR tests/policy/test_change_history.py::test_a_system_administrator_sees_the_history_of_the_four_technical_types[Workflow]
+ERROR tests/policy/test_change_history.py::test_a_system_administrator_sees_the_history_of_the_four_technical_types[Email Account]
+ERROR tests/policy/test_change_history.py::test_a_system_administrator_sees_the_history_of_the_four_technical_types[Custom Field]
+ERROR tests/policy/test_change_history.py::test_the_exception_holds_exactly_these_four_types[Accounts Settings]
+ERROR tests/policy/test_change_history.py::test_the_exception_holds_exactly_these_four_types[TwoB Security Settings]
+ERROR tests/policy/test_change_history.py::test_the_exception_holds_exactly_these_four_types[Print Settings]
+ERROR tests/policy/test_change_history.py::test_the_exception_is_for_system_administrators_only[System Settings]
+ERROR tests/policy/test_change_history.py::test_the_exception_is_for_system_administrators_only[Workflow]
+ERROR tests/policy/test_change_history.py::test_the_exception_is_for_system_administrators_only[Email Account]
+ERROR tests/policy/test_change_history.py::test_the_exception_is_for_system_administrators_only[Custom Field]
+ERROR tests/policy/test_change_history.py::test_the_exception_opens_no_document_and_no_second_type
+ERROR tests/policy/test_change_history.py::test_parallel_requests_do_not_mix_readers
+ERROR tests/policy/test_change_history.py::test_a_number_is_not_given_to_a_second_document[False]
+ERROR tests/policy/test_change_history.py::test_a_number_is_not_given_to_a_second_document[True]
+85 errors in 1.09s
+## who submitted the HLA and the salary structure; refusals of Administrator
+# finished 2026-12-25 09:48:27
+
+################ second attempt 09:49:41: the policy setup cannot create 2B Second Co as Administrator over REST (chart authority);
+################ run the company part of the earlier seed only (no in_patch, no payroll fixture)
+companies: ['2B Test Co', '2B Second Co']
+## payroll data before the tests
+HLA submitted	0
+Salary Structure	0
+## the two payroll test files
+........................................................................ [ 84%]
+.............                                                            [100%]
+85 passed in 60.61s (0:01:00)
+## who submitted the HLA and the salary structure; Administrator refusals
+HR-HLA-2026-00001	hrm@policy.test	hrm@policy.test	1
+TB Standard Monthly TBT	hrm@policy.test	hrm@policy.test	1
+Administrator Action Refused	3
+# finished 2026-12-25 09:50:43
+## the 3 refusals (reference, comment)
+Payroll Entry	submit refused (web)	2026-12-25 09:50:08.021270
+Salary Slip	submit refused (web)	2026-12-25 09:50:09.851633
+Salary Slip	cancel refused (web)	2026-12-25 09:50:12.844320
+## the third test of the 101 group: test_vat (needs the fixture's TB Income Tax Withheld account)
+.                                                                        [100%]
+1 passed in 2.95s

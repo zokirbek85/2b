@@ -1,0 +1,11 @@
+## HTTP through the backend's web server (Host header = temporary site)
+{"message":"pong"}
+## login as Administrator (password of the temporary site, not shown)
+{"message":"Invalid login credentials","exc_type":"AuthenticationError"}
+{"exc_type":"PermissionError","_server_messages":"[\"{\\\"message\\\":\\\"<p>You are not permitted to access this resource. Login to access</p><div>Function <strong>frappe.auth.get_logged_user</strong> is not whitelisted.</div>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Method Not Allowed\\\",\\\"indicator\\\":\\\"red\\\",\\\"raise_exception\\\":1,\\\"__frappe_exc_id\\\":\\\"d44c8b290788c14336bf9ca2a88305736bde9d836df4202624864418\\\"}\"]"}
+{"exc_type":"PermissionError","_server_messages":"[\"{\\\"message\\\":\\\"Insufficient Permission for <strong>Company</strong>\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Permission Error\\\",\\\"indicator\\\":\\\"red\\\",\\\"raise_exception\\\":1,\\\"__frappe_exc_id\\\":\\\"5237c81af44cd6708b0caa55e17648a79c9fc9838f3172f8a5e36da1\\\"}\"]"}
+## login as Administrator with the password of the source site (from the dump; the new-site password was replaced by the root import as expected)
+{"message":"Logged In","home_page":"/desk/twob-home","full_name":"Administrator"}
+{"message":"Administrator"}
+{"data":[{"name":"2B Test Co"},{"name":"2B Second Co"},{"name":"A2 NAS Test Co"}]}
+desk /app HTTP 301

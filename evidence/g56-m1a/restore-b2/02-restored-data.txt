@@ -1,0 +1,7 @@
+GL	460	de370a3ada427fd83984b9737ea32e25
+SLE	38
+audit	7385	7cddbf27c2f329dbee580d259da8cdaf0670fa980cb36fb09aef87d3bdaa8714
+archive	235	268
+seals	48
+tables	971
+Reference (first Variant B restore, §11.2): 971 tables, GL 460, SLE 38, audit 7385 with the same last hash, archive 235 / max id 268, seals 48

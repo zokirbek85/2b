@@ -1,0 +1,480 @@
+{
+ "audit-run1.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 5683,
+  "log_hash": "20a4976500bd89ab3598059c2f0fc63e214b809296f3d7cb7996b2b6ad82f7ce",
+  "gl": "(214, 1730362000.0, 1730362000.0)"
+ },
+ "demo.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz",
+   "twob_ui"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\", \"twob_ui\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 1204,
+  "log_hash": "7ae32d8741a6641e93e2f05cdc3423c44bf50fecedec16c86fddbf19828b131c",
+  "gl": "(10, 394500000.0, 394500000.0)"
+ },
+ "dev.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "twob_core",
+   "twob_uz",
+   "hrms"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"twob_core\", \"twob_uz\", \"hrms\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 45003,
+  "log_hash": "0ee2c14bb8824ba3025150fb2eeb25ad9f02a03bfa276d061fadf5b8089384a8",
+  "gl": "(5134, 39610611000.0, 39610611000.0)"
+ },
+ "g46-run1.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 6440,
+  "log_hash": "f8a3f56581ff9914b59d505d090df9b92505baeaeb1d64667124b0b527d6f8a4",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g46-run2.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [],
+  "tables": 968,
+  "log": 4749,
+  "log_hash": "1d09e0037c39279c3804ce7bc1ba5ab58650e8f650f366cfee85a13414dc77da",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g46-run3.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [],
+  "tables": 968,
+  "log": 5493,
+  "log_hash": "ad77e234226218d9ca5cca06b5e3d89dcaa5c9c4069f3a0ca978761000b1a8e6",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g50-test.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [],
+  "tables": 968,
+  "log": 1643,
+  "log_hash": "667db0b654a1235bdb6116b4d1d475130a1eced3e17980e575d3eb521d8c507e",
+  "gl": "(4, 1001000.0, 1001000.0)"
+ },
+ "g54-run4.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [],
+  "tables": 968,
+  "log": 4456,
+  "log_hash": "4cd1fbe9f3c3a66d0e965bfa6a606b2f240bd2615b0e2a5f9ea067def8c54f7b",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g54-run5.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [],
+  "tables": 968,
+  "log": 4815,
+  "log_hash": "5da9aa886dd55b663bb06a4a54746ffc4cd5c2cd65c3122c1c113435100b0cb7",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g54-run6.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 5936,
+  "log_hash": "fae53bfe16627d16e1e575748a7e36613bf0b1d94970167be8bfa16f08982b09",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g55-run1.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 5589,
+  "log_hash": "3aa6e9e60f2aedf173c6addb4371bee5b521f825bb6b72502cb7c75fccbc4258",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g55-run2.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [],
+  "tables": 968,
+  "log": 1499,
+  "log_hash": "13f30f4a63d4d297cc54dc1d5a2668f504d0f32a75ed3d3b900b4c1c2820db94",
+  "gl": "(8, 3001000.0, 3001000.0)"
+ },
+ "g55-run3.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [],
+  "tables": 868,
+  "log": 4523,
+  "log_hash": "afdbee70fecd40516006bb629479a234c7c33e0f4dc25016f006177f0e587a34",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g55-run4.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [],
+  "tables": 868,
+  "log": 4523,
+  "log_hash": "afdbee70fecd40516006bb629479a234c7c33e0f4dc25016f006177f0e587a34",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g55-run5.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 4528,
+  "log_hash": "c4c8ed03ca324d3a84f79cf332463438bd8b2e3ebd58ae259de838b9eb0fec15",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g55-run6.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 7807,
+  "log_hash": "13fa021171541a02b599ee0b2d3b4b13a6855487f60f505ee1caf5d67181d115",
+  "gl": "(448, 3711853000.0, 3711853000.0)"
+ },
+ "g55-run7.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 4739,
+  "log_hash": "bb1f8a8b95df08513c4bd71be1fad1f57b6bd7661907d51e894267458de32734",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g55-run8.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 4533,
+  "log_hash": "11147c1dd2ccb570efd5672b377ea75775db09b7cdbdedcecac88c3958090fb1",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "g55-run9.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 4715,
+  "log_hash": "3ed8583a82a4185a1279f6eb02e21eb465b5a1b8c53ca1fa261fb8b9e0204018",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "n1-run1.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 4602,
+  "log_hash": "a26df0fff01e254a916879e5c99a7c8a05d0cb9fcaeb69a68c884e1e5065ccbf",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "n1-run2.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 4595,
+  "log_hash": "5d8891e61203284d37cf46d3b3ae120bd5b586c401fe9c04bdbb586538fe46ed",
+  "gl": "(208, 1727362000.0, 1727362000.0)"
+ },
+ "ui-run1.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext",
+   "hrms",
+   "twob_core",
+   "twob_uz",
+   "twob_ui"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\", \"hrms\", \"twob_core\", \"twob_uz\", \"twob_ui\"]"
+   ]
+  ],
+  "triggers": [
+   "twob_log_no_delete",
+   "twob_log_no_update"
+  ],
+  "tables": 968,
+  "log": 13572,
+  "log_hash": "4ededc08588c594ef7899c094dde1a86327b00dd2693d3e559d2547ed75ac9ee",
+  "gl": "(934, 8328053445.0, 8328053445.0)"
+ },
+ "vanilla.localhost": {
+  "apps": [
+   "frappe",
+   "erpnext"
+  ],
+  "installed": [
+   [
+    "[\"frappe\", \"erpnext\"]"
+   ]
+  ],
+  "triggers": [],
+  "tables": 798,
+  "log": 0,
+  "log_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "gl": "(80, 35005000.0, 35005000.0)"
+ }
+}

@@ -1,0 +1,31 @@
+# test site state after all runs, 2026-12-23 13:36:47
+{"ok": false, "enabled": true, "rows": 197, "sealed": 189, "unsealed": 8, "seals": 43, "problems": ["archive row 23: sealed in seal 2 but missing", "archive row 35: sealed in seal 6 but missing", "1 sealed rows refer to seal 2, which is missing", "4 sealed rows refer to seal 6, which is missing", "seal anchored in audit entry APL-2026-000008 is missing from the archive", "seal anchored in audit entry APL-2026-000013 is missing from the archive"]}
+# triggers
+trigger_name	event_object_table	event_manipulation	action_timing	definer
+twob_g56_advance_payment_ledger_entry_delete	tabAdvance Payment Ledger Entry	DELETE	BEFORE	_727c5b910106a5c0@%
+twob_g56_advance_payment_ledger_entry_update	tabAdvance Payment Ledger Entry	UPDATE	BEFORE	_727c5b910106a5c0@%
+twob_g56_archive_no_delete	twob_g56_archive	DELETE	BEFORE	_727c5b910106a5c0@%
+twob_g56_archive_no_update	twob_g56_archive	UPDATE	BEFORE	_727c5b910106a5c0@%
+twob_g56_gl_entry_delete	tabGL Entry	DELETE	BEFORE	_727c5b910106a5c0@%
+twob_g56_gl_entry_update	tabGL Entry	UPDATE	BEFORE	_727c5b910106a5c0@%
+twob_g56_payment_ledger_entry_delete	tabPayment Ledger Entry	DELETE	BEFORE	_727c5b910106a5c0@%
+twob_g56_payment_ledger_entry_update	tabPayment Ledger Entry	UPDATE	BEFORE	_727c5b910106a5c0@%
+twob_g56_seal_no_delete	twob_g56_seal	DELETE	BEFORE	_727c5b910106a5c0@%
+twob_g56_seal_no_update	twob_g56_seal	UPDATE	BEFORE	_727c5b910106a5c0@%
+twob_g56_seal_row_no_delete	twob_g56_seal_row	DELETE	BEFORE	_727c5b910106a5c0@%
+twob_g56_seal_row_no_update	twob_g56_seal_row	UPDATE	BEFORE	_727c5b910106a5c0@%
+twob_g56_stock_ledger_entry_delete	tabStock Ledger Entry	DELETE	BEFORE	_727c5b910106a5c0@%
+twob_g56_stock_ledger_entry_update	tabStock Ledger Entry	UPDATE	BEFORE	_727c5b910106a5c0@%
+twob_log_no_delete	tabTwoB Approval Log	DELETE	BEFORE	_727c5b910106a5c0@%
+twob_log_no_update	tabTwoB Approval Log	UPDATE	BEFORE	_727c5b910106a5c0@%
+src	op	n
+Advance Payment Ledger Entry	DELETE	9
+Advance Payment Ledger Entry	UPDATE	9
+GL Entry	DELETE	110
+GL Entry	UPDATE	22
+Payment Ledger Entry	DELETE	9
+Payment Ledger Entry	UPDATE	9
+Stock Ledger Entry	DELETE	9
+Stock Ledger Entry	UPDATE	20
+seals
+43

@@ -1,0 +1,54 @@
+{
+    "site_account": "_g56restore2@172.23.0.7",
+    "trigger_owners": {
+        "_727c5b910106a5c0@%": 16
+    },
+    "g55_gaps": [
+        "the audit trail trigger twob_log_no_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7: run migrate",
+        "the audit trail trigger twob_log_no_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7: run migrate"
+    ],
+    "g56_gaps": [
+        "trigger twob_g56_gl_entry_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_gl_entry_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_payment_ledger_entry_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_payment_ledger_entry_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_advance_payment_ledger_entry_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_advance_payment_ledger_entry_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_stock_ledger_entry_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_stock_ledger_entry_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_archive_no_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_archive_no_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_seal_no_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_seal_no_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_seal_row_no_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_seal_row_no_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7"
+    ],
+    "verify_ok": false,
+    "verify_problems": [
+        "trigger twob_g56_gl_entry_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_gl_entry_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_payment_ledger_entry_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_payment_ledger_entry_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_advance_payment_ledger_entry_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_advance_payment_ledger_entry_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_stock_ledger_entry_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_stock_ledger_entry_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_archive_no_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_archive_no_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_seal_no_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_seal_no_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_seal_row_no_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "trigger twob_g56_seal_row_no_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7",
+        "archive row 23: sealed in seal 2 but missing",
+        "archive row 35: sealed in seal 6 but missing",
+        "1 sealed rows refer to seal 2, which is missing",
+        "4 sealed rows refer to seal 6, which is missing",
+        "seal anchored in audit entry APL-2026-000008 is missing from the archive",
+        "seal anchored in audit entry APL-2026-000013 is missing from the archive",
+        "20 archive rows wait for a seal for more than 2 hours (hourly seal not running?)"
+    ],
+    "readiness_audit_or_archive": [
+        "the audit trail trigger twob_log_no_update belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7: run migrate",
+        "the audit trail trigger twob_log_no_delete belongs to _727c5b910106a5c0@%, not to _g56restore2@172.23.0.7: run migrate"
+    ]
+}

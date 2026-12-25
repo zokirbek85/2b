@@ -1,0 +1,4 @@
+twob keys in config backup: twob_admin_web_access=allow twob_g56_archive=1
+{'db_host': 'g56-restore2-db', 'db_name': '_g56restore2', 'db_password': '***', 'db_type': 'mariadb', 'db_user': '_g56restore2'}
+{'db_host': 'g56-restore2-db', 'db_name': '_g56restore2', 'db_password': '***', 'db_type': 'mariadb', 'db_user': '_g56restore2', 'twob_admin_web_access': 'allow', 'twob_g56_archive': 1}
+Note: the first set-config attempt passed 'allow' with -p (Python literal) and failed with 'invalid syntax'; set again without -p. twob_g56_archive set with -p (integer 1), as in the backup.

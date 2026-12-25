@@ -1,0 +1,12 @@
+# Variant B rerun with G57, 2026-12-25 09:26:40 +0500
+81fe5bdb139e2dc54b8c11a74442e2690e34916799edd3ddce71126730e06194  /home/frappe/frappe-bench/sites/g56-core-run1.localhost/private/backups/20261223_144312-g56-core-run1_localhost-database.sql.gz
+## bench new-site --source-sql (expected to stop at the first trigger with 1227, as R-1)
+    raise frappe.CommandFailedError(
+frappe.exceptions.CommandFailedError: Command failed
+b"--------------\n/*!50003 CREATE*/ /*!50017 DEFINER=`_727c5b910106a5c0`@`%`*/ /*!50003 trigger `twob_g56_advance_payment_ledger_entry_update` before UPDATE on `tabAdvance Payment Ledger Entry` for each row begin\n\tdeclare v_src varchar(60) default 'Advance Payment Ledger Entry'; declare v_op varch
+new-site exit=
+## root import into the temporary DB only (drop + create the partial _g56restore2, stream the unchanged dump)
+import exit= seconds=6
+tables: 971
+## triggers after import (owner)
+_727c5b910106a5c0@%	16	14	2

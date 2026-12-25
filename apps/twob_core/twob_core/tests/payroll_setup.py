@@ -28,7 +28,31 @@ def _account(company, abbr, name, parent_like, root_type, account_type=""):
 	return full
 
 
+def _named_hr_manager(company) -> str:
+	"""An enabled 2B HR Manager of the company (the policy tests create hrm@policy.test before they call the fixture)."""
+	managers = frappe.get_all("Has Role", filters={"role": "2B HR Manager", "parenttype": "User"}, pluck="parent")
+	scoped = set(frappe.get_all("User Permission", filters={"allow": "Company", "for_value": company,
+	                                                         "user": ["in", managers]}, pluck="user")) if managers else set()
+	for user in sorted(scoped, key=lambda u: (u != "hrm@policy.test", u)):
+		if frappe.db.get_value("User", user, "enabled"):
+			return user
+	frappe.throw(f"No enabled 2B HR Manager of {company}: create the named test users first (tests/policy/conftest.py)")
+
+
 def ensure_payroll_masters(company="2B Test Co"):
+	"""D18: Administrator may not submit business documents (Holiday List Assignment and Salary Structure are
+	module HR). Called as Administrator (bench execute), the fixture therefore acts as a named 2B HR Manager of the
+	company, as a person would. It never sets the install / patch / migrate flags that switch D18 off."""
+	if frappe.session.user != "Administrator":
+		return _ensure_payroll_masters(company)
+	frappe.set_user(_named_hr_manager(company))
+	try:
+		return _ensure_payroll_masters(company)
+	finally:
+		frappe.set_user("Administrator")
+
+
+def _ensure_payroll_masters(company):
 	frappe.flags.twob_policy_apply = True  # configuration fixture (chart change by the console)
 	abbr = frappe.db.get_value("Company", company, "abbr")
 	out = {}
