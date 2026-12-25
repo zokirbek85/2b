@@ -1,0 +1,18 @@
+# sha256 of the copies (identical to the live originals at the time of copying, 2026-12-25 10:41:10 +0500)
+## twob_ledger/  (original: apps/twob_core/twob_ledger/)
+b172e1ee0dca0b84021717191814e91b6b1c47b866981b0c8eae8ba91a6d9118  ./__init__.py
+620511e57582e68a5d0b35ac583b188a817db729031d58d4e2c57805e6b9fad3  ./archive.py
+b3362f43b42604958191ec8d4ee4231bd35a22b0a64c42edfa0a31841dd83f5d  ./hooks.py
+3285869c65c0822f57c5d0764798ae1026508b8f3f164739b4daf888c527c60b  ./late.py
+cd94f7d0a9a307cfe886aa4be162d043706c70604a0f1b32233922979470f81d  ./modules.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./patches.txt
+6448ca5905c7cb47c2a81ee19b1b66da5daa170352d6411f5f15288512c03bb9  ./runs.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./twob_ledger/__init__.py
+## tests/  (original: tests/g56/)
+91436e4e421bf2a8f147462fa09928ca420b7f8c05a60c97903b9f0484c7322a  ./conftest.py
+e2ef7f6a0f6928422405a19a4d92d7c781eff4f54467f73d7d03ab404270a763  ./g56_lib.py
+cedde11470bdc4ec7bc98aa9c2f7686ca946e10d0cbe844fb3873c663eded690  ./test_a_case.py
+185d29ae61c3f28023e0fefaf369faee52e550cc1df8569101d0e1404b578ed7  ./test_b_late.py
+0c26b7930933a4872b9836ca70365d7cbaac18fb6d3ce3b87b772eacbc621b33  ./test_c_failures.py
+## scripts/  (original: scripts/g56_benchmark.py)
+2443a21524fcd1d3fc629cc6401c329edd0c70cedae8df6280788e6c3971ae52  scripts/g56_benchmark.py

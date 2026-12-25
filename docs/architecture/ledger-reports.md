@@ -1,6 +1,6 @@
 # Ledger reports (C2): ОСВ, account card, шахматка
 
-Status: **IMPLEMENTED / PENDING ACCOUNTING VALIDATION** (local development, 2026-12-21). C2 is not closed. Open before acceptance: the Chief Accountant's answers (section 6), the NAS / IFRS book separation, and a run on the NAS chart. Not production-ready, not pilot-ready.
+Status: **IMPLEMENTED / PENDING ACCOUNTING VALIDATION** (local development, 2026-12-21). C2 is not closed. Open: (1) the Chief Accountant's signed answers to all questions of the [form](../accounting/c2-bosh-buxgalter-tasdigi.docx): cancellation in a later month, cancellation within a month, debt and advance of one counterparty, opening entries, period closing entries, quarterly and yearly reports; (2) the NAS / IFRS book separation; (3) a run on the NAS chart (A2); (4) the PO's final acceptance. Not production-ready, not pilot-ready.
 
 | Report | Name in the system | Shows |
 |---|---|---|
@@ -29,7 +29,7 @@ All reports read ERPNext's GL Entry through one `Scope` object. There is no seco
 |---|---|
 | Posted and cancelled within the period | The pair is left out of the turnover. The report says how many documents. The card can show them, marked and not counted |
 | Posted in November, cancelled in December | November does not change. The reversal is turnover of December, on the opposite side, marked in the card |
-| The period covers both months | The pair is inside the period and is left out |
+| The period covers both months | The pair is inside the period and is left out. The turnovers of the two months then do not add up to the turnover of the longer period (section 6, question 5) |
 | A part of the document reversed | Only the reversed rows leave the turnover |
 
 A reversal is recognised by ERPNext's own remark **and** by a first row of the same document with the same account, counterparty, cost center, currency and swapped amounts. A remark alone removes nothing.
@@ -58,12 +58,27 @@ ERPNext does not store correspondence. Its `against` field is a text for people 
 
 ## 6. For the Chief Accountant to confirm
 
-Each is built one way and can be changed in one place.
+The numbers are those of the printed [form](../accounting/c2-bosh-buxgalter-tasdigi.docx). No answer has been received. The current behaviour is provisional, not a recommendation.
 
-1. **Cancellation in a later month** is shown as opposite-side turnover of that month. The alternative is a negative (red storno) amount on the original side. The balance is the same, the turnover differs.
-2. **Cancellation within one month** is left out of the turnover. The alternative is to show both.
-3. **Debt and advance of one counterparty on the same account** are netted. On different accounts they stay separate.
-4. **Opening entries and period closing entries** are ordinary entries by their date. Period closing itself is still open (D29).
+| No. | Question | Current behaviour | Alternative, not built |
+|---|---|---|---|
+| 1.1 | Cancellation in a later month, in the report | Opposite-side turnover of that month | Red storno: a negative amount on the original side |
+| 1.2 | The same, in the ledger entry itself | Swapped entry | Negative entry |
+| 1.3 | Cancellation in the next year | The same as 1.1 and 1.2 | Another rule for the turn of the year |
+| 2 | Cancellation within one month | The pair is left out of the turnover | Both entries in the turnover |
+| 3.1 | Debt and advance of one counterparty on one account | Netted; on different accounts they stay separate | Shown separately |
+| 3.2 | How an advance is told from a debt | No rule | By document, by contract, by account, or another criterion |
+| 3.3 | Accounting per contract | Contracts are not distinguished | Balance per contract |
+| 4a | Opening entries | By their date, in the turnover | In the opening balance only; to be settled for earlier periods |
+| 4b | Period closing entries | By their date, in the turnover | Outside the turnover; needs a separate column, otherwise opening + turnover does not equal closing |
+| 5 | Quarterly and yearly reports | A pair inside the chosen period is left out, so the sum of the months can differ from the longer period; balances agree | Only pairs within one calendar month are left out, so the months add up |
+
+How far a change reaches is known only in part, and an answer does not mean that it is technically possible:
+
+- 1.1, 2 and 5 concern the reports only.
+- 1.2: ERPNext's posting turns a negative amount into a positive one on the other side. Whether a negative entry is possible without changing the ERPNext core has not been examined.
+- 3.1 to 3.3: GL Entry has an advance mark, but not every entry carries it, and it has no contract field. A separate report needs a rule and possibly more data in the documents.
+- 4a and 4b need new handling in all three reports. Who closes a period is still open (D29).
 
 ## 7. Known limits
 

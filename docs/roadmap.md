@@ -6,7 +6,7 @@ Budget frame: D6 (80–100m UZS, PoCs + MVP foundation + two pilots, **not** a c
 |---|---|---|---|
 | 0 Research & PoC | Dec 2026 | ✅ Done: PoCs, report, ADR-0001 accepted | ✅ D10 approved 2026-12-10 |
 | **1 Foundation** | Dec 2026 – Jan 2027 (4–5 weeks) | Dev environment and 2B image, `twob_core` (brand, roles, **C3 permission harness**, approval invariant), `twob_uz` (framework registry with effective-dated rules, NAS chart, VAT 12%, **V5 UZS formatting**), tenant provisioning, CI, i18n uz/ru/en | Demo + C3 passing |
-| 2 MVP | Feb – Mar 2027 (8–10 weeks) | **C1 ginning joint costing**, **C2 ОСВ/card/шахматка**, procurement, sales, stock, bank import, fixed assets, basic production, 1C opening-balance migration, dashboards; validations V1, V2, V6, V7, V8 | UAT with the pilots' accountants |
+| 2 MVP | Feb – Mar 2027 (8–10 weeks) | **C1 ginning joint costing**, **C2 ОСВ/card/шахматка** (reports built early, 2026-12-21, local development; IMPLEMENTED / PENDING ACCOUNTING VALIDATION, open conditions in D42), procurement, sales, stock, bank import, fixed assets, basic production, 1C opening-balance migration, dashboards; validations V1, V2, V6, V7, V8 | UAT with the pilots' accountants |
 | 3 Pilots | Apr – May 2027 | Hazorasp-Textil and ASPTEX parallel run, one closed month reconciled with 1C; V4 performance | Pilot acceptance; production-deployment approval requested separately |
 | 4 Advanced ERP | after pilots (separate funding) | Payroll go-live (V3 pre-validated in Phase 2), textile depth, agriculture, MES, BI, workflow builder | Funding decision |
 | 5 AI and global | later | 2B AI service, AI CFO/auditor, international localizations | Funding decision |
