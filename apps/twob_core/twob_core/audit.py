@@ -139,22 +139,50 @@ def record_damage():
 
 def _installed_triggers() -> dict:
 	return {r[0]: r[1:] for r in frappe.db.sql(
-		"select trigger_name, event_manipulation, action_timing, action_statement from information_schema.triggers "
+		"select trigger_name, event_manipulation, action_timing, action_statement, definer from information_schema.triggers "
 		"where trigger_schema = database() and event_object_table = %s", f"tab{LOG}")}
 
 
+def _me() -> str:
+	"""The account this site works as, in the form information_schema gives a trigger's owner."""
+	return frappe.db.sql("select current_user()")[0][0]
+
+
+def _trigger_state(installed: dict, me: str) -> dict:
+	"""name -> None (as it must be), "missing" (absent or different), or the foreign owner (G57)."""
+	out = {}
+	for name, event in TRIGGERS.items():
+		got = installed.get(name)
+		if not got or got[:3] != (event, "BEFORE", REFUSAL):
+			out[name] = "missing"
+		elif got[3] != me:
+			out[name] = got[3]
+		else:
+			out[name] = None
+	return out
+
+
 def protection_gaps() -> list[str]:
-	installed = _installed_triggers()
-	return [f"the database does not refuse {event} of the audit trail (trigger {name}): run migrate"
-	        for name, event in TRIGGERS.items() if installed.get(name) != (event, "BEFORE", REFUSAL)]
+	"""G55, and G57: a refusal trigger that belongs to another database account (after a restore under
+	another account, a renamed or replaced account, triggers recreated by hand, or a dropped owner) is
+	not counted as protection. Without its owner a trigger fails with a database error instead of the
+	2B refusal, and nothing would say why."""
+	me = _me()
+	gaps = []
+	for name, state in _trigger_state(_installed_triggers(), me).items():
+		if state == "missing":
+			gaps.append(f"the database does not refuse {TRIGGERS[name]} of the audit trail (trigger {name}): run migrate")
+		elif state:
+			gaps.append(f"the audit trail trigger {name} belongs to {state}, not to {me}: run migrate")
+	return gaps
 
 
 def protect():
-	"""After install and every migrate. Writes only what is missing."""
-	installed = _installed_triggers()
-	for name, event in TRIGGERS.items():
-		if installed.get(name) != (event, "BEFORE", REFUSAL):
-			frappe.db.sql_ddl(f"create or replace trigger `{name}` before {event} on `tab{LOG}` for each row {REFUSAL}")
+	"""After install and every migrate. Writes only what is missing, different or owned by another
+	account; the trigger is then created again under the site's own account (G57)."""
+	for name, state in _trigger_state(_installed_triggers(), _me()).items():
+		if state:
+			frappe.db.sql_ddl(f"create or replace trigger `{name}` before {TRIGGERS[name]} on `tab{LOG}` for each row {REFUSAL}")
 
 
 def record_rename(doc, method=None, old=None, new=None, merge=False):

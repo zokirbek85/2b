@@ -1,0 +1,49 @@
+{
+ "test_g57_audit_owner.py::test_g57_01_in_order": {
+  "before": "site after migrate",
+  "operation": "read G55 triggers; UPDATE and DELETE of the newest audit entry",
+  "expected": "no gap; both triggers owned by the site account; both refused by 2B",
+  "actual": "owners {'twob_log_no_update': '_g57nc1@172.23.0.7', 'twob_log_no_delete': '_g57nc1@172.23.0.7'}; site account _g57nc1@172.23.0.7; UPDATE -> (1644, 'Entries of the 2B audit trail are never changed or deleted'); DELETE -> (1644, 'Entries of the 2B audit trail are never changed or deleted')",
+  "db_evidence": {
+   "twob_log_no_update": "_g57nc1@172.23.0.7",
+   "twob_log_no_delete": "_g57nc1@172.23.0.7"
+  },
+  "result": "PASS"
+ },
+ "test_g57_audit_owner.py::test_g57_02_foreign_owner_is_a_gap_and_is_rebound": {
+  "result": "FAIL",
+  "failure": "record = <function record.<locals>._record at 0x106afe0c0>\n\n    def test_g57_02_foreign_owner_is_a_gap_and_is_rebound(record):\n    \troot_trigger(\"twob_log_no_update\", \"`root`@`localhost`\", \"update\", LOG, REFUSAL)\n    \tbefore = owners()\n    \tfound = g55_gaps()\n    \trefused = attempt(UPDATE)\n    \tafter = g55_protect()\n    \to, account = owners(), me()\n    \tagain = attempt(UPDATE)\n    \tassert before[\"twob_log_no_update\"] == \"root@localhost\"\n>   \tassert found == [f\"the audit trail trigger twob_log_no_update belongs to root@localhost, not to {account}: run migrate\"]\nE    AssertionError: assert [] == ['the audit t... run migrate']\nE      \nE      Right contains one more item: 'the audit trail trigger twob_log_no_update belongs to root@localhost, not to _g57nc1@172.23.0.7: run migrate'\nE      \nE      Full diff:\nE      + []\nE      - [\nE      -     'the audit trail trigger twob_log_no_update belongs to root@localhost, not '\nE      -     'to _g57nc1@172.23.0.7: run migrate',\nE      - ]\n\ntest_g57_audit_owner.py:94: AssertionError"
+ },
+ "test_g57_audit_owner.py::test_g57_03_missing_owner_is_reported_and_rebound": {
+  "result": "FAIL",
+  "failure": "ent from `{LOG}` where action=%s order by creation desc limit 1\\\", audit.DAMAGED)[0][0]))\")\n\ntest_g57_audit_owner.py:111: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncode = 'from twob_core import audit, readiness\\naudit.record_damage(); frappe.db.commit()\\nprint(json.dumps(frappe.db.sql(\"select comment from `tabTwoB Approval Log` where action=%s order by creation desc limit 1\", audit.DAMAGED)[0][0]))'\ntimeout = 900\n\n    def python(code, timeout=900):\n    \t\"\"\"Run code in the site's console as Administrator; the last printed line is JSON.\"\"\"\n    \thead = (f\"import sys, json, frappe\\nfrappe.init('{SITE}'); frappe.connect()\\n\"\n    \t        + INJECT + \"from twob_core.ledger import archive as A\\n\")\n    \tout = subprocess.run([\"docker\", \"exec\", \"-i\", \"-w\", \"/home/frappe/frappe-bench/sites\", BACKEND, \"../env/bin/python\", \"-\"],\n    \t                     input=head + code, capture_output=True, text=True, timeout=timeout)\n>   \tassert out.returncode == 0, out.stderr[-4000:]\nE    AssertionError: <frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env\nE    <frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env\nE    Traceback (most recent call last):\nE      File \"<stdin>\", line 9, in <module>\nE    IndexError: tuple index out of range\n\nm1a_lib.py:36: AssertionError"
+ },
+ "test_g57_audit_owner.py::test_g57_04_body_change_is_still_a_gap": {
+  "before": "both triggers in order",
+  "operation": "trigger of the same name and owner whose body does nothing; UPDATE (rolled back); gap check; protect()",
+  "expected": "reported as not refusing (G55 behaviour unchanged); protect() repairs",
+  "actual": "gaps ['the database does not refuse UPDATE of the audit trail (trigger twob_log_no_update): run migrate']; UPDATE -> changed (rolled back); after []",
+  "result": "PASS"
+ },
+ "test_g57_audit_owner.py::test_g57_05_protect_writes_nothing_when_in_order": {
+  "before": "{\"twob_log_no_update\": {\"definer\": \"_g57nc1@172.23.0.7\", \"created\": \"2026-12-25 04:13:55.280000\"}, \"twob_log_no_delete\": {\"definer\": \"_g57nc1@172.23.0.7\", \"created\": \"2026-12-25 04:13:55.400000\"}}",
+  "operation": "protect() with everything in order",
+  "expected": "no trigger recreated",
+  "actual": "{\"twob_log_no_update\": {\"definer\": \"_g57nc1@172.23.0.7\", \"created\": \"2026-12-25 04:13:55.280000\"}, \"twob_log_no_delete\": {\"definer\": \"_g57nc1@172.23.0.7\", \"created\": \"2026-12-25 04:13:55.400000\"}}",
+  "db_evidence": {
+   "twob_log_no_update": {
+    "definer": "_g57nc1@172.23.0.7",
+    "created": "2026-12-25 04:13:55.280000"
+   },
+   "twob_log_no_delete": {
+    "definer": "_g57nc1@172.23.0.7",
+    "created": "2026-12-25 04:13:55.400000"
+   }
+  },
+  "result": "PASS"
+ },
+ "test_g57_audit_owner.py::test_g57_06_migrate_rebinds": {
+  "result": "FAIL",
+  "failure": "record = <function record.<locals>._record at 0x106b6af20>\n\n    def test_g57_06_migrate_rebinds(record):\n    \troot_trigger(\"twob_log_no_update\", \"`root`@`localhost`\", \"update\", LOG, REFUSAL)\n    \troot_trigger(\"twob_log_no_delete\", \"'g57_ghost'@'%'\", \"delete\", LOG, REFUSAL)\n    \tbefore = owners()\n    \tif IMPL == \"new\":  # real migrate of the temporary site (it runs the shared, new code)\n    \t\tout = subprocess.run([\"docker\", \"exec\", \"twob-dev-backend-1\", \"bench\", \"--site\", SITE, \"migrate\"],\n    \t\t                     capture_output=True, text=True, timeout=1500)\n    \telse:  # migrate would load the shared new code: call what after_migrate calls, setup.policy -> audit.protect, with the old code\n    \t\tout = subprocess.CompletedProcess([], 0 if python(HEAD + \"audit.protect(); frappe.db.commit(); print(json.dumps(1))\") == 1 else 1, \"\", \"\")\n    \to, account = owners(), me()\n    \tassert out.returncode == 0, out.stderr[-2000:]\n>   \tassert g55_gaps() == [] and set(o.values()) == {account}\nE    AssertionError: assert ([] == []\nE      \nE      Full diff:\nE        [] and {'g57_ghost@%...ot@localhost'} == {'_g57nc1@172.23.0.7'}\nE      \nE      Extra items in the left set:\nE      'root@localhost'\nE      'g57_ghost@%'\nE      Extra items in the right set:\nE      '_g57nc1@172.23.0.7'\nE      ...\nE      \nE      ...Full output truncated (6 lines hidden), use '-vv' to show)\n\ntest_g57_audit_owner.py:163: AssertionError"
+ }
+}

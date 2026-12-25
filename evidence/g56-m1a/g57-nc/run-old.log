@@ -1,0 +1,113 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-8.3.4, pluggy-1.7.0 -- /Users/zokir/Documents/Projects/2B/.venv/bin/python
+rootdir: /private/tmp/claude-501/s/566968045456/scratchpad/g57-nc-harness
+collecting ... collected 6 items
+
+test_g57_audit_owner.py::test_g57_01_in_order PASSED                     [ 16%]
+test_g57_audit_owner.py::test_g57_02_foreign_owner_is_a_gap_and_is_rebound FAILED [ 33%]
+test_g57_audit_owner.py::test_g57_03_missing_owner_is_reported_and_rebound FAILED [ 50%]
+test_g57_audit_owner.py::test_g57_04_body_change_is_still_a_gap PASSED   [ 66%]
+test_g57_audit_owner.py::test_g57_05_protect_writes_nothing_when_in_order PASSED [ 83%]
+test_g57_audit_owner.py::test_g57_06_migrate_rebinds FAILED              [100%]
+
+=================================== FAILURES ===================================
+______________ test_g57_02_foreign_owner_is_a_gap_and_is_rebound _______________
+
+record = <function record.<locals>._record at 0x106afe0c0>
+
+    def test_g57_02_foreign_owner_is_a_gap_and_is_rebound(record):
+    	root_trigger("twob_log_no_update", "`root`@`localhost`", "update", LOG, REFUSAL)
+    	before = owners()
+    	found = g55_gaps()
+    	refused = attempt(UPDATE)
+    	after = g55_protect()
+    	o, account = owners(), me()
+    	again = attempt(UPDATE)
+    	assert before["twob_log_no_update"] == "root@localhost"
+>   	assert found == [f"the audit trail trigger twob_log_no_update belongs to root@localhost, not to {account}: run migrate"]
+E    AssertionError: assert [] == ['the audit t... run migrate']
+E      
+E      Right contains one more item: 'the audit trail trigger twob_log_no_update belongs to root@localhost, not to _g57nc1@172.23.0.7: run migrate'
+E      
+E      Full diff:
+E      + []
+E      - [
+E      -     'the audit trail trigger twob_log_no_update belongs to root@localhost, not '
+E      -     'to _g57nc1@172.23.0.7: run migrate',
+E      - ]
+
+test_g57_audit_owner.py:94: AssertionError
+______________ test_g57_03_missing_owner_is_reported_and_rebound _______________
+
+record = <function record.<locals>._record at 0x106afdf80>
+
+    def test_g57_03_missing_owner_is_reported_and_rebound(record):
+    	root_trigger("twob_log_no_delete", "'g57_ghost'@'%'", "delete", LOG, REFUSAL)
+    	n_before = log_count()
+    	found = g55_gaps()
+    	err = attempt(DELETE)
+    	n_after = log_count()
+    	ready = python(HEAD + "print(json.dumps([p for p in readiness.problems() if 'audit trail' in p]))")
+>   	damage = python(HEAD + "audit.record_damage(); frappe.db.commit()\n"
+    	                f"print(json.dumps(frappe.db.sql(\"select comment from `{LOG}` where action=%s order by creation desc limit 1\", audit.DAMAGED)[0][0]))")
+
+test_g57_audit_owner.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'from twob_core import audit, readiness\naudit.record_damage(); frappe.db.commit()\nprint(json.dumps(frappe.db.sql("select comment from `tabTwoB Approval Log` where action=%s order by creation desc limit 1", audit.DAMAGED)[0][0]))'
+timeout = 900
+
+    def python(code, timeout=900):
+    	"""Run code in the site's console as Administrator; the last printed line is JSON."""
+    	head = (f"import sys, json, frappe\nfrappe.init('{SITE}'); frappe.connect()\n"
+    	        + INJECT + "from twob_core.ledger import archive as A\n")
+    	out = subprocess.run(["docker", "exec", "-i", "-w", "/home/frappe/frappe-bench/sites", BACKEND, "../env/bin/python", "-"],
+    	                     input=head + code, capture_output=True, text=True, timeout=timeout)
+>   	assert out.returncode == 0, out.stderr[-4000:]
+E    AssertionError: <frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env
+E    <frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/frappe/frappe-bench/env, got /home/frappe/frappe-bench/sites/../env
+E    Traceback (most recent call last):
+E      File "<stdin>", line 9, in <module>
+E    IndexError: tuple index out of range
+
+m1a_lib.py:36: AssertionError
+_________________________ test_g57_06_migrate_rebinds __________________________
+
+record = <function record.<locals>._record at 0x106b6af20>
+
+    def test_g57_06_migrate_rebinds(record):
+    	root_trigger("twob_log_no_update", "`root`@`localhost`", "update", LOG, REFUSAL)
+    	root_trigger("twob_log_no_delete", "'g57_ghost'@'%'", "delete", LOG, REFUSAL)
+    	before = owners()
+    	if IMPL == "new":  # real migrate of the temporary site (it runs the shared, new code)
+    		out = subprocess.run(["docker", "exec", "twob-dev-backend-1", "bench", "--site", SITE, "migrate"],
+    		                     capture_output=True, text=True, timeout=1500)
+    	else:  # migrate would load the shared new code: call what after_migrate calls, setup.policy -> audit.protect, with the old code
+    		out = subprocess.CompletedProcess([], 0 if python(HEAD + "audit.protect(); frappe.db.commit(); print(json.dumps(1))") == 1 else 1, "", "")
+    	o, account = owners(), me()
+    	assert out.returncode == 0, out.stderr[-2000:]
+>   	assert g55_gaps() == [] and set(o.values()) == {account}
+E    AssertionError: assert ([] == []
+E      
+E      Full diff:
+E        [] and {'g57_ghost@%...ot@localhost'} == {'_g57nc1@172.23.0.7'}
+E      
+E      Extra items in the left set:
+E      'root@localhost'
+E      'g57_ghost@%'
+E      Extra items in the right set:
+E      '_g57nc1@172.23.0.7'
+E      ...
+E      
+E      ...Full output truncated (6 lines hidden), use '-vv' to show)
+
+test_g57_audit_owner.py:163: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_g57_audit_owner.py::test_g57_01_in_order
+PASSED test_g57_audit_owner.py::test_g57_04_body_change_is_still_a_gap
+PASSED test_g57_audit_owner.py::test_g57_05_protect_writes_nothing_when_in_order
+FAILED test_g57_audit_owner.py::test_g57_02_foreign_owner_is_a_gap_and_is_rebound
+FAILED test_g57_audit_owner.py::test_g57_03_missing_owner_is_reported_and_rebound
+FAILED test_g57_audit_owner.py::test_g57_06_migrate_rebinds - AssertionError:...
+========================= 3 failed, 3 passed in 16.55s =========================

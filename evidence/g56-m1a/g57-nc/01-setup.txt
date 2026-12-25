@@ -1,0 +1,13 @@
+# G57 negative control: temporary site g57-nc1.localhost on g57-nc-db, 2026-12-25 09:10:30 +0500
+81fe5bdb139e2dc54b8c11a74442e2690e34916799edd3ddce71126730e06194  /home/frappe/frappe-bench/sites/g56-core-run1.localhost/private/backups/20261223_144312-g56-core-run1_localhost-database.sql.gz
+## bench new-site (expected to stop at the first trigger, error 1227, as in R-1)
+    	"Command failed", out.decode(errors="replace"), err.decode(errors="replace")
+frappe.exceptions.CommandFailedError: Command failed
+b"--------------\n/*!50003 CREATE*/ /*!50017 DEFINER=`_727c5b910106a5c0`@`%`*/ /*!50003 trigger `twob_g56_advance_payment_ledger_entry_update` before UPDATE on `tabAdvance Payment Ledger Entry` for ea
+## root import of the same dump, unchanged
+import exit=0
+971
+_g57nc1	172.23.0.7
+twob_log_no_update	_727c5b910106a5c0@%
+twob_log_no_delete	_727c5b910106a5c0@%
+{'db_host': 'g57-nc-db', 'db_name': '_g57nc1', 'db_password': '***', 'db_type': 'mariadb', 'db_user': '_g57nc1'}

@@ -1,0 +1,78 @@
+{
+ "test_g57_audit_owner.py::test_g57_01_in_order": {
+  "before": "site after migrate",
+  "operation": "read G55 triggers; UPDATE and DELETE of the newest audit entry",
+  "expected": "no gap; both triggers owned by the site account; both refused by 2B",
+  "actual": "owners {'twob_log_no_update': '_g57nc1@172.23.0.7', 'twob_log_no_delete': '_g57nc1@172.23.0.7'}; site account _g57nc1@172.23.0.7; UPDATE -> (1644, 'Entries of the 2B audit trail are never changed or deleted'); DELETE -> (1644, 'Entries of the 2B audit trail are never changed or deleted')",
+  "db_evidence": {
+   "twob_log_no_update": "_g57nc1@172.23.0.7",
+   "twob_log_no_delete": "_g57nc1@172.23.0.7"
+  },
+  "result": "PASS"
+ },
+ "test_g57_audit_owner.py::test_g57_02_foreign_owner_is_a_gap_and_is_rebound": {
+  "before": "both triggers owned by the site account",
+  "operation": "superuser recreates twob_log_no_update with owner root@localhost (same body); gap check; UPDATE; protect()",
+  "expected": "gap names the foreign owner; UPDATE still refused; protect() rebinds to the site account",
+  "actual": "owners before {'twob_log_no_update': 'root@localhost', 'twob_log_no_delete': '_g57nc1@172.23.0.7'}; gaps ['the audit trail trigger twob_log_no_update belongs to root@localhost, not to _g57nc1@172.23.0.7: run migrate']; UPDATE -> (1644, 'Entries of the 2B audit trail are never changed or deleted'); after protect gaps [], owners {'twob_log_no_update': '_g57nc1@172.23.0.7', 'twob_log_no_delete': '_g57nc1@172.23.0.7'}",
+  "db_evidence": {
+   "before": {
+    "twob_log_no_update": "root@localhost",
+    "twob_log_no_delete": "_g57nc1@172.23.0.7"
+   },
+   "after": {
+    "twob_log_no_update": "_g57nc1@172.23.0.7",
+    "twob_log_no_delete": "_g57nc1@172.23.0.7"
+   }
+  },
+  "result": "PASS"
+ },
+ "test_g57_audit_owner.py::test_g57_03_missing_owner_is_reported_and_rebound": {
+  "before": "both triggers owned by the site account",
+  "operation": "superuser recreates twob_log_no_delete with an owner that does not exist (as after a restore under another account or a dropped account); DELETE; gap check, readiness, record_damage; protect()",
+  "expected": "DELETE fails with database error 1449 (row kept, but not the 2B refusal); gap, readiness and a damage entry name the missing owner; protect() rebinds; DELETE refused by 2B again",
+  "actual": "DELETE -> (1449, \"The user specified as a definer ('g57_ghost'@'%') does not exist\"); rows 7389->7389; gaps ['the audit trail trigger twob_log_no_delete belongs to g57_ghost@%, not to _g57nc1@172.23.0.7: run migrate']; readiness ['the audit trail trigger twob_log_no_delete belongs to g57_ghost@%, not to _g57nc1@172.23.0.7: run migrate']; damage entry [7ef3fead1664] 1 findings; the audit trail trigger twob_log_no_delete belongs to g57_ghost@%, not to _g57nc1@172.23.0.7: run migrate; after protect [], owners {'twob_log_no_update': '_g57nc1@172.23.0.7', 'twob_log_no_delete': '_g57nc1@172.23.0.7'}",
+  "db_evidence": {
+   "after": {
+    "twob_log_no_update": "_g57nc1@172.23.0.7",
+    "twob_log_no_delete": "_g57nc1@172.23.0.7"
+   }
+  },
+  "result": "PASS"
+ },
+ "test_g57_audit_owner.py::test_g57_04_body_change_is_still_a_gap": {
+  "before": "both triggers in order",
+  "operation": "trigger of the same name and owner whose body does nothing; UPDATE (rolled back); gap check; protect()",
+  "expected": "reported as not refusing (G55 behaviour unchanged); protect() repairs",
+  "actual": "gaps ['the database does not refuse UPDATE of the audit trail (trigger twob_log_no_update): run migrate']; UPDATE -> changed (rolled back); after []",
+  "result": "PASS"
+ },
+ "test_g57_audit_owner.py::test_g57_05_protect_writes_nothing_when_in_order": {
+  "before": "{\"twob_log_no_update\": {\"definer\": \"_g57nc1@172.23.0.7\", \"created\": \"2026-12-25 04:15:14.910000\"}, \"twob_log_no_delete\": {\"definer\": \"_g57nc1@172.23.0.7\", \"created\": \"2026-12-25 04:15:15.050000\"}}",
+  "operation": "protect() with everything in order",
+  "expected": "no trigger recreated",
+  "actual": "{\"twob_log_no_update\": {\"definer\": \"_g57nc1@172.23.0.7\", \"created\": \"2026-12-25 04:15:14.910000\"}, \"twob_log_no_delete\": {\"definer\": \"_g57nc1@172.23.0.7\", \"created\": \"2026-12-25 04:15:15.050000\"}}",
+  "db_evidence": {
+   "twob_log_no_update": {
+    "definer": "_g57nc1@172.23.0.7",
+    "created": "2026-12-25 04:15:14.910000"
+   },
+   "twob_log_no_delete": {
+    "definer": "_g57nc1@172.23.0.7",
+    "created": "2026-12-25 04:15:15.050000"
+   }
+  },
+  "result": "PASS"
+ },
+ "test_g57_audit_owner.py::test_g57_06_migrate_rebinds": {
+  "before": "{\"twob_log_no_update\": \"root@localhost\", \"twob_log_no_delete\": \"g57_ghost@%\"}",
+  "operation": "bench migrate (after_migrate -> setup.policy -> audit.protect)",
+  "expected": "both triggers owned by the site account, no gap",
+  "actual": "{\"twob_log_no_update\": \"_g57nc1@172.23.0.7\", \"twob_log_no_delete\": \"_g57nc1@172.23.0.7\"}",
+  "db_evidence": {
+   "twob_log_no_update": "_g57nc1@172.23.0.7",
+   "twob_log_no_delete": "_g57nc1@172.23.0.7"
+  },
+  "result": "PASS"
+ }
+}

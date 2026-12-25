@@ -1,0 +1,111 @@
+--- m1a_lib.py	2026-12-23 13:06:44
++++ /Users/zokir/Documents/Projects/2B/evidence/g56-m1a/g57-nc/harness/m1a_lib.py	2026-12-25 09:16:20
+@@ -3,13 +3,20 @@
+ Nothing here talks to any other site. SITE is fixed; the conftest skips the tests on every other site.
+ """
+ import json
++import os
+ import pathlib
+ import subprocess
+ import uuid
+ 
+-SITE = "g56-core-run1.localhost"
+-BACKEND, DB_CONTAINER = "twob-dev-backend-1", "twob-dev-db-1"
+-ROOT = pathlib.Path(__file__).resolve().parents[2]
++# NEGATIVE-CONTROL COPY (scratch, not the repo): temporary site g57-nc1 on the isolated server g57-nc-db
++SITE = "g57-nc1.localhost"
++BACKEND, DB_CONTAINER = "twob-dev-backend-1", "g57-nc-db"
++ROOT = pathlib.Path("/Users/zokir/Documents/Projects/2B")
++IMPL = os.environ["G57_IMPL"]  # old | new
++OLD = "/tmp/g57_old/old_audit.py"  # old G55 audit.py (git blob f8cee9a6), only inside this console process
++INJECT = ("import importlib.util, twob_core\n"
++          f"_s = importlib.util.spec_from_file_location('twob_core.audit', '{OLD}'); _m = importlib.util.module_from_spec(_s)\n"
++          "sys.modules['twob_core.audit'] = _m; _s.loader.exec_module(_m); twob_core.audit = _m\n") if IMPL == "old" else ""
+ LEDGERS = ("GL Entry", "Payment Ledger Entry", "Advance Payment Ledger Entry", "Stock Ledger Entry")
+ 
+ 
+@@ -23,7 +30,7 @@
+ def python(code, timeout=900):
+ 	"""Run code in the site's console as Administrator; the last printed line is JSON."""
+ 	head = (f"import sys, json, frappe\nfrappe.init('{SITE}'); frappe.connect()\n"
+-	        "from twob_core.ledger import archive as A\n")
++	        + INJECT + "from twob_core.ledger import archive as A\n")
+ 	out = subprocess.run(["docker", "exec", "-i", "-w", "/home/frappe/frappe-bench/sites", BACKEND, "../env/bin/python", "-"],
+ 	                     input=head + code, capture_output=True, text=True, timeout=timeout)
+ 	assert out.returncode == 0, out.stderr[-4000:]
+@@ -37,7 +44,7 @@
+ 
+ def root_sql(statement, check=True):
+ 	"""Run SQL as the database superuser on the test database only (plays the database owner / a restore)."""
+-	out = subprocess.run(["docker", "exec", "-i", "-e", f"MYSQL_PWD={_env('DB_ROOT_PASSWORD')}", DB_CONTAINER,
++	out = subprocess.run(["docker", "exec", "-i", "-e", f"MYSQL_PWD={pathlib.Path('/private/tmp/claude-501/s/566968045456/scratchpad/m1a/nc_root_pw').read_text().strip()}", DB_CONTAINER,
+ 	                      "mariadb", "-uroot", "-N", "-B", db_name()], input=statement, capture_output=True, text=True, timeout=300)
+ 	if check:
+ 		assert out.returncode == 0, out.stderr[-2000:]
+--- conftest.py	2026-12-23 13:01:55
++++ /Users/zokir/Documents/Projects/2B/evidence/g56-m1a/g57-nc/harness/conftest.py	2026-12-25 09:16:20
+@@ -18,7 +18,7 @@
+ 	collect_ignore_glob = ["test_*.py"]
+ 
+ _RECORDS = {}
+-OUT = ROOT / "evidence" / "g56-m1a" / "integration-results.json"
++OUT = pathlib.Path(__file__).resolve().parent / f"results-{os.environ['G57_IMPL']}.json"  # scratch, not the repo evidence
+ 
+ 
+ @pytest.fixture
+--- test_g57_audit_owner.py	2026-12-23 16:07:48
++++ /Users/zokir/Documents/Projects/2B/evidence/g56-m1a/g57-nc/harness/test_g57_audit_owner.py	2026-12-25 09:16:20
+@@ -9,8 +9,10 @@
+ import subprocess
+ 
+ import pytest
+-from m1a_lib import SITE, db_name, python, root_trigger, sql
++from m1a_lib import IMPL, SITE, db_name, python, root_trigger, sql
+ 
++ACCOUNT = "`_g57nc1`@`172.23.0.7`"  # the site account on g57-nc-db (on g56-core-run1 it is `<db>`@`%`)
++
+ LOG = "tabTwoB Approval Log"
+ REFUSAL = "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Entries of the 2B audit trail are never changed or deleted'"
+ HEAD = "from twob_core import audit, readiness\n"
+@@ -55,8 +57,17 @@
+ 
+ 
+ @pytest.fixture(autouse=True)
+-def put_back():
++def baseline():
++	"""Harness only: before every test the superuser binds both triggers, with the 2B body, to the site account,
++	so that a test the old code leaves broken does not spoil the next one. Uses neither the old nor the new code."""
++	root_trigger("twob_log_no_update", ACCOUNT, "update", LOG, REFUSAL)
++	root_trigger("twob_log_no_delete", ACCOUNT, "delete", LOG, REFUSAL)
+ 	yield
++
++
++@pytest.fixture(autouse=True)
++def put_back(baseline):
++	yield
+ 	assert g55_protect() == []
+ 
+ 
+@@ -117,7 +128,7 @@
+ 
+ 
+ def test_g57_04_body_change_is_still_a_gap(record):
+-	root_trigger("twob_log_no_update", f"`{db_name()}`@`%`", "update", LOG, "set new.comment = new.comment")
++	root_trigger("twob_log_no_update", ACCOUNT, "update", LOG, "set new.comment = new.comment")
+ 	found = g55_gaps()
+ 	changed = attempt(UPDATE)
+ 	after = g55_protect()
+@@ -142,8 +153,11 @@
+ 	root_trigger("twob_log_no_update", "`root`@`localhost`", "update", LOG, REFUSAL)
+ 	root_trigger("twob_log_no_delete", "'g57_ghost'@'%'", "delete", LOG, REFUSAL)
+ 	before = owners()
+-	out = subprocess.run(["docker", "exec", "twob-dev-backend-1", "bench", "--site", SITE, "migrate"],
+-	                     capture_output=True, text=True, timeout=1500)
++	if IMPL == "new":  # real migrate of the temporary site (it runs the shared, new code)
++		out = subprocess.run(["docker", "exec", "twob-dev-backend-1", "bench", "--site", SITE, "migrate"],
++		                     capture_output=True, text=True, timeout=1500)
++	else:  # migrate would load the shared new code: call what after_migrate calls, setup.policy -> audit.protect, with the old code
++		out = subprocess.CompletedProcess([], 0 if python(HEAD + "audit.protect(); frappe.db.commit(); print(json.dumps(1))") == 1 else 1, "", "")
+ 	o, account = owners(), me()
+ 	assert out.returncode == 0, out.stderr[-2000:]
+ 	assert g55_gaps() == [] and set(o.values()) == {account}

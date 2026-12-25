@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-8.3.4, pluggy-1.7.0 -- /Users/zokir/Documents/Projects/2B/.venv/bin/python
+rootdir: /Users/zokir/Documents/Projects/2B
+collecting ... collected 6 items
+
+tests/g57/test_g57_audit_owner.py::test_g57_01_in_order PASSED           [ 16%]
+tests/g57/test_g57_audit_owner.py::test_g57_02_foreign_owner_is_a_gap_and_is_rebound PASSED [ 33%]
+tests/g57/test_g57_audit_owner.py::test_g57_03_missing_owner_is_reported_and_rebound PASSED [ 50%]
+tests/g57/test_g57_audit_owner.py::test_g57_04_body_change_is_still_a_gap PASSED [ 66%]
+tests/g57/test_g57_audit_owner.py::test_g57_05_protect_writes_nothing_when_in_order PASSED [ 83%]
+tests/g57/test_g57_audit_owner.py::test_g57_06_migrate_rebinds PASSED    [100%]
+
+============================== 6 passed in 19.08s ==============================

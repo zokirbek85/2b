@@ -1,0 +1,65 @@
+-rw-rw---- 1 mysql adm  97636522 2026-12-25 04:16:15.691010011 +0000 server_audit.log
+-rw-rw---- 1 mysql adm 100000382 2026-12-23 09:39:56.120642001 +0000 server_audit.log.1
+-rw-rw---- 1 mysql adm 100000534 2026-12-23 08:25:00.197483013 +0000 server_audit.log.2
+-rw-rw---- 1 mysql adm 100000442 2026-12-23 08:14:54.634174010 +0000 server_audit.log.3
+-rw-rw---- 1 mysql adm 100000711 2026-12-21 11:48:17.494267000 +0000 server_audit.log.4
+-rw-rw---- 1 mysql adm 100000048 2026-12-21 11:23:07.010629010 +0000 server_audit.log.5
+-rw-rw---- 1 mysql adm 100005114 2026-12-21 11:22:47.058629000 +0000 server_audit.log.6
+-rw-rw---- 1 mysql adm 100003651 2026-12-21 11:22:45.118965013 +0000 server_audit.log.7
+-rw-rw---- 1 mysql adm 100026717 2026-12-21 09:16:02.215022008 +0000 server_audit.log.8
+-rw-rw---- 1 mysql adm 100000601 2026-12-21 08:56:04.281447009 +0000 server_audit.log.9
+ 150 healthcheck CONNECT 
+ 150 healthcheck DISCONNECT 
+   2 root CONNECT 
+   2 root CONNECT _086bf8dd72a13856
+   2 root CONNECT _0fb7d336bc873eed
+   2 root CONNECT _3605d653040aa60a
+   2 root CONNECT _3986a7ab51773d77
+   2 root CONNECT _3af9ad2cbaf0fe77
+   2 root CONNECT _3bd8053360c89637
+   2 root CONNECT _43829424493a302d
+   2 root CONNECT _4c982775ad87a202
+   2 root CONNECT _65adf7b311889508
+   2 root CONNECT _6d1b33fd56c8fd7a
+   2 root CONNECT _7003f5deaf479983
+   2 root CONNECT _7233f7ebf2913e0a
+   2 root CONNECT _727c5b910106a5c0
+   2 root CONNECT _741ad1feaa2f5f26
+   2 root CONNECT _803332c1bb3d3206
+   2 root CONNECT _8516c3480f529495
+   2 root CONNECT _901839e885e4af50
+   2 root CONNECT _a5877cff2bf3193e
+   2 root CONNECT _ac2e204dcb85296e
+   2 root CONNECT _b914f75e8a5ffc60
+   2 root CONNECT _c277244fecc87706
+   2 root CONNECT _c4bc4d004e6a111b
+   3 root CONNECT _c71d79bb81388e14
+   3 root CONNECT _d7a347acb5210d48
+   2 root DISCONNECT 
+   2 root DISCONNECT _086bf8dd72a13856
+   2 root DISCONNECT _0fb7d336bc873eed
+   2 root DISCONNECT _3605d653040aa60a
+   2 root DISCONNECT _3986a7ab51773d77
+   2 root DISCONNECT _3af9ad2cbaf0fe77
+   2 root DISCONNECT _3bd8053360c89637
+   2 root DISCONNECT _43829424493a302d
+   2 root DISCONNECT _4c982775ad87a202
+   2 root DISCONNECT _65adf7b311889508
+   2 root DISCONNECT _6d1b33fd56c8fd7a
+   2 root DISCONNECT _7003f5deaf479983
+   2 root DISCONNECT _7233f7ebf2913e0a
+   2 root DISCONNECT _727c5b910106a5c0
+   2 root DISCONNECT _741ad1feaa2f5f26
+   2 root DISCONNECT _803332c1bb3d3206
+   2 root DISCONNECT _8516c3480f529495
+   2 root DISCONNECT _901839e885e4af50
+   2 root DISCONNECT _a5877cff2bf3193e
+   2 root DISCONNECT _ac2e204dcb85296e
+   2 root DISCONNECT _b914f75e8a5ffc60
+   2 root DISCONNECT _c277244fecc87706
+   2 root DISCONNECT _c4bc4d004e6a111b
+   3 root DISCONNECT _c71d79bb81388e14
+   3 root DISCONNECT _d7a347acb5210d48
+  21 twob_checker CONNECT 
+  21 twob_checker DISCONNECT 
+   8 twob_checker QUERY twob_audit

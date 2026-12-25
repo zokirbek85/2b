@@ -1,0 +1,90 @@
+[
+ {
+  "case": "A correct owner",
+  "impl": "new",
+  "owners_before": {
+   "twob_log_no_update": "_g57nc1@172.23.0.7",
+   "twob_log_no_delete": "_g57nc1@172.23.0.7"
+  },
+  "gaps": [],
+  "readiness_audit": [],
+  "damage_entries_written": 0,
+  "attempt": "(1644, 'Entries of the 2B audit trail are never changed or deleted')",
+  "rows_kept": true,
+  "protect_then_gaps": [],
+  "owners_after_protect": {
+   "twob_log_no_update": "_g57nc1@172.23.0.7",
+   "twob_log_no_delete": "_g57nc1@172.23.0.7"
+  },
+  "attempt_after_protect": "(1644, 'Entries of the 2B audit trail are never changed or deleted')"
+ },
+ {
+  "case": "B foreign owner root@localhost (UPDATE trigger)",
+  "impl": "new",
+  "owners_before": {
+   "twob_log_no_update": "root@localhost",
+   "twob_log_no_delete": "_g57nc1@172.23.0.7"
+  },
+  "gaps": [
+   "the audit trail trigger twob_log_no_update belongs to root@localhost, not to _g57nc1@172.23.0.7: run migrate"
+  ],
+  "readiness_audit": [
+   "the audit trail trigger twob_log_no_update belongs to root@localhost, not to _g57nc1@172.23.0.7: run migrate"
+  ],
+  "damage_entries_written": 1,
+  "attempt": "(1644, 'Entries of the 2B audit trail are never changed or deleted')",
+  "rows_kept": true,
+  "protect_then_gaps": [],
+  "owners_after_protect": {
+   "twob_log_no_update": "_g57nc1@172.23.0.7",
+   "twob_log_no_delete": "_g57nc1@172.23.0.7"
+  },
+  "attempt_after_protect": "(1644, 'Entries of the 2B audit trail are never changed or deleted')"
+ },
+ {
+  "case": "C missing owner g57_ghost@% (DELETE trigger)",
+  "impl": "new",
+  "owners_before": {
+   "twob_log_no_update": "_g57nc1@172.23.0.7",
+   "twob_log_no_delete": "g57_ghost@%"
+  },
+  "gaps": [
+   "the audit trail trigger twob_log_no_delete belongs to g57_ghost@%, not to _g57nc1@172.23.0.7: run migrate"
+  ],
+  "readiness_audit": [
+   "the audit trail trigger twob_log_no_delete belongs to g57_ghost@%, not to _g57nc1@172.23.0.7: run migrate"
+  ],
+  "damage_entries_written": 1,
+  "attempt": "(1449, \"The user specified as a definer ('g57_ghost'@'%') does not exist\")",
+  "rows_kept": true,
+  "protect_then_gaps": [],
+  "owners_after_protect": {
+   "twob_log_no_update": "_g57nc1@172.23.0.7",
+   "twob_log_no_delete": "_g57nc1@172.23.0.7"
+  },
+  "attempt_after_protect": "(1644, 'Entries of the 2B audit trail are never changed or deleted')"
+ },
+ {
+  "case": "D body changed, site owner (UPDATE trigger)",
+  "impl": "new",
+  "owners_before": {
+   "twob_log_no_update": "_g57nc1@172.23.0.7",
+   "twob_log_no_delete": "_g57nc1@172.23.0.7"
+  },
+  "gaps": [
+   "the database does not refuse UPDATE of the audit trail (trigger twob_log_no_update): run migrate"
+  ],
+  "readiness_audit": [
+   "the database does not refuse UPDATE of the audit trail (trigger twob_log_no_update): run migrate"
+  ],
+  "damage_entries_written": 1,
+  "attempt": "changed",
+  "rows_kept": true,
+  "protect_then_gaps": [],
+  "owners_after_protect": {
+   "twob_log_no_update": "_g57nc1@172.23.0.7",
+   "twob_log_no_delete": "_g57nc1@172.23.0.7"
+  },
+  "attempt_after_protect": "(1644, 'Entries of the 2B audit trail are never changed or deleted')"
+ }
+]

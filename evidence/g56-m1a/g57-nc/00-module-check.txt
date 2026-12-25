@@ -1,0 +1,2 @@
+old {'site': 'g57-nc1.localhost', 'db_host': 'g57-nc-db', 'db': '_g57nc1', 'audit_file': '/tmp/g57_old/old_audit.py', 'md5': '961366cc12ddc9a19f544d18c12a3bb8', 'readiness_uses_same': True, 'sys_modules_same': True, 'owner_check_in_code': False}
+new {'site': 'g57-nc1.localhost', 'db_host': 'g57-nc-db', 'db': '_g57nc1', 'audit_file': '/home/frappe/frappe-bench/apps/twob_core/twob_core/audit.py', 'md5': '40bfa858c50c96ebdab62f5b988adfbf', 'readiness_uses_same': True, 'sys_modules_same': True, 'owner_check_in_code': True}

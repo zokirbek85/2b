@@ -1,0 +1,2 @@
+97601789 2026-12-25_04:10:00 /var/log/mysql/server_audit.log
+100000382 2026-12-23_09:39:56 /var/log/mysql/server_audit.log.1

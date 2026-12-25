@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-8.3.4, pluggy-1.7.0 -- /Users/zokir/Documents/Projects/2B/.venv/bin/python
+rootdir: /private/tmp/claude-501/s/566968045456/scratchpad/g57-nc-harness
+collecting ... collected 6 items
+
+test_g57_audit_owner.py::test_g57_01_in_order PASSED                     [ 16%]
+test_g57_audit_owner.py::test_g57_02_foreign_owner_is_a_gap_and_is_rebound PASSED [ 33%]
+test_g57_audit_owner.py::test_g57_03_missing_owner_is_reported_and_rebound PASSED [ 50%]
+test_g57_audit_owner.py::test_g57_04_body_change_is_still_a_gap PASSED   [ 66%]
+test_g57_audit_owner.py::test_g57_05_protect_writes_nothing_when_in_order PASSED [ 83%]
+test_g57_audit_owner.py::test_g57_06_migrate_rebinds PASSED              [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_g57_audit_owner.py::test_g57_01_in_order
+PASSED test_g57_audit_owner.py::test_g57_02_foreign_owner_is_a_gap_and_is_rebound
+PASSED test_g57_audit_owner.py::test_g57_03_missing_owner_is_reported_and_rebound
+PASSED test_g57_audit_owner.py::test_g57_04_body_change_is_still_a_gap
+PASSED test_g57_audit_owner.py::test_g57_05_protect_writes_nothing_when_in_order
+PASSED test_g57_audit_owner.py::test_g57_06_migrate_rebinds
+============================== 6 passed in 21.69s ==============================
