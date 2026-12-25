@@ -1,0 +1,29 @@
+# apps.txt, 2026-12-25 10:54:54 +0500
+## before (copy kept at sites/ui-run1.localhost/private/backups/apps.txt.before-m3)
+erpnext
+frappe
+hrms
+twob_core
+twob_ui
+twob_uz
+twob_ledger
+## after
+erpnext
+frappe
+hrms
+twob_core
+twob_ui
+twob_uz
+## bench still works
+
+frappe    16.65.0 UNVERSIONED
+erpnext   16.62.0 UNVERSIONED
+hrms      16.60.3 HEAD
+twob_core 0.0.1   UNVERSIONED
+twob_uz   0.0.1   UNVERSIONED
+twob_ui   0.0.1   UNVERSIONED
+
+ frappe erpnext hrms twob_core twob_uz twob_ui  
+erpnext 16.62.0  () frappe 16.65.0  () hrms 16.60.3 HEAD (5853ecb) twob_core 0.0.1  () twob_ui 0.0.1  () twob_uz 0.0.1  () 
+## frappe.get_all_apps
+['frappe', 'erpnext', 'hrms', 'twob_core', 'twob_ui', 'twob_uz']

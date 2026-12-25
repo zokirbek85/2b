@@ -1,8 +1,11 @@
+"""Stock helpers for the G56 M1-A' repost test: items, receipts, issues, counts, the hourly repost job and the GL of a
+voucher. Moved verbatim on 2026-12-25 from the proof's tests/g56/g56_lib.py (now poc/g56-ledger-proof/tests/), so
+that the accepted M1-A' tests no longer load anything from the proof. None of these functions uses the proof app."""
 import json
 import subprocess
 
 from frappe_client import SITE
-from policy_lib import BACKEND, COMPANY, approve, request, restart_backend, uniq
+from policy_lib import BACKEND, COMPANY, approve, request, uniq
 
 RATE = 10000
 
@@ -18,19 +21,6 @@ def python(code, *args, timeout=600):
 
 def sql(query, *values):
 	return python(f"r=frappe.db.sql({query!r}, {values!r}, as_dict=True);frappe.db.rollback()\nprint(json.dumps(r, default=str))")
-
-
-def late_control(days):
-	"""None = off. Web workers cache site_config, so they restart when it changes."""
-	want = {} if days is None else {"twob_late_control": 1, "twob_late_days": days}
-	changed = python(f"""
-from frappe.installer import update_site_config
-want={want!r}; have={{k: v for k, v in frappe.conf.items() if k in ("twob_late_control", "twob_late_days")}}
-if have != want:
-    for k in ("twob_late_control", "twob_late_days"): update_site_config(k, want.get(k, "None"))
-print(json.dumps(have != want))""")
-	if changed:
-		restart_backend()
 
 
 def new_item(admin):
@@ -88,18 +78,3 @@ def run_of(item):
 
 def ledger(voucher):
 	return sql("select name, account, debit, credit, posting_date, creation from `tabGL Entry` where voucher_no=%s order by account", voucher)
-
-
-def archived(voucher, src="GL Entry"):
-	rows = sql("select * from twob_ledger_archive where voucher_no=%s and src=%s order by id", voucher, src)
-	for r in rows:
-		r["old"], r["new"] = json.loads(r["old_row"]), json.loads(r["new_row"] or "null")
-	return rows
-
-
-def verify():
-	return python("from twob_ledger import archive\nprint(json.dumps(archive.verify()))")
-
-
-def report(sess, run):
-	return sess.call("twob_ledger.runs.get_report", run=run)

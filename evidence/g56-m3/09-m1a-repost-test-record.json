@@ -1,0 +1,55 @@
+{
+ "tests/g56_core/test_m1a_repost.py::test_17_real_repost_copies_what_it_changed": {
+  "before": "item G56-7820582889001: receipt 10, issue 1, count MAT-RECO-2026-00008 to 3 (GL 60,000); archive max id 313.0",
+  "operation": "late receipt MAT-PRE-2026-00019 at 09:00; repost_entries() as Administrator (what the hourly job does)",
+  "expected": "RIV Failed by D18 (unchanged in M1-A'); GL of the count unchanged and no GL copy (rolled back together); stock rows changed before the failure are all copied with old and new values",
+  "actual": "RIV Failed; GL rows same, amounts [(60000.0, 0.0), (0.0, 60000.0)]; GL/PLE copies 0; SLE UPDATE copies 5, of the count: old -60000.0 new -90000.0; stock now -90000.0; D18 refusals logged 0; new verify problems []",
+  "db_evidence": {
+   "riv": "e39uppo3c8",
+   "error": "frappe/frappe/utils/messages.py\", line 59, in _raise_exception\n    raise exc\ntwob_core.admin_policy.AdminBusinessActionError: Administrator cannot submit business documents (GL Entry ecc6d5c617). Technical administration does not grant business authority; a named user with the 2B rights must do it.\n",
+   "sle_copies": [
+    {
+     "id": 314,
+     "row_name": "8b13568a33",
+     "voucher_no": "MAT-PRE-2026-00018",
+     "op": "UPDATE",
+     "db_user": "_727c5b910106a5c0@172.23.0.7",
+     "trg_version": "g56-m1a-1"
+    },
+    {
+     "id": 315,
+     "row_name": "82e2cc949f",
+     "voucher_no": "MAT-STE-2026-00011",
+     "op": "UPDATE",
+     "db_user": "_727c5b910106a5c0@172.23.0.7",
+     "trg_version": "g56-m1a-1"
+    },
+    {
+     "id": 316,
+     "row_name": "8b13568a33",
+     "voucher_no": "MAT-PRE-2026-00018",
+     "op": "UPDATE",
+     "db_user": "_727c5b910106a5c0@172.23.0.7",
+     "trg_version": "g56-m1a-1"
+    },
+    {
+     "id": 317,
+     "row_name": "82e2cc949f",
+     "voucher_no": "MAT-STE-2026-00011",
+     "op": "UPDATE",
+     "db_user": "_727c5b910106a5c0@172.23.0.7",
+     "trg_version": "g56-m1a-1"
+    },
+    {
+     "id": 318,
+     "row_name": "3dd036732b",
+     "voucher_no": "MAT-RECO-2026-00008",
+     "op": "UPDATE",
+     "db_user": "_727c5b910106a5c0@172.23.0.7",
+     "trg_version": "g56-m1a-1"
+    }
+   ]
+  },
+  "result": "PASS"
+ }
+}

@@ -1,0 +1,93 @@
+{
+    "site": "m3-rehearsal.localhost",
+    "account": "_m3rehearsal@172.23.0.7",
+    "installed_apps": [
+        "frappe",
+        "erpnext",
+        "hrms",
+        "twob_core",
+        "twob_uz",
+        "twob_ui",
+        "twob_ledger"
+    ],
+    "triggers_proof_on_ledgers": [
+        "twob_advance_payment_ledger_entry_delete",
+        "twob_advance_payment_ledger_entry_update",
+        "twob_gl_entry_delete",
+        "twob_gl_entry_update",
+        "twob_payment_ledger_entry_delete",
+        "twob_payment_ledger_entry_update",
+        "twob_stock_ledger_entry_delete",
+        "twob_stock_ledger_entry_update"
+    ],
+    "triggers_proof_own_tables": [
+        "twob_late_entry_no_delete",
+        "twob_late_entry_no_update",
+        "twob_ledger_archive_no_delete",
+        "twob_ledger_archive_no_update",
+        "twob_ledger_cause_no_delete",
+        "twob_ledger_cause_no_update",
+        "twob_ledger_event_no_delete",
+        "twob_ledger_event_no_update",
+        "twob_ledger_seal_no_delete",
+        "twob_ledger_seal_no_update",
+        "twob_ledger_seal_row_no_delete",
+        "twob_ledger_seal_row_no_update"
+    ],
+    "triggers_g56_core": [],
+    "triggers_g55": [
+        "twob_log_no_delete",
+        "twob_log_no_update"
+    ],
+    "trigger_owners": [
+        "_m3rehearsal@172.23.0.7"
+    ],
+    "proof_tables": {
+        "twob_late_entry": [
+            48,
+            "9f474ce242f71f60791db178a11ac6db"
+        ],
+        "twob_ledger_archive": [
+            475,
+            "0c64f47a93e1c8b50e9af5617999ff2c"
+        ],
+        "twob_ledger_cause": [
+            99,
+            "9da8eb9abeba84edb0d90509775c5c73"
+        ],
+        "twob_ledger_event": [
+            224,
+            "4cb27fe6493008b0fde963d4deb5b9d4"
+        ],
+        "twob_ledger_seal": [
+            74,
+            "8f9a74a861ad0727a634f656f96dca33"
+        ],
+        "twob_ledger_seal_row": [
+            475,
+            "594457e180b1e03d288a3acdb55554f9"
+        ]
+    },
+    "proof_archive_hash": "6d7ea2e687e783f803da31d8e8e550c5cc6524283a82e87267b8792ad3d98b09",
+    "proof_verify": {
+        "ok": true,
+        "rows": 475,
+        "unsealed": 0,
+        "problems": []
+    },
+    "proof_gaps": [],
+    "g55_gaps": [],
+    "g56_core_enabled": false,
+    "gl": [
+        1714,
+        10316238556.0,
+        10316238556.0
+    ],
+    "sle": 326,
+    "audit": [
+        17460,
+        "2026-12-25 09:46:26.534765"
+    ],
+    "scheduler_enabled": 0,
+    "maintenance_mode": 1
+}

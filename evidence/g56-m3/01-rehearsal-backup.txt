@@ -1,0 +1,4 @@
+Backup Summary for ui-run1.localhost at 2026-12-25 10:50:55.206786
+sites/ui-run1.localhost/private/backups/20261225_105051-ui-run1_localhost-site_config_backup.json 473.0B
+sites/ui-run1.localhost/private/backups/20261225_105051-ui-run1_localhost-database.sql.gz 4.7MiB
+Backup for Site ui-run1.localhost has been successfully completed

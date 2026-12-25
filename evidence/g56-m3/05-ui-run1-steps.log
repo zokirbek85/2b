@@ -1,0 +1,30 @@
+# M3 on ui-run1.localhost, 2026-12-25 10:54:26 +0500
+## 1. maintenance mode on, scheduler of this site off
+Disabled for ui-run1.localhost
+## 2. seal and verify the proof archive
+{"sealed_now": 0, "verify": {"ok": true, "rows": 475, "unsealed": 0, "problems": []}, "gaps": []}
+state before removal: {'ok': True, 'rows': 475, 'unsealed': 0, 'problems': []} 8 ledger triggers twob_ledger
+## 3. remove the 8 proof triggers on the ledger tables (archive and its refusal triggers stay)
+{"ledger_triggers_left": []}
+## 4. remove twob_ledger from the installed apps, without its hooks
+## 5. migrate
+Queued rebuilding of search index for ui-run1.localhost
+
+## 6. checks
+PASS twob_ledger not installed
+PASS no proof trigger on the ledger tables
+PASS proof refusal triggers kept (12)
+PASS proof tables identical (counts and content)
+PASS proof archive hash identical
+PASS proof verify before: ok, all sealed
+PASS proof verify after: same rows, none unsealed, only the 8 removed ledger triggers reported
+PASS G55 gaps empty
+PASS G56 core archive still off (not part of M3)
+PASS GL and SLE unchanged
+ALL PASS
+## 7. writes: a GL change is no longer copied to the frozen archive; the archive still refuses change (all rolled back)
+{"archive_rows_before_after_gl_update": [475, 475], "archive_update": "(1644, 'The 2B ledger archive is never changed or deleted')"}
+## 8. scheduler of this site on, maintenance mode off
+Enabled for ui-run1.localhost
+{"message":"pong"}
+# finished 2026-12-25 10:54:38

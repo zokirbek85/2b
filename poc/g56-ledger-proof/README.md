@@ -14,22 +14,20 @@ The accepted implementation is not this app. It is `twob_core/ledger/archive.py`
 
 `CHECKSUMS.txt` shows that the copies were byte-identical to the originals when copied (2026-12-25).
 
-## Status: copy only, the live originals stay (M2 not finished)
+## Status: moved (M2 done, 2026-12-25)
 
-Step M2 of the [migration plan](../../docs/architecture/g56/G56_CORE_MIGRATION_PLAN.md) (§13) moves the proof here. It may only finish after M3, because `ui-run1.localhost` still has `twob_ledger` installed and the bench's `sites/apps.txt` lists it. Moving the originals now would break that site and every bench command that walks the app list.
+M3 removed `twob_ledger` from `ui-run1.localhost` on 2026-12-25. Its proof archive stays there, frozen: the ledger triggers were removed, and the archive's own refusal triggers kept. Then the originals were removed, so this folder is now the only copy of the proof code:
+- `apps/twob_core/twob_ledger/` → here;
+- `tests/g56/` → here;
+- `scripts/g56_benchmark.py` → here;
+- the `twob_ledger` line in `sites/apps.txt` → removed.
 
-So, for now:
-- the originals stay where they are, unchanged;
-- this folder is the preserved copy;
-- nothing imports from here, and `poc/` is not on the Python path or in the test collection.
+Nothing imports from here; `poc/` is not on the Python path or in the test collection. The M1-A′ repost test used 9 stock helpers from the proof library; they now live in `tests/g56_core/stock_lib.py`.
 
-**Finishing M2, after M3 and with the PO's permission:**
-1. Remove `apps/twob_core/twob_ledger/`, `tests/g56/` and `scripts/g56_benchmark.py`.
-2. Remove the `twob_ledger` line from `sites/apps.txt`.
-3. Check that nothing imports `twob_ledger` and that no site lists it.
+Evidence: [evidence/g56-m3/](../../evidence/g56-m3/README.md).
 
-**Rollback:** move the folders back.
+**Rollback:** move the folders back, put the `apps.txt` line back, and restore `ui-run1` from the backup named in the evidence.
 
 ## Running the copy
 
-Not meant to run from here. `tests/conftest.py` loads `tests/policy/conftest.py` by a relative path, and the app must be on the bench's Python path. To rerun the proof, use the originals while they exist, or copy the folders back to their old places.
+Not meant to run from here. `tests/conftest.py` loads `tests/policy/conftest.py` by a relative path, and the app must be on the bench's Python path. To rerun the proof, copy the folders back to their old places and install the app again on `ui-run1` only. To verify the frozen archive on `ui-run1`, load `twob_ledger/archive.py` from here by path in the site's console.

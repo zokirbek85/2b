@@ -1,0 +1,25 @@
+# M3 rehearsal copy m3-rehearsal.localhost on isolated container m3r-db, 2026-12-25 10:52:16 +0500
+dump sha256  sites/ui-run1.localhost/private/backups/20261225_105051-ui-run1_localhost-database.sql.gz
+## new-site --source-sql (expected 1227, as R-1)
+ugrep: error: error at position 14
+(?m)ERROR 1227[^\]*
+              \___mismatched [ ]
+
+
+## root import of the unchanged dump
+import exit=0
+974
+_6d1b33fd56c8fd7a@%	22
+## twob_* settings from the config backup
+twob keys in backup: {'twob_admin_web_access': 'allow'}
+## migrate (restore procedure §14)
+
+## corrections: dump hash, and the new-site result (the grep above failed on its own pattern)
+1e3fb05b3c9442d4bf228af1a3191b8e407c46900df8675e0b4dce1779b0f22e  sites/ui-run1.localhost/private/backups/20261225_105051-ui-run1_localhost-database.sql.gz
+_m3rehearsal	172.23.0.7
+(new-site stopped at the first trigger, as R-1; it left the site folder and this DB user)
+## owners after migrate
+_6d1b33fd56c8fd7a@%	20	twob_advanc,twob_gl_ent,twob_late_e,twob_ledger,twob_paymen,twob_stock_
+_m3rehearsal@172.23.0.7	2	twob_log_no
+## rehearsal only: bind the proof triggers to the copy's account (PROOF_SITE pointed at the copy, in memory)
+{"proof_gaps": [], "owners": [["_m3rehearsal@172.23.0.7", 22]]}

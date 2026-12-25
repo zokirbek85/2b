@@ -21,7 +21,7 @@ def _load(name, path):
 
 _policy = _load("policy_conftest_m1a", _HERE.parents[1] / "policy" / "conftest.py")
 admin, setup, users, s, rules = _policy.admin, _policy.setup, _policy.users, _policy.s, _policy.rules
-_g56 = _load("g56_lib_m1a", _HERE.parents[1] / "g56" / "g56_lib.py")  # helpers only; nothing of twob_ledger is used
+_g56 = _load("stock_lib_m1a", _HERE.parent / "stock_lib.py")  # stock helpers, moved from the proof library
 
 from m1a_lib import archive_rows, new_problems, sql, verify  # noqa: E402
 
