@@ -1,7 +1,8 @@
 """G56 M1-A' with ERPNext's real repost (Repost Item Valuation, run as Administrator like the scheduler).
 
-D18 is unchanged in M1-A'. So the repost is expected to fail when it must write new GL rows (the
-defect found by the proof). What M1-A' must show: every stock row the repost changed before the
+D18 refuses a repost run from the console (no background repost job; M1-B' exception condition 3). So
+this repost still fails when it must write new GL rows (the defect found by the proof). Since M1-B' every
+copy carries the run identifier (the RIV). What M1-A' must show: every stock row the repost changed before the
 failure is copied, and the GL deletions that were rolled back with the failing chunk leave no copy
 and no change. Users, roles and rules are those of tests/policy.
 """
@@ -61,7 +62,13 @@ def test_17_real_repost_copies_what_it_changed(record, admin, s, setup):
 	assert float(stock[0]["stock_value_difference"]) == -90000
 	assert len(sr_sle) == 1 and float(sr_sle[0]["old"]["stock_value_difference"]) == -60000 \
 		and float(sr_sle[0]["new"]["stock_value_difference"]) == -90000
-	assert all(c["run"] is None for c in copies), "no run identifier in M1-A' (M1-B')"
+	# since M1-B' (D47) every copy names its cause: the repost run, or the late receipt whose posting shifted later
+	# stock rows before the repost. The console repost itself is still refused by D18 (no repost job)
+	# (only this item's documents: repost_entries() also takes up other runs still queued on the site)
+	mine = {r["voucher_no"] for r in sql("select distinct voucher_no from `tabStock Ledger Entry` where item_code=%s", item)}
+	assert {c["run"] for c in copies if c["voucher_no"] in mine} == {riv["name"], f"Purchase Receipt {late}"}, \
+		{(c["voucher_no"], c["run"]) for c in copies}
+	assert all(c["run"] == riv["name"] for c in sr_sle), "the count's stock row was changed by the repost run"
 	assert new_problems(v) == []
 	record(before=f"item {item}: receipt 10, issue 1, count {sr} to 3 (GL 60,000); archive max id {start}",
 	       operation=f"late receipt {late} at 09:00; repost_entries() as Administrator (what the hourly job does)",

@@ -30,7 +30,8 @@ scheduler_events = {
 	"daily": ["twob_core.audit.daily_verify", "twob_core.policy_drift.scheduled_check",
 	          "twob_core.ledger.archive.daily_verify"],  # G56 M1-A' (no-op unless enabled)
 	# A5: MariaDB audit configuration drift (EVENT privilege, plugin variables)
-	"hourly": ["twob_core.db_audit.scheduled_check", "twob_core.ledger.archive.hourly_seal"],  # G56 M1-A'
+	"hourly": ["twob_core.db_audit.scheduled_check", "twob_core.ledger.archive.hourly_seal",  # G56 M1-A'
+	           "twob_core.ledger.runs.settle"],  # G56 M1-B'
 	"cron": {"*/10 * * * *": ["twob_core.live.scheduled_check"]},  # G54
 }
 before_request = ["twob_core.live.use_own_channel"]
@@ -121,6 +122,22 @@ doc_events.update({
 	"Email Domain": _guarded("twob_core.mail_control.guard_email_domain"),
 })
 
+# G56 M1-B': every stock repost names its source and person; no period closes while reposts of the company
+# wait, run or failed (both no-ops unless the ledger archive is enabled)
+doc_events.update({
+	"Repost Item Valuation": {"before_submit": "twob_core.ledger.runs.record_cause"},
+	"Period Closing Voucher": {"before_submit": "twob_core.ledger.runs.block_closing"},
+	"Stock Closing Entry": {"before_submit": "twob_core.ledger.runs.block_closing"},
+})
+# the stock document being posted or cancelled is the source of the reposts it creates
+for _dt in ("Purchase Receipt", "Purchase Invoice", "Delivery Note", "Sales Invoice", "Stock Entry", "Stock Reconciliation",
+            "Subcontracting Receipt", "Asset Capitalization", "Landed Cost Voucher"):
+	_ev = doc_events.setdefault(_dt, {})
+	for _event, _fn in (("before_submit", "source_starts"), ("before_cancel", "source_starts"),
+	                    ("on_submit", "source_ends"), ("on_cancel", "source_ends")):
+		_have = _ev.get(_event)
+		_ev[_event] = [*([_have] if isinstance(_have, str) else (_have or [])), "twob_core.ledger.runs." + _fn]
+
 # G40, G43, G53: history, log and approval requests follow the document they are about; access records
 # are limited to the companies of the reader. G46: people see the people who share a company with them
 permission_query_conditions = {
@@ -150,6 +167,8 @@ extend_doctype_class = {
 	"User": "twob_core.credentials.UserCredentialControl",
 	"Customize Form": "twob_core.policy_guard.CustomizeFormControl",  # G44
 	"Email Queue": "twob_core.mail_control.SecretMail",  # G50: links are not kept in the queue
+	# G56 M1-B': recorded repost runs (preflight, events, restart only by two persons); no-op unless enabled
+	"Repost Item Valuation": "twob_core.ledger.runs.RecordedRepost",
 }
 
 override_whitelisted_methods = {
@@ -161,6 +180,11 @@ override_whitelisted_methods = {
 	"frappe.core.page.permission_manager.permission_manager.update": "twob_core.policy_guard.permission_manager_update",
 	"frappe.core.page.permission_manager.permission_manager.remove": "twob_core.policy_guard.permission_manager_remove",
 	"frappe.core.page.permission_manager.permission_manager.reset": "twob_core.policy_guard.permission_manager_reset",
+	# G56 M1-B': ERPNext's bulk restart and "repost now" (behave as before unless the archive is enabled)
+	"erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.bulk_restart_reposting":
+		"twob_core.ledger.runs.bulk_restart_reposting",
+	"erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.execute_repost_item_valuation":
+		"twob_core.ledger.runs.execute_repost_item_valuation",
 }
 
 # G46: functions that read accounts without a check -> the same functions limited to visible people

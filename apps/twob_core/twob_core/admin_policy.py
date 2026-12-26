@@ -12,6 +12,11 @@ Exceptions, all narrow:
 - technical documents that ERPNext's scheduler submits as Administrator and that carry no business
   decision of their own (reposting, deferred-accounting runs, leave expiry). Their effects are the
   ones already approved on the source documents.
+- G56 M1-B' (D47, decisions L1, L9, R2): the new GL Entry, Payment Ledger Entry and Advance Payment
+  Ledger Entry rows (submit only) of a recorded stock repost run while the ledger archive is enabled and
+  protected; conditions in twob_core.ledger.runs.ledger_row_allowed. Never a cancel, a change after
+  submission or a Stock Ledger Entry. Refused on Desk, REST and ordinary jobs; on the server console it
+  can be forged and is detected, not prevented (R1).
 
 Approvals: Administrator can neither request nor approve (engine.assert_can_act) nor execute an
 approved action (engine._require_approved). A refused attempt is written to the hash-chained audit
@@ -70,6 +75,10 @@ def block_admin_business_action(doc, method=None):
 
 	if system_origin(doc) or system_origin(doc, cancel=True):
 		return  # the engine verifies the approval behind the system posting
+	from twob_core.ledger.runs import ledger_row_allowed
+
+	if ledger_row_allowed(doc, method):
+		return  # G56 M1-B' (D47): new ledger rows of a recorded repost run, all conditions checked there
 	action = ACTIONS.get(method, method or "post")
 	log_when_settled("Administrator Action Refused", (doc.doctype, doc.name), user=user, comment=f"{action} refused ({context()})")
 	frappe.throw(

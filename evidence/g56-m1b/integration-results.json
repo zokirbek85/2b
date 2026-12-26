@@ -1,0 +1,227 @@
+{
+ "tests/g56_core/test_m1b_runs.py::test_20_recorded_run_completes_and_archives": {
+  "before": "item G56-7586113809002: receipt 10, issue 1, count MAT-RECO-2026-00046 to 3 (GL 60,000)",
+  "operation": "late receipt MAT-PRE-2026-00101 at 09:00; the hourly repost job enqueued and run by a worker as Administrator",
+  "expected": "RIV Completed; count GL rewritten to 90,000; old rows archived under the run; events Started, Completed; cause = the late receipt and its user; no D18 refusal; report without differences; verify clean",
+  "actual": "RIV Completed; GL [(0.0, 90000.0), (90000.0, 0.0)]; GL DELETE copies 2, all copies 5 with run 8ad6im0b7c; events ['Started', 'Completed']; cause [{'voucher_type': 'Purchase Receipt', 'voucher_no': 'MAT-PRE-2026-00101', 'action': 'Submit', 'user': 'ws@policy.test'}]; D18 refusals 0; report differences []; verify new problems []",
+  "db_evidence": {
+   "run": "8ad6im0b7c",
+   "events": [
+    {
+     "event": "Started",
+     "user": "Administrator",
+     "conn": 25596,
+     "detail": null
+    },
+    {
+     "event": "Completed",
+     "user": "Administrator",
+     "conn": 25596,
+     "detail": "{\"merged\": []}"
+    }
+   ],
+   "gl_delete_copies": [
+    {
+     "id": 678,
+     "row_name": "693b934574",
+     "db_user": "_727c5b910106a5c0@172.23.0.10",
+     "run": "8ad6im0b7c"
+    },
+    {
+     "id": 679,
+     "row_name": "bfe69d8cc8",
+     "db_user": "_727c5b910106a5c0@172.23.0.10",
+     "run": "8ad6im0b7c"
+    }
+   ]
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1b_runs.py::test_21_no_run_without_protection": {
+  "before": "scenario as test 20 (item G56-7586113809003); trigger twob_g56_gl_entry_delete dropped as database superuser",
+  "operation": "repost job by a worker",
+  "expected": "run refused before any change; event Refused naming the gap; protect() restores",
+  "actual": "RIV Failed; events ['Refused']; GL [(0.0, 60000.0), (60000.0, 0.0)]; stock unchanged True; gaps after protect []",
+  "db_evidence": {
+   "run": "8crmu8iiop",
+   "event": {
+    "event": "Refused",
+    "user": "Administrator",
+    "conn": 25633,
+    "detail": "{\"reason\": \"the ledger archive is not protected: trigger twob_g56_gl_entry_delete is missing\"}"
+   }
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1b_runs.py::test_22_separate_gl_reposting_refused": {
+  "before": "scenario (item G56-7586113809004); Stock Reposting Settings: separate GL reposting on",
+  "operation": "repost job by a worker",
+  "expected": "run refused (R3), nothing rewritten; setting reset afterwards",
+  "actual": "RIV Failed; events ['Refused']; GL [(0.0, 60000.0), (60000.0, 0.0)]",
+  "db_evidence": {
+   "event": {
+    "event": "Refused",
+    "user": "Administrator",
+    "conn": 25661,
+    "detail": "{\"reason\": \"parallel or separate GL reposting is switched on (R3: off until tested)\"}"
+   }
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1b_runs.py::test_23_console_refused_then_two_person_restart": {
+  "before": "scenario (item G56-7586113809005); repost started from the console as Administrator",
+  "operation": "restart attempts on Desk/REST paths, then 2B restart by chief (asks) and cfo (executes), then the repost job",
+  "expected": "console repost refused by D18 and marked Incomplete; every ERPNext restart path and every unqualified person refused; the same person cannot ask and execute; two different persons restart; the run then completes",
+  "actual": "console: Failed, events ['Started', 'Incomplete']; refused attempts ['accountant', 'admin_2b_restart', 'admin_bulk', 'admin_doc_method', 'admin_repost_now', 'auditor', 'chief_bulk', 'chief_doc_method', 'chief_no_reason', 'chief_other_company']; first Restart asked; same person refused True; second Restarted; status Queued; audit ['Ledger Run Incomplete', 'Ledger Run Restart Requested', 'Ledger Run Restarted']; after job Completed, GL [(0.0, 90000.0), (90000.0, 0.0)]; events ['Started', 'Incomplete', 'Restart asked', 'Restarted', 'Continued', 'Completed']",
+  "db_evidence": {
+   "run": "8f6vvc4k06",
+   "refusals": {
+    "admin_doc_method": "HTTP 403 PermissionError: A failed recalculation is restarted only by the 2B two-person restart (twob_core.ledger.runs.restart).",
+    "admin_bulk": "HTTP 403 PermissionError: Failed recalculations are restarted one by one with the 2B two-person restart.",
+    "admin_repost_now": "HTTP 403 PermissionError: Administrator cannot start a recalculation of stock value.",
+    "admin_2b_restart": "HTTP 403 PermissionError: Not permitted",
+    "chief_doc_method": "HTTP 403 PermissionError: User <strong>chief@policy.test</strong> does not have doctype access via role permission for document <strong>Repost Item Valuation</strong>",
+    "chief_bulk": "HTTP 403 PermissionError: Failed recalculations are restarted one by one with the 2B two-person restart.",
+    "chief_no_reason": "HTTP 417 ValidationError: A restart needs a reason.",
+    "accountant": "HTTP 403 PermissionError: Not permitted",
+    "auditor": "HTTP 403 PermissionError: Not permitted",
+    "chief_other_company": "HTTP 403 PermissionError: Not permitted"
+   },
+   "audit": [
+    {
+     "action": "Ledger Run Incomplete",
+     "user": "Administrator"
+    },
+    {
+     "action": "Ledger Run Restart Requested",
+     "user": "chief@policy.test"
+    },
+    {
+     "action": "Ledger Run Restarted",
+     "user": "cfo@policy.test"
+    }
+   ]
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1b_runs.py::test_24_d18_exception_one_mutation_per_condition": {
+  "before": "a completed run with a cause; inside one console transaction it is set In Progress and given a Continued event of this connection, with a forged repost job (the R1 console residual); rolled back at the end",
+  "operation": "ledger_row_allowed for GL/PLE/APLE, then each condition broken one at a time",
+  "expected": "allowed only for the full forged context (GL, PLE, APLE, also via the scheduler wrapper); every single broken condition refuses; nothing left after rollback",
+  "actual": "{\"baseline_forged_console\": true, \"ple\": true, \"aple\": true, \"1_stock_ledger_entry\": false, \"1_journal_entry\": false, \"2_cancel\": false, \"2_change_after_submit\": false, \"3_no_job\": false, \"3_other_job\": false, \"3_scheduler_wrapper_repost\": true, \"3_scheduler_wrapper_other\": false, \"3_web_request\": false, \"3_not_inside_repost\": false, \"4_status_completed\": false, \"4_status_failed\": false, \"4_unknown_run\": false, \"4_no_run_flag\": false, \"5_last_event_incomplete\": false, \"5_event_of_other_connection\": false, \"6_no_cause\": false, \"7_other_company\": false, \"8_recreate_stock_ledgers\": false, \"8_recalculate_valuation\": false, \"0_archive_not_enabled\": false, \"baseline_again\": true, \"events_left_after_rollback\": 0, \"status_after_rollback\": \"Completed\"}",
+  "db_evidence": {
+   "baseline_forged_console": true,
+   "ple": true,
+   "aple": true,
+   "1_stock_ledger_entry": false,
+   "1_journal_entry": false,
+   "2_cancel": false,
+   "2_change_after_submit": false,
+   "3_no_job": false,
+   "3_other_job": false,
+   "3_scheduler_wrapper_repost": true,
+   "3_scheduler_wrapper_other": false,
+   "3_web_request": false,
+   "3_not_inside_repost": false,
+   "4_status_completed": false,
+   "4_status_failed": false,
+   "4_unknown_run": false,
+   "4_no_run_flag": false,
+   "5_last_event_incomplete": false,
+   "5_event_of_other_connection": false,
+   "6_no_cause": false,
+   "7_other_company": false,
+   "8_recreate_stock_ledgers": false,
+   "8_recalculate_valuation": false,
+   "0_archive_not_enabled": false,
+   "baseline_again": true,
+   "events_left_after_rollback": 0,
+   "status_after_rollback": "Completed"
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1b_runs.py::test_25_commit_refused_when_protection_lost": {
+  "before": "GL row 95279f8d44 of receipt MAT-PRE-2026-00108; trigger twob_g56_gl_entry_delete dropped as database superuser",
+  "operation": "inside a guarded run transaction: DELETE of the GL row, then commit",
+  "expected": "commit refused by the guard, transaction rolled back, the row is still there; protect() restores",
+  "actual": "refused: Ledger archive protection lost during the run; this part is rolled back: trigger twob_g56_gl_entry_delete is missing; row exists True; copies 0; gaps after protect []",
+  "db_evidence": {
+   "result": "refused: Ledger archive protection lost during the run; this part is rolled back: trigger twob_g56_gl_entry_delete is missing",
+   "row_exists": true
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1b_runs.py::test_26_riv_without_person_refused_and_closing_blocked": {
+  "before": "test site with failed runs of 2B Test Co",
+  "operation": "Administrator submits an RIV from the console; the period-closing check for 2B Test Co",
+  "expected": "RIV refused (no named person); closing refused while runs fail",
+  "actual": "{\"riv\": \"RunRefused: A recalculation of stock value needs a source document and a named person.\", \"waiting\": 33, \"closing\": \"refused: A period cannot be closed while stock value recalculations of 2B Test Co wait, run or failed: 8e474vq2r0, 8crmu8iiop, 88dr00lbkh, 27i90soag8, 1iok4m966e\", \"hooks\": [[\"twob_core.ledger.runs.record_cause\"], [\"twob_core.ledger.runs.block_closing\"], [\"twob_core.ledger.runs.block_closing\"]]}",
+  "db_evidence": {
+   "riv": "RunRefused: A recalculation of stock value needs a source document and a named person.",
+   "waiting": 33,
+   "closing": "refused: A period cannot be closed while stock value recalculations of 2B Test Co wait, run or failed: 8e474vq2r0, 8crmu8iiop, 88dr00lbkh, 27i90soag8, 1iok4m966e",
+   "hooks": [
+    [
+     "twob_core.ledger.runs.record_cause"
+    ],
+    [
+     "twob_core.ledger.runs.block_closing"
+    ],
+    [
+     "twob_core.ledger.runs.block_closing"
+    ]
+   ]
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1b_runs.py::test_27_settle_marks_a_killed_run": {
+  "before": "two runs of late receipts, set Failed with a last change 3 hours ago; one gets a Started event 3 hours old (killed), one a fresh one",
+  "operation": "settle() twice (hourly job)",
+  "expected": "only the stale run marked Incomplete, once, with one audit entry",
+  "actual": "{\"killed\": \"8j2v7clags\", \"killed_events\": [\"Started\", \"Incomplete\"], \"fresh_events\": [\"Started\"], \"audit\": 1}",
+  "db_evidence": {
+   "killed": "8j2v7clags",
+   "killed_events": [
+    "Started",
+    "Incomplete"
+   ],
+   "fresh_events": [
+    "Started"
+   ],
+   "audit": 1
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1b_runs.py::test_28_report_only_for_readers_of_the_company": {
+  "before": "completed run 8f6vvc4k06 of 2B Test Co",
+  "operation": "get_report by readers and non-readers",
+  "expected": "auditor, chief, cfo of the company read it; other company, other roles and Administrator refused",
+  "actual": "allowed ['auditor', 'cfo', 'chief']; refused ['accountant', 'admin', 'auditor_tb2', 'chief_nas', 'wm']",
+  "db_evidence": {
+   "auditor_tb2": "HTTP 403 PermissionError: Not permitted",
+   "accountant": "HTTP 403 PermissionError: Not permitted",
+   "wm": "HTTP 403 PermissionError: Not permitted",
+   "chief_nas": "HTTP 403 PermissionError: Not permitted",
+   "admin": "HTTP 403 PermissionError: Not permitted"
+  },
+  "result": "PASS"
+ },
+ "tests/g56_core/test_m1b_runs.py::test_29_archive_still_clean[0]": {
+  "before": "after all M1-B' tests",
+  "operation": "seal and verify",
+  "expected": "no gap, no new verify problem",
+  "actual": "gaps []; new problems []",
+  "db_evidence": {
+   "verify_ok": false,
+   "problems": [
+    "archive row 23: sealed in seal 2 but missing",
+    "archive row 35: sealed in seal 6 but missing",
+    "1 sealed rows refer to seal 2, which is missing",
+    "4 sealed rows refer to seal 6, which is missing",
+    "seal anchored in audit entry APL-2026-000008 is missing from the archive",
+    "seal anchored in audit entry APL-2026-000013 is missing from the archive"
+   ]
+  },
+  "result": "PASS"
+ }
+}

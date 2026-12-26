@@ -30,6 +30,19 @@ Only these are decided. Source: the Product Owner's messages of 2026-12-21, reco
 | P-G56-3 | Registered as gap G56, High, OPEN | APPROVED BY PO | 2026-12-21 |
 | L8 | Technical proof on `ui-run1.localhost` only | APPROVED BY PO, carried out | 2026-12-21 |
 
+**Update 2026-12-26 (D47).** The PO accepted the M1-B′ decision package ([G56_M1B_DECISION_PACKAGE.md](G56_M1B_DECISION_PACKAGE.md)):
+
+| ID | Status since 2026-12-26 |
+|---|---|
+| L1 | APPROVED BY PO for the code (PO part); the Chief Accountant's confirmation is still required before M4 exit and before any pilot |
+| L9 | APPROVED BY PO |
+| R1 | APPROVED BY PO for dev (detected, not prevented); pilot and production need a separate requirement (unchanged) |
+| R2, R3 | APPROVED BY PO |
+| L4, L5 | APPROVED BY PO provisionally (as recommended); final after A9 / with the Chief Accountant |
+| L7, M1, R5 (full old row) | APPROVED BY PO (confirmation of what M1-A′ built) |
+
+The tables below keep the state of 2026-12-23 for the record; where they differ, this update applies. A8–A10, L2, L3, L6, M2 (done, D45), M3 and R4 are unchanged.
+
 The Product Owner's later orders (2026-12-23) asked for documents only. They list the R1–R5 recommendations and say expressly that they are not approvals. They change no status here.
 
 ## 3. Register

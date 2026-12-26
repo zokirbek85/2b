@@ -394,9 +394,11 @@ def test_18_emergency_switch_keeps_the_archive(record):
 	rows1 = sql("select count(*) n from twob_g56_archive")[0]["n"]
 	after = protect()
 	assert len(found) == 8 and all("missing" in g for g in found)
-	assert len(still) == 6 and all(r["trigger_name"].endswith(("_no_update", "_no_delete")) for r in still)
+	# every protected table keeps both refusal triggers (3 tables in M1-A', 5 since the M1-B' run registry)
+	tables = python("print(json.dumps(sorted(A.TABLES)))")
+	assert {r["trigger_name"] for r in still} == {f"{tb}_no_{op}" for tb in tables for op in ("update", "delete")}
 	assert rows1 == rows0 and after == []
 	record(before=f"protection complete; archive {rows0} rows", operation="unprotect() (emergency switch); protect()",
-	       expected="the 8 copy triggers go and are reported; archive rows and the 6 refusal triggers stay; protect restores",
+	       expected="the 8 copy triggers go and are reported; archive rows and the refusal triggers of every protected table stay; protect restores",
 	       actual=f"gaps {len(found)}; refusal triggers left {len(still)}; archive {rows0} -> {rows1}; after protect {after}",
 	       db_evidence={"gaps": found})

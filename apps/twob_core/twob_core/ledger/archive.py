@@ -14,9 +14,11 @@ How the copy is enforced (database, not Python):
 - `protection_gaps` compares every trigger with what it must be (table, event, timing, body, owner).
   Any difference, and any error while checking, is a gap. Nothing here reports "protected" on doubt.
 
-Scope of M1-A': copy, check, seal, verify. No right is given to anyone; D18 is unchanged, so a repost
-that must write new GL rows still fails as before (its deletions are copied and rolled back with it).
-The run identifier column is filled from the session variable @twob_run, which nothing sets yet (M1-B').
+Scope of M1-A': copy, check, seal, verify. No right is given to anyone here. Since M1-B' (ledger/runs.py,
+D47) a recorded repost run may write its new GL rows; any other repost still fails under D18 (its deletions
+are copied and rolled back with it).
+The run identifier column is filled from the session variable @twob_run, which ledger/runs.py (M1-B')
+sets for a recorded repost run; its run registry tables are protected here like the archive.
 
 Activation: only on sites whose site_config has `twob_g56_archive: 1`. Elsewhere every function is a
 no-op and `protection_gaps` says the archive is not enabled. Rollout to more sites is a separate,
@@ -43,6 +45,8 @@ IGNORED = frozenset({"name", "modified", "modified_by", "to_rename", "idx", "_us
 REFERENCE = ("voucher_type", "voucher_no", "company")
 
 ARCHIVE, SEAL, SEAL_ROW = "twob_g56_archive", "twob_g56_seal", "twob_g56_seal_row"
+# M1-B' run registry (ledger/runs.py): append-only like the archive
+RUN_EVENT, CAUSE = "twob_g56_run_event", "twob_g56_cause"
 REFUSAL = "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'The 2B ledger archive is never changed or deleted'"
 TABLES = {
 	ARCHIVE: """id bigint unsigned not null auto_increment primary key, src varchar(60) not null, op varchar(10) not null,
@@ -55,6 +59,12 @@ TABLES = {
 		prev_hash char(64) not null, seal_hash char(64) not null, unique key seal_hash (seal_hash)""",
 	# the primary key makes it impossible to seal a row twice
 	SEAL_ROW: "archive_id bigint unsigned not null primary key, seal_id bigint unsigned not null, key seal (seal_id)",
+	RUN_EVENT: """id bigint unsigned not null auto_increment primary key, at datetime(6) not null, run varchar(140) not null,
+		event varchar(30) not null, user varchar(140) not null, conn bigint unsigned not null, detail longtext,
+		key run (run, id)""",
+	CAUSE: """id bigint unsigned not null auto_increment primary key, at datetime(6) not null, repost varchar(140) not null,
+		voucher_type varchar(140), voucher_no varchar(140), action varchar(30) not null, user varchar(140) not null,
+		key repost (repost)""",
 }
 GENESIS = "0" * 64
 # what the row hash covers: every stored column except id and the hash itself

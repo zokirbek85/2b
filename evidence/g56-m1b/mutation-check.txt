@@ -1,0 +1,6 @@
+condition 3 (repost job) removed	test_24	1 failed, 9 deselected in 2.26s	restored identical: True
+condition 5 (event of this connection) removed	test_24	1 failed, 9 deselected in 1.86s	restored identical: True
+condition 7 (company) removed	test_24	1 failed, 9 deselected in 2.09s	restored identical: True
+RIV without a person accepted	test_26	1 failed, 9 deselected in 2.70s	restored identical: True
+preflight refuses nothing	test_21	1 failed, 9 deselected in 10.36s	restored identical: True
+ERPNext restart_reposting not closed	test_23	1 failed, 9 deselected in 7.99s	restored identical: True

@@ -19,6 +19,7 @@ if os.environ.get("TWOB_SITE") != SITE:
 
 _RECORDS = {}
 OUT = ROOT / "evidence" / "g56-m1a" / "integration-results.json"
+OUT_M1B = ROOT / "evidence" / "g56-m1b" / "integration-results.json"  # tests of M1-B' (test_m1b_*)
 
 
 @pytest.fixture
@@ -40,9 +41,11 @@ def pytest_runtest_makereport(item, call):
 
 
 def pytest_sessionfinish(session, exitstatus):
-	if not _RECORDS:
-		return
-	OUT.parent.mkdir(parents=True, exist_ok=True)
-	old = json.loads(OUT.read_text()) if OUT.exists() else {}
-	old.update(_RECORDS)
-	OUT.write_text(json.dumps(old, indent=1, default=str, ensure_ascii=False))
+	for out, records in ((OUT, {k: v for k, v in _RECORDS.items() if "test_m1b_" not in k}),
+	                     (OUT_M1B, {k: v for k, v in _RECORDS.items() if "test_m1b_" in k})):
+		if not records:
+			continue
+		out.parent.mkdir(parents=True, exist_ok=True)
+		old = json.loads(out.read_text()) if out.exists() else {}
+		old.update(records)
+		out.write_text(json.dumps(old, indent=1, default=str, ensure_ascii=False))
