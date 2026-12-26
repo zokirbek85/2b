@@ -392,3 +392,64 @@ def test_29_archive_still_clean(record, dummy):
 	assert gaps == [] and new_problems(v) == []
 	record(before="after all M1-B' tests", operation="seal and verify", expected="no gap, no new verify problem",
 	       actual=f"gaps {gaps}; new problems {new_problems(v)}", db_evidence={"verify_ok": v.get("ok"), "problems": v.get("problems")})
+
+
+# --------------------------------------------------------------------------- Payment Ledger rewritten by a real run
+
+
+def test_30_real_run_rewrites_payment_ledger_without_duplicates(record, admin, s, setup):
+	"""A stock sales invoice (update_stock) has a receivable, so ERPNext deletes and re-submits its Payment Ledger row
+	when the repost rewrites its GL. Advance Payment Ledger rows come only from GL rows with an advance reference
+	(payment documents, never stock documents), so none may appear."""
+	day = "2026-12-23"
+	item = _g56.new_item(admin)
+	_g56.receipt(s["ws"], setup, item, 10, day, "10:00:00")
+	si = s["accountant"].insert({"doctype": "Sales Invoice", "company": COMPANY, "customer": "P Customer", "posting_date": day,
+	                             "posting_time": "11:00:00", "set_posting_time": 1, "due_date": "2026-12-31", "update_stock": 1,
+	                             "items": [{"item_code": item, "qty": 2, "rate": 15000, "warehouse": setup["stores"],
+	                                        "cost_center": setup["cc"]}]})["name"]
+	s["accountant"].submit("Sales Invoice", si)
+	ple_sql = "select name, amount, delinked, against_voucher_no from `tabPayment Ledger Entry` where voucher_no=%s order by name"
+	aple_sql = "select count(*) n from `tabAdvance Payment Ledger Entry` where voucher_no=%s"
+	stock_gl = ("select coalesce(sum(g.debit-g.credit),0) v from `tabGL Entry` g join tabAccount a on a.name=g.account "
+	            "where g.voucher_no=%s and g.is_cancelled=0 and a.account_type='Stock'")
+	ple0, gl0 = sql(ple_sql, si), _g56.ledger(si)
+	stock0 = float(sql(stock_gl, si)[0]["v"])
+	out0 = float(sql("select outstanding_amount o from `tabSales Invoice` where name=%s", si)[0]["o"])
+	start = sql("select coalesce(max(id), 0) m from twob_g56_archive")[0]["m"]
+	late = _g56.receipt(s["ws"], setup, item, 5, day, "09:00:00", rate=20000)  # FIFO: the invoice now takes these units
+	run = _g56.run_of(item)[0]["name"]
+	runs = job_repost(item)
+
+	ple1, gl1 = sql(ple_sql, si), _g56.ledger(si)
+	stock1 = float(sql(stock_gl, si)[0]["v"])
+	out1 = float(sql("select outstanding_amount o from `tabSales Invoice` where name=%s", si)[0]["o"])
+	copies = archive_rows("id > %s and run = %s and voucher_no = %s", start, run, si)
+	ple_del = [c for c in copies if c["src"] == "Payment Ledger Entry" and c["op"] == "DELETE"]
+	gl_del = [c for c in copies if c["src"] == "GL Entry" and c["op"] == "DELETE"]
+	refusals = sql("select count(*) n from `tabTwoB Approval Log` where action='Administrator Action Refused' and comment like %s",
+	               f"%{si}%")[0]["n"]
+	report = s["chief"].call("twob_core.ledger.runs.get_report", run=run)
+	python("A.seal()\nprint(json.dumps(1))")
+	v = verify()
+
+	assert [r["status"] for r in runs] == ["Completed"], runs
+	assert stock0 == -20000 and stock1 == -40000, (stock0, stock1)
+	assert len(ple0) == 1 and len(ple1) == 1, "exactly one Payment Ledger row before and after: no duplicate"
+	assert ple1[0]["name"] != ple0[0]["name"], "the row was deleted and submitted again by the run"
+	assert float(ple1[0]["amount"]) == float(ple0[0]["amount"]) and not ple1[0]["delinked"] and out1 == out0
+	assert len(ple_del) == 1 and ple_del[0]["row_name"] == ple0[0]["name"] and float(ple_del[0]["old"]["amount"]) == float(ple0[0]["amount"])
+	assert len(gl_del) == len(gl0)
+	assert sql(aple_sql, si)[0]["n"] == 0
+	assert refusals == 0 and report["stock_differs_from_gl"] == [] and new_problems(v) == []
+	record(before=f"item {item}: receipt 10 at 10,000; stock sales invoice {si} of 2 at 15,000 (stock GL {stock0}, one PLE row "
+	              f"{ple0[0]['name']} amount {ple0[0]['amount']}, outstanding {out0})",
+	       operation=f"late receipt {late} of 5 at 20,000 at 09:00; the hourly repost job run by a worker",
+	       expected="run Completed; invoice stock GL -40,000; its PLE row deleted (copied under the run) and submitted again: still "
+	                "exactly one row, same amount, outstanding unchanged; no Advance Payment Ledger row; no D18 refusal; verify clean",
+	       actual=f"RIV {runs[0]['status']}; stock GL {stock0} -> {stock1}; PLE {[p['name'] for p in ple0]} -> {[p['name'] for p in ple1]} "
+	              f"amount {ple1[0]['amount']}; outstanding {out0} -> {out1}; PLE copies {len(ple_del)}, GL copies {len(gl_del)} of "
+	              f"{len(gl0)}; APLE {sql(aple_sql, si)[0]['n']}; refusals {refusals}; report differences {report['stock_differs_from_gl']}; "
+	              f"verify new problems {new_problems(v)}",
+	       db_evidence={"run": run, "ple_before": ple0, "ple_after": ple1,
+	                    "ple_copy": {k: ple_del[0][k] for k in ("id", "row_name", "db_user", "run")}})

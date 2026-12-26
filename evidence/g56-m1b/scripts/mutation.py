@@ -12,7 +12,12 @@ MUT = [
 	 "		cause = (RIV, doc.name, \"Created\", user)", "test_26", False),
 	("preflight refuses nothing", "	if gaps := archive.protection_gaps():\n		return _(\"the ledger archive is not protected", "	if False:\n		return _(\"the ledger archive is not protected", "test_21", True),
 	("ERPNext restart_reposting not closed", "if archive.enabled() and frappe.flags.twob_g56_restart != self.name:", "if False:", "test_23", True),
+	("Payment Ledger Entry left out of the exception", 'ROWS = frozenset({"GL Entry", "Payment Ledger Entry", "Advance Payment Ledger Entry"})',
+	 'ROWS = frozenset({"GL Entry", "Advance Payment Ledger Entry"})', "test_30", True),
 ]
+import os
+if os.environ.get("MUT_ONLY"):  # run only the mutations whose test is named
+	MUT = [m for m in MUT if m[3] == os.environ["MUT_ONLY"]]
 def restart():
 	subprocess.run(["docker", "restart", "twob-dev-backend-1", "twob-dev-queue-long-1", "twob-dev-queue-short-1", "twob-dev-scheduler-1"], capture_output=True)
 	time.sleep(25)

@@ -4,3 +4,4 @@ condition 7 (company) removed	test_24	1 failed, 9 deselected in 2.09s	restored i
 RIV without a person accepted	test_26	1 failed, 9 deselected in 2.70s	restored identical: True
 preflight refuses nothing	test_21	1 failed, 9 deselected in 10.36s	restored identical: True
 ERPNext restart_reposting not closed	test_23	1 failed, 9 deselected in 7.99s	restored identical: True
+Payment Ledger Entry left out of the exception	test_30	1 failed, 10 deselected in 12.72s	restored identical: True

@@ -24,7 +24,7 @@ Date: 2026-12-26. Basis: PO decision D47, which accepted the [M1-B′ decision p
   - Before every commit of a run the protection is checked again, and a gap rolls the transaction back.
 - **Restart needs two different persons** (Chief Accountant or CFO of the company). Every ERPNext restart path is closed for Administrator and for everyone else.
 - **Tests:**
-  - 10 new integration tests pass on the test site (section 5).
+  - 10 new integration tests pass on the test site (section 5); test_30 (real Payment Ledger rewrite) was added after D48.
   - Mutation check: 6 of 6 removed protections were caught (section 6).
   - Full regression: in-bench 160 + 114 + 2 OK; API / browser **950 passed, 0 failed, 23 skipped** (section 7).
 - **The other 23 site DBs:** ledgers, triggers, tables and reposts unchanged. Two of them got one audit entry each from the known G32 scheduler refusal (section 8).
@@ -153,6 +153,7 @@ Results with evidence: [evidence/g56-m1b/integration-results.json](../../../evid
 | 27 | `settle`: only the stale run marked Incomplete, once, one audit entry | PASS |
 | 28 | Report: auditor, chief, cfo of the company allowed; auditor of the other company, accountant, warehouse manager, chief of another company, Administrator refused | PASS |
 | 29 | After all tests: no protection gap, no new verify problem | PASS |
+| 30 | *(added 2026-12-26 after D48, on the PO's permission)* Stock sales invoice (`update_stock`, receivable 30,000) re-costed by a late receipt (FIFO: stock GL −20,000 → −40,000). The run completes; the invoice's Payment Ledger row is deleted (copy under the run) and submitted again: still exactly one row, same amount, outstanding unchanged, no Advance Payment Ledger row, no D18 refusal, verify clean | PASS |
 
 ## 6. Mutation check
 
@@ -166,6 +167,7 @@ Results with evidence: [evidence/g56-m1b/integration-results.json](../../../evid
 | Refusal of an RIV without a named person | test_26 |
 | Preflight (refuses nothing) | test_21 |
 | Closing of ERPNext's `restart_reposting` | test_23 |
+| Payment Ledger Entry left out of the exception *(added with test_30)* | test_30 |
 
 - **Preflight mutation.** With the preflight removed and the GL delete trigger missing, the **commit guard** stopped the run at its first commit (`ProtectionLost`). Nothing was rewritten and there were no GL copies.
 - **Restart mutation.** In that round Administrator's restart really went through, so RIV `fuhek1uts7` was left Queued on the test site. It has a cause and runs normally as a recorded run.
@@ -217,7 +219,8 @@ Evidence: [sites-before.tsv](../../../evidence/g56-m1b/sites-before.tsv) (before
 |---|---|
 | Console and DB owner (R1) | Condition 3 can be forged on the console (test_24 shows the full forged context passes). A real run needs a submitted RIV with a cause and an event of the same connection; every such act leaves the RIV, cause, events with connection, archive rows with DB user, and A5 log lines. Detected, not prevented, until G35. Dev only |
 | "Started" lost when the guard fires at the first commit | The event rolls back with the transaction; "Incomplete" with the error `ProtectionLost` and the audit entry remain |
-| Real Payment Ledger / Advance Payment Ledger rewrite | Allowed by the exception (test_24) but **not exercised by a real repost**: the test scenario rewrites GL rows of a stock count only. The possible Advance Payment Ledger duplicates (package risk 5) are therefore still untested |
+| Real Payment Ledger rewrite | **Tested** (test_30, added after D48): rewritten by a real run without a duplicate; mutation caught |
+| Advance Payment Ledger | ERPNext v16.62 writes an advance row only from a GL row that carries an advance reference (`erpnext/accounts/utils.py`, `create_payment_ledger_entry` → `get_advance_ledger_entry`). Only payment documents (Payment Entry against an order, Journal Entry) pass one, and GL Entry has no column that would keep it. A stock repost therefore never writes advance rows. On the test site all 16 advance rows belong to Journal Entries, and test_30 shows none appears. The duplicate risk (package risk 5) does not arise through stock reposts; it belongs to `Repost Payment Ledger` / `Repost Accounting Ledger` (R4) |
 | Period-closing block | Tested at function level, not with a real Period Closing Voucher |
 | Two-person restart roles | L4 provisional (Chief Accountant, CFO); final after A9 |
 | Performance | The commit guard runs `protection_gaps()` on every commit of a run; not measured (M4) |
@@ -236,7 +239,7 @@ Evidence: [sites-before.tsv](../../../evidence/g56-m1b/sites-before.tsv) (before
 | 6 | Company isolation of report and restart | Met (tests 23, 28) |
 | 7 | Full regression without new failures, no weakened test | Met (950 / 0 / 23; two M1-A′ checks made exact, not looser) |
 | 8 | Other sites unchanged | Met (21 identical; 2 with one known G32 refusal each, not caused by M1-B′) |
-| 9 | Real PLE / APLE rewrite | **Not met** (section 9) |
+| 9 | Real PLE / APLE rewrite | Met for PLE (test_30); APLE is never written by a stock repost (section 9) |
 | 10 | Performance | Not done (M4) |
 
 ## 11. Rollback
@@ -248,6 +251,6 @@ Evidence: [sites-before.tsv](../../../evidence/g56-m1b/sites-before.tsv) (before
 ## 12. Open points for the PO
 
 1. Acceptance of M1-B′ (dev only).
-2. A real repost that rewrites Payment Ledger and Advance Payment Ledger rows: a scenario with a stock invoice (`update_stock`) and an advance, to be built and run on the test site.
-3. Commit and push of M1-B′ (separate word).
+2. ~~A real repost that rewrites Payment Ledger and Advance Payment Ledger rows~~: done after D48 (test_30, section 5; advance rows: section 9).
+3. ~~Commit and push of M1-B′~~: done (`3ce816d`). Test_30 and its evidence are a separate commit, on the PO's word.
 4. M4 (performance, copy site), M5 (other sites, one by one), and the Chief Accountant's answers (Appendix A of the package) remain open.
