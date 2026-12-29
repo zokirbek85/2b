@@ -1,0 +1,24 @@
+# Docker stopped during the series (merged50x400 k=2, variant without); recovery 2026-12-29 13:01:42 +0500
+## users and trigger owners before
+_g56perf1	172.23.0.5
+_g56perf1@172.23.0.5	12
+## rename user to host % (g56-perf-db only)
+renamed
+## migrate (protect() rebinds the triggers)
+
+Queued rebuilding of search index for g56-perf1.localhost
+
+migrate exit=0
+## after
+_g56perf1@%	20
+g56 gaps []
+g55 gaps []
+(('Completed', 90), ('In Progress', 1), ('Queued', 9))
+(('MAT-PRE-2026-00160', 1, datetime.date(2026, 1, 2)),)
+open (('qo74hi2kda',),)
+(('pdiq2pji17', 'Completed', datetime.datetime(2026, 12, 26, 16, 25, 59, 897997)), ('pdiq2pji17', 'Started', datetime.datetime(2026, 12, 26, 16, 25, 57, 488650)), ('pdi872vib5', 'Completed', datetime.datetime(2026, 12, 26, 16, 25, 57, 466023)), ('pdi872vib5', 'Started', datetime.datetime(2026, 12, 26, 16, 25, 54, 844183)))
+## drain of the interrupted run's reposts (shipped path)
+{"seconds": 24.7, "before": [["Completed", 141], ["Failed", 42], ["In Progress", 1], ["Queued", 9], ["Skipped", 1305]], "after": [["Completed", 151], ["Failed", 42], ["Skipped", 1305]], "gaps": [], "archive_added": 7400}
+(('Started', 'Administrator'), ('Completed', 'Administrator'))
+differences 0
+()

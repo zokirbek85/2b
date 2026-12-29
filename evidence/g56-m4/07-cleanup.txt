@@ -1,0 +1,14 @@
+# cleanup on the PO's permission, 2026-12-29 14:25:02 +0500
+g56-perf-db
+container and its volume removed
+volume left: 0
+site folder removed
+perf folders left: 0
+empty leftover volume removed
+# second copy, on the PO's permission (M4-4)
+2026-12-29 16:45:59 first attempt: Docker did not answer for the container commands; only the site folder g56-perf1.localhost was removed (perf folders left: 0); a 'volume left' count from that attempt was meaningless (empty name) and is dropped here.
+2026-12-29 16:46:27 second attempt:
+label=g56-m4-perf status=exited volume=7450e7382154a5e79b6c3b9a9ceee9001c5d3ef3ffac4f8c4a5fc2728288434e
+container and its volume removed
+containers named g56-perf: 0
+volume 7450e7382154a5e79b6c3b9a9ceee9001c5d3ef3ffac4f8c4a5fc2728288434e left: 0

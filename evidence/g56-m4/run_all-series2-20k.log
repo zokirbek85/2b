@@ -1,0 +1,15 @@
+14:32:18 fifo20k with k=1 warm -> {"set": "fifo20k", "variant": "with", "k": 1, "late_receipt": "MAT-PRE-2026-00137", "items": 1, "reposts": 1, "seconds": 40.4, "status": [["Completed", 1, ""]],
+14:32:57 fifo20k baseline k=2 warm -> {"set": "fifo20k", "variant": "baseline", "k": 2, "late_receipt": "MAT-PRE-2026-00138", "items": 1, "reposts": 1, "seconds": 34.47, "status": [["Completed", 1, 
+14:33:32 fifo20k baseline k=3 warm -> {"set": "fifo20k", "variant": "baseline", "k": 3, "late_receipt": "MAT-PRE-2026-00139", "items": 1, "reposts": 1, "seconds": 30.67, "status": [["Completed", 1, 
+14:34:12 fifo20k with k=4 warm -> {"set": "fifo20k", "variant": "with", "k": 4, "late_receipt": "MAT-PRE-2026-00140", "items": 1, "reposts": 1, "seconds": 35.93, "status": [["Completed", 1, ""]]
+14:34:52 fifo20k with k=5 warm -> {"set": "fifo20k", "variant": "with", "k": 5, "late_receipt": "MAT-PRE-2026-00141", "items": 1, "reposts": 1, "seconds": 35.24, "status": [["Completed", 1, ""]]
+14:35:29 fifo20k baseline k=6 warm -> {"set": "fifo20k", "variant": "baseline", "k": 6, "late_receipt": "MAT-PRE-2026-00142", "items": 1, "reposts": 1, "seconds": 31.75, "status": [["Completed", 1, 
+14:36:08 fifo20k baseline k=7 warm -> {"set": "fifo20k", "variant": "baseline", "k": 7, "late_receipt": "MAT-PRE-2026-00143", "items": 1, "reposts": 1, "seconds": 33.43, "status": [["Completed", 1, 
+14:36:52 fifo20k with k=8 warm -> {"set": "fifo20k", "variant": "with", "k": 8, "late_receipt": "MAT-PRE-2026-00144", "items": 1, "reposts": 1, "seconds": 38.06, "status": [["Completed", 1, ""]]
+14:37:35 fifo20k with k=9 warm -> {"set": "fifo20k", "variant": "with", "k": 9, "late_receipt": "MAT-PRE-2026-00145", "items": 1, "reposts": 1, "seconds": 36.1, "status": [["Completed", 1, ""]],
+14:38:11 fifo20k baseline k=10 warm -> {"set": "fifo20k", "variant": "baseline", "k": 10, "late_receipt": "MAT-PRE-2026-00146", "items": 1, "reposts": 1, "seconds": 30.93, "status": [["Completed", 1,
+14:38:59 fifo20k with k=11 cold -> {"set": "fifo20k", "variant": "with", "k": 11, "late_receipt": "MAT-PRE-2026-00147", "items": 1, "reposts": 1, "seconds": 37.69, "status": [["Completed", 1, ""]
+14:39:41 fifo20k baseline k=12 cold -> {"set": "fifo20k", "variant": "baseline", "k": 12, "late_receipt": "MAT-PRE-2026-00148", "items": 1, "reposts": 1, "seconds": 33.87, "status": [["Completed", 1,
+14:40:34 fifo20k baseline k=13 cold -> {"set": "fifo20k", "variant": "baseline", "k": 13, "late_receipt": "MAT-PRE-2026-00149", "items": 1, "reposts": 1, "seconds": 43.21, "status": [["Completed", 1,
+14:41:22 fifo20k with k=14 cold -> {"set": "fifo20k", "variant": "with", "k": 14, "late_receipt": "MAT-PRE-2026-00150", "items": 1, "reposts": 1, "seconds": 38.26, "status": [["Completed", 1, ""]
+done

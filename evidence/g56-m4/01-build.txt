@@ -1,0 +1,30 @@
+# M4 copy site build, 2026-12-26 16:06:45 +0500
+c31d6812dc39b56dc3f2b69d732cc2694a0ae7137e89f5850f164398090753ae  /home/frappe/frappe-bench/sites/g56-core-run1.localhost/private/backups/20261226_160254-g56-core-run1_localhost-database.sql.gz
+## bench new-site --source-sql (expected to stop at the first trigger, R-1)
+    	"Command failed", out.decode(errors="replace"), err.decode(errors="replace")
+    )
+frappe.exceptions.CommandFailedError: Command failed
+b"--------------\n/*!50003 CREATE*/ /*!50017 DEFINER=`_727c5b910106a5c0`@`%`*/ /*!50003 trigger `twob_g56_advance_payment_ledger_entry_update` before UPDATE on `tabAdvance Payment Ledger Entry` for each row begin\n\tdeclare v_src varchar(60) default 'Advance Payment Ledger Entry'; declare v_op varch
+new-site exit=1
+## root import into _g56perf1 on g56-perf-db only
+import exit=0 seconds=7
+tables	973
+_727c5b910106a5c0@%	20
+_g56perf1	172.23.0.5
+## config, scheduler off, migrate
+Disabled for g56-perf1.localhost
+Run `bench flow-server setup` to finish setting it up.
+twob_core policy drift: 9 accounts outside the 2B policy, see twob_core.policy_drift.report
+
+Queued rebuilding of search index for g56-perf1.localhost
+
+migrate exit=0
+_g56perf1@172.23.0.5	20
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    print("scheduler", frappe.utils.scheduler.is_scheduler_disabled())
+                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'frappe.utils' has no attribute 'scheduler'
+g56 gaps []
+g55 gaps []
+verify {'ok': False, 'enabled': True, 'rows': 725, 'sealed': 725, 'unsealed': 0, 'seals': 104, 'problems': ['archive row 23: sealed in seal 2 but missing', 'archive row 35: sealed in seal 6 but missing', '1 sealed rows refer to seal 2, which is missing', '4 sealed rows refer to seal 6, which is missing', 'seal anchored in audit entry APL-2026-000008 is missing from the archive', 'seal anchored in audit entry APL-2026-000013 is missing from the archive']}

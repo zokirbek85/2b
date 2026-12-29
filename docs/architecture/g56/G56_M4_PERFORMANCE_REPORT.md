@@ -1,0 +1,156 @@
+# G56 M4 — Performance measurement report (copy site, dev only)
+
+| | |
+|---|---|
+| Status | **MEASURED, NOT ACCEPTED.** The PO decides. The criteria used are the proposal of plan §7 (M3, TECHNICAL RECOMMENDATION, not approved) |
+| Scope | Performance part of M4 only. The regression and security part of M4 was not repeated on the copy site (see §9) |
+| Code | `7d6ae71` (M1-A′ + M1-B′ as accepted, D44, D48). No code was changed for M4 |
+| Where | Copy site `g56-perf1.localhost` on an isolated MariaDB container `g56-perf-db` (label `purpose=g56-m4-perf`), built from the backup of `g56-core-run1.localhost` taken 2026-12-26 16:02. No other site, database or container was used for measurements. Removed after the measurements (M4-4) |
+| Dates | 2026-12-26 (series 1), 2026-12-29 (series 2, extras) |
+| Evidence | `evidence/g56-m4/` (scripts, raw JSON lines, logs, summary) |
+
+## 1. Summary
+
+| Criterion (plan §7, proposal) | Result | Met? |
+|---|---|---|
+| 20,000 movements, one item: with archive ≤ 1.5× without | warm: median 36.1 s vs 31.8 s, **1.14×**; cold: 38.0 s vs 38.5 s, **0.99×** | yes |
+| 20,000 movements: under 15 minutes | at most 40.4 s (warm), 38.3 s (cold) | yes |
+| 1,000 and 5,000 movements: same ratio | 1.07× (1k FIFO), 1.21× (5k FIFO), 1.21× (5k moving average) | yes |
+| 50 items × 400, one merged repost: completes, seal < 60 s, no deadlock | completes in every run (median 124 s with, 105 s baseline, 1.18×); seal of 496,000 rows 10.5 s; no failed run | yes |
+| Ordinary posting during a repost: p95 at most +100 ms | p95 162 ms during a protected repost, 159 ms during the baseline repost (+3 ms) | yes |
+| Per-chunk protection check ≤ 50 ms | `protection_gaps()` p50 4.9 ms, p95 5.8 ms, max 12.5 ms (100 calls) | yes |
+| Daily `verify` with 1 million archive rows < 10 minutes | 16.5 s at 996,723 rows (half of them synthetic, see §6) | yes, with a caveat |
+| Storage per 1,000 rewritten rows (projection 2–4 MB) | **5.6 MB** on disk per 1,000 archive rows; about **120 MB per 20,000-movement repost** | measured; **above the projection** |
+| Archive rows not counted by Frappe's write limit | the 20,000 case completes with 22,000 archive rows in one run | yes |
+
+**Reading:** time overhead is small (≤ 1.21× in every set). **Storage is the real cost.** In about two hours of measurements the archive of the first copy site grew to **4.8 GB** (1.22 million rows), 38 times the stock ledger table it protects, and filled the Mac disk (§7). Storage has no approved criterion yet; it needs a PO decision before M5 (§10).
+
+The method of plan §7 was not followed in full (§8). Because of that, and because the criteria themselves are unapproved, nothing here is called a pass of M4.
+
+## 2. Environment
+
+| Item | Value |
+|---|---|
+| Machine | Apple M4, 10 cores, 16 GB RAM, internal Apple SSD (AP0256Z) |
+| Docker | Docker Desktop, engine 29.4.3, 10 CPUs, 7.75 GiB memory for the VM |
+| MariaDB | 11.8.10, same command-line settings as `twob-dev-db-1`: `innodb_buffer_pool_size` 128 MiB, `innodb_flush_log_at_trx_commit` 1, `innodb_autoinc_lock_mode` 1, binary log off, server_audit on (`CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML_NO_SELECT`) |
+| Frappe / ERPNext | 16.65.0 / 16.62.0 |
+| App process | Frappe console in `twob-dev-backend-1` (shared with the other dev sites; nobody used them during the runs, the dev scheduler ran for the other sites) |
+| Site config | `twob_g56_archive = 1`, scheduler disabled for the copy site |
+
+## 3. Dataset (`scripts/gen_dataset.py`, seed 56)
+
+Company 2B Test Co, warehouse Stores - TBT. Pairs of Stock Entries with 10 rows each: a Material Receipt (qty 5 per row, rate 9,000–11,000) then a Material Issue (qty 5, one row 4), dated from 2026-02-01.
+
+| Set | Items | Valuation | Stock ledger rows |
+|---|---|---|---|
+| fifo1k | 1 | FIFO | 1,000 |
+| fifo5k | 1 | FIFO | 5,000 |
+| ma5k | 1 | Moving Average | 5,000 |
+| fifo20k | 1 | FIFO | 20,000 |
+| merged50x400 | 50 (5 groups of 10) | FIFO | 20,000 (400 per item) |
+
+Each measurement: `ws@policy.test` posts a late Purchase Receipt (qty 3 at 20,000 per item) dated in January, before every movement of the set. ERPNext v16 queues one "Item and Warehouse" repost per row; the repost then rewrites every later stock row and the GL of every later voucher.
+
+The documents were made in the console as Administrator with `frappe.flags.in_patch` set, so that the approval engine and D18 stepped aside. This is a data-making shortcut on a throw-away copy, not a measured path. **Side effect found:** Frappe skips Custom DocPerm when it builds metadata under `in_patch` (`frappe/model/meta.py` `set_custom_permissions`), and the generator cached Item metadata without the 2B permissions; `ws` could then not read items on the copy site until `bench clear-cache`. On a real site a migrate clears the cache at the end; noted for anyone who runs code under `in_patch` outside migrate.
+
+## 4. Repost time (`scripts/measure.py`, `scripts/run_all.sh`, `summary.md`)
+
+Variants, alternated in ABBA order on the same copy:
+
+- **with** — M1-A′ and M1-B′ as shipped: copy triggers, recorded run, D18 exception, commit guard.
+- **baseline** — copy triggers dropped (`archive.unprotect()`), the setting 0 in the measuring process, D18 exception replaced in that process by "allow the three ledger tables"; `protect()` after every run, checked before the next.
+- Both run `repost_entries()` in the console with the job context a worker has (`frappe.local.job`), and commit at the end as a worker does.
+
+### Series 2 — the comparison
+
+| Set | Cache | With: median s (min–max) | Baseline: median s (min–max) | Ratio | Runs | Archive rows per run |
+|---|---|---|---|---|---|---|
+| fifo1k | warm | 1.6 (1.5–1.7) | 1.5 (1.4–1.8) | 1.07 | 3+3 | 1,106 |
+| fifo5k | warm | 9.3 (8.8–10.5) | 7.7 (7.1–9.1) | 1.21 | 3+3 | 5,502 |
+| ma5k | warm | 8.1 (8.0–8.3) | 6.7 (6.3–6.8) | 1.21 | 3+3 | 5,490 |
+| merged50x400 | warm | 124.1 (117.8–170.1) | 105.3 (104.7–109.4) | 1.18 | 3+3 | 39,626 |
+| fifo20k | warm | 36.1 (35.2–40.4) | 31.8 (30.7–34.5) | 1.14 | 5+5 | 22,000 |
+| fifo20k | cold (DB restarted before each) | 38.0 (37.7–38.3) | 38.5 (33.9–43.2) | 0.99 | 2+2 | 22,000 |
+
+All 38 runs completed; protection was complete after every run. The 20k part of series 2 ran on the rebuilt copy (§7); the other sets on the first copy.
+
+### Series 1 — kept as evidence, not the comparison
+
+Series 1 used a baseline **without** the job context. On the merged set that baseline took 166–224 s against 106–131 s with the archive, which cannot be right. A control run of the baseline with the job context took 96–103 s (`results-control.jsonl`). The job context changes how ERPNext's code behaves (for example, translations resolve the job user's language once per job, `frappe/utils/translations.py`), so the first baseline was not like-for-like. Series 2 repeated everything with the job context in both variants. Series 1 numbers are in `results.jsonl` and `summary.md`.
+
+### Resources (series 2, 20k set, `docker stats` every ~2 s)
+
+Peak CPU 71–97 % for the DB container and 72–83 % for the backend in both variants; DB memory about 350 MiB warm, backend about 330 MiB. No difference between the variants that stands out of the noise. Disk I/O was sampled (`stats.csv`) but not analysed.
+
+## 5. Ordinary posting (`scripts/poster.py`, `scripts/poster_runs.sh`, `poster.jsonl`)
+
+`ws@policy.test` submits one-row Purchase Receipts (today's date, so no repost is queued), one after another, each insert + submit + commit timed.
+
+| Run | n | p50 ms | p95 ms | p99 ms | max ms |
+|---|---|---|---|---|---|
+| idle, with | 100 | 63.8 | 97.4 | 119.3 | 393.5 |
+| idle, without | 100 | 65.6 | 97.4 | 161.2 | 604.7 |
+| idle, without | 100 | 66.1 | 102.3 | 144.0 | 502.4 |
+| idle, with | 100 | 62.5 | 105.0 | 223.1 | 401.1 |
+| during a 20k repost, with | 60 | 122.4 | 162.0 | 164.4 | 3,076 |
+| during a 20k repost, baseline | 60 | 118.7 | 158.9 | 222.2 | 3,090 |
+
+No posting overhead from G56 is measurable. During a repost every variant shows the same lock waits (about 3 s at worst); that is ERPNext's own behaviour.
+
+## 6. Protection check, archive size, seal and verify (`scripts/extras.py`, `extras.jsonl`)
+
+| Measurement | Result |
+|---|---|
+| G56 `protection_gaps()`, 100 calls | p50 4.85 ms, p95 5.8 ms, max 12.5 ms |
+| G55 `audit.protection_gaps()`, 100 calls | p50 0.21 ms, p95 0.31 ms |
+| Archive (rebuilt copy, after series 2 20k and the posting runs) | 496,723 rows; 2.68 GB data + 83 MB index; **5.56 MB per 1,000 rows** |
+| Archive by source | Stock Ledger Entry UPDATE 480,304 rows, average 4,067 bytes of JSON (old and new row); GL Entry DELETE 16,250 rows, 1,343 bytes |
+| First copy, at the disk-full stop | 1,223,769 rows, 3.6 GB of JSON, 4.55 GB data + 188 MB index; stock ledger table 117 MB, GL table 39 MB (`06-archive-size.txt`) |
+| `seal()` of 495,998 new rows | 10.5 s |
+| `seal()` with nothing new | 3.5 s |
+| `verify()` at 496,723 rows | 13.0 s |
+| `seal()` of 500,000 synthetic rows, then `verify()` at 996,723 rows | 14.5 s and 16.5 s |
+
+The synthetic rows are copies of one archived GL row (about 1.3 KB of JSON) with correct hashes, inserted the way the trigger inserts. Real stock copies are about 4 KB, so `verify` on a million real rows will take longer than 16.5 s. With the measured rate it stays far under 10 minutes, but that is an extrapolation. Locks on ledger tables during `verify` were not tested; `verify` reads only the archive tables.
+
+`verify()` reports `ok: false` on both copies only because of the two rows and two seals deleted in M1-A′ test 11 (documented in the M1-A′ final acceptance report). No new problem was found.
+
+Why the storage is above the projection (2–4 MB per 1,000 rows): every stock row rewrite stores the full old **and** new row, and FIFO rows carry the whole FIFO queue as JSON, which grows with the number of open lots. One 20,000-movement repost writes 20,000 stock copies + 2,000 GL copies (ERPNext aggregates GL per voucher, so the archive has far fewer GL copies than the plan's projection of 60,000–100,000 rows, but each stock copy is larger).
+
+## 7. Incidents during M4, and what they showed
+
+1. **Docker stopped on 2026-12-26** during a baseline run (merged set). The run had dropped the 8 copy triggers and died before `protect()`. Afterwards the copy had 12 triggers instead of 20; `protection_gaps()` reported it. A migrate restored all 20. Lesson: an emergency `unprotect()` leaves the protection open if the process is killed; detection works (the guard would also refuse a run). The series script now checks protection before every run (`04-restart-recovery.txt`).
+2. **The DB user of the copy was bound to the backend container's IP.** `bench new-site --db-host` creates `'_db'@'<backend IP>'`. After Docker restarted, the backend got another IP and the copy site could not connect. Renaming the user to host `%` (as on the dev DB) and a migrate (which rebinds the G55 and G56 triggers to the new owner) fixed it. **This belongs in the restore runbook (§14 of the M1-A′ final acceptance report):** after a root restore on a new DB server, check the user's host before the migrate.
+3. **The interrupted run resumed through the shipped path.** The repost left In Progress by the killed process was taken up by the next protected job: events Started → Completed, no stock-to-GL difference, queue empty.
+4. **The Mac disk filled on 2026-12-29** (726 MB free). Docker's disk image lives on the Mac disk; the archive of the copy site had reached 4.8 GB. Docker stopped responding. On the PO's permission Docker Desktop was restarted (the hung backend process had to be killed), and the copy container, its volume and the copy site folder were removed; the copy was rebuilt from the same backup with a disk guard (the series stops under 3 GB free) and only the 20k set (`07-cleanup.txt`, `08-rebuild.txt`). After the restart every container came back by its own restart policy, including three PoC containers of `twob-erpnext` (queue-long, queue-short, scheduler, websocket) that had stopped two weeks earlier; they were not touched.
+5. **A dataset side effect:** the generator queued 1,301 reposts on the FIFO sets (10 rows of one item per Stock Entry). They were run once through the shipped path before measuring (`03-drain.txt`). A first attempt used a plain dict as job context and failed inside ERPNext; that run ended Incomplete with the stock-to-GL difference recorded and rolled back, as designed.
+
+## 8. Deviations from the method of plan §7
+
+| Plan | Done | Effect |
+|---|---|---|
+| Movements of several kinds (receipts, issues, transfers, reconciliations, invoices with stock) | Receipts and issues only | Real mixes may archive more GL rows per stock row |
+| Baseline on a second restored copy | Same copy, triggers dropped and restored around each baseline run, ABBA order | Data grows by one receipt per run; same machine state for both |
+| At least 5 repetitions per scenario | 5+5 for 20k warm; 3+3 for the others; 2+2 cold | Spread reported; small sets less certain |
+| 5 simulated users posting at a fixed rate | One user posting back to back (60 documents) | Concurrency lower than planned |
+| Resources every second, `SHOW GLOBAL STATUS` deltas, disk I/O | `docker stats` about every 2 s; no status deltas; I/O kept but not analysed | Resource picture coarse |
+| Repost in a worker | Repost in the console with the worker's job context | The security path is not measured here (tests 20–30 cover it); timing is that of the same functions |
+| Storage projection for one pilot year | Per-unit numbers only | Needs the pilot's volumes of late entries |
+| `verify` on 1 million rows | Half real, half synthetic smaller rows | Time on real rows extrapolated |
+
+## 9. Not covered by this report
+
+- The regression and security part of M4 (full regression, bypass tests) was **not** run on the copy site. The last full regression ran on `g56-core-run1` on 2026-12-26 with the same commit (`7d6ae71`, M1-B′ report): in-bench 160/114/2 OK, API 950 passed, 0 failed, 23 skipped.
+- Real worker processes on the copy site (a copy site served to the dev workers would need its DB user reachable from the worker containers).
+- The pilot's real data or volumes.
+
+## 10. Decisions needed from the PO
+
+| ID | Question | Technical recommendation |
+|---|---|---|
+| M4-1 | Accept the time results with the method deviations of §8, or require the full method first? | Accept the time results for dev (the margin to the criteria is large); keep the deviations listed |
+| M4-2 | Storage criterion: how much archive growth is acceptable? | Set a criterion before M5. Options with expected effect, each needs separate code permission: (a) store only the old row for stock UPDATE copies (the new state is the next copy or the live row) — about half; (b) InnoDB compression of the archive table — to be measured; (c) archive only accounting columns of stock rows, plus a hash of the full row; (d) leave as is and plan disk for it. (c) and anything that drops stock data needs the Chief Accountant's view (R5 asked for the full old row) |
+| M4-3 | Run the regression and security part of M4 on the copy site, or accept the 2026-12-26 regression on the test site (same commit)? | Accept it for dev, since no code changed; repeat before any pilot |
+| M4-4 | Remove the copy site? | **Done on the PO's permission, 2026-12-29:** `g56-perf-db` with its volume and the folder `g56-perf1.localhost` removed (`07-cleanup.txt`); all numbers and scripts are in `evidence/g56-m4/` |
+| M4-5 | Add the restore note of §7 item 2 to the restore runbook? | Yes (documentation only) |

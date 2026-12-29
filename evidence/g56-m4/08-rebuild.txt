@@ -1,0 +1,16 @@
+# copy site rebuilt after the disk-full stop, 2026-12-29 14:27:26 +0500
+c31d6812dc39b56dc3f2b69d732cc2694a0ae7137e89f5850f164398090753ae  /home/frappe/frappe-bench/sites/g56-core-run1.localhost/private/backups/20261226_160254-g56-core-run1_localhost-database.sql.gz
+## new-site (expected to stop at the first trigger, R-1)
+new-site exit=1
+## root import
+import exit=0
+user created by new-site: '_g56perf1'@'172.23.0.3'
+renamed to host %
+Disabled for g56-perf1.localhost
+migrate exit=0
+triggers	_g56perf1@%	20
+## dataset fifo20k
+{"set": "fifo20k", "done": true, "docs": 2000, "sle": 20000, "seconds": 172.4}
+cache cleared (meta cached under in_patch)
+## drain
+{"seconds": 33.8, "before": [["Completed", 27], ["Failed", 41], ["Queued", 1000], ["Skipped", 8]], "after": [["Completed", 28], ["Failed", 41], ["Skipped", 1007]], "gaps": [], "archive_added": 0}

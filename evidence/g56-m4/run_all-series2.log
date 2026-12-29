@@ -1,0 +1,25 @@
+13:37:02 fifo1k with k=1 warm -> {"set": "fifo1k", "variant": "with", "k": 1, "late_receipt": "MAT-PRE-2026-00182", "items": 1, "reposts": 1, "seconds": 1.51, "status": [["Completed", 1, ""]], 
+13:37:05 fifo1k baseline k=2 warm -> {"set": "fifo1k", "variant": "baseline", "k": 2, "late_receipt": "MAT-PRE-2026-00183", "items": 1, "reposts": 1, "seconds": 1.52, "status": [["Completed", 1, ""
+13:37:08 fifo1k baseline k=3 warm -> {"set": "fifo1k", "variant": "baseline", "k": 3, "late_receipt": "MAT-PRE-2026-00184", "items": 1, "reposts": 1, "seconds": 1.76, "status": [["Completed", 1, ""
+13:37:11 fifo1k with k=4 warm -> {"set": "fifo1k", "variant": "with", "k": 4, "late_receipt": "MAT-PRE-2026-00185", "items": 1, "reposts": 1, "seconds": 1.63, "status": [["Completed", 1, ""]], 
+13:37:14 fifo1k with k=5 warm -> {"set": "fifo1k", "variant": "with", "k": 5, "late_receipt": "MAT-PRE-2026-00186", "items": 1, "reposts": 1, "seconds": 1.68, "status": [["Completed", 1, ""]], 
+13:37:17 fifo1k baseline k=6 warm -> {"set": "fifo1k", "variant": "baseline", "k": 6, "late_receipt": "MAT-PRE-2026-00187", "items": 1, "reposts": 1, "seconds": 1.4, "status": [["Completed", 1, ""]
+13:37:30 fifo5k with k=1 warm -> {"set": "fifo5k", "variant": "with", "k": 1, "late_receipt": "MAT-PRE-2026-00188", "items": 1, "reposts": 1, "seconds": 9.32, "status": [["Completed", 1, ""]], 
+13:37:40 fifo5k baseline k=2 warm -> {"set": "fifo5k", "variant": "baseline", "k": 2, "late_receipt": "MAT-PRE-2026-00189", "items": 1, "reposts": 1, "seconds": 7.69, "status": [["Completed", 1, ""
+13:37:49 fifo5k baseline k=3 warm -> {"set": "fifo5k", "variant": "baseline", "k": 3, "late_receipt": "MAT-PRE-2026-00190", "items": 1, "reposts": 1, "seconds": 7.1, "status": [["Completed", 1, ""]
+13:38:00 fifo5k with k=4 warm -> {"set": "fifo5k", "variant": "with", "k": 4, "late_receipt": "MAT-PRE-2026-00191", "items": 1, "reposts": 1, "seconds": 8.77, "status": [["Completed", 1, ""]], 
+13:38:12 fifo5k with k=5 warm -> {"set": "fifo5k", "variant": "with", "k": 5, "late_receipt": "MAT-PRE-2026-00192", "items": 1, "reposts": 1, "seconds": 10.5, "status": [["Completed", 1, ""]], 
+13:38:24 fifo5k baseline k=6 warm -> {"set": "fifo5k", "variant": "baseline", "k": 6, "late_receipt": "MAT-PRE-2026-00193", "items": 1, "reposts": 1, "seconds": 9.12, "status": [["Completed", 1, ""
+13:38:34 ma5k with k=1 warm -> {"set": "ma5k", "variant": "with", "k": 1, "late_receipt": "MAT-PRE-2026-00194", "items": 1, "reposts": 1, "seconds": 8.1, "status": [["Completed", 1, ""]], "sl
+13:38:43 ma5k baseline k=2 warm -> {"set": "ma5k", "variant": "baseline", "k": 2, "late_receipt": "MAT-PRE-2026-00195", "items": 1, "reposts": 1, "seconds": 6.3, "status": [["Completed", 1, ""]],
+13:38:51 ma5k baseline k=3 warm -> {"set": "ma5k", "variant": "baseline", "k": 3, "late_receipt": "MAT-PRE-2026-00196", "items": 1, "reposts": 1, "seconds": 6.71, "status": [["Completed", 1, ""]]
+13:39:01 ma5k with k=4 warm -> {"set": "ma5k", "variant": "with", "k": 4, "late_receipt": "MAT-PRE-2026-00197", "items": 1, "reposts": 1, "seconds": 7.96, "status": [["Completed", 1, ""]], "s
+13:39:12 ma5k with k=5 warm -> {"set": "ma5k", "variant": "with", "k": 5, "late_receipt": "MAT-PRE-2026-00198", "items": 1, "reposts": 1, "seconds": 8.27, "status": [["Completed", 1, ""]], "s
+13:39:22 ma5k baseline k=6 warm -> {"set": "ma5k", "variant": "baseline", "k": 6, "late_receipt": "MAT-PRE-2026-00199", "items": 1, "reposts": 1, "seconds": 6.84, "status": [["Completed", 1, ""]]
+13:41:32 merged50x400 with k=1 warm -> {"set": "merged50x400", "variant": "with", "k": 1, "late_receipt": "MAT-PRE-2026-00200", "items": 50, "reposts": 50, "seconds": 124.08, "status": [["Completed",
+13:43:24 merged50x400 baseline k=2 warm -> {"set": "merged50x400", "variant": "baseline", "k": 2, "late_receipt": "MAT-PRE-2026-00201", "items": 50, "reposts": 50, "seconds": 105.3, "status": [["Complete
+13:45:15 merged50x400 baseline k=3 warm -> {"set": "merged50x400", "variant": "baseline", "k": 3, "late_receipt": "MAT-PRE-2026-00202", "items": 50, "reposts": 50, "seconds": 104.71, "status": [["Complet
+13:47:19 merged50x400 with k=4 warm -> {"set": "merged50x400", "variant": "with", "k": 4, "late_receipt": "MAT-PRE-2026-00203", "items": 50, "reposts": 50, "seconds": 117.83, "status": [["Completed",
+13:50:18 merged50x400 with k=5 warm -> {"set": "merged50x400", "variant": "with", "k": 5, "late_receipt": "MAT-PRE-2026-00204", "items": 50, "reposts": 50, "seconds": 170.07, "status": [["Completed",
+13:52:21 merged50x400 baseline k=6 warm -> {"set": "merged50x400", "variant": "baseline", "k": 6, "late_receipt": "MAT-PRE-2026-00205", "items": 50, "reposts": 50, "seconds": 109.41, "status": [["Complet
+scripts/run_all.sh: line 27: 14479 Terminated: 15          sampler

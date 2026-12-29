@@ -1,0 +1,5 @@
+{"set": "fifo1k", "done": true, "docs": 100, "sle": 1000, "seconds": 8.4}
+{"set": "fifo5k", "done": true, "docs": 500, "sle": 5000, "seconds": 39.5}
+{"set": "ma5k", "done": true, "docs": 500, "sle": 5000, "seconds": 40.6}
+{"set": "fifo20k", "done": true, "docs": 2000, "sle": 20000, "seconds": 185.6}
+{"set": "merged50x400", "done": true, "docs": 2000, "sle": 20000, "seconds": 193.0}

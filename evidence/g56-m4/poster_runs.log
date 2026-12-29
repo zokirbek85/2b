@@ -1,0 +1,12 @@
+15:02:09 idle idle-with-1 done
+unprotected
+gaps []
+15:02:18 idle idle-without-1 done
+unprotected
+gaps []
+15:02:27 idle idle-without-2 done
+15:02:35 idle idle-with-2 done
+15:03:37 concurrent with done
+15:04:38 concurrent baseline done
+final gaps []
+done
