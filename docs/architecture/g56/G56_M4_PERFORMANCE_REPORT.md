@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **MEASURED, NOT ACCEPTED.** The PO decides. The criteria used are the proposal of plan §7 (M3, TECHNICAL RECOMMENDATION, not approved) |
+| Status | **Time results ACCEPTED FOR DEV (D49, M4-1); storage criterion OPEN (M4-2).** M4 as a whole is not accepted. The criteria used are the proposal of plan §7 (M3, TECHNICAL RECOMMENDATION, not approved) |
 | Scope | Performance part of M4 only. The regression and security part of M4 was not repeated on the copy site (see §9) |
 | Code | `7d6ae71` (M1-A′ + M1-B′ as accepted, D44, D48). No code was changed for M4 |
 | Where | Copy site `g56-perf1.localhost` on an isolated MariaDB container `g56-perf-db` (label `purpose=g56-m4-perf`), built from the backup of `g56-core-run1.localhost` taken 2026-12-26 16:02. No other site, database or container was used for measurements. Removed after the measurements (M4-4) |
@@ -145,12 +145,47 @@ Why the storage is above the projection (2–4 MB per 1,000 rows): every stock r
 - Real worker processes on the copy site (a copy site served to the dev workers would need its DB user reachable from the worker containers).
 - The pilot's real data or volumes.
 
-## 10. Decisions needed from the PO
+## 10. PO decisions (D49, 2026-12-29: "tavsiya bo'yicha davom et")
 
 | ID | Question | Technical recommendation |
 |---|---|---|
-| M4-1 | Accept the time results with the method deviations of §8, or require the full method first? | Accept the time results for dev (the margin to the criteria is large); keep the deviations listed |
-| M4-2 | Storage criterion: how much archive growth is acceptable? | Set a criterion before M5. Options with expected effect, each needs separate code permission: (a) store only the old row for stock UPDATE copies (the new state is the next copy or the live row) — about half; (b) InnoDB compression of the archive table — to be measured; (c) archive only accounting columns of stock rows, plus a hash of the full row; (d) leave as is and plan disk for it. (c) and anything that drops stock data needs the Chief Accountant's view (R5 asked for the full old row) |
-| M4-3 | Run the regression and security part of M4 on the copy site, or accept the 2026-12-26 regression on the test site (same commit)? | Accept it for dev, since no code changed; repeat before any pilot |
+| M4-1 | Accept the time results with the method deviations of §8, or require the full method first? | Accept the time results for dev (the margin to the criteria is large); keep the deviations listed. **Decided (D49): accepted for dev** |
+| M4-2 | Storage criterion: how much archive growth is acceptable? | **OPEN; analysis and recommendation in §11.** Set a criterion before M5. Options with expected effect, each needs separate code permission: (a) store only the old row for stock UPDATE copies (the new state is the next copy or the live row) — about half; (b) InnoDB compression of the archive table — to be measured; (c) archive only accounting columns of stock rows, plus a hash of the full row; (d) leave as is and plan disk for it. (c) and anything that drops stock data needs the Chief Accountant's view (R5 asked for the full old row) |
+| M4-3 | Run the regression and security part of M4 on the copy site, or accept the 2026-12-26 regression on the test site (same commit)? | Accept it for dev, since no code changed; repeat before any pilot. **Decided (D49): accepted for dev** |
 | M4-4 | Remove the copy site? | **Done on the PO's permission, 2026-12-29:** `g56-perf-db` with its volume and the folder `g56-perf1.localhost` removed (`07-cleanup.txt`); all numbers and scripts are in `evidence/g56-m4/` |
-| M4-5 | Add the restore note of §7 item 2 to the restore runbook? | Yes (documentation only) |
+| M4-5 | Add the restore note of §7 item 2 to the restore runbook? | Yes (documentation only). **Done (D49):** M1-A′ final acceptance report §14.5 |
+
+Housekeeping note: `bench new-site` writes its command line, including the throw-away DB server's root password, to the bench's `logs/bench.log` (outside the repository, as in the M1-A′ restore tests). Both M4 servers are removed, so those passwords open nothing.
+
+## 11. M4-2 — archive storage: analysis and recommendation
+
+### 11.1 What takes the space
+
+| Source of archive rows (rebuilt copy) | Rows | Average JSON per row | Share of rows |
+|---|---|---|---|
+| Stock Ledger Entry UPDATE (old and new row) | 480,304 | 4,067 bytes | 97 % |
+| GL Entry DELETE (old row) | 16,250 | 1,343 bytes | 3 % |
+| Payment and Advance Payment Ledger | 110 | 550–1,620 bytes | < 0.1 % |
+
+On disk this is 5.6 MB per 1,000 archive rows. One late receipt before 20,000 movements of one item adds 20,000 stock copies and 2,000 GL copies, about 120 MB. The stock copies are the cost: each holds the full old **and** the full new row, and a FIFO row carries its whole FIFO queue (`stock_queue`), which grows with the number of open lots. How much of the 4 KB is the queue was not measured.
+
+Size formula for planning: archive bytes per year ≈ 5.6 MB × (stock and GL rows rewritten per year ÷ 1,000). Rows rewritten by one late or cancelled stock document ≈ the later stock rows of the same item and warehouse, plus the GL rows of their vouchers. The pilot's numbers of late entries and movements per item are needed for a yearly figure; they are not known yet.
+
+### 11.2 Options
+
+| Option | Expected effect | Keeps R5 (full old row)? | What it needs |
+|---|---|---|---|
+| (a) Store only the old row for stock UPDATE copies; the new state is the next copy's old row, or the live row | About half of the stock copies' size (estimate from 4,067 bytes for old + new) | **Yes** | Change of the copy trigger text in `archive.py` (new trigger version), the report reads the new state from the next copy or the live row; tests 1–30 adapted; measured on a copy site |
+| (b) Compress the archive table (InnoDB page compression or `ROW_FORMAT=COMPRESSED`) | JSON usually compresses several times; not measured here; costs CPU on every write | Yes | Table definition change in `archive.py`; measured on a copy site for size and repost time |
+| (c) Store only accounting columns of stock rows, plus a hash of the full old row | Largest saving | **No**, changes R5 | The Chief Accountant's view and a PO decision on R5 before any code |
+| (d) Keep as is and plan disk for it | None | Yes | A disk budget per site and a retention rule; no code |
+
+### 11.3 Recommendation
+
+1. **Do (a) first.** It keeps the full old row that R5 requires, and the report can still show old against new. It is the smallest change with a large effect.
+2. **Measure (b) on top of (a)** on a copy site, with the same method as M4: size per 1,000 rows and repost time with and without.
+3. **Proposed criterion, for the PO to set:** at most **2.5 MB per 1,000 archive rows** on disk after (a) and (b), and repost time still at most 1.5× the baseline. Add a yearly projection for each pilot when its volumes are known.
+4. **Do not take (c)** unless the Chief Accountant agrees that a stock row's non-accounting columns need not be kept. This would be a change to R5.
+5. **Until this is settled, do not start M5** (enabling the archive on other dev sites). Each site that enables it starts to grow at the rate above.
+
+(a) and (b) are code changes in `twob_core`. They need the PO's written permission, a test site, and a copy site for the measurement. Nothing here has been implemented.

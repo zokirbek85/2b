@@ -436,6 +436,17 @@ With G57, Variant B works end to end: root import, the `twob_*` settings from th
 
 Recommendation for the runbook: this procedure, or Variant C (same DB user name), for pilot and production restores, both to be tested again on the target infrastructure. Accepting M1-A′ (D-1) remains the PO's decision. This rerun is not committed.
 
+### 14.5 Runbook note from M4 (2026-12-29, M4-5)
+
+Found while measuring on the M4 copy site ([G56_M4_PERFORMANCE_REPORT.md](G56_M4_PERFORMANCE_REPORT.md) §7, evidence [04-restart-recovery.txt](../../../evidence/g56-m4/04-restart-recovery.txt), [08-rebuild.txt](../../../evidence/g56-m4/08-rebuild.txt)):
+
+- `bench new-site --db-host <server>` creates the site's DB user for the **IP address of the container that ran the command** (here `'_g56perf1'@'172.23.0.5'`, in §14.1 `_g56restore2@172.23.0.7`). Docker gives containers new addresses when it restarts. After a Docker restart the backend had `172.23.0.9`, and the site could no longer connect (1045, access denied).
+- The G55 and G56 triggers are owned by that same user. Renaming the user also changes who the triggers should belong to, so the rename must be followed by `migrate`, which rebinds them through `protect()` (G57). On the copy site, `rename user … to '_g56perf1'@'%'` and a migrate gave 20/20 triggers under the new owner and both gap checks empty.
+
+**Add to the procedure, between step 3 (root import) and step 5 (migrate):** check the host part of the site's DB user (`select user, host from mysql.user`). If it names a single container address that can change, rename it to the host pattern the infrastructure allows, then run `migrate`. Do not edit triggers by hand.
+
+`'%'` is what the dev DB server uses. Pilot and production need their own host rule, which belongs to the DB account separation work (D8, not started); this note does not decide it.
+
 ## 15. PO decision on M1-A′ and the open points D-2, D-4, D-5, D-6
 
 Date: 2026-12-25, 09:35–09:55 (+05). PO: "qabul qilaman, tavsiyang bo'yicha davom et". Recorded as **D44** in the decision register.
