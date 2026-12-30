@@ -15,3 +15,7 @@ Report: `docs/architecture/g56/G56_M4_PERFORMANCE_REPORT.md` §12. No password i
 | results-b.jsonl | (a) + compressed table: with vs baseline, 3+2 (the last baseline run did not happen: Docker stopped) |
 | 04-cleanup.txt | copy site removed (D51) |
 | scripts/ | build_copy.sh, series.sh (measure.py, extras.py, gen_dataset.py, drain.py are in evidence/g56-m4/scripts) |
+| 05-compress-deploy.txt | (b) code on g56-core-run1: backup, migrate, archive Compressed, gaps |
+| 06-compress-mutation.txt | mutation of `COMPRESSED`, caught by test_19; code restored |
+| b-g56-m1a-integration-results.json, b-g56-m1b-integration-results.json | suite results with (b): 33 passed |
+| sites-after.tsv | 24 dev DB fingerprints after (b) |

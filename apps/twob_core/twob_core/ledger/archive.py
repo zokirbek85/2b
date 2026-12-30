@@ -52,6 +52,8 @@ REFERENCE = ("voucher_type", "voucher_no", "company")
 ARCHIVE, SEAL, SEAL_ROW = "twob_g56_archive", "twob_g56_seal", "twob_g56_seal_row"
 # M1-B' run registry (ledger/runs.py): append-only like the archive
 RUN_EVENT, CAUSE = "twob_g56_run_event", "twob_g56_cause"
+# M4-2 (b), D51: tables stored compressed (InnoDB ROW_FORMAT=COMPRESSED, measured on MariaDB 11.8)
+COMPRESSED = {ARCHIVE: "row_format=compressed key_block_size=8"}
 REFUSAL = "SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'The 2B ledger archive is never changed or deleted'"
 TABLES = {
 	ARCHIVE: """id bigint unsigned not null auto_increment primary key, src varchar(60) not null, op varchar(10) not null,
@@ -192,6 +194,19 @@ def protection_gaps() -> list[str]:
 		return [f"the protection check failed: {type(e).__name__}: {e}"[:500]]
 
 
+def compress():
+	"""M4-2 (b), D51: the archive table is stored compressed (M4: 3.18 -> 1.46 MB per 1,000 rows). An
+	existing table in another row format is rebuilt once. The rebuild keeps every row and hash as it is,
+	fires no trigger, and holds the table while it runs (M4: 13.9 s for 310,723 rows), so ledger UPDATE and
+	DELETE wait meanwhile: it runs from protect(), that is in install and migrate. Storage only: a table
+	that is not compressed is not a protection gap."""
+	for t, options in COMPRESSED.items():
+		fmt = frappe.db.sql("select row_format from information_schema.tables where table_schema = database() "
+		                    "and table_name = %s", t)
+		if fmt and fmt[0][0] != "Compressed":
+			frappe.db.sql_ddl(f"alter table `{t}` {options}")
+
+
 def protect():
 	"""After install and every migrate (hooks). Creates what is missing, replaces a trigger that differs
 	or has another owner. Never drops or empties a table, never touches a ledger row."""
@@ -199,7 +214,8 @@ def protect():
 		return
 	for t, spec in TABLES.items():
 		frappe.db.sql_ddl(f"create table if not exists `{t}` ({spec}) engine=InnoDB default charset=utf8mb4 "
-		                  "collate=utf8mb4_unicode_ci")
+		                  f"collate=utf8mb4_unicode_ci {COMPRESSED.get(t, '')}")
+	compress()
 	have, me = _installed(), _me()
 	for name, (table, op, body) in wanted_triggers().items():
 		if have.get(name) != (table, op, body, "BEFORE", me):

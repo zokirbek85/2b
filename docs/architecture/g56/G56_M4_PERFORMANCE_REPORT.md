@@ -242,3 +242,22 @@ Notes:
 2. **Implement (b)** as code: `archive.py` creates the archive table compressed and, on migrate, converts an existing uncompressed table (one `ALTER TABLE`, which holds ledger UPDATE and DELETE for seconds per 100,000 rows). That needs separate permission, the same tests, and a measurement of the migrate on a copy.
 3. **Set the storage criterion** at ≤ 2.5 MB per 1,000 archive rows (met by (a) + (b)); then M5 can be planned.
 4. Remove the copy site. **Done (D51, 2026-12-30):** container, volume and folder removed (`evidence/g56-m4a/04-cleanup.txt`).
+
+### 12.6 Option (b) implemented (D51, 2026-12-30) — NOT accepted, UNCOMMITTED
+
+| File | Change |
+|---|---|
+| `twob_core/ledger/archive.py` | `COMPRESSED = {twob_g56_archive: "row_format=compressed key_block_size=8"}`; `protect()` creates the archive table compressed and calls the new `compress()`, which rebuilds an existing archive table in another row format once (`ALTER TABLE`). The rebuild keeps every row and hash and fires no trigger. It runs only from `protect()`, so in install and migrate. A table that is not compressed is **not** a protection gap (storage only). The other G56 tables stay as they are (small) |
+| `tests/g56_core/test_m1a_archive.py` | new test_19: compressed after migrate; an archive set back to `Dynamic` is not a gap; `protect()` compresses it again; row count, the hash of all `id`+`row_hash`, and the `verify()` result unchanged |
+
+Test site `g56-core-run1.localhost` (`05-compress-deploy.txt`, `06-compress-mutation.txt`, `b-*-integration-results.json`):
+
+- Backup `20261230_132032`, restart, migrate of this site only: archive `Compressed`, both gap checks empty.
+- G56 + G57 suites: **33 passed**. The first run failed in test_19 because the test's own revert statement lacked `key_block_size=0` (MariaDB 1478); fixed in the test, the code was not changed.
+- Mutation: `COMPRESSED` emptied → test_19 fails; code restored byte-identical (sha256 `6e253673058f70c34b20…`), archive compressed again, tests green.
+- Other 23 dev databases: ledgers, triggers and repost tables identical to the state after M4; each got one known G32 "Administrator Action Refused — Process Subscription" when the scheduler caught up after the restart (`sites-after.tsv`).
+
+Operational notes:
+- To set a compressed table back by hand, the statement needs `row_format=dynamic key_block_size=0`. Nothing in 2B does this.
+- The first migrate on a site with a large archive holds ledger UPDATE and DELETE while the table is rebuilt (on the copy: 13.9 s for 310,723 rows). For M5, enable the archive on a site and migrate it when no stock posting or repost runs.
+- Not measured again here: (a) + (b) together were measured on the copy in §12.3 (1.46 MB per 1,000 rows, repost 1.19×).

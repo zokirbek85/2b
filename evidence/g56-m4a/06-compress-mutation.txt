@@ -1,0 +1,7 @@
+# mutation check (b), 2026-12-30 13:27:26 +0500; archive.py sha256 6e253673058f70c34b20
+mutated lines: 1
+## M3: COMPRESSED empty
+1 failed, 20 deselected in 2.74s
+## restored sha256 6e253673058f70c34b20
+gaps [] format Compressed
+3 passed, 18 deselected in 10.84s

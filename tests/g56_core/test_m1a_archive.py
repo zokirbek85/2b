@@ -415,3 +415,27 @@ def test_18_emergency_switch_keeps_the_archive(record):
 	       expected="the 8 copy triggers go and are reported; archive rows and the refusal triggers of every protected table stay; protect restores",
 	       actual=f"gaps {len(found)}; refusal triggers left {len(still)}; archive {rows0} -> {rows1}; after protect {after}",
 	       db_evidence={"gaps": found})
+
+
+def test_19_archive_is_stored_compressed(record):
+	"""M4-2 (b), D51: protect() stores the archive compressed and converts a table left in another format,
+	without changing a row, a hash or the verify result; the format is storage only, not a protection gap."""
+	fmt = lambda: sql("select row_format f from information_schema.tables where table_schema=database() "  # noqa: E731
+	                  "and table_name='twob_g56_archive'")[0]["f"]
+	snap = lambda: sql("select count(*) n, md5(group_concat(concat(id, row_hash) order by id)) h "  # noqa: E731
+	                   "from twob_g56_archive")[0]
+	first = fmt()
+	before, v0 = snap(), verify()
+	python("frappe.db.sql_ddl('alter table twob_g56_archive row_format=dynamic key_block_size=0'); print(1)")
+	plain, gaps_plain = fmt(), gaps()
+	after_protect = protect()
+	again, after, v1 = fmt(), snap(), verify()
+	assert first == "Compressed", "after migrate the archive is compressed"
+	assert plain == "Dynamic" and gaps_plain == [], "an uncompressed archive is storage, not a protection gap"
+	assert after_protect == [] and again == "Compressed"
+	assert after == before, "the rebuild keeps every row and hash"
+	assert sorted(v1.get("problems", [])) == sorted(v0.get("problems", [])) and new_problems(v1) == []
+	record(before=f"archive {before['n']} rows, format {first}", operation="ALTER TABLE ... row_format=dynamic (an old site); protect()",
+	       expected="Compressed after migrate; Dynamic is not a gap; protect converts back; rows, hashes and verify unchanged",
+	       actual=f"{first} -> {plain} (gaps {gaps_plain}) -> {again}; rows/hash {before} -> {after}; verify problems unchanged",
+	       db_evidence={"rows": before["n"], "hash": before["h"]})

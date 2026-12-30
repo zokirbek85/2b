@@ -1,0 +1,6 @@
+# D51 M4-2 (b) on g56-core-run1 only, 2026-12-30 13:20:32 +0500
+Database: sites/g56-core-run1.localhost/private/backups/20261230_132032-g56-core-run1_localhost-database.sql.gz 4.7MiB
+
+migrate exit=0
+g56 gaps [] g55 gaps []
+(('twob_g56_archive', 'Compressed', 'row_format=COMPRESSED key_block_size=8'), ('twob_g56_cause', 'Dynamic', ''), ('twob_g56_run_event', 'Dynamic', ''), ('twob_g56_seal', 'Dynamic', ''), ('twob_g56_seal_row', 'Dynamic', ''))
