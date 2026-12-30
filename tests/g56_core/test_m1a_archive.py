@@ -11,6 +11,9 @@ import pytest
 from m1a_lib import (LEDGERS, archive_rows, db_name, gaps, insert_rows_code, protect, python, root_sql, root_trigger, sample_row, sql, uniq,
                      verify, new_problems)
 
+# twob_core.ledger.archive.OLD_ROW_ONLY (D50); test_05 fails if the code and this set disagree
+OLD_ROW_ONLY = frozenset({"Stock Ledger Entry"})
+
 
 def _insert(doctype, *rows):
 	python(insert_rows_code(doctype, list(rows)) + "frappe.db.commit(); print(1)")
@@ -50,7 +53,16 @@ def _ledger_case(record, doctype, changed_col, new_value, pk):
 	up = archive_rows("src=%s and row_name=%s and op='UPDATE'", doctype, a["name"])
 	assert len(up) == 1
 	_assert_full_copy(up[0]["old"], snap_a, doctype)
-	assert float(up[0]["old"][changed_col]) == float(a[changed_col]) and float(up[0]["new"][changed_col]) == float(new_value)
+	assert float(up[0]["old"][changed_col]) == float(a[changed_col])
+	if doctype in OLD_ROW_ONLY:
+		# D50 (M4-2 a): the stock UPDATE copy keeps the full old row only; the new state is the live row
+		assert up[0]["new"] is None and up[0]["trg_version"] == "g56-m4-1"
+		new_seen = sql(f"select `{changed_col}` v from `tab{doctype}` where name=%s", a["name"])[0]["v"]
+	else:
+		assert up[0]["new"] is not None
+		_assert_full_copy(up[0]["new"], {**snap_a, changed_col: new_value}, doctype)
+		new_seen = up[0]["new"][changed_col]
+	assert float(new_seen) == float(new_value)
 	# UPDATE of bookkeeping columns only -> no copy (archive does not grow without accounting meaning)
 	_update(doctype, a["name"], modified="2026-12-02 10:00:00", _user_tags="g56")
 	assert len(archive_rows("src=%s and row_name=%s", doctype, a["name"])) == 1
@@ -69,9 +81,10 @@ def _ledger_case(record, doctype, changed_col, new_value, pk):
 	record(before=f"{doctype}: two committed rows {a['name']}, {b['name']}; archive rows of {doctype}: {before_count}",
 	       operation=f"UPDATE {changed_col} {a[changed_col]} -> {new_value}; UPDATE of modified/_user_tags only; "
 	                 f"qb DELETE by voucher of {b['name']}",
-	       expected="1 UPDATE copy with full old and new row; no copy for bookkeeping-only change; 1 DELETE copy with full old row",
-	       actual=f"archive rows of {doctype}: {before_count} -> {after_count}; UPDATE old/new {changed_col}: "
-	              f"{up[0]['old'][changed_col]} / {up[0]['new'][changed_col]}",
+	       expected=("1 UPDATE copy with the full old row (new row: none for stock rows, D50; full for the other ledgers); "
+	                 "no copy for bookkeeping-only change; 1 DELETE copy with full old row"),
+	       actual=f"archive rows of {doctype}: {before_count} -> {after_count}; UPDATE old {changed_col} {up[0]['old'][changed_col]}, "
+	              f"new {new_seen} ({'live row' if doctype in OLD_ROW_ONLY else 'copy'}); new row stored: {up[0]['new'] is not None}",
 	       db_evidence=meta)
 
 

@@ -1,0 +1,7 @@
+# copy site removed on the PO's permission, 2026-12-30 13:18:02 +0500
+label=g56-m4-perf status=exited volume=6743fada0bf17d27398745b9b50c87ba582a90a9c6b09170742aaf7632dc1b44
+container and its volume removed
+containers named g56-perf: 0
+volume left: 0
+site folder removed
+perf folders left: 0

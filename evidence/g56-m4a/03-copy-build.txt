@@ -1,0 +1,30 @@
+backup sha256: b85e0daf009e8c57ed0938aa6dbef208189ef04d5d831096fdf38e6a588a82d1
+new-site exit=1 (1 expected, R-1)
+root import exit=0
+user '_g56perf1'@'172.23.0.2' renamed to '_g56perf1'@'%' (§14.5)
+Disabled for g56-perf1.localhost
+migrate exit=0
+triggers	_g56perf1@%	20
+## dataset fifo20k (evidence/g56-m4/scripts/gen_dataset.py)
+{"set": "fifo20k", "done": true, "docs": 2000, "sle": 20000, "seconds": 178.3}
+cache cleared
+## drain
+{"seconds": 36.1, "before": [["Completed", 27], ["Failed", 41], ["Queued", 1000], ["Skipped", 8]], "after": [["Completed", 28], ["Failed", 41], ["Skipped", 1007]], "gaps": [], "archive_added": 0}
+version g56-m4-1 gaps []
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/database/database.py", line 290, in sql
+    self.execute_query(query, values)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/frappe/frappe-bench/apps/frappe/frappe/database/database.py", line 392, in execute_query
+    return self._cursor.execute(query, values)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+    ~~~~~~~~^^^
+  File "/home/frappe/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+MySQLdb.OperationalError: (1690, "BIGINT UNSIGNED value is out of range in 'max(`_g56perf1`.`twob_g56_archive`.`id`) - 2000'")

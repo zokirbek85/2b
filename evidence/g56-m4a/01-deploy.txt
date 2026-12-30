@@ -1,0 +1,16 @@
+# D50 M4-2 (a) on g56-core-run1 only, 2026-12-29 17:00:34 +0500
+## backup
+Backup Summary for g56-core-run1.localhost at 2026-12-29 17:00:37.746757
+Database: sites/g56-core-run1.localhost/private/backups/20261229_170035-g56-core-run1_localhost-database.sql.gz 4.6MiB
+Backup for Site g56-core-run1.localhost has been successfully completed
+## gaps and trigger version before
+g56-m4-1 ['trigger twob_g56_gl_entry_update is different from what it must be (changed, or a column is not covered)', 'trigger twob_g56_gl_entry_delete is different from what it must be (changed, or a column is not covered)', 'trigger twob_g56_payment_ledger_entry_update is different from what it must be (changed, or a column is not covered)']
+()
+## restart backend, workers, scheduler; migrate g56-core-run1 only
+Queued rebuilding of search index for g56-core-run1.localhost
+
+migrate exit=0
+## after
+g56 gaps [] g55 gaps []
+(('twob_g56_stock_ledger_entry_delete', '_727c5b910106a5c0@%'), ('twob_g56_stock_ledger_entry_update', '_727c5b910106a5c0@%'))
+stock update trigger sets v_new = null (old row only): True | GL update trigger stores the new row: True

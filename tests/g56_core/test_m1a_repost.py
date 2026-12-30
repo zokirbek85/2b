@@ -60,8 +60,8 @@ def test_17_real_repost_copies_what_it_changed(record, admin, s, setup):
 	assert not gl_copies
 	# stock changed and committed before the GL phase: every change copied, old and new value kept
 	assert float(stock[0]["stock_value_difference"]) == -90000
-	assert len(sr_sle) == 1 and float(sr_sle[0]["old"]["stock_value_difference"]) == -60000 \
-		and float(sr_sle[0]["new"]["stock_value_difference"]) == -90000
+	# since D50 the stock copy keeps the full old row only; the new value is the live row (asserted above)
+	assert len(sr_sle) == 1 and float(sr_sle[0]["old"]["stock_value_difference"]) == -60000 and sr_sle[0]["new"] is None
 	# since M1-B' (D47) every copy names its cause: the repost run, or the late receipt whose posting shifted later
 	# stock rows before the repost. The console repost itself is still refused by D18 (no repost job)
 	# (only this item's documents: repost_entries() also takes up other runs still queued on the site)
@@ -73,10 +73,10 @@ def test_17_real_repost_copies_what_it_changed(record, admin, s, setup):
 	record(before=f"item {item}: receipt 10, issue 1, count {sr} to 3 (GL 60,000); archive max id {start}",
 	       operation=f"late receipt {late} at 09:00; repost_entries() as Administrator (what the hourly job does)",
 	       expected="RIV Failed by D18 (unchanged in M1-A'); GL of the count unchanged and no GL copy (rolled back together); "
-	                "stock rows changed before the failure are all copied with old and new values",
+	                "stock rows changed before the failure are all copied with the full old row (new value: the live row, D50)",
 	       actual=f"RIV {riv['status']}; GL rows same, amounts {[(float(r['debit']), float(r['credit'])) for r in after]}; "
 	              f"GL/PLE copies {len(gl_copies)}; SLE UPDATE copies {len(sle_copies)}, of the count: old "
-	              f"{sr_sle[0]['old']['stock_value_difference']} new {sr_sle[0]['new']['stock_value_difference']}; "
+	              f"{sr_sle[0]['old']['stock_value_difference']}, new row stored {sr_sle[0]['new'] is not None}; "
 	              f"stock now {stock[0]['stock_value_difference']}; D18 refusals logged {refused[0]['n']}; new verify problems "
 	              f"{new_problems(v)}",
 	       db_evidence={"riv": riv["name"], "error": (riv["error_log"] or "")[-300:],

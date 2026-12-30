@@ -1,0 +1,18 @@
+17:11:16 results-a.jsonl with k=1 -> {"set": "fifo20k", "variant": "with", "k": 1, "late_receipt": "MAT-PRE-2026-00137", "items": 1, "reposts": 1, "seconds": 36.57, "status": [["Completed
+17:11:50 results-a.jsonl baseline k=2 -> {"set": "fifo20k", "variant": "baseline", "k": 2, "late_receipt": "MAT-PRE-2026-00138", "items": 1, "reposts": 1, "seconds": 30.91, "status": [["Compl
+17:12:32 results-a.jsonl baseline k=3 -> {"set": "fifo20k", "variant": "baseline", "k": 3, "late_receipt": "MAT-PRE-2026-00139", "items": 1, "reposts": 1, "seconds": 37.85, "status": [["Compl
+17:13:09 results-a.jsonl with k=4 -> {"set": "fifo20k", "variant": "with", "k": 4, "late_receipt": "MAT-PRE-2026-00140", "items": 1, "reposts": 1, "seconds": 33.72, "status": [["Completed
+17:13:48 results-a.jsonl with k=5 -> {"set": "fifo20k", "variant": "with", "k": 5, "late_receipt": "MAT-PRE-2026-00141", "items": 1, "reposts": 1, "seconds": 34.94, "status": [["Completed
+17:14:25 results-a.jsonl baseline k=6 -> {"set": "fifo20k", "variant": "baseline", "k": 6, "late_receipt": "MAT-PRE-2026-00142", "items": 1, "reposts": 1, "seconds": 33.53, "status": [["Compl
+17:15:04 results-a.jsonl baseline k=7 -> {"set": "fifo20k", "variant": "baseline", "k": 7, "late_receipt": "MAT-PRE-2026-00143", "items": 1, "reposts": 1, "seconds": 34.37, "status": [["Compl
+17:15:47 results-a.jsonl with k=8 -> {"set": "fifo20k", "variant": "with", "k": 8, "late_receipt": "MAT-PRE-2026-00144", "items": 1, "reposts": 1, "seconds": 39.38, "status": [["Completed
+17:16:40 results-a.jsonl with k=9 -> {"set": "fifo20k", "variant": "with", "k": 9, "late_receipt": "MAT-PRE-2026-00145", "items": 1, "reposts": 1, "seconds": 47.98, "status": [["Completed
+17:17:19 results-a.jsonl baseline k=10 -> {"set": "fifo20k", "variant": "baseline", "k": 10, "late_receipt": "MAT-PRE-2026-00146", "items": 1, "reposts": 1, "seconds": 33.98, "status": [["Comp
+17:17:22 size -> {"cmd": "size", "rows": 310723, "json_bytes": 702116818, "data_length": 938475520, "index_length": 48955392, "disk_bytes_per_1000": 3177849, "by_src_op": [["Advance Payment Ledger Entry", "DELETE", "1
+17:17:22 compress: alter seconds 13.9 gaps []
+17:17:40 size -> {"cmd": "size", "rows": 310723, "json_bytes": 702116818, "data_length": 434626560, "index_length": 18685952, "disk_bytes_per_1000": 1458896, "by_src_op": [["Advance Payment Ledger Entry", "DELETE", "1
+17:18:26 results-b.jsonl with k=11 -> {"set": "fifo20k", "variant": "with", "k": 11, "late_receipt": "MAT-PRE-2026-00147", "items": 1, "reposts": 1, "seconds": 39.15, "status": [["Complete
+17:19:05 results-b.jsonl baseline k=12 -> {"set": "fifo20k", "variant": "baseline", "k": 12, "late_receipt": "MAT-PRE-2026-00148", "items": 1, "reposts": 1, "seconds": 34.38, "status": [["Comp
+17:19:43 results-b.jsonl baseline k=13 -> {"set": "fifo20k", "variant": "baseline", "k": 13, "late_receipt": "MAT-PRE-2026-00149", "items": 1, "reposts": 1, "seconds": 32.53, "status": [["Comp
+17:20:36 results-b.jsonl with k=14 -> {"set": "fifo20k", "variant": "with", "k": 14, "late_receipt": "MAT-PRE-2026-00150", "items": 1, "reposts": 1, "seconds": 46.92, "status": [["Complete
+17:21:21 results-b.jsonl with k=15 -> {"set": "fifo20k", "variant": "with", "k": 15, "late_receipt": "MAT-PRE-2026-00151", "items": 1, "reposts": 1, "seconds": 39.78, "status": [["Complete

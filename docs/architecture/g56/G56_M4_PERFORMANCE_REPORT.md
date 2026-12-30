@@ -189,3 +189,56 @@ Size formula for planning: archive bytes per year ≈ 5.6 MB × (stock and GL ro
 5. **Until this is settled, do not start M5** (enabling the archive on other dev sites). Each site that enables it starts to grow at the rate above.
 
 (a) and (b) are code changes in `twob_core`. They need the PO's written permission, a test site, and a copy site for the measurement. Nothing here has been implemented.
+
+## 12. M4-2 follow-up: option (a) implemented, (a) and (b) measured (D50, 2026-12-29)
+
+**Status: (a) committed DEV ONLY on the PO's permission (D51, 2026-12-30); (b) measured on the copy only, implementation permitted (D51).** Evidence: `evidence/g56-m4a/`.
+
+### 12.1 Change
+
+| File | Change |
+|---|---|
+| `twob_core/ledger/archive.py` | `TRIGGER_VERSION` `g56-m1a-1` → `g56-m4-1`; new `OLD_ROW_ONLY = {"Stock Ledger Entry"}`: the stock UPDATE copy stores the full old row and `new_row` NULL. GL, Payment Ledger and Advance Payment Ledger UPDATE copies still store old and new. Copies made before keep what they stored; `verify()` is unaffected (the row hash covers whatever was stored) |
+| `tests/g56_core/test_m1a_archive.py` | `_ledger_case`: for stock rows asserts `new_row` is NULL, version `g56-m4-1`, and the new value in the live row; for the other ledgers asserts a full new row (stricter than before) |
+| `tests/g56_core/test_m1a_repost.py` | test_17: the stock copy has the old value and no new row; the new value is asserted on the live row (as before) |
+
+The report (`runs.build_report`) never read `new_row`, so nothing else changed. Option (b) was **not** implemented; it was only tried on the copy site.
+
+### 12.2 Test site `g56-core-run1.localhost` (`01-deploy.txt`, `02-mutation.txt`)
+
+- Backup `20261229_170035` first. The moment the new code was on disk, `protection_gaps()` named every copy trigger as "different", so runs were refused until migrate (fail closed). After the restart of backend, workers and scheduler and a migrate of this site only: both gap checks empty, triggers owned by the site user.
+- G56 + G57 suites: **32 passed**.
+- Mutations, each with `protect()` so the database had the mutated triggers: stock copies storing the new row again → test_05 fails; GL copies losing the new row → test_01 fails. Code restored byte-identical (sha256 `60ddfc266e657cc3eebc…`), suites green again.
+- The suites rewrite the committed `integration-results.json` of `g56-m1a` and `g56-m1b`; the new results are saved in `evidence/g56-m4a/` and the committed files restored.
+
+### 12.3 Copy site measurement (`03-copy-build.txt`, `series.log`, `results-a.jsonl`, `results-b.jsonl`, `size-*.json`)
+
+Copy built from backup `20261229_170035` with `scripts/build_copy.sh` (the restore procedure of the M1-A′ report §14 including the §14.5 step), 20k set generated, queue drained, same `measure.py` as M4.
+
+| | M4 (old and new row) | (a) old row only | (a) + (b) compressed table |
+|---|---|---|---|
+| Archive JSON written by one 20k repost (22,000 copies) | 84.1 MB | **26.7 MB** (−68 %) | 26.7 MB of JSON, stored compressed |
+| Archive table on disk per 1,000 rows (whole table) | 5.56 MB | **3.18 MB** | **1.46 MB** (same 310,723 rows after `ALTER TABLE … ROW_FORMAT=COMPRESSED KEY_BLOCK_SIZE=8`) |
+| Repost of 20k, with / baseline, median s | 36.1 / 31.8 (1.14×) | 36.6 / 34.0 (**1.08×**, 5+5) | 39.8 / 33.5 (**1.19×**, 3+2) |
+| Runs completed, protection complete after each | 38/38 | 10/10 | 5/5 |
+
+Notes:
+- The drop of 68 % is more than the half expected from leaving out the new row. Why was not analysed; the FIFO queue of the new row may be longer than the old one.
+- The whole-table figure of (a) includes about 124,000 stock copies made while the dataset was posted (ERPNext updates the stock rows of a voucher during its own posting), at an average 2.3 KB. A table holding only repost copies would be smaller per 1,000 rows than 3.18 MB.
+- The `ALTER TABLE` took 13.9 s for 310,723 rows and holds the archive table for that time. Every ledger UPDATE or DELETE writes to the archive, so they wait meanwhile. On a working site this belongs in a migrate or a maintenance window.
+- The last planned baseline run (k=16) and the final size reading did not run: Docker stopped during the night of 2026-12-29. The numbers above are from the runs that completed.
+- Same method limits as §8 apply: one machine, console with the worker's job context, few repetitions.
+
+### 12.4 Against the proposed criterion (not yet set by the PO)
+
+| Proposed | (a) alone | (a) + (b) |
+|---|---|---|
+| ≤ 2.5 MB per 1,000 archive rows | 3.18 MB whole table: **not met**; repost copies alone are below it, but no measurement of a table holding only them | **1.46 MB: met** |
+| Repost ≤ 1.5× baseline | 1.08×: met | 1.19×: met |
+
+### 12.5 Recommendation
+
+1. **Accept (a)** (implemented, tests green, R5 kept).
+2. **Implement (b)** as code: `archive.py` creates the archive table compressed and, on migrate, converts an existing uncompressed table (one `ALTER TABLE`, which holds ledger UPDATE and DELETE for seconds per 100,000 rows). That needs separate permission, the same tests, and a measurement of the migrate on a copy.
+3. **Set the storage criterion** at ≤ 2.5 MB per 1,000 archive rows (met by (a) + (b)); then M5 can be planned.
+4. Remove the copy site. **Done (D51, 2026-12-30):** container, volume and folder removed (`evidence/g56-m4a/04-cleanup.txt`).

@@ -1,0 +1,12 @@
+# mutation check, 2026-12-29 17:05:28 +0500; archive.py sha256 60ddfc266e657cc3eebc
+## M1: OLD_ROW_ONLY empty (stock copies store the new row again)
+gaps []
+FAILED tests/g56_core/test_m1a_archive.py::test_05_stock_ledger_entry - Asser...
+1 failed, 1 passed, 18 deselected in 5.90s
+## M2: GL also old row only
+gaps []
+FAILED tests/g56_core/test_m1a_archive.py::test_01_gl_entry_delete_and_update
+1 failed, 1 passed, 18 deselected in 6.10s
+## restored: sha256 60ddfc266e657cc3eebc
+gaps []
+2 passed, 18 deselected in 8.36s

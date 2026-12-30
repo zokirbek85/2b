@@ -35,7 +35,12 @@ import frappe
 from frappe import _
 
 SETTING = "twob_g56_archive"
-TRIGGER_VERSION = "g56-m1a-1"
+# g56-m4-1 (D50, M4-2 option a): a stock row UPDATE keeps the full old row only; the new state is the
+# next copy of the same row or the live row. Copies made by g56-m1a-1 keep their new row as stored.
+TRIGGER_VERSION = "g56-m4-1"
+# ledgers whose UPDATE copy stores the full old row only (M4: 97 % of the archive were stock UPDATE
+# copies of about 4 KB each, old and new)
+OLD_ROW_ONLY = frozenset({"Stock Ledger Entry"})
 LEDGERS = ("GL Entry", "Payment Ledger Entry", "Advance Payment Ledger Entry", "Stock Ledger Entry")
 # bookkeeping columns that ERPNext / Frappe change without accounting meaning (hourly renaming job,
 # list view); an UPDATE that changes only these is not copied
@@ -99,7 +104,7 @@ def _copy_trigger(doctype, op, columns) -> str:
 	"""Body of the BEFORE <op> trigger of one ledger. Generated from the real columns at every protect,
 	so a column added by an update is covered, and one not covered shows as a gap."""
 	ref = {c: (f"old.`{c}`" if c in columns else "null") for c in REFERENCE}
-	new = _json("new", columns) if op == "UPDATE" else "null"
+	new = _json("new", columns) if op == "UPDATE" and doctype not in OLD_ROW_ONLY else "null"
 	values = ("v_src", "v_op", "v_name", ref["voucher_type"], ref["voucher_no"], ref["company"], "@twob_run", "v_at",
 	          "v_user", "v_conn", "v_version", "v_old", "v_new")
 	body = f"""begin
